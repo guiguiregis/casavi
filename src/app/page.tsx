@@ -203,6 +203,7 @@ export default function Home() {
           pt: 8,
           pb: 4,
           px: 3,
+          mt: 10,
           width: "100%",
           height: "100%",
           color: "white",
