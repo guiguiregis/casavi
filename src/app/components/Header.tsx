@@ -10,7 +10,7 @@ import Container from "@mui/material/Container";
 import {IconButton, Drawer } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 
-const Header: React.FC = () => {
+const Header: React.FC<{ handleClickOpen: () => void }> = ({ handleClickOpen }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleDrawerToggle = () => {
@@ -85,6 +85,7 @@ const Header: React.FC = () => {
           </Box>
           {/* Join Waitlist Button - always visible */}
           <Button
+            onClick={handleClickOpen}
             sx={{
               my: 1,
               width: { xs: '100px', sm: '137px' }, // Smaller width on xs screens

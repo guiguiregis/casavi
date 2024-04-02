@@ -224,7 +224,7 @@ const Footer = () => {
             fontSize: "16px",
             textTransform: "none",
          }}>
-            Copyright ©2024 CASAVI. All rights reserved.
+            Copyright ©2024 Casavi Technology Inc. All rights reserved.
           </Typography>
         </Grid>
       </Container>

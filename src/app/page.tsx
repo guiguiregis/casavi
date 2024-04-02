@@ -1,6 +1,7 @@
+"use client"; // This line tells Next.js that this is a Client Component
 import Image from "next/image";
 import styles from "./page.module.css";
-import * as React from "react";
+import React, { useState } from "react";
 import {
   Container,
   Box,
@@ -20,18 +21,32 @@ import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { ArrowForward } from "@mui/icons-material";
 import { CheckSharp } from "@mui/icons-material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CheckIcon from "@mui/icons-material/Check";
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
 import { alpha } from "@mui/system";
 import "@fontsource/poppins"; // Defaults to weight 400 with all styles included.
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Header from "./components/Header";
 import { ThemeProvider } from "@mui/material/styles";
 import Footer from "./components/Footer";
+import JoinWaitlistForm from './components/JoinWaitlistForm';
 
 export default function Home() {
+  const [open, setOpen] = useState(false);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
   const features = [
     {
       title: "Manage Property Listings",
@@ -176,12 +191,13 @@ export default function Home() {
 
   return (
     <>
-      <Header />
+      <Header handleClickOpen={handleClickOpen} />
       <Container maxWidth="xl" sx={{ mt: { xs: 10, lg: 12 } }}>
-        {homeSection()}
+        {homeSection(handleClickOpen)}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
         {faqSection()}
+        <JoinWaitlistForm open={open} handleClickOpen={handleClickOpen} handleClose={handleClose} />
       </Container>
       <Footer />
     </>
@@ -230,31 +246,44 @@ export default function Home() {
         <Grid container spacing={4}>
           {pricing.map((plan) => (
             <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title}>
-              <Box sx={{ position: "relative",marginTop:'25px' }}>
-                {plan.type.includes('popular') && (
+              <Box sx={{ position: "relative", marginTop: "25px" }}>
+                {plan.type.includes("popular") && (
                   <Box
-                  sx={{
-                    position: 'absolute',
-                    top: { xs: '-35px', sm: '-35px', md: '-40px', lg: '-40px' }, // Adjust the value for different breakpoints
-                    //left: { xs: '50%', sm: '18.4%', md: '20.4%', lg: '20.5%' }, // Set to 50% to always be in the middle
-                    //transform: 'translateX(-50%)', // This centers the box regardless of the screen size
-                    bgcolor: '#F2CC8F',
-                    py: 1,
-                    px: 2,
-                    borderTopRightRadius: '10px',
-                    borderTopLeftRadius: '10px',
-                    zIndex: 0,
-                    // Adjust font size responsively if needed
-                    '& > p': {
-                      fontSize: { xs: '12px', sm: '14px', md: '16px', lg: '16px' },
-                    },
-                  }}
+                    sx={{
+                      position: "absolute",
+                      top: {
+                        xs: "-35px",
+                        sm: "-35px",
+                        md: "-40px",
+                        lg: "-40px",
+                      }, // Adjust the value for different breakpoints
+                      //left: { xs: '50%', sm: '18.4%', md: '20.4%', lg: '20.5%' }, // Set to 50% to always be in the middle
+                      //transform: 'translateX(-50%)', // This centers the box regardless of the screen size
+                      bgcolor: "#F2CC8F",
+                      py: 1,
+                      px: 2,
+                      borderTopRightRadius: "10px",
+                      borderTopLeftRadius: "10px",
+                      zIndex: 0,
+                      // Adjust font size responsively if needed
+                      "& > p": {
+                        fontSize: {
+                          xs: "12px",
+                          sm: "14px",
+                          md: "16px",
+                          lg: "16px",
+                        },
+                      },
+                    }}
                   >
                     <Typography
-                      sx={{ fontWeight: "medium", color: "#180D39",height:'100px',
-                       fontSize:'16px',
-                       fontFamily:'poppins'
-                       }}
+                      sx={{
+                        fontWeight: "medium",
+                        color: "#180D39",
+                        height: "100px",
+                        fontSize: "16px",
+                        fontFamily: "poppins",
+                      }}
                     >
                       Most Popular
                     </Typography>
@@ -262,33 +291,39 @@ export default function Home() {
                 )}
                 <Card
                   sx={{
-                    position:'relative',
-                    zIndex:1,
+                    position: "relative",
+                    zIndex: 1,
                     height: "100%",
                     width: "100%",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
                     borderRadius: 3,
-                    backgroundColor:
-                      plan.type.includes('blue') ? "#8771D1" : "#180D39",
+                    backgroundColor: plan.type.includes("blue")
+                      ? "#8771D1"
+                      : "#180D39",
                     //border: "1px solid",
-                    borderColor: plan.type.includes('popular') ? "#f2cc8f": "#8871d158",
-                    '&:before': {
+                    borderColor: plan.type.includes("popular")
+                      ? "#f2cc8f"
+                      : "#8871d158",
+                    "&:before": {
                       content: '""',
-                      position: 'absolute',
+                      position: "absolute",
                       top: 0,
                       left: 0,
                       right: 0,
                       bottom: 0,
                       zIndex: 0,
-                      margin: '-1px', // Adjust this value to the width of your border
-                      borderRadius: 'inherit', // Match border radius of Card
-                      background: plan.type.includes('popular') ? 'linear-gradient(180deg, rgb(242, 204, 143) 0%, #f2cc8f2d 100%)' : 'linear-gradient(180deg, rgba(135,113,209,1) 0%, #8871d111 100%)',
-                      padding: '2px', // Adjust this value to the width of your border
-                      '-webkit-mask': 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                      '-webkit-mask-composite': 'destination-out',
-                      'mask-composite': 'exclude',
+                      margin: "-1px", // Adjust this value to the width of your border
+                      borderRadius: "inherit", // Match border radius of Card
+                      background: plan.type.includes("popular")
+                        ? "linear-gradient(180deg, rgb(242, 204, 143) 0%, #f2cc8f2d 100%)"
+                        : "linear-gradient(180deg, rgba(135,113,209,1) 0%, #8871d111 100%)",
+                      padding: "2px", // Adjust this value to the width of your border
+                      "-webkit-mask":
+                        "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      "-webkit-mask-composite": "destination-out",
+                      "mask-composite": "exclude",
                     },
                   }}
                 >
@@ -304,8 +339,19 @@ export default function Home() {
                         mb: 5,
                       }}
                     >
-                      <span style={{ color: plan.type.includes('popular') ?'#F2CC8F': plan.type.includes('max')? '#8771D1' : 'white' }}>{plan.title.split(" ")[0]}</span>
-                      {" "}{plan.title.split(" ").length > 1 && plan.title.split(" ").slice(1).join(" ")}
+                      <span
+                        style={{
+                          color: plan.type.includes("popular")
+                            ? "#F2CC8F"
+                            : plan.type.includes("max")
+                            ? "#8771D1"
+                            : "white",
+                        }}
+                      >
+                        {plan.title.split(" ")[0]}
+                      </span>{" "}
+                      {plan.title.split(" ").length > 1 &&
+                        plan.title.split(" ").slice(1).join(" ")}
                     </Typography>
                     <Typography
                       component="div"
@@ -363,18 +409,26 @@ export default function Home() {
                             sx={{
                               color: "#ffffff",
                               borderRadius: "50%", // Creates a circle
-                              width: 22, // Circle size
-                              height: 22, // Circle size
+                              width: 20, // Circle size
+                              height: 20, // Circle size
                               backgroundColor: alpha("#ffffff", 0.2), // Circle color
                               minWidth: "20px",
                               display: "flex",
                               justifyContent: "center",
                               marginRight: 1,
-                              padding: "1px",
+                              padding: "4px",
                             }}
                           >
                             {/* Set the color you want here */}
-                            <CheckIcon fontSize="small" />
+                            <CheckIcon
+                              fontSize="small"
+                              sx={{
+                                height: "12px",
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "center",
+                              }}
+                            />
                           </ListItemIcon>
                           <ListItemText
                             primary={feature}
@@ -446,11 +500,19 @@ export default function Home() {
   }
 
   function FaqAccordion() {
+    const [expanded, setExpanded] = useState(false);
+
+    const handleChange = (panel:any) => (event:any, isExpanded:any) => {
+      setExpanded(isExpanded ? panel : false);
+    };
+
     return (
       <Container maxWidth="lg">
         {faqs.map((faq, index) => (
           <Accordion
             key={index}
+            expanded={expanded === `panel${index}` as any}
+            onChange={handleChange(`panel${index}`)}
             sx={{
               border: "none", // Removes all borders
               boxShadow: "none", // Removes box shadow
@@ -463,7 +525,7 @@ export default function Home() {
             }}
           >
             <AccordionSummary
-              expandIcon={<ExpandMoreIcon />}
+              expandIcon={expanded === `panel${index}` as any ? <RemoveIcon /> : <AddIcon />}
               aria-controls={`panel${index}a-content`}
               id={`panel${index}a-header`}
               sx={{
@@ -513,7 +575,7 @@ export default function Home() {
   }
 }
 
-function homeSection() {
+function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined) {
   return (
     <Box
       id="home"
@@ -532,7 +594,7 @@ function homeSection() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          px:{xs: 0,md:5, lg: 10}, // Padding left and right
+          px: { xs: 0, md: 5, lg: 10 }, // Padding left and right
         }}
       >
         <Box
@@ -590,11 +652,19 @@ function homeSection() {
                   display: "flex",
                   justifyContent: "center",
                   marginRight: 1,
-                  padding: "2px",
+                  padding: "5px",
                 }}
               >
                 {/* Set the color you want here */}
-                <CheckIcon fontSize="small" />
+                <CheckIcon
+                  fontSize="small"
+                  sx={{
+                    height: "15px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
               </ListItemIcon>
               <Typography variant="body1">
                 List properties for as low as $12 USD per month
@@ -616,11 +686,19 @@ function homeSection() {
                   display: "flex",
                   justifyContent: "center",
                   marginRight: 1,
-                  padding: "2px",
+                  padding: "5px",
                 }}
               >
                 {/* Set the color you want here */}
-                <CheckIcon fontSize="small" />
+                <CheckIcon
+                  fontSize="small"
+                  sx={{
+                    height: "15px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
               </ListItemIcon>
               <Typography variant="body1">
                 Manage your staff, listings, and clients under one dashboard
@@ -642,11 +720,19 @@ function homeSection() {
                   display: "flex",
                   justifyContent: "center",
                   marginRight: 1,
-                  padding: "2px",
+                  padding: "5px",
                 }}
               >
                 {/* Set the color you want here */}
-                <CheckIcon fontSize="small" />
+                <CheckIcon
+                  fontSize="small"
+                  sx={{
+                    height: "15px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
               </ListItemIcon>
               <Typography variant="body1">
                 Frictionless communication & coordination with clients
@@ -654,6 +740,7 @@ function homeSection() {
             </ListItem>
           </List>
           <Button
+            onClick={handleClickOpen}
             sx={{
               mt: 10,
               width: "137px",
@@ -665,8 +752,8 @@ function homeSection() {
               textTransform: "none",
               fontSize: "16px",
               fontWeight: "medium",
-              '&:hover': {
-                backgroundColor: '#7651aa',
+              "&:hover": {
+                backgroundColor: "#7651aa",
               },
             }}
           >
@@ -771,28 +858,20 @@ function featuresSection(
                   <ListItem key={point} sx={{ p: 0.2 }}>
                     <ListItemIcon
                       sx={{
+                        color: "#180D39",
+                        borderRadius: "50%", // Creates a circle
+                        width: 22, // Circle size
+                        height: 22, // Circle size
+                        backgroundColor: "#F2CC8F", // Circle color
                         minWidth: "20px",
                         display: "flex",
                         justifyContent: "center",
-                        marginRight: 2,
+                        marginRight: 1,
+                        padding: "1px",
                       }}
                     >
-                      <Box
-                        sx={{
-                          borderRadius: "50%", // Creates a circle
-                          width: 24, // Circle size
-                          height: 24, // Circle size
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          backgroundColor: "#F2CC8F", // Circle color
-                        }}
-                      >
-                        <ArrowForwardIosIcon
-                          fontSize="small"
-                          sx={{ color: "#180D39" }}
-                        />
-                      </Box>
+                      {/* Set the color you want here */}
+                      <ChevronRightIcon fontSize="small" />
                     </ListItemIcon>
                     <ListItemText
                       primary={point}
@@ -801,7 +880,7 @@ function featuresSection(
                         fontSize: "18px",
                         fontWeight: "regular",
                         color: "#000000",
-                        maxWidth: "300px",
+                        //width: "300px",
                       }}
                     />
                   </ListItem>
@@ -859,7 +938,7 @@ function featureTitleSection(featuresTitles: {
           textTransform: "none",
           fontSize: "20px",
           fontWeight: "medium",
-          color: featuresTitles.title1 === 'PRICING' ? "#ffffff67": "#3B404A",
+          color: featuresTitles.title1 === "PRICING" ? "#ffffff67" : "#3B404A",
         }}
       >
         {featuresTitles.description.map((text, index) => (
