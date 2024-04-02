@@ -474,7 +474,7 @@ function homeSection() {
         <Box
           sx={{
             width: "100%", // Set a specific width
-            height: 816, // Set a specific height
+            height: { xs: '100%', lg: 816 }, // Set a specific height
             display: "flex",
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
@@ -640,7 +640,7 @@ function featuresSection(
   featuresTitles: { title1: string; title2: string; description: string[] }
 ) {
   return (
-    <Box id="features" sx={{ py: 10 }}>
+    <Box id="features" sx={{ pt: 10 }}>
       {" "}
       {/* Padding for the section */}
       {/* Features header */}
