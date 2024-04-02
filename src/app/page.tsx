@@ -855,7 +855,7 @@ function featureTitleSection(featuresTitles: {
           textTransform: "none",
           fontSize: "20px",
           fontWeight: "medium",
-          color: "#3B404A",
+          color: featuresTitles.title1 === 'PRICING' ? "#ffffff67": "#3B404A",
         }}
       >
         {featuresTitles.description.map((text, index) => (
