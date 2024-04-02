@@ -107,7 +107,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
-      type: "popular",
+      type: "blue,popular",
     },
     {
       title: "Premium Plan",
@@ -122,7 +122,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
-      type: "blue",
+      type: "normal",
     },
     {
       title: "Max Plan",
@@ -137,7 +137,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
-      type: "max",
+      type: "normal,max",
     },
   ];
 
@@ -231,7 +231,7 @@ export default function Home() {
           {pricing.map((plan) => (
             <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title}>
               <Box sx={{ position: "relative",marginTop:'25px' }}>
-                {plan.type === "popular" && (
+                {plan.type.includes('popular') && (
                   <Box
                   sx={{
                     position: 'absolute',
@@ -271,9 +271,9 @@ export default function Home() {
                     justifyContent: "space-between",
                     borderRadius: 3,
                     backgroundColor:
-                      plan.type === "blue" ? "#8771D1" : "#180D39",
+                      plan.type.includes('blue') ? "#8771D1" : "#180D39",
                     //border: "1px solid",
-                    borderColor: plan.type === 'popular' ? "#f2cc8f": "#8871d158",
+                    borderColor: plan.type.includes('popular') ? "#f2cc8f": "#8871d158",
                     '&:before': {
                       content: '""',
                       position: 'absolute',
@@ -284,7 +284,7 @@ export default function Home() {
                       zIndex: 0,
                       margin: '-1px', // Adjust this value to the width of your border
                       borderRadius: 'inherit', // Match border radius of Card
-                      background: plan.type === 'popular' ? 'linear-gradient(180deg, rgb(242, 204, 143) 0%, #f2cc8f2d 100%)' : 'linear-gradient(180deg, rgba(135,113,209,1) 0%, #8871d111 100%)',
+                      background: plan.type.includes('popular') ? 'linear-gradient(180deg, rgb(242, 204, 143) 0%, #f2cc8f2d 100%)' : 'linear-gradient(180deg, rgba(135,113,209,1) 0%, #8871d111 100%)',
                       padding: '2px', // Adjust this value to the width of your border
                       '-webkit-mask': 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
                       '-webkit-mask-composite': 'destination-out',
@@ -304,7 +304,7 @@ export default function Home() {
                         mb: 5,
                       }}
                     >
-                      <span style={{ color: plan.type === 'popular'?'#F2CC8F': plan.type === 'max'? '#8771D1' : 'white' }}>{plan.title.split(" ")[0]}</span>
+                      <span style={{ color: plan.type.includes('popular') ?'#F2CC8F': plan.type.includes('max')? '#8771D1' : 'white' }}>{plan.title.split(" ")[0]}</span>
                       {" "}{plan.title.split(" ").length > 1 && plan.title.split(" ").slice(1).join(" ")}
                     </Typography>
                     <Typography
@@ -405,7 +405,7 @@ export default function Home() {
             width: "100%",
             height: { xs: "auto", md: "70px" },
             display: "flex",
-            justifyContent: "space-between",
+            justifyContent: "center",
             alignItems: "center",
             flexDirection: { xs: "column", md: "row" },
             mt: 5,
@@ -431,7 +431,7 @@ export default function Home() {
               fontFamily: "Poppins, sans-serif",
               fontSize: "16px",
               fontWeight: "medium",
-              display: "flex",
+              display: "none",
               justifyContent: "space-between",
               alignItems: "center",
               gap: 2,
