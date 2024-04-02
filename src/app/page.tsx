@@ -167,7 +167,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <Container maxWidth="xl" sx={{ mt: 12 }}>
+      <Container maxWidth="xl" sx={{ mt: { xs:10, lg:12} }}>
         {homeSection()}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
@@ -479,7 +479,7 @@ function homeSection() {
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
             justifyContent: "top",
-            pt: 10, // Padding top
+            pt: { xs: 3, lg:10}, // Padding top
           }}
         >
           <Typography
