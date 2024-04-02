@@ -61,9 +61,9 @@ export default function Home() {
     {
       title1: "FEATURES",
       title2: "Casavi Features",
-      description:[
+      description: [
         "A streamlined and affordable way to manage your property",
-        "listings, and realty business, all in one place."
+        "listings, and realty business, all in one place.",
       ],
     },
     {
@@ -92,6 +92,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
+      type: "normal",
     },
     {
       title: "Plus Plan",
@@ -106,6 +107,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
+      type: "popular",
     },
     {
       title: "Premium Plan",
@@ -120,6 +122,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
+      type: "blue",
     },
     {
       title: "Max Plan",
@@ -134,6 +137,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
+      type: "normal",
     },
   ];
 
@@ -145,36 +149,41 @@ export default function Home() {
     },
     {
       question: "How does Casavi let me interact with clients?",
-      answer: "You can message clients within Casavi within the platform. You can also fill out your profile cards, which lets clients connect with you and your business social media platforms to further boost content engagement.",
+      answer:
+        "You can message clients within Casavi within the platform. You can also fill out your profile cards, which lets clients connect with you and your business social media platforms to further boost content engagement.",
     },
     {
       question: "Is there a cost to edit property listings?",
-      answer: "No. Casavi lets you edit listings as much as you’d like to make sure you can get that sale!",
+      answer:
+        "No. Casavi lets you edit listings as much as you’d like to make sure you can get that sale!",
     },
     {
       question: "Are there any hidden fees?",
-      answer: "No. Our pricing is fully transparent. We understand the importance of cost management to maximize value on each listing.",
+      answer:
+        "No. Our pricing is fully transparent. We understand the importance of cost management to maximize value on each listing.",
     },
     {
       question: "What happens if I hit my monthly limit on listings?",
-      answer: "You’ll be able to either upgrade your monthly plan to access more listings per month, or you can purchase additional listings at your convenience.",
+      answer:
+        "You’ll be able to either upgrade your monthly plan to access more listings per month, or you can purchase additional listings at your convenience.",
     },
     {
       question: "Why should I join the waitlist?",
-      answer: "We’re offering waitlist members a special price ongoing price and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enables businesses to scale effectively. Casavi aims to achieve that and more!",
+      answer:
+        "We’re offering waitlist members a special price ongoing price and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enables businesses to scale effectively. Casavi aims to achieve that and more!",
     },
   ];
 
   return (
     <>
       <Header />
-      <Container maxWidth="xl" sx={{ mt: { xs:10, lg:12} }}>
+      <Container maxWidth="xl" sx={{ mt: { xs: 10, lg: 12 } }}>
         {homeSection()}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
         {faqSection()}
       </Container>
-      <Footer/>
+      <Footer />
     </>
   );
 
@@ -221,121 +230,156 @@ export default function Home() {
         <Grid container spacing={4}>
           {pricing.map((plan) => (
             <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title}>
-              <Card
-                sx={{
-                  height: "100%",
-                  width: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  borderRadius: 3,
-                  backgroundColor: "#180D39",
-                  border: "1.5px solid #8771D1",
-                }}
-              >
-                <CardContent>
-                  <Typography
-                    component="div"
-                    sx={{
-                      textAlign: "left",
-                      color: "#ffffff",
-                      fontFamily: "Poppins, sans-serif",
-                      fontSize: "16px",
-                      fontWeight: "medium",
-                      mb: 5,
-                    }}
+              <Box sx={{ position: "relative",marginTop:'25px' }}>
+                {plan.type === "popular" && (
+                  <Box
+                  sx={{
+                    position: 'absolute',
+                    top: { xs: '-35px', sm: '-35px', md: '-40px', lg: '-40px' }, // Adjust the value for different breakpoints
+                    //left: { xs: '50%', sm: '18.4%', md: '20.4%', lg: '20.5%' }, // Set to 50% to always be in the middle
+                    //transform: 'translateX(-50%)', // This centers the box regardless of the screen size
+                    bgcolor: '#F2CC8F',
+                    py: 1,
+                    px: 2,
+                    borderTopRightRadius: '10px',
+                    borderTopLeftRadius: '10px',
+                    zIndex: 0,
+                    // Adjust font size responsively if needed
+                    '& > p': {
+                      fontSize: { xs: '12px', sm: '14px', md: '16px', lg: '16px' },
+                    },
+                  }}
                   >
-                    {plan.title}
-                  </Typography>
-                  <Typography
-                    component="div"
-                    sx={{
-                      textAlign: "left",
-                      color: "#ffffff",
-                      fontFamily: "Poppins, sans-serif",
-                      fontSize: "40px",
-                      fontWeight: "regular",
-                      mb: 2,
-                    }}
-                  >
-                    {plan.price}
                     <Typography
-                      variant="h6"
-                      component="span"
+                      sx={{ fontWeight: "medium", color: "#180D39",height:'100px',
+                       fontSize:'16px',
+                       fontFamily:'poppins'
+                       }}
+                    >
+                      Most Popular
+                    </Typography>
+                  </Box>
+                )}
+                <Card
+                  sx={{
+                    position:'relative',
+                    zIndex:1,
+                    height: "100%",
+                    width: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    borderRadius: 3,
+                    backgroundColor:
+                      plan.type === "blue" ? "#8771D1" : "#180D39",
+                    border: "1.5px solid",//#F2CC8F
+                    borderColor: plan.type === 'popular' ? "#F2CC8F": "#8771D1"
+                  }}
+                >
+                  <CardContent>
+                    <Typography
+                      component="div"
                       sx={{
-                        color: "#ffffff84",
+                        textAlign: "left",
+                        color: "#ffffff",
                         fontFamily: "Poppins, sans-serif",
                         fontSize: "16px",
-                        fontWeight: "regular",
+                        fontWeight: "medium",
+                        mb: 5,
                       }}
                     >
-                      {plan.priceFrequency}
+                      {plan.title}
                     </Typography>
-                  </Typography>
-                  <Typography
+                    <Typography
+                      component="div"
+                      sx={{
+                        textAlign: "left",
+                        color: "#ffffff",
+                        fontFamily: "Poppins, sans-serif",
+                        fontSize: "40px",
+                        fontWeight: "regular",
+                        mb: 2,
+                      }}
+                    >
+                      {plan.price}
+                      <Typography
+                        variant="h6"
+                        component="span"
+                        sx={{
+                          color: "#ffffff84",
+                          fontFamily: "Poppins, sans-serif",
+                          fontSize: "16px",
+                          fontWeight: "regular",
+                        }}
+                      >
+                        {plan.priceFrequency}
+                      </Typography>
+                    </Typography>
+                    <Typography
+                      sx={{
+                        textAlign: "left",
+                        color: "#ffffff",
+                        fontFamily: "Poppins, sans-serif",
+                        fontSize: "14px",
+                        fontWeight: "medium",
+                        mb: 3,
+                      }}
+                    >
+                      {plan.priceDetails}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        textAlign: "left",
+                        color: "#ffffff",
+                        fontFamily: "Poppins, sans-serif",
+                        fontSize: "14px",
+                        fontWeight: "medium",
+                        mb: 2,
+                      }}
+                    >
+                      {plan.description}
+                    </Typography>
+                    <List>
+                      {plan.features.map((feature) => (
+                        <ListItem key={feature} sx={{ p: 0.2 }}>
+                          <ListItemIcon
+                            sx={{
+                              color: "#ffffff",
+                              borderRadius: "50%", // Creates a circle
+                              width: 22, // Circle size
+                              height: 22, // Circle size
+                              backgroundColor: alpha("#ffffff", 0.2), // Circle color
+                              minWidth: "20px",
+                              display: "flex",
+                              justifyContent: "center",
+                              marginRight: 1,
+                              padding: "1px",
+                            }}
+                          >
+                            {/* Set the color you want here */}
+                            <CheckIcon fontSize="small" />
+                          </ListItemIcon>
+                          <ListItemText
+                            primary={feature}
+                            sx={{
+                              fontFamily: "Poppins, sans-serif",
+                              fontSize: "14px",
+                              fontWeight: "medium",
+                              color: "#ffffffbd",
+                              maxWidth: "300px",
+                            }}
+                          />
+                        </ListItem>
+                      ))}
+                    </List>
+                  </CardContent>
+                  <Button
                     sx={{
-                      textAlign: "left",
-                      color: "#ffffff",
-                      fontFamily: "Poppins, sans-serif",
-                      fontSize: "14px",
-                      fontWeight: "medium",
-                      mb: 3,
+                      backgroundColor: "#8771D",
                     }}
-                  >
-                    {plan.priceDetails}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      textAlign: "left",
-                      color: "#ffffff",
-                      fontFamily: "Poppins, sans-serif",
-                      fontSize: "14px",
-                      fontWeight: "medium",
-                      mb: 2,
-                    }}
-                  >
-                    {plan.description}
-                  </Typography>
-                  <List>
-                    {plan.features.map((feature) => (
-                      <ListItem key={feature} sx={{ p: 0.2 }}>
-                        <ListItemIcon
-                          sx={{
-                            color: "#ffffff",
-                            borderRadius: "50%", // Creates a circle
-                            width: 22, // Circle size
-                            height: 22, // Circle size
-                            backgroundColor: alpha("#ffffff", 0.2), // Circle color
-                            minWidth: "20px",
-                            display: "flex",
-                            justifyContent: "center",
-                            marginRight: 1,
-                            padding: "1px",
-                          }}
-                        >
-                          {/* Set the color you want here */}
-                          <CheckIcon fontSize="small" />
-                        </ListItemIcon>
-                        <ListItemText
-                          primary={feature}
-                          sx={{
-                            fontFamily: "Poppins, sans-serif",
-                            fontSize: "14px",
-                            fontWeight: "medium",
-                            color: "#ffffffbd",
-                            maxWidth: "300px",
-                          }}
-                        />
-                      </ListItem>
-                    ))}
-                  </List>
-                </CardContent>
-                <Button
-                  sx={{
-                    backgroundColor: "#8771D",
-                  }}
-                />
-              </Card>
+                  />
+                </Card>
+              </Box>
             </Grid>
           ))}
         </Grid>
@@ -351,7 +395,6 @@ export default function Home() {
             p: 3,
             borderRadius: 4,
             backgroundColor: alpha("#ffffff", 0.1),
-
           }}
         >
           <Typography
@@ -458,10 +501,10 @@ function homeSection() {
     <Box
       id="home"
       sx={{
-        display: 'flex',
-        flexDirection: { xs: 'column-reverse', md: 'row' }, // Box 2 on top for xs to sm, side by side for md and up
-        alignItems: 'center',
-        justifyContent: 'center',
+        display: "flex",
+        flexDirection: { xs: "column-reverse", md: "row" }, // Box 2 on top for xs to sm, side by side for md and up
+        alignItems: "center",
+        justifyContent: "center",
         gap: 2,
       }}
     >
@@ -477,19 +520,19 @@ function homeSection() {
         <Box
           sx={{
             width: "100%", // Set a specific width
-            height: { xs: '100%', lg: 816 }, // Set a specific height
+            height: { xs: "100%", lg: 816 }, // Set a specific height
             display: "flex",
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
             justifyContent: "top",
-            pt: { xs: 3, lg:10}, // Padding top
+            pt: { xs: 3, lg: 10 }, // Padding top
           }}
         >
           <Typography
             sx={{
               fontFamily: "Poppins, sans-serif",
               fontSize: "30px",
-              width: { xs: '100%', lg: "362px" },
+              width: { xs: "100%", lg: "362px" },
               fontWeight: "bold",
               color: "#180D39",
               textAlign: "left",
@@ -616,23 +659,22 @@ function homeSection() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          
         }}
       >
         <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: { xs: '80vh',md:500, lg: 696 }, // Smaller width on xs, fixed width on md
-          height: { xs: 400, md: 816 }, // Smaller height on xs, fixed height on md
-          backgroundColor: '#8771D1',
-          color: 'white',
-          borderRadius: 4,
-        }}
-      >
-        Box 2
-      </Box>
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: { xs: "80vh", md: 500, lg: 696 }, // Smaller width on xs, fixed width on md
+            height: { xs: 400, md: 816 }, // Smaller height on xs, fixed height on md
+            backgroundColor: "#8771D1",
+            color: "white",
+            borderRadius: 4,
+          }}
+        >
+          Box 2
+        </Box>
       </Box>
     </Box>
   );
@@ -649,11 +691,9 @@ function featuresSection(
       {/* Features header */}
       {featureTitleSection(featuresTitles)}
       {/* Features grid */}
-      <Grid container spacing={4} sx={{
-      }}>
+      <Grid container spacing={4} sx={{}}>
         {features.map((feature) => (
-          <Grid item xs={12} sm={6} md={4} lg={4} key={feature.title} sx={{
-          }}>
+          <Grid item xs={12} sm={6} md={4} lg={4} key={feature.title} sx={{}}>
             <Box sx={{ textAlign: "center" }}>
               <Box
                 sx={{
@@ -802,11 +842,11 @@ function featureTitleSection(featuresTitles: {
         }}
       >
         {featuresTitles.description.map((text, index) => (
-        <React.Fragment key={index}>
-          {text}
-          {index < featuresTitles.description.length - 1 && <br />}
-        </React.Fragment>
-      ))}
+          <React.Fragment key={index}>
+            {text}
+            {index < featuresTitles.description.length - 1 && <br />}
+          </React.Fragment>
+        ))}
       </Typography>
     </Box>
   );
