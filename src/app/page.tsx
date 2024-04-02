@@ -339,14 +339,16 @@ export default function Home() {
         <Box
           sx={{
             width: "100%",
-            height: "70px",
+            height: { xs: "auto", md: "70px" },
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexDirection: { xs: "column", md: "row" },
             mt: 5,
             p: 3,
             borderRadius: 4,
             backgroundColor: alpha("#ffffff", 0.1),
+
           }}
         >
           <Typography
@@ -355,6 +357,7 @@ export default function Home() {
               fontFamily: "Poppins, sans-serif",
               fontSize: "16px",
               fontWeight: "medium",
+              textAlign: "center",
             }}
           >
             Custom pricing available for Enterprises.
