@@ -60,18 +60,20 @@ export default function Home() {
     {
       title1: "FEATURES",
       title2: "Casavi Features",
-      description:
-        "A streamlined and affordable way to manage your property listings, and realty business, all in one place.",
+      description:[
+        "A streamlined and affordable way to manage your property",
+        "listings, and realty business, all in one place."
+      ],
     },
     {
       title1: "PRICING",
       title2: "Simple, transparent pricing",
-      description: "Pricing you can trust, for a product you can rely on",
+      description: ["Pricing you can trust, for a product you can rely on"],
     },
     {
       title1: "FAQ's",
       title2: "Let’s get down to business",
-      description: "How can we help?",
+      description: ["How can we help?"],
     },
   ];
 
@@ -464,7 +466,6 @@ function homeSection() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: 1.5, // Adds padding around the Box
         }}
       >
         <Box
@@ -609,7 +610,7 @@ function homeSection() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: 1.5, // Adds padding around the Box
+          
         }}
       >
         <Box
@@ -633,10 +634,10 @@ function homeSection() {
 
 function featuresSection(
   features: { title: string; points: string[] }[],
-  featuresTitles: { title1: string; title2: string; description: string }
+  featuresTitles: { title1: string; title2: string; description: string[] }
 ) {
   return (
-    <Box id="features" sx={{ py: 10, px: 1.5 }}>
+    <Box id="features" sx={{ py: 10 }}>
       {" "}
       {/* Padding for the section */}
       {/* Features header */}
@@ -748,7 +749,7 @@ function featuresSection(
 function featureTitleSection(featuresTitles: {
   title1: string;
   title2: string;
-  description: string;
+  description: string[];
 }) {
   return (
     <Box sx={{ textAlign: "center", mb: 10 }}>
@@ -792,7 +793,12 @@ function featureTitleSection(featuresTitles: {
           color: "#3B404A",
         }}
       >
-        {featuresTitles.description}
+        {featuresTitles.description.map((text, index) => (
+        <React.Fragment key={index}>
+          {text}
+          {index < featuresTitles.description.length - 1 && <br />}
+        </React.Fragment>
+      ))}
       </Typography>
     </Box>
   );

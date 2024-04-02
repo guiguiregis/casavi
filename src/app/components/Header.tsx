@@ -84,7 +84,6 @@ const Header: React.FC = () => {
           <Button
         sx={{
           my: 1,
-          mx: 1.5,
           width: "137px",
           borderRadius: "8px",
           height: "48px",
