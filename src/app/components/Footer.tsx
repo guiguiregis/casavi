@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   Container,
@@ -7,11 +7,37 @@ import {
   Link,
   TextField,
   Button,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [openSnackbar, setOpenSnackbar] = useState(false);
+
+  const handleSubmit = (event: any) => {
+    event.preventDefault(); // Prevent the default form submission behavior
+    console.log("Submitting email:", email); // Replace this with your API call or logic to handle the email submission
+
+    // Assuming the submission is successful, you can show a Snackbar or Alert here
+    setOpenSnackbar(true);
+    setEmail(""); // Reset the email field after submission
+  };
+
+  const handleCloseSnackbar = () => {
+    setOpenSnackbar(false);
+  };
+
   return (
-    <Box sx={{ backgroundColor: "#180D39", color: "white", py: 5,margin:2,borderRadius:2 }}>
+    <Box
+      sx={{
+        backgroundColor: "#180D39",
+        color: "white",
+        py: 5,
+        margin: 2,
+        borderRadius: 2,
+      }}
+    >
       <Container maxWidth="xl">
         <Grid container spacing={4} justifyContent="space-between">
           <Grid item xs={12} md={5}>
@@ -167,6 +193,7 @@ const Footer = () => {
             >
               Subscribe to our newsletter and keep updated with the news.
             </Typography>
+            <form onSubmit={handleSubmit}>
             <Box
               sx={{
                 height: "54px",
@@ -179,8 +206,14 @@ const Footer = () => {
                 padding: "8px",
               }}
             >
-              <TextField size="small" placeholder="Your email" inputProps={
-                {
+              <TextField
+                size="small"
+                placeholder="Your email"
+                type="email"
+                value={email}
+                required
+                onChange={(e) => setEmail(e.target.value)}
+                inputProps={{
                   style: {
                     color: "white",
                     fontFamily: "Poppins, sans-serif",
@@ -189,15 +222,17 @@ const Footer = () => {
                     fontSize: "16px",
                     textTransform: "none",
                     border: "none",
-                  }
-                }
-              } sx={{
-                width: "auto",
-              }} />
+                  },
+                }}
+                sx={{
+                  width: "auto",
+                }}
+              />
               <Button
+                type="submit"
                 sx={{
                   px: 2,
-                  fontSize: {xs:10,lg:14}, // Smaller font size on xs screens
+                  fontSize: { xs: 10, lg: 14 }, // Smaller font size on xs screens
                   borderRadius: "4px",
                   backgroundColor: "#8771D1",
                   color: "white",
@@ -212,18 +247,35 @@ const Footer = () => {
               >
                 Subscribe
               </Button>
+              <Snackbar
+                open={openSnackbar}
+                autoHideDuration={6000}
+                onClose={handleCloseSnackbar}
+              >
+                <Alert
+                  onClose={handleCloseSnackbar}
+                  severity="success"
+                  sx={{ width: "100%" }}
+                >
+                  Thank you for subscribing!
+                </Alert>
+              </Snackbar>
             </Box>
+            </form>
           </Grid>
         </Grid>
         <Grid container justifyContent="space-between" sx={{ mt: 4 }}>
-          <Typography sx={{ mb: 2,
-            color: "#ffffff8c",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: "regular",
-            fontSize: "16px",
-            textTransform: "none",
-         }}>
+          <Typography
+            sx={{
+              mb: 2,
+              color: "#ffffff8c",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "regular",
+              fontSize: "16px",
+              textTransform: "none",
+            }}
+          >
             Copyright ©2024 Casavi Technology Inc. All rights reserved.
           </Typography>
         </Grid>

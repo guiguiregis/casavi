@@ -243,7 +243,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
         onClose={handleSnackbarClose}
       >
         <Alert
-          onClose={handleSnackbarClose}
+          onClose={() => handleSnackbarClose}
           severity="success"
           sx={{ width: "100%" }}
         >
