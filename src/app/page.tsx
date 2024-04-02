@@ -1,95 +1,646 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import * as React from "react";
+import {
+  Container,
+  Box,
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  Grid,
+  Card,
+  CardContent,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+} from "@mui/material";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import { ArrowForward } from "@mui/icons-material";
+import { CheckSharp } from "@mui/icons-material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { alpha } from "@mui/system";
+import "@fontsource/poppins"; // Defaults to weight 400 with all styles included.
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import Header from "./components/Header";
+import { ThemeProvider } from "@mui/material/styles";
 
 export default function Home() {
+  const features = [
+    {
+      title: "Manage Property Listings",
+      points: [
+        "Affordably list and manage properties",
+        "Gain international reach to clients via the platform to expand your sales funnel and sell-through rate.",
+      ],
+    },
+    {
+      title: "Manage your Realty Team",
+      points: [
+        "Invite and manage your realty team",
+        "Manage your teams listings",
+        "Track valuable sales analytics for your team such as sales history, average monthly sales, and more",
+      ],
+    },
+    {
+      title: "Connect with Clients Globally & Easily",
+      points: [
+        "Leverage our in-app video calling and booking system to quickly and easily connect with clients",
+        "Connect your social media accounts so that clients can see your business content in one click!",
+      ],
+    },
+  ];
+
+  const featuresTitles = [
+    {
+      title1: "FEATURES",
+      title2: "Casavi Features",
+      description:
+        "A streamlined and affordable way to manage your property listings, and realty business, all in one place.",
+    },
+    {
+      title1: "PRICING",
+      title2: "Simple, transparent pricing",
+      description: "Pricing you can trust, for a product you can rely on",
+    },
+    {
+      title1: "FAQ's",
+      title2: "Let’s get down to business",
+      description:
+        "How can we help?",
+    },
+  ];
+
+  const pricing = [
+    {
+      title: "Basic Plan",
+      price: "$25",
+      priceFrequency: "/mo",
+      priceDetails: "$12.50 USD per listing",
+      description: "List up to 2 properties for 30 days",
+      features: [
+        "Up to 10 photos & 1 video",
+        "Unlimited edits to listings",
+        "Ability to manage your team",
+        "Ability to message with clients",
+      ],
+      cta: "Select Plan",
+    },
+    {
+      title: "Plus Plan",
+      price: "$49",
+      priceFrequency: "/mo",
+      priceDetails: "$9.80 USD per listing",
+      description: "List up to 5 properties for 30 days",
+      features: [
+        "Up to 10 photos & 1 video",
+        "Unlimited edits to listings",
+        "Ability to manage your team",
+        "Ability to message with clients",
+      ],
+      cta: "Select Plan",
+    },
+    {
+      title: "Premium Plan",
+      price: "$75",
+      priceFrequency: "/mo",
+      priceDetails: "$7.50 USD per listing",
+      description: "List up to 10 properties for 30 days",
+      features: [
+        "Up to 10 photos & 1 video",
+        "Unlimited edits to listings",
+        "Ability to manage your team",
+        "Ability to message with clients",
+      ],
+      cta: "Select Plan",
+    },
+    {
+      title: "Max Plan",
+      price: "195",
+      priceFrequency: "/mo",
+      priceDetails: "$3.90 USD per listing",
+      description: "List up to 50 properties for 30 days",
+      features: [
+        "Up to 10 photos & 1 video",
+        "Unlimited edits to listings",
+        "Ability to manage your team",
+        "Ability to message with clients",
+      ],
+      cta: "Select Plan",
+    },
+  ];
+
   return (
-    <main className={styles.main}>
-      <div className={styles.description}>
-        <p>
-          Get started by editing&nbsp;
-          <code className={styles.code}>src/app/page.tsx</code>
-        </p>
-        <div>
-          <a
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Header />
+      <Container maxWidth="xl" sx={{ mt: 12 }}>
+        {homeSection()}
+        {featuresSection(features, featuresTitles[0])}
+        {pricingSection()}
+        {faqSection()}
+      </Container>
+    </>
+  );
+
+  function faqSection() {
+    return <Box
+      id='faq'
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        mt: 10,
+        mb: 10,
+      }}>
+      {featureTitleSection(featuresTitles[2])}
+    </Box>;
+  }
+
+  function pricingSection() {
+    return (
+      <Box
+        id='pricing'
+        sx={{
+          pt: 8,
+          pb: 4,
+          px: 3,
+          width: "100%",
+          height: "100%",
+          color: "white",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "top",
+          backgroundColor: "#180D39",
+          borderRadius: 4,
+        }}
+      >
+        {featureTitleSection(featuresTitles[1])}
+        <Grid container spacing={4}>
+          {pricing.map((plan) => (
+            <Grid item xs={12} sm={3} key={plan.title}>
+              <Card
+                sx={{
+                  height: "100%",
+                  width: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  borderRadius: 3,
+                  backgroundColor: "#180D39",
+                  border: "1.5px solid #8771D1",
+                }}
+              >
+                <CardContent>
+                  <Typography
+                    component="div"
+                    sx={{
+                      textAlign: "left",
+                      color: "#ffffff",
+                      fontFamily: "Poppins, sans-serif",
+                      fontSize: "16px",
+                      fontWeight: "medium",
+                      mb: 5,
+                    }}
+                  >
+                    {plan.title}
+                  </Typography>
+                  <Typography
+                    component="div"
+                    sx={{
+                      textAlign: "left",
+                      color: "#ffffff",
+                      fontFamily: "Poppins, sans-serif",
+                      fontSize: "40px",
+                      fontWeight: "regular",
+                      mb: 2,
+                    }}
+                  >
+                    {plan.price}
+                    <Typography
+                      variant="h6"
+                      component="span"
+                      sx={{
+                        color: "#ffffff84",
+                        fontFamily: "Poppins, sans-serif",
+                        fontSize: "16px",
+                        fontWeight: "regular",
+                      }}
+                    >
+                      {plan.priceFrequency}
+                    </Typography>
+                  </Typography>
+                  <Typography
+                    sx={{
+                      textAlign: "left",
+                      color: "#ffffff",
+                      fontFamily: "Poppins, sans-serif",
+                      fontSize: "14px",
+                      fontWeight: "medium",
+                      mb: 3,
+                    }}
+                  >
+                    {plan.priceDetails}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      textAlign: "left",
+                      color: "#ffffff",
+                      fontFamily: "Poppins, sans-serif",
+                      fontSize: "14px",
+                      fontWeight: "medium",
+                      mb: 2,
+                    }}
+                  >
+                    {plan.description}
+                  </Typography>
+                  <List>
+                    {plan.features.map((feature) => (
+                      <ListItem key={feature} sx={{ p: 0.2 }}>
+                        <ListItemIcon
+                          sx={{
+                            minWidth: "20px",
+                            display: "flex",
+                            justifyContent: "center",
+                            marginRight: 2,
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              borderRadius: "50%", // Creates a circle
+                              width: 20, // Circle size
+                              height: 20, // Circle size
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              backgroundColor: "#ffffff6c", // Circle color
+                            }}
+                          >
+                            <CheckSharp
+                              fontSize="small"
+                              sx={{ color: "#ffffff" }}
+                            />
+                          </Box>
+                        </ListItemIcon>
+                        <ListItemText
+                          primary={feature}
+                          sx={{
+                            fontFamily: "Poppins, sans-serif",
+                            fontSize: "14px",
+                            fontWeight: "medium",
+                            color: "#ffffffbd",
+                            maxWidth: "300px",
+                          }}
+                        />
+                      </ListItem>
+                    ))}
+                  </List>
+                </CardContent>
+                <Button
+                  sx={{
+                    backgroundColor: "#8771D",
+                  }}
+                />
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+        <Box
+          sx={{
+            width: "100%",
+            height: "70px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            mt: 5,
+            p: 3,
+            borderRadius: 4,
+            backgroundColor: alpha("#ffffff", 0.1),
+          }}
+        >
+          <Typography
+            sx={{
+              color: alpha("#ffffff", 0.7),
+              fontFamily: "Poppins, sans-serif",
+              fontSize: "16px",
+              fontWeight: "medium",
+            }}
           >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className={styles.vercelLogo}
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
-        </div>
-      </div>
+            Custom pricing available for Enterprises.
+          </Typography>
+          <Typography
+            sx={{
+              color: "#8771D1",
+              fontFamily: "Poppins, sans-serif",
+              fontSize: "16px",
+              fontWeight: "medium",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
+            Contact us
+            <ArrowForward fontSize="medium" sx={{ color: "#8771D1" }} />
+          </Typography>
+        </Box>
+      </Box>
+    );
+  }
+}
 
-      <div className={styles.center}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
-
-      <div className={styles.grid}>
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
+function homeSection() {
+  return (
+    <Box
+      id='home'
+      sx={{
+        display: "flex",
+        flexDirection: "row", // Arranges children in a column
+        alignItems: "center", // Aligns children horizontally in the center
+        justifyContent: "center", // Aligns children vertically in the center
+        gap: 2, // Adds space between the inner Boxes
+      }}
+    >
+      {/* First inner Box */}
+      <Box
+        sx={{
+          color: "black", // Text color
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 1.5, // Adds padding around the Box
+        }}
+      >
+        <Box
+         sx={{
+          width: '100%', // Set a specific width
+          height: 816, // Set a specific height
+          display: "flex",
+          flexDirection: "column", // Arranges children in a column
+          alignItems: "left",
+          justifyContent: "top",
+          pt: 10, // Padding top
+        }}
         >
-          <h2>
-            Docs <span>-&gt;</span>
-          </h2>
-          <p>Find in-depth information about Next.js features and API.</p>
-        </a>
-
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Typography sx={{
+          fontFamily: "Poppins, sans-serif",
+          fontSize: "30px",
+          width: "362px",
+          fontWeight: "bold",
+          color: "#180D39",
+          textAlign: "left",
+          lineHeight: "150%",
+          mb: 2, // Margin bottom
+        
+        }}>
+          Manage Your Realty Firm Under One Roof
+        </Typography>
+        <Typography  sx={{ mb: 3,
+          fontFamily: "Poppins, sans-serif",
+          fontSize: "18px",
+          fontWeight: "regular",
+          color: "#3B404A",
+         }}>
+          A streamlined and affordable way to manage your property listings, and
+          realty business, all in one place.
+        </Typography>
+        <List>
+          {/* Map through your items here */}
+          <ListItem>
+            <CheckCircleIcon color="success" />
+            <Typography variant="body1" >
+              List properties for as low as $12 USD per month
+            </Typography>
+          </ListItem>
+          <ListItem>
+            <CheckCircleIcon color="success" />
+            <Typography variant="body1" >
+              List properties for as low as $12 USD per month
+            </Typography>
+          </ListItem>
+          <ListItem>
+            <CheckCircleIcon color="success" />
+            <Typography variant="body1" >
+              List properties for as low as $12 USD per month
+            </Typography>
+          </ListItem>
+        </List>
+        <Button
+        sx={{
+          mt: 10,
+          width: "137px",
+          borderRadius: "8px",
+          height: "48px",
+          backgroundColor: "#8771D1",
+          color: "white",
+          fontFamily: "Poppins, sans-serif",
+          textTransform: "none",
+          fontSize: "16px",
+          fontWeight: "medium",
+        }}
+          >
+        Join Waitlist
+          </Button>
+        </Box>
+      </Box>
+      {/* Second inner Box */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 1.5, // Adds padding around the Box
+        }}
+      >
+        <Box
+          sx={{
+            width: 696, // Set a specific width
+            height: 816, // Set a specific height
+            backgroundColor: "#8771D1", // Use theme color
+            color: "white", // Text color
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: 4, // Rounded corners
+          }}
         >
-          <h2>
-            Learn <span>-&gt;</span>
-          </h2>
-          <p>Learn about Next.js in an interactive course with&nbsp;quizzes!</p>
-        </a>
+          Box 2
+        </Box>
+      </Box>
+    </Box>
+  );
+}
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Templates <span>-&gt;</span>
-          </h2>
-          <p>Explore starter templates for Next.js.</p>
-        </a>
+function featuresSection(
+  features: { title: string; points: string[] }[],
+  featuresTitles: { title1: string; title2: string; description: string }
+) {
+  return (
+    <Box 
+      id='features'
+     sx={{ py: 10, px: 1.5 }}>
+      {" "}
+      {/* Padding for the section */}
+      {/* Features header */}
+      {featureTitleSection(featuresTitles)}
+      {/* Features grid */}
+      <Grid container spacing={4}>
+        {features.map((feature) => (
+          <Grid item xs={12} sm={4} key={feature.title}>
+            <Box sx={{ textAlign: "center" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "left",
+                  padding: 3,
+                  flexDirection: "column",
+                  minWidth: "419px",
+                  height: "280px",
+                  borderRadius: "20px",
+                  backgroundColor: alpha("#8771D1", 0.1), // 10% opacity
+                  color: "white",
+                  mb: 2, // margin bottom
+                }}
+              >
+                {/* Icon - Replace with actual icon */}
+                <Box
+                  sx={{
+                    backgroundColor: "#F2CC8F", // Icon background color
+                    borderRadius: "50%",
+                    width: "70px", // Icon size, adjust as needed
+                    height: "70px", // Icon size, adjust as needed
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    mb: 2, // Space between icon and text
+                  }}
+                >
+                  {/* Replace with actual icon */}
+                  <ArrowForwardIosIcon sx={{ color: "#8A4FFF" }} />
+                </Box>
+                {/* Title */}
+                <Typography
+                  sx={{
+                    fontWeight: "medium",
+                    fontFamily: "Poppins, sans-serif",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    textTransform: "none",
+                    fontSize: "20px",
+                    color: "#000000",
+                    textAlign: "left",
+                    mb: 2,
+                  }}
+                >
+                  <Box sx={{ maxWidth: "230px" }}>{feature.title}</Box>
+                  <ArrowForward fontSize="large" sx={{ color: "#8A4FFF" }} />
+                </Typography>
+              </Box>
+              <List sx={{ padding: 1 }}>
+                {feature.points.map((point) => (
+                  <ListItem key={point} sx={{ p: 0.2 }}>
+                    <ListItemIcon
+                      sx={{
+                        minWidth: "20px",
+                        display: "flex",
+                        justifyContent: "center",
+                        marginRight: 2,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          borderRadius: "50%", // Creates a circle
+                          width: 24, // Circle size
+                          height: 24, // Circle size
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          backgroundColor: "#F2CC8F", // Circle color
+                        }}
+                      >
+                        <ArrowForwardIosIcon
+                          fontSize="small"
+                          sx={{ color: "#180D39" }}
+                        />
+                      </Box>
+                    </ListItemIcon>
+                    <ListItemText
+                      primary={point}
+                      sx={{
+                        fontFamily: "Poppins, sans-serif",
+                        fontSize: "18px",
+                        fontWeight: "regular",
+                        color: "#000000",
+                        maxWidth: "300px",
+                      }}
+                    />
+                  </ListItem>
+                ))}
+              </List>
+            </Box>
+          </Grid>
+        ))}
+      </Grid>
+    </Box>
+  );
+}
 
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Deploy <span>-&gt;</span>
-          </h2>
-          <p>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+function featureTitleSection(featuresTitles: {
+  title1: string;
+  title2: string;
+  description: string;
+}) {
+  return (
+    <Box sx={{ textAlign: "center", mb: 10 }}>
+      {" "}
+      {/* Margin bottom for spacing */}
+      <Typography
+        sx={{
+          textAlign: "center",
+          fontWeight: "bold",
+          fontSize: "14px",
+          p: 1, // padding inside the Typography
+          pr: 2, // padding right
+          pl: 2, // padding right
+          border: "2px solid #8771D1", // border color and width
+          backgroundColor: alpha("#8771D1", 0.1), // 10% opacity
+          borderRadius: "50px", // border radius
+          display: "inline-block", // makes the border wrap around the text
+          mb: 2, // margin bottom
+          color: "#8771D1", // text color
+        }}
+      >
+        {featuresTitles.title1}
+      </Typography>
+      <Typography
+        sx={{
+          mb: 2,
+          fontFamily: "Poppins, sans-serif",
+          textTransform: "none",
+          fontSize: "40px",
+          fontWeight: "medium",
+        }}
+      >
+        {featuresTitles.title2}
+      </Typography>
+      <Typography
+        sx={{
+          fontFamily: "Poppins, sans-serif",
+          textTransform: "none",
+          fontSize: "20px",
+          fontWeight: "medium",
+          color: "#3B404A",
+        }}
+      >
+        {featuresTitles.description}
+      </Typography>
+    </Box>
   );
 }
