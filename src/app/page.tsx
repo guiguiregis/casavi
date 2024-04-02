@@ -664,6 +664,9 @@ function homeSection() {
               textTransform: "none",
               fontSize: "16px",
               fontWeight: "medium",
+              '&:hover': {
+                backgroundColor: '#7651aa',
+              },
             }}
           >
             Join Waitlist
