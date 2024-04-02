@@ -23,6 +23,7 @@ import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { ArrowForward } from "@mui/icons-material";
 import { CheckSharp } from "@mui/icons-material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CheckIcon from "@mui/icons-material/Check";
 import { alpha } from "@mui/system";
 import "@fontsource/poppins"; // Defaults to weight 400 with all styles included.
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -70,8 +71,7 @@ export default function Home() {
     {
       title1: "FAQ's",
       title2: "Let’s get down to business",
-      description:
-        "How can we help?",
+      description: "How can we help?",
     },
   ];
 
@@ -136,29 +136,30 @@ export default function Home() {
 
   const faqs = [
     {
-      question: 'What can I manage within Casavi?',
-      answer: 'Casavi is built to onboard your realty team and properties for easy and seamless management. You can invite and manage your team, list and manage properties, and communicate with clients all within the app.'
+      question: "What can I manage within Casavi?",
+      answer:
+        "Casavi is built to onboard your realty team and properties for easy and seamless management. You can invite and manage your team, list and manage properties, and communicate with clients all within the app.",
     },
     {
-      question: 'How does Casavi let me interact with clients?',
-      answer: '...'
+      question: "How does Casavi let me interact with clients?",
+      answer: "...",
     },
     {
-      question: 'Is there a cost to edit property listings?',
-      answer: '...'
+      question: "Is there a cost to edit property listings?",
+      answer: "...",
     },
     {
-      question: 'Are there any hidden fees?',
-      answer: '...'
+      question: "Are there any hidden fees?",
+      answer: "...",
     },
     {
-      question: 'What happens if I hit my monthly limit on listings?',
-      answer: '...'
+      question: "What happens if I hit my monthly limit on listings?",
+      answer: "...",
     },
     {
-      question: 'Why should I join the waitlist?',
-      answer: '...'
-    }
+      question: "Why should I join the waitlist?",
+      answer: "...",
+    },
   ];
 
   return (
@@ -174,25 +175,28 @@ export default function Home() {
   );
 
   function faqSection() {
-    return <Box
-      id='faq'
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        mt: 10,
-        mb: 10,
-      }}>
-      {featureTitleSection(featuresTitles[2])}
-      {FaqAccordion()}
-    </Box>;
+    return (
+      <Box
+        id="faq"
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          mt: 10,
+          mb: 10,
+        }}
+      >
+        {featureTitleSection(featuresTitles[2])}
+        {FaqAccordion()}
+      </Box>
+    );
   }
 
   function pricingSection() {
     return (
       <Box
-        id='pricing'
+        id="pricing"
         sx={{
           pt: 8,
           pb: 4,
@@ -292,28 +296,20 @@ export default function Home() {
                       <ListItem key={feature} sx={{ p: 0.2 }}>
                         <ListItemIcon
                           sx={{
+                            color: "#ffffff",
+                            borderRadius: "50%", // Creates a circle
+                            width: 22, // Circle size
+                            height: 22, // Circle size
+                            backgroundColor: alpha("#ffffff", 0.2), // Circle color
                             minWidth: "20px",
                             display: "flex",
                             justifyContent: "center",
-                            marginRight: 2,
+                            marginRight: 1,
+                            padding: "1px",
                           }}
                         >
-                          <Box
-                            sx={{
-                              borderRadius: "50%", // Creates a circle
-                              width: 20, // Circle size
-                              height: 20, // Circle size
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              backgroundColor: "#ffffff6c", // Circle color
-                            }}
-                          >
-                            <CheckSharp
-                              fontSize="small"
-                              sx={{ color: "#ffffff" }}
-                            />
-                          </Box>
+                          {/* Set the color you want here */}
+                          <CheckIcon fontSize="small" />
                         </ListItemIcon>
                         <ListItemText
                           primary={feature}
@@ -383,58 +379,67 @@ export default function Home() {
 
   function FaqAccordion() {
     return (
-      <Container maxWidth='lg'>
+      <Container maxWidth="lg">
         {faqs.map((faq, index) => (
-        <Accordion key={index} sx={{ 
-          border: 'none', // Removes all borders
-          boxShadow: 'none', // Removes box shadow
-          '&:before': {
-            display: 'none', // Removes the default MUI border
-          },
-          '&:not(:last-child)': {
-            borderBottom: 'none', // Only adds bottom border
-          },
-        }}>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            aria-controls={`panel${index}a-content`}
-            id={`panel${index}a-header`}
-            sx={{ 
-              padding: '12px 0', // Padding top and bottom
-              borderBottom: '1px solid rgba(0, 0, 0, .125)', // Visible when expanded
-              '&.Mui-expanded': {
-                minHeight: 48,
+          <Accordion
+            key={index}
+            sx={{
+              border: "none", // Removes all borders
+              boxShadow: "none", // Removes box shadow
+              "&:before": {
+                display: "none", // Removes the default MUI border
               },
-              '& .MuiAccordionSummary-content.Mui-expanded': {
-                margin: '12px 0',
+              "&:not(:last-child)": {
+                borderBottom: "none", // Only adds bottom border
               },
             }}
           >
-            <Typography sx={{
-              fontFamily: "Poppins, sans-serif",
-              fontSize: "20px",
-              fontWeight: "medium",
-              color: "#000000",
-            
-            }}>{faq.question}</Typography>
-          </AccordionSummary>
-          <AccordionDetails sx={{
-            padding: '0', // Padding top and bottom
-            pt: 2, // Padding top
-            borderTop: 'none', // Ensures no border on top of the details section
-          }}>
-            <Typography sx={{
-              fontFamily: "Poppins, sans-serif",
-              fontSize: "16px",
-              fontWeight: "regular",
-              color: "#333333",
-            
-            }}>
-              {faq.answer}
-            </Typography>
-          </AccordionDetails>
-        </Accordion>
-      ))}
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon />}
+              aria-controls={`panel${index}a-content`}
+              id={`panel${index}a-header`}
+              sx={{
+                padding: "12px 0", // Padding top and bottom
+                borderBottom: "1px solid rgba(0, 0, 0, .125)", // Visible when expanded
+                "&.Mui-expanded": {
+                  minHeight: 48,
+                },
+                "& .MuiAccordionSummary-content.Mui-expanded": {
+                  margin: "12px 0",
+                },
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: "Poppins, sans-serif",
+                  fontSize: "20px",
+                  fontWeight: "medium",
+                  color: "#000000",
+                }}
+              >
+                {faq.question}
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails
+              sx={{
+                padding: "0", // Padding top and bottom
+                pt: 2, // Padding top
+                borderTop: "none", // Ensures no border on top of the details section
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: "Poppins, sans-serif",
+                  fontSize: "16px",
+                  fontWeight: "regular",
+                  color: "#333333",
+                }}
+              >
+                {faq.answer}
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
+        ))}
       </Container>
     );
   }
@@ -443,7 +448,7 @@ export default function Home() {
 function homeSection() {
   return (
     <Box
-      id='home'
+      id="home"
       sx={{
         display: "flex",
         flexDirection: "row", // Arranges children in a column
@@ -463,74 +468,138 @@ function homeSection() {
         }}
       >
         <Box
-         sx={{
-          width: '100%', // Set a specific width
-          height: 816, // Set a specific height
-          display: "flex",
-          flexDirection: "column", // Arranges children in a column
-          alignItems: "left",
-          justifyContent: "top",
-          pt: 10, // Padding top
-        }}
+          sx={{
+            width: "100%", // Set a specific width
+            height: 816, // Set a specific height
+            display: "flex",
+            flexDirection: "column", // Arranges children in a column
+            alignItems: "left",
+            justifyContent: "top",
+            pt: 10, // Padding top
+          }}
         >
-        <Typography sx={{
-          fontFamily: "Poppins, sans-serif",
-          fontSize: "30px",
-          width: "362px",
-          fontWeight: "bold",
-          color: "#180D39",
-          textAlign: "left",
-          lineHeight: "150%",
-          mb: 2, // Margin bottom
-        
-        }}>
-          Manage Your Realty Firm Under One Roof
-        </Typography>
-        <Typography  sx={{ mb: 3,
-          fontFamily: "Poppins, sans-serif",
-          fontSize: "18px",
-          fontWeight: "regular",
-          color: "#3B404A",
-         }}>
-          A streamlined and affordable way to manage your property listings, and
-          realty business, all in one place.
-        </Typography>
-        <List>
-          {/* Map through your items here */}
-          <ListItem>
-            <CheckCircleIcon color="success" />
-            <Typography variant="body1" >
-              List properties for as low as $12 USD per month
-            </Typography>
-          </ListItem>
-          <ListItem>
-            <CheckCircleIcon color="success" />
-            <Typography variant="body1" >
-              List properties for as low as $12 USD per month
-            </Typography>
-          </ListItem>
-          <ListItem>
-            <CheckCircleIcon color="success" />
-            <Typography variant="body1" >
-              List properties for as low as $12 USD per month
-            </Typography>
-          </ListItem>
-        </List>
-        <Button
-        sx={{
-          mt: 10,
-          width: "137px",
-          borderRadius: "8px",
-          height: "48px",
-          backgroundColor: "#8771D1",
-          color: "white",
-          fontFamily: "Poppins, sans-serif",
-          textTransform: "none",
-          fontSize: "16px",
-          fontWeight: "medium",
-        }}
+          <Typography
+            sx={{
+              fontFamily: "Poppins, sans-serif",
+              fontSize: "30px",
+              width: "362px",
+              fontWeight: "bold",
+              color: "#180D39",
+              textAlign: "left",
+              lineHeight: "150%",
+              mb: 2, // Margin bottom
+            }}
           >
-        Join Waitlist
+            Manage Your Realty Firm Under One Roof
+          </Typography>
+          <Typography
+            sx={{
+              mb: 3,
+              fontFamily: "Poppins, sans-serif",
+              fontSize: "18px",
+              fontWeight: "regular",
+              color: "#3B404A",
+            }}
+          >
+            A streamlined and affordable way to manage your property listings,
+            and realty business, all in one place.
+          </Typography>
+          <List>
+            {/* Map through your items here */}
+            <ListItem
+              sx={{
+                pl: 0,
+              }}
+            >
+              <ListItemIcon
+                sx={{
+                  color: "#8771D1",
+                  borderRadius: "50%", // Creates a circle
+                  width: 24, // Circle size
+                  height: 24, // Circle size
+                  backgroundColor: alpha("#8771D1", 0.2), // Circle color
+                  minWidth: "20px",
+                  display: "flex",
+                  justifyContent: "center",
+                  marginRight: 1,
+                  padding: "2px",
+                }}
+              >
+                {/* Set the color you want here */}
+                <CheckIcon fontSize="small" />
+              </ListItemIcon>
+              <Typography variant="body1">
+                List properties for as low as $12 USD per month
+              </Typography>
+            </ListItem>
+            <ListItem
+              sx={{
+                pl: 0,
+              }}
+            >
+              <ListItemIcon
+                sx={{
+                  color: "#8771D1",
+                  borderRadius: "50%", // Creates a circle
+                  width: 24, // Circle size
+                  height: 24, // Circle size
+                  backgroundColor: alpha("#8771D1", 0.2), // Circle color
+                  minWidth: "20px",
+                  display: "flex",
+                  justifyContent: "center",
+                  marginRight: 1,
+                  padding: "2px",
+                }}
+              >
+                {/* Set the color you want here */}
+                <CheckIcon fontSize="small" />
+              </ListItemIcon>
+              <Typography variant="body1">
+                List properties for as low as $12 USD per month
+              </Typography>
+            </ListItem>
+            <ListItem
+              sx={{
+                pl: 0,
+              }}
+            >
+              <ListItemIcon
+                sx={{
+                  color: "#8771D1",
+                  borderRadius: "50%", // Creates a circle
+                  width: 24, // Circle size
+                  height: 24, // Circle size
+                  backgroundColor: alpha("#8771D1", 0.2), // Circle color
+                  minWidth: "20px",
+                  display: "flex",
+                  justifyContent: "center",
+                  marginRight: 1,
+                  padding: "2px",
+                }}
+              >
+                {/* Set the color you want here */}
+                <CheckIcon fontSize="small" />
+              </ListItemIcon>
+              <Typography variant="body1">
+                List properties for as low as $12 USD per month
+              </Typography>
+            </ListItem>
+          </List>
+          <Button
+            sx={{
+              mt: 10,
+              width: "137px",
+              borderRadius: "8px",
+              height: "48px",
+              backgroundColor: "#8771D1",
+              color: "white",
+              fontFamily: "Poppins, sans-serif",
+              textTransform: "none",
+              fontSize: "16px",
+              fontWeight: "medium",
+            }}
+          >
+            Join Waitlist
           </Button>
         </Box>
       </Box>
@@ -567,9 +636,7 @@ function featuresSection(
   featuresTitles: { title1: string; title2: string; description: string }
 ) {
   return (
-    <Box 
-      id='features'
-     sx={{ py: 10, px: 1.5 }}>
+    <Box id="features" sx={{ py: 10, px: 1.5 }}>
       {" "}
       {/* Padding for the section */}
       {/* Features header */}
