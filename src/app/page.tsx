@@ -559,7 +559,7 @@ function homeSection() {
                 <CheckIcon fontSize="small" />
               </ListItemIcon>
               <Typography variant="body1">
-                List properties for as low as $12 USD per month
+                Manage your staff, listings, and clients under one dashboard
               </Typography>
             </ListItem>
             <ListItem
@@ -585,7 +585,7 @@ function homeSection() {
                 <CheckIcon fontSize="small" />
               </ListItemIcon>
               <Typography variant="body1">
-                List properties for as low as $12 USD per month
+                Frictionless communication & coordination with clients
               </Typography>
             </ListItem>
           </List>
