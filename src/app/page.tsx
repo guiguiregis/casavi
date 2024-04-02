@@ -576,6 +576,7 @@ export default function Home() {
 }
 
 function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined) {
+  const backImage = 'images/roof.svg';
   return (
     <Box
       id="home"
@@ -590,6 +591,19 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
       {/* First inner Box */}
       <Box
         sx={{
+          '::before': { // For the left background image
+            content: '""',
+            position: 'absolute',
+            top: {xs:500,md:150,lg:100},
+            left: {xs:0,md:0,lg:0},
+            bottom: 0,
+            width: {xs:'100%',md:'50%',lg:'900px'}, // Width of your image or as required
+            //height:{lg:600},
+            backgroundImage: `url(${backImage})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: 'contain',
+            //opacity:.3
+          },
           color: "black", // Text color
           display: "flex",
           alignItems: "center",
@@ -605,7 +619,7 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
             justifyContent: "top",
-            pt: { xs: 3, lg: 10 }, // Padding top
+            pt: { xs: 3, lg: 20 }, // Padding top
           }}
         >
           <Typography

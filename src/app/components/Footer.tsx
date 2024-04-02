@@ -15,6 +15,9 @@ const Footer = () => {
   const [email, setEmail] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
 
+  const leftImage = 'images/Ellipse4.svg';
+  const rightImage = 'images/Ellipse5.svg'
+
   const handleSubmit = (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
     console.log("Submitting email:", email); // Replace this with your API call or logic to handle the email submission
@@ -36,6 +39,33 @@ const Footer = () => {
         py: 5,
         margin: 2,
         borderRadius: 2,
+        position: 'relative',
+        overflow:'hidden',
+        '::before': { // For the left background image
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: {xs:-300,md:0,lg:0},
+            bottom: 0,
+            width: {xs:'1400px',md:'1000px',lg:'400px'}, // Width of your image or as required
+            backgroundImage: `url(${leftImage})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: 'contain',
+            opacity:.3
+          },
+          '::after': { // For the right background image
+            content: '""',
+            position: 'absolute',
+            top: 140,
+            right: -230,
+            bottom: 0,
+            width: '500px', // Width of your image or as required
+            backgroundImage: `url(${rightImage})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: 'contain',
+            opacity:.3,
+            display:{xs:'none',md:'none',lg:'flex'}
+          }
       }}
     >
       <Container maxWidth="xl">
