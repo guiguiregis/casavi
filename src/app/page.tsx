@@ -532,6 +532,7 @@ function homeSection() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          px:{xs: 0,md:5, lg: 10}, // Padding left and right
         }}
       >
         <Box

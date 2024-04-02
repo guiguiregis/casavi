@@ -192,12 +192,12 @@ const Footer = () => {
                   }
                 }
               } sx={{
-                width: "200px",
+                width: "auto",
               }} />
               <Button
                 sx={{
                   px: 2,
-                  fontSize: 14, // Smaller font size on xs screens
+                  fontSize: {xs:10,lg:14}, // Smaller font size on xs screens
                   borderRadius: "4px",
                   backgroundColor: "#8771D1",
                   color: "white",
