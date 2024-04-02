@@ -137,7 +137,7 @@ export default function Home() {
         "Ability to message with clients",
       ],
       cta: "Select Plan",
-      type: "normal",
+      type: "max",
     },
   ];
 
@@ -282,7 +282,7 @@ export default function Home() {
                       right: 0,
                       bottom: 0,
                       zIndex: 0,
-                      margin: '-0.3px', // Adjust this value to the width of your border
+                      margin: '-1px', // Adjust this value to the width of your border
                       borderRadius: 'inherit', // Match border radius of Card
                       background: plan.type === 'popular' ? 'linear-gradient(180deg, rgb(242, 204, 143) 0%, #f2cc8f2d 100%)' : 'linear-gradient(180deg, rgba(135,113,209,1) 0%, #8871d111 100%)',
                       padding: '2px', // Adjust this value to the width of your border
@@ -304,7 +304,8 @@ export default function Home() {
                         mb: 5,
                       }}
                     >
-                      {plan.title}
+                      <span style={{ color: plan.type === 'popular'?'#F2CC8F': plan.type === 'max'? '#8771D1' : 'white' }}>{plan.title.split(" ")[0]}</span>
+                      {" "}{plan.title.split(" ").length > 1 && plan.title.split(" ").slice(1).join(" ")}
                     </Typography>
                     <Typography
                       component="div"
