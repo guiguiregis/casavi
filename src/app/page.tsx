@@ -217,7 +217,7 @@ export default function Home() {
         {featureTitleSection(featuresTitles[1])}
         <Grid container spacing={4}>
           {pricing.map((plan) => (
-            <Grid item xs={12} sm={3} key={plan.title}>
+            <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title}>
               <Card
                 sx={{
                   height: "100%",
@@ -452,11 +452,11 @@ function homeSection() {
     <Box
       id="home"
       sx={{
-        display: "flex",
-        flexDirection: "row", // Arranges children in a column
-        alignItems: "center", // Aligns children horizontally in the center
-        justifyContent: "center", // Aligns children vertically in the center
-        gap: 2, // Adds space between the inner Boxes
+        display: 'flex',
+        flexDirection: { xs: 'column-reverse', md: 'row' }, // Box 2 on top for xs to sm, side by side for md and up
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 2,
       }}
     >
       {/* First inner Box */}
@@ -483,7 +483,7 @@ function homeSection() {
             sx={{
               fontFamily: "Poppins, sans-serif",
               fontSize: "30px",
-              width: "362px",
+              width: { xs: '100%', lg: "362px" },
               fontWeight: "bold",
               color: "#180D39",
               textAlign: "left",
@@ -614,19 +614,19 @@ function homeSection() {
         }}
       >
         <Box
-          sx={{
-            width: 696, // Set a specific width
-            height: 816, // Set a specific height
-            backgroundColor: "#8771D1", // Use theme color
-            color: "white", // Text color
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            borderRadius: 4, // Rounded corners
-          }}
-        >
-          Box 2
-        </Box>
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: { xs: '80vh',md:500, lg: 696 }, // Smaller width on xs, fixed width on md
+          height: { xs: 400, md: 816 }, // Smaller height on xs, fixed height on md
+          backgroundColor: '#8771D1',
+          color: 'white',
+          borderRadius: 4,
+        }}
+      >
+        Box 2
+      </Box>
       </Box>
     </Box>
   );
@@ -643,9 +643,11 @@ function featuresSection(
       {/* Features header */}
       {featureTitleSection(featuresTitles)}
       {/* Features grid */}
-      <Grid container spacing={4}>
+      <Grid container spacing={4} sx={{
+      }}>
         {features.map((feature) => (
-          <Grid item xs={12} sm={4} key={feature.title}>
+          <Grid item xs={12} sm={6} md={4} lg={4} key={feature.title} sx={{
+          }}>
             <Box sx={{ textAlign: "center" }}>
               <Box
                 sx={{
@@ -654,7 +656,7 @@ function featuresSection(
                   alignItems: "left",
                   padding: 3,
                   flexDirection: "column",
-                  minWidth: "419px",
+                  width: "100%",
                   height: "280px",
                   borderRadius: "20px",
                   backgroundColor: alpha("#8771D1", 0.1), // 10% opacity

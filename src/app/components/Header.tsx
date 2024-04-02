@@ -1,106 +1,132 @@
 /* eslint-disable @next/next/no-img-element */
-import * as React from "react";
+"use client"; // This line tells Next.js that this is a Client Component
+import React, { useState } from 'react';
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
+import {IconButton, Drawer } from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
 
 const Header: React.FC = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleDrawerToggle = () => {
+    setMobileOpen(!mobileOpen);
+  };
+
+  const drawer = (
+    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      height: '50%',
+      backgroundColor: 'white',
+      padding: '20px',
+      paddingTop: '80px',
+     }}>
+      {/* Navigation links can be repeated here for mobile */}
+      <Button href="#home" sx={navButtonStyle}>Home</Button>
+      <Button href="#features" sx={navButtonStyle}>Features</Button>
+      <Button href="#pricing" sx={navButtonStyle}>Pricing</Button>
+    </Box>
+  );
+
   return (
     <AppBar
       position="fixed"
       color="default"
       elevation={0}
       sx={{
-        width: "100%",
-        backgroundColor: "white", // You can change the color as needed
-        borderBottom: "1px solid #cccccc", // You can change the color and thickness as needed
+        width: '100%',
+        backgroundColor: 'white',
+        borderBottom: mobileOpen ? 'none' : '1px solid #cccccc', // Conditionally hide bottom border
+        zIndex: (theme) => theme.zIndex.drawer + 1,
       }}
-        >
+    >
       <Container maxWidth="xl">
         <Toolbar
           disableGutters
           sx={{
-        justifyContent: "center",
-        height: "80px",
-        alignItems: "center",
+            justifyContent: 'space-between', // Adjusted for logo and join button
+            alignItems: 'center',
+            height: '80px',
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-        <img
-          src="/images/CasaviLogoPurple.png"
-          alt="logo"
-          style={{ height: "46px" }}
-        />
+          {/* Hamburger menu button for smaller screens */}
+          <Box sx={{
+            display: { xs: 'flex' },
+            alignItems: 'center',
+          
+          }}>
+          <IconButton
+            color="inherit"
+            aria-label="open drawer"
+            edge="start"
+            onClick={handleDrawerToggle}
+            sx={{ display: { sm: 'none' },color: '#8771D1' }}
+          >
+            <MenuIcon fontSize='large' />
+          </IconButton>
+          {/* Logo */}
+          <img
+            src="/images/CasaviLogoPurple.png"
+            alt="logo"
+            style={{ height: '46px' }}
+          />
           </Box>
-          <Box sx={{ display: "flex", justifyContent: "center", flexGrow: 1 }}>
-        <a href="#home" style={{ textDecoration: "none" }}>
-          <Button
-            sx={{
-          color: "text.primary",
-          mx: "5px",
-          fontFamily: "Poppins, sans-serif",
-          textTransform: "none",
-          fontSize: "18px",
-          fontWeight: "medium",
-            }}
-          >
-            Home
-          </Button>
-        </a>
-
-        <a href="#features" style={{ textDecoration: "none" }}>
-          <Button
-            sx={{
-          color: "text.primary",
-          mx: "5px",
-          fontFamily: "Poppins, sans-serif",
-          textTransform: "none",
-          fontSize: "18px",
-          fontWeight: "medium",
-            }}
-          >
-            Features
-          </Button>
-        </a>
-
-        <a href="#pricing" style={{ textDecoration: "none" }}>
-          <Button
-            sx={{
-          color: "text.primary",
-          mx: "5px",
-          fontFamily: "Poppins, sans-serif",
-          textTransform: "none",
-          fontSize: "18px",
-          fontWeight: "medium",
-            }}
-          >
-            Pricing
-          </Button>
-        </a>
+          {/* Navigation links for larger screens */}
+          <Box sx={{ flexGrow: 1, display: { xs: 'none', sm: 'flex' }, justifyContent: 'center' }}>
+            <Button href="#home" sx={navButtonStyle}>Home</Button>
+            <Button href="#features" sx={navButtonStyle}>Features</Button>
+            <Button href="#pricing" sx={navButtonStyle}>Pricing</Button>
           </Box>
+          {/* Join Waitlist Button - always visible */}
           <Button
-        sx={{
-          my: 1,
-          width: "137px",
-          borderRadius: "8px",
-          height: "48px",
-          backgroundColor: "#8771D1",
-          color: "white",
-          fontFamily: "Poppins, sans-serif",
-          textTransform: "none",
-          fontSize: "16px",
-          fontWeight: "medium",
-        }}
+            sx={{
+              my: 1,
+              width: { xs: '100px', sm: '137px' }, // Smaller width on xs screens
+              height: { xs: '36px', sm: '48px' }, // Smaller height on xs screens
+              fontSize: { xs: '0.75rem', sm: '1rem' }, // Smaller font size on xs screens
+              borderRadius: '8px',
+              backgroundColor: '#8771D1',
+              color: 'white',
+              fontFamily: 'Poppins, sans-serif',
+              textTransform: 'none',
+              fontWeight: 'medium',
+              '&:hover': {
+                backgroundColor: '#7651aa',
+              },
+            }}
           >
-        Join Waitlist
+            Join Waitlist
           </Button>
+          {/* Drawer for smaller screens */}
+          <Drawer
+            anchor="top"
+            open={mobileOpen}
+            onClose={handleDrawerToggle}
+            sx={{
+              display: { xs: 'block', sm: 'none' },
+            }}
+          >
+            {drawer}
+          </Drawer>
         </Toolbar>
       </Container>
-        </AppBar>
-      );
+    </AppBar>
+  );
+};
+
+const navButtonStyle = {
+  color: '#000000',
+  mx: '5px',
+  fontFamily: 'Poppins, sans-serif',
+  textTransform: 'none',
+  fontSize: '18px',
+  fontWeight: 'medium',
 };
 
 export default Header;
