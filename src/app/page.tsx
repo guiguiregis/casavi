@@ -134,6 +134,33 @@ export default function Home() {
     },
   ];
 
+  const faqs = [
+    {
+      question: 'What can I manage within Casavi?',
+      answer: 'Casavi is built to onboard your realty team and properties for easy and seamless management. You can invite and manage your team, list and manage properties, and communicate with clients all within the app.'
+    },
+    {
+      question: 'How does Casavi let me interact with clients?',
+      answer: '...'
+    },
+    {
+      question: 'Is there a cost to edit property listings?',
+      answer: '...'
+    },
+    {
+      question: 'Are there any hidden fees?',
+      answer: '...'
+    },
+    {
+      question: 'What happens if I hit my monthly limit on listings?',
+      answer: '...'
+    },
+    {
+      question: 'Why should I join the waitlist?',
+      answer: '...'
+    }
+  ];
+
   return (
     <>
       <Header />
@@ -158,6 +185,7 @@ export default function Home() {
         mb: 10,
       }}>
       {featureTitleSection(featuresTitles[2])}
+      {FaqAccordion()}
     </Box>;
   }
 
@@ -350,6 +378,64 @@ export default function Home() {
           </Typography>
         </Box>
       </Box>
+    );
+  }
+
+  function FaqAccordion() {
+    return (
+      <Container maxWidth='lg'>
+        {faqs.map((faq, index) => (
+        <Accordion key={index} sx={{ 
+          border: 'none', // Removes all borders
+          boxShadow: 'none', // Removes box shadow
+          '&:before': {
+            display: 'none', // Removes the default MUI border
+          },
+          '&:not(:last-child)': {
+            borderBottom: 'none', // Only adds bottom border
+          },
+        }}>
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls={`panel${index}a-content`}
+            id={`panel${index}a-header`}
+            sx={{ 
+              padding: '12px 0', // Padding top and bottom
+              borderBottom: '1px solid rgba(0, 0, 0, .125)', // Visible when expanded
+              '&.Mui-expanded': {
+                minHeight: 48,
+              },
+              '& .MuiAccordionSummary-content.Mui-expanded': {
+                margin: '12px 0',
+              },
+            }}
+          >
+            <Typography sx={{
+              fontFamily: "Poppins, sans-serif",
+              fontSize: "20px",
+              fontWeight: "medium",
+              color: "#000000",
+            
+            }}>{faq.question}</Typography>
+          </AccordionSummary>
+          <AccordionDetails sx={{
+            padding: '0', // Padding top and bottom
+            pt: 2, // Padding top
+            borderTop: 'none', // Ensures no border on top of the details section
+          }}>
+            <Typography sx={{
+              fontFamily: "Poppins, sans-serif",
+              fontSize: "16px",
+              fontWeight: "regular",
+              color: "#333333",
+            
+            }}>
+              {faq.answer}
+            </Typography>
+          </AccordionDetails>
+        </Accordion>
+      ))}
+      </Container>
     );
   }
 }
