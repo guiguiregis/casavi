@@ -29,6 +29,7 @@ import "@fontsource/poppins"; // Defaults to weight 400 with all styles included
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Header from "./components/Header";
 import { ThemeProvider } from "@mui/material/styles";
+import Footer from "./components/Footer";
 
 export default function Home() {
   const features = [
@@ -144,23 +145,23 @@ export default function Home() {
     },
     {
       question: "How does Casavi let me interact with clients?",
-      answer: "...",
+      answer: "You can message clients within Casavi within the platform. You can also fill out your profile cards, which lets clients connect with you and your business social media platforms to further boost content engagement.",
     },
     {
       question: "Is there a cost to edit property listings?",
-      answer: "...",
+      answer: "No. Casavi lets you edit listings as much as you’d like to make sure you can get that sale!",
     },
     {
       question: "Are there any hidden fees?",
-      answer: "...",
+      answer: "No. Our pricing is fully transparent. We understand the importance of cost management to maximize value on each listing.",
     },
     {
       question: "What happens if I hit my monthly limit on listings?",
-      answer: "...",
+      answer: "You’ll be able to either upgrade your monthly plan to access more listings per month, or you can purchase additional listings at your convenience.",
     },
     {
       question: "Why should I join the waitlist?",
-      answer: "...",
+      answer: "We’re offering waitlist members a special price ongoing price and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enables businesses to scale effectively. Casavi aims to achieve that and more!",
     },
   ];
 
@@ -173,6 +174,7 @@ export default function Home() {
         {pricingSection()}
         {faqSection()}
       </Container>
+      <Footer/>
     </>
   );
 
