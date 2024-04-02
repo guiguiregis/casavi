@@ -272,8 +272,24 @@ export default function Home() {
                     borderRadius: 3,
                     backgroundColor:
                       plan.type === "blue" ? "#8771D1" : "#180D39",
-                    border: "1.5px solid",//#F2CC8F
-                    borderColor: plan.type === 'popular' ? "#F2CC8F": "#8771D1"
+                    //border: "1px solid",
+                    borderColor: plan.type === 'popular' ? "#f2cc8f": "#8871d158",
+                    '&:before': {
+                      content: '""',
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      zIndex: 0,
+                      margin: '-0.3px', // Adjust this value to the width of your border
+                      borderRadius: 'inherit', // Match border radius of Card
+                      background: plan.type === 'popular' ? 'linear-gradient(180deg, rgb(242, 204, 143) 0%, #f2cc8f2d 100%)' : 'linear-gradient(180deg, rgba(135,113,209,1) 0%, #8871d111 100%)',
+                      padding: '2px', // Adjust this value to the width of your border
+                      '-webkit-mask': 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                      '-webkit-mask-composite': 'destination-out',
+                      'mask-composite': 'exclude',
+                    },
                   }}
                 >
                   <CardContent>
