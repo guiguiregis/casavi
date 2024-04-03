@@ -614,7 +614,7 @@ function homeSection(
         flexDirection: { xs: "column-reverse", md: "row" }, // Box 2 on top for xs to sm, side by side for md and up
         alignItems: "top",
         justifyContent: "center",
-        gap: {md:4,lg:'102px'},
+        gap: { md: 4, lg: "102px" },
         height: {
           xs: "100%",
           md: "calc(100vh - 110px)",
@@ -649,19 +649,6 @@ function homeSection(
       >
         <Box
           sx={{
-            // "::before": {
-            //   content: '""',
-            //   position: "absolute",
-            //   right: 0, // Align image to the right
-            //   bottom: 0, // Align image to the bottom
-            //   width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
-            //   height: "auto", // Adjust the height as needed
-            //   backgroundImage: `url(${backImage1})`,
-            //   backgroundRepeat: "no-repeat",
-            //   backgroundSize: "contain",
-            //   backgroundPosition: "bottom right", // Position the image at the bottom right
-            //   pointerEvents: "none",
-            // },
             width: "100%", // Set a specific width
             height: "100%",
             display: "flex",
@@ -806,9 +793,9 @@ function homeSection(
             onClick={handleClickOpen}
             sx={{
               mt: 10,
-              width: { xs: 'fit-content', sm: 'fit-content' },
+              width: { xs: "fit-content", sm: "fit-content" },
               px: 4,
-              whiteSpace: 'nowrap',
+              whiteSpace: "nowrap",
               borderRadius: "8px",
               height: "48px",
               backgroundColor: "#8771D1",
@@ -829,19 +816,6 @@ function homeSection(
       {/* Second inner Box */}
       <Box
         sx={{
-          "::before": {
-            // For the left background image
-            content: '""',
-            position: "absolute",
-            top: { xs: 500, md: 150, lg: 0 },
-            left: { xs: 0, md: 0, lg: 0 },
-            bottom: 0,
-            width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
-            backgroundImage: `url(${backImage1})`,
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "contain",
-            pointerEvents: "none",
-          },
           position: "relative",
           zIndex: 2,
           display: "flex",
@@ -863,12 +837,28 @@ function homeSection(
             borderRadius: 4,
             px: 6,
             py: 6,
+            position: "relative", // Needed for absolute positioning of the pseudo-element
+            "&::before": {
+              // Use ::after to overlay the image on the content if needed
+              content: '""',
+              position: "absolute",
+              right: 0,
+              bottom: 0,
+              width: "50%", // Set width to 100% of the parent to maintain aspect ratio
+              height: "50%", // Set height to 100% of the parent to maintain aspect ratio
+              backgroundImage: `url(${backImage1})`,
+              backgroundRepeat: "no-repeat",
+              backgroundSize: "contain",
+              backgroundPosition: "bottom right",
+              pointerEvents: "none", // Allows clicking through the pseudo-element
+              zIndex: 0, // Ensures the background image is behind the box content
+            },
           }}
         >
           <img
             src={images[1]}
             alt="casavi"
-            style={{ width: "100%", height: "auto" }}
+            style={{ width: "100%", height: "auto", position: "relative", zIndex: 1 }}
           />
         </Box>
       </Box>
@@ -917,14 +907,16 @@ function featuresSection(
                     alignItems: "center",
                     justifyContent: "center",
                     mb: 2, // Space between icon and text
-                    ml: 2.5
+                    ml: 2.5,
                   }}
                 >
                   {/* Replace with actual icon */}
-                  <Box sx={{
-                    pr: 2.5,
-                    pt: 5,
-                  }}>
+                  <Box
+                    sx={{
+                      pr: 2.5,
+                      pt: 5,
+                    }}
+                  >
                     <Image
                       src={feature.image}
                       alt={feature.title}
@@ -949,7 +941,10 @@ function featuresSection(
                   }}
                 >
                   <Box sx={{ maxWidth: "230px" }}>{feature.title}</Box>
-                  <ArrowForward fontSize="large" sx={{ color: "#8A4FFF", display:'none' }} />
+                  <ArrowForward
+                    fontSize="large"
+                    sx={{ color: "#8A4FFF", display: "none" }}
+                  />
                 </Typography>
               </Box>
               <List sx={{ padding: 1 }}>
