@@ -370,6 +370,40 @@ const Footer = () => {
           >
             Copyright ©2024 Casavi Technology Inc. All rights reserved.
           </Typography>
+          <Box sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '10px',
+          }}>
+            <Typography
+              sx={{
+                color: "#ffffff8c",
+                fontFamily: "Poppins",
+                fontStyle: "normal",
+                fontWeight: "regular",
+                fontSize: "16px",
+                textTransform: "none",
+              }}>
+                Connect with us:
+              </Typography>
+            <img
+              src="/images/facebook.svg" // Replace with your social media icons
+              alt="Facebook"
+              style={{ width: "20px", height: "20px", mr: 2 }}
+            />
+            <img
+              src="/images/instagram.svg"
+              alt="Twitter"
+              style={{ width: "20px", height: "20px", mr: 2 }}
+            />
+            <img
+              src="/images/linkedin.svg"
+              alt="LinkedIn"
+              style={{ width: "20px", height: "20px", mr: 2 }}
+            />
+          </Box>
         </Grid>
         <PrivacyPolicyModal open={openLegal} handleClose={handleClose} />
         <TermsModal open={openTerms} handleClose={handleClose} />
