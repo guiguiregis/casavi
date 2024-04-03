@@ -35,9 +35,6 @@ import Header from "./components/Header";
 import { ThemeProvider } from "@mui/material/styles";
 import Footer from "./components/Footer";
 import JoinWaitlistForm from './components/JoinWaitlistForm';
-import Slider from 'react-slick';
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
