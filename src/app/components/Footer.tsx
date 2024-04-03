@@ -202,7 +202,7 @@ const Footer = () => {
                 fontWeight: "regular",
                 fontSize: "16px",
                 textTransform: "none",
-                pointerEvents: "pointer",
+                cursor: "pointer",
               }}
             >
               Terms of Service
@@ -217,7 +217,7 @@ const Footer = () => {
                 fontWeight: "regular",
                 fontSize: "16px",
                 textTransform: "none",
-                pointerEvents: "pointer",
+                cursor: "pointer",
               }}
             >
               Privacy Policy
