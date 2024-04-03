@@ -211,7 +211,7 @@ export default function Home() {
       /> */}
       {/* <script type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN" ></script> */}
       <Header handleClickOpen={handleClickOpen} />
-      <Container maxWidth="xl" sx={{ mt: { xs: 10, md: 10, lg: 12 } }}>
+      <Container maxWidth="xl" sx={{ mt: { xs: 16,sm:25, md: 12, lg: 12 } }}>
         {homeSection(handleClickOpen)}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
@@ -871,7 +871,7 @@ function homeSection(
           alignItems: "center",
           justifyContent: "center",
           height: "auto", // Set the height to the viewport height
-          pt: { xs: 13, sm: 24, md: 2, lg: 0 }, // Padding top
+          pt: { lg: 0 }, // Padding top
         }}
       >
         <Box
