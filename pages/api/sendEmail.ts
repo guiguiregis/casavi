@@ -27,8 +27,8 @@ export default async function handler(req: NextApiRequest, res: { status: (arg0:
     try {
       let info = await transporter.sendMail(mailOptions);
       console.log('Message sent: %s', info.messageId);
-      return res.status(200).json({ success: true, messageId: info.messageId });
-    } catch (error) {
+      return res.status(200).json({ success: true, data: { messageId: info.messageId } });
+    } catch (error: any) {
       console.error('Error sending email:', error);
       return res.status(500).json({ success: false, error: error.message });
     }
