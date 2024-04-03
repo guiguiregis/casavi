@@ -871,7 +871,7 @@ function homeSection(
           alignItems: "center",
           justifyContent: "center",
           height: "auto", // Set the height to the viewport height
-          pt: { xs: 2, sm: 10, md: 2, lg: 0 }, // Padding top
+          pt: { xs: 13, sm: 24, md: 2, lg: 0 }, // Padding top
         }}
       >
         <Box
