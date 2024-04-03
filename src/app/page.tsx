@@ -828,12 +828,12 @@ function homeSection(
             backgroundColor: "#8771D1",
             color: "white",
             borderRadius: 4,
-            p: 8,
+            px: 6,
           }}
         >
           <img
             src={images[0]}
-            alt="ok"
+            alt="casavi"
             style={{ width: "100%", height: "auto" }}
           />
         </Box>
