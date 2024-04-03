@@ -263,7 +263,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                   mb: 1,
                 }}
               >
-                Company Name
+                Company
               </Typography>
               <TextField
                 hiddenLabel
@@ -326,7 +326,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                 },
               }}
             >
-              Send
+              Join Waitlist
             </Button>
           </DialogActions>
         </form>
