@@ -879,7 +879,7 @@ function homeSection(
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
+            justifyContent: "space-between",
             width: { xs: "100%", md: 510, lg: 780 }, // Smaller width on xs, fixed width on md
             height: "100%",
             backgroundColor: "#8771D1",
@@ -907,6 +907,7 @@ function homeSection(
         >
           <Box
             sx={{
+              mt: 6,
               mb: 2,
             }}
           >
@@ -937,6 +938,7 @@ function homeSection(
               alignItems: "center",
               justifyContent: "center",
               mt: 2,
+              mb: 3,
             }}
           >
             {Array.from({ length: maxSteps }, (_, index) => (
