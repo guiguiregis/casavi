@@ -211,7 +211,7 @@ export default function Home() {
       /> */}
       {/* <script type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN" ></script> */}
       <Header handleClickOpen={handleClickOpen} />
-      <Container maxWidth="xl" sx={{ mt: { xs: 16,sm:25, md: 12, lg: 12 } }}>
+      <Container maxWidth="xl" sx={{ mt: { xs: 16, sm: 25, md: 12, lg: 12 } }}>
         {homeSection(handleClickOpen)}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
@@ -607,7 +607,15 @@ export default function Home() {
   }
 }
 
-function DotStepper({ steps, activeStep, onStepChange }: { steps: any, activeStep: any, onStepChange: any }) {
+function DotStepper({
+  steps,
+  activeStep,
+  onStepChange,
+}: {
+  steps: any;
+  activeStep: any;
+  onStepChange: any;
+}) {
   const theme = useTheme();
 
   return (
@@ -731,7 +739,9 @@ function homeSection(
               color: "#3B404A",
             }}
           >
-            A streamlined and affordable way to publish your property listings, manage your realty team, and connect with potential clients - all in one place.
+            A streamlined and affordable way to publish your property listings,
+            manage your realty team, and connect with potential clients - all in
+            one place.
           </Typography>
           <List>
             {/* Map through your items here */}
@@ -886,7 +896,7 @@ function homeSection(
             color: "white",
             borderRadius: 4,
             px: 6,
-            py: 6,
+            py: 3,
             position: "relative", // Needed for absolute positioning of the pseudo-element
             "&::before": {
               // Use ::after to overlay the image on the content if needed
@@ -923,7 +933,7 @@ function homeSection(
                   component="img"
                   sx={{
                     overflow: "hidden",
-                    p : 1,
+                    p: 1,
                     width: "100%",
                   }}
                   src={imgSrc}
@@ -932,12 +942,44 @@ function homeSection(
               ))}
             </SwipeableViews>
           </Box>
+
+          <Box sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "top",
+          }}>
+            <Typography
+              sx={{
+                fontFamily: "Poppins, sans-serif",
+                fontSize: "24px",
+                fontWeight: "bold",
+                color: "white",
+                textAlign: "center",
+                mb: 2,
+              }}
+            >
+              Manage Your Business Better
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: "Poppins, sans-serif",
+                fontSize: "14px",
+                fontWeight: "thin",
+                color: "white",
+                textAlign: "center",
+              }}
+            >
+              Manage your property listings, and employees all under one roof.
+            </Typography>
+          </Box>
+
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              mt: 2,
+             
               mb: 3,
             }}
           >
