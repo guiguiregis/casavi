@@ -260,7 +260,7 @@ const Footer = () => {
                   justifyContent: "space-between",
                   border: "1px solid #8771D1",
                   borderRadius: "8px",
-                  padding: "8px",
+                  padding: "10px",
                 }}
               >
                 <TextField
@@ -282,18 +282,41 @@ const Footer = () => {
                     },
                   }}
                   sx={{
-                    width: "auto",
+                    width: "100%",
+                    "& .MuiOutlinedInput-root": {
+                      "& fieldset": {
+                       border: "none",
+                      },
+                      "&:hover fieldset": {
+                        borderColor: "#8771D1", // Color on hover
+                      },
+                      "&.Mui-focused fieldset": {
+                        borderColor: "#8771D1", // Color when the TextField is focused
+                      },
+                    },
+                    // Apply custom styles for the input text color, label color, etc., if needed
+                    "& .MuiInputLabel-root": {
+                      color: "#a9a9a9", // Custom color for the label
+                    },
+                    "& .MuiOutlinedInput-input": {
+                      color: "#333333", // Custom color for the input text
+                    },
+                    "& .MuiInputLabel-root.Mui-focused": {
+                      color: "#F2CC8F", // Custom color for the label when focused
+                    },
                   }}
                 />
                 <Button
                   type="submit"
                   sx={{
                     px: 2,
+                    whiteSpace: 'nowrap',
+                    
                     fontSize: { xs: 10, lg: 14 }, // Smaller font size on xs screens
                     borderRadius: "4px",
                     backgroundColor: "#8771D1",
                     color: "white",
-                    width: "103px",
+                    width: "150px",
                     fontFamily: "Poppins, sans-serif",
                     textTransform: "none",
                     fontWeight: "medium",

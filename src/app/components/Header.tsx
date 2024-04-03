@@ -88,14 +88,16 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({ handleClickOpen }) 
             onClick={handleClickOpen}
             sx={{
               my: 1,
-              width: { xs: '100px', sm: '137px' }, // Smaller width on xs screens
+              width: { xs: '100px', sm: 'auto' },
               height: { xs: '36px', sm: '48px' }, // Smaller height on xs screens
               fontSize: { xs: '0.75rem', sm: '1rem' }, // Smaller font size on xs screens
               borderRadius: '8px',
               backgroundColor: '#8771D1',
               color: 'white',
               fontFamily: 'Poppins, sans-serif',
+              whiteSpace: 'nowrap',
               textTransform: 'none',
+              px: { xs: '10px', sm: '20px' },
               fontWeight: 'medium',
               '&:hover': {
                 backgroundColor: '#7651aa',

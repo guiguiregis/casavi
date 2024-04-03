@@ -787,6 +787,8 @@ function homeSection(
             sx={{
               mt: 10,
               width: "137px",
+              px: 4,
+              whiteSpace: 'nowrap',
               borderRadius: "8px",
               height: "48px",
               backgroundColor: "#8771D1",
