@@ -26,15 +26,15 @@ import { ArrowForward } from "@mui/icons-material";
 import { CheckSharp } from "@mui/icons-material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CheckIcon from "@mui/icons-material/Check";
-import AddIcon from '@mui/icons-material/Add';
-import RemoveIcon from '@mui/icons-material/Remove';
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import { alpha } from "@mui/system";
 import "@fontsource/poppins"; // Defaults to weight 400 with all styles included.
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Header from "./components/Header";
 import { ThemeProvider } from "@mui/material/styles";
 import Footer from "./components/Footer";
-import JoinWaitlistForm from './components/JoinWaitlistForm';
+import JoinWaitlistForm from "./components/JoinWaitlistForm";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -54,6 +54,7 @@ export default function Home() {
         "Affordably list and manage properties",
         "Gain international reach to clients via the platform to expand your sales funnel and sell-through rate.",
       ],
+      image: "images/property.svg",
     },
     {
       title: "Manage your Realty Team",
@@ -62,6 +63,7 @@ export default function Home() {
         "Manage your teams listings",
         "Track valuable sales analytics for your team such as sales history, average monthly sales, and more",
       ],
+      image: "images/team.svg",
     },
     {
       title: "Connect with Clients Globally & Easily",
@@ -69,6 +71,7 @@ export default function Home() {
         "Leverage our in-app video calling and booking system to quickly and easily connect with clients",
         "Connect your social media accounts so that clients can see your business content in one click!",
       ],
+      image: "images/connect.svg",
     },
   ];
 
@@ -192,12 +195,16 @@ export default function Home() {
   return (
     <>
       <Header handleClickOpen={handleClickOpen} />
-      <Container maxWidth="xl" sx={{ mt: { xs: 10,md:10, lg: 12 } }}>
+      <Container maxWidth="xl" sx={{ mt: { xs: 10, md: 10, lg: 12 } }}>
         {homeSection(handleClickOpen)}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
         {faqSection()}
-        <JoinWaitlistForm open={open} handleClickOpen={handleClickOpen} handleClose={handleClose} />
+        <JoinWaitlistForm
+          open={open}
+          handleClickOpen={handleClickOpen}
+          handleClose={handleClose}
+        />
       </Container>
       <Footer />
     </>
@@ -502,7 +509,7 @@ export default function Home() {
   function FaqAccordion() {
     const [expanded, setExpanded] = useState(false);
 
-    const handleChange = (panel:any) => (event:any, isExpanded:any) => {
+    const handleChange = (panel: any) => (event: any, isExpanded: any) => {
       setExpanded(isExpanded ? panel : false);
     };
 
@@ -511,7 +518,7 @@ export default function Home() {
         {faqs.map((faq, index) => (
           <Accordion
             key={index}
-            expanded={expanded === `panel${index}` as any}
+            expanded={expanded === (`panel${index}` as any)}
             onChange={handleChange(`panel${index}`)}
             sx={{
               border: "none", // Removes all borders
@@ -525,7 +532,13 @@ export default function Home() {
             }}
           >
             <AccordionSummary
-              expandIcon={expanded === `panel${index}` as any ? <RemoveIcon /> : <AddIcon />}
+              expandIcon={
+                expanded === (`panel${index}` as any) ? (
+                  <RemoveIcon />
+                ) : (
+                  <AddIcon />
+                )
+              }
               aria-controls={`panel${index}a-content`}
               id={`panel${index}a-header`}
               sx={{
@@ -573,13 +586,13 @@ export default function Home() {
       </Container>
     );
   }
-  
 }
 
-function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined) {
-
-  const backImage = 'images/roof.svg';
-  const images = ['images/carousel3.png', 'images/roof.svg', 'images/roof.svg'];
+function homeSection(
+  handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined
+) {
+  const backImage = "images/roof.svg";
+  const images = ["images/carousel3.png", "images/roof.svg", "images/roof.svg"];
   return (
     <Box
       id="home"
@@ -589,42 +602,47 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
         alignItems: "top",
         justifyContent: "center",
         gap: 2,
-        height: {xs:'100%',md:"calc(100vh - 110px)",lg:"calc(100vh - 110px)"}, // Set the height to the viewport height
+        height: {
+          xs: "100%",
+          md: "calc(100vh - 110px)",
+          lg: "calc(100vh - 110px)",
+        }, // Set the height to the viewport height
         maxHeight: "1000px",
       }}
     >
       {/* First inner Box */}
       <Box
         sx={{
-          '::before': { // For the left background image
+          "::before": {
+            // For the left background image
             content: '""',
-            position: 'absolute',
-            top: {xs:500,md:150,lg:100},
-            left: {xs:0,md:0,lg:0},
+            position: "absolute",
+            top: { xs: 500, md: 150, lg: 100 },
+            left: { xs: 0, md: 0, lg: 0 },
             bottom: 0,
-            width: {xs:'100%',md:'50%',lg:'900px'}, // Width of your image or as required
+            width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
             backgroundImage: `url(${backImage})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: 'contain',
-            pointerEvents: 'none',
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "contain",
+            pointerEvents: "none",
           },
           color: "black", // Text color
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          height:'100%',
+          height: "100%",
           px: { xs: 0, md: 5, lg: 0 }, // Padding left and right
         }}
       >
         <Box
           sx={{
             width: "100%", // Set a specific width
-            height: '100%',
+            height: "100%",
             display: "flex",
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
             justifyContent: "top",
-            pt: { xs: 5,md:17, lg: 15 }, // Padding top
+            pt: { xs: 5, md: 17, lg: 15 }, // Padding top
           }}
         >
           <Typography
@@ -784,12 +802,12 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
       <Box
         sx={{
           position: "relative",
-          zIndex:2,
+          zIndex: 2,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          height: 'auto', // Set the height to the viewport height
-          pt: { xs: 2,sm:15,md:2,lg:0}, // Padding top
+          height: "auto", // Set the height to the viewport height
+          pt: { xs: 2, sm: 15, md: 2, lg: 0 }, // Padding top
         }}
       >
         <Box
@@ -802,10 +820,14 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
             backgroundColor: "#8771D1",
             color: "white",
             borderRadius: 4,
-            p:8
+            p: 8,
           }}
         >
-          <img src={images[0]} alt="ok" style={{ width: '100%', height: 'auto' }} />
+          <img
+            src={images[0]}
+            alt="ok"
+            style={{ width: "100%", height: "auto" }}
+          />
         </Box>
       </Box>
     </Box>
@@ -813,7 +835,7 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
 }
 
 function featuresSection(
-  features: { title: string; points: string[] }[],
+  features: { title: string; points: string[]; image: string }[],
   featuresTitles: { title1: string; title2: string; description: string[] }
 ) {
   return (
@@ -856,7 +878,17 @@ function featuresSection(
                   }}
                 >
                   {/* Replace with actual icon */}
-                  <ArrowForwardIosIcon sx={{ color: "#8A4FFF" }} />
+                  <Box sx={{
+                    pr: 3,
+                    pt: 5,
+                  }}>
+                    <Image
+                      src={feature.image}
+                      alt={feature.title}
+                      width={80}
+                      height={80}
+                    />
+                  </Box>
                 </Box>
                 {/* Title */}
                 <Typography
