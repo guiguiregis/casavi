@@ -35,6 +35,7 @@ import Header from "./components/Header";
 import { ThemeProvider } from "@mui/material/styles";
 import Footer from "./components/Footer";
 import JoinWaitlistForm from "./components/JoinWaitlistForm";
+import Script from "next/script";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -194,6 +195,11 @@ export default function Home() {
 
   return (
     <>
+      <Script
+        src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN"
+        strategy="afterInteractive"
+      />
+      {/* <script type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN" ></script> */}
       <Header handleClickOpen={handleClickOpen} />
       <Container maxWidth="xl" sx={{ mt: { xs: 10, md: 10, lg: 12 } }}>
         {homeSection(handleClickOpen)}
