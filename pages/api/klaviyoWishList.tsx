@@ -26,7 +26,7 @@ export default async function handler(req: { method: string; body: { email: any;
 
       // Respond with a success status code and the Klaviyo response
       res.status(200).json({ success: true, data: response.data });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error subscribing to Klaviyo list:', error);
       res.status(500).json({ success: false, error: error.response?.data || error.message });
     }
