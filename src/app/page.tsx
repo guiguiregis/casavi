@@ -36,9 +36,11 @@ import { ThemeProvider } from "@mui/material/styles";
 import Footer from "./components/Footer";
 import JoinWaitlistForm from "./components/JoinWaitlistForm";
 import Script from "next/script";
+import SendMailModal from "./components/sendMailModal";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
+  const [openSendModal, setOpenSendModal] = useState(false);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -46,6 +48,7 @@ export default function Home() {
 
   const handleClose = () => {
     setOpen(false);
+    setOpenSendModal(false);
   };
 
   const features = [
@@ -493,6 +496,7 @@ export default function Home() {
             Custom pricing available for Enterprises.
           </Typography>
           <Typography
+            onClick={() => setOpenSendModal(true)}
             sx={{
               color: "#8771D1",
               fontFamily: "Poppins, sans-serif",
@@ -502,12 +506,14 @@ export default function Home() {
               justifyContent: "space-between",
               alignItems: "center",
               gap: 2,
+              cursor: "pointer",
             }}
           >
             Contact us
             <ArrowForward fontSize="medium" sx={{ color: "#8771D1" }} />
           </Typography>
         </Box>
+        <SendMailModal open={openSendModal} handleClose={handleClose} />
       </Box>
     );
   }
@@ -607,7 +613,7 @@ function homeSection(
         flexDirection: { xs: "column-reverse", md: "row" }, // Box 2 on top for xs to sm, side by side for md and up
         alignItems: "top",
         justifyContent: "center",
-        gap: 2,
+        gap: {md:4,lg:'102px'},
         height: {
           xs: "100%",
           md: "calc(100vh - 110px)",
@@ -637,7 +643,7 @@ function homeSection(
           alignItems: "center",
           justifyContent: "center",
           height: "100%",
-          px: { xs: 0, md: 5, lg: 0 }, // Padding left and right
+          px: { xs: 0, md: 0, lg: 5 }, // Padding left and right
         }}
       >
         <Box
@@ -815,7 +821,7 @@ function homeSection(
           alignItems: "center",
           justifyContent: "center",
           height: "auto", // Set the height to the viewport height
-          pt: { xs: 2, sm: 15, md: 2, lg: 0 }, // Padding top
+          pt: { xs: 2, sm: 10, md: 2, lg: 0 }, // Padding top
         }}
       >
         <Box
@@ -823,12 +829,13 @@ function homeSection(
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: { xs: "100%", md: 500, lg: 696 }, // Smaller width on xs, fixed width on md
+            width: { xs: "100%", md: 510, lg: 780 }, // Smaller width on xs, fixed width on md
             height: "100%",
             backgroundColor: "#8771D1",
             color: "white",
             borderRadius: 4,
             px: 6,
+            py: 6,
           }}
         >
           <img
