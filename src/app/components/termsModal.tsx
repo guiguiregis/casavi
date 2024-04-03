@@ -39,7 +39,7 @@ const TermsModal: React.FC<JoinWaitlistFormProps> = ({
             {`a. User Content: The Services may allow you to upload, submit, store, send, or receive content and data ("User Content"). You retain ownership of any intellectual property rights that you hold in that User Content. When you upload, submit, store, send, or receive User Content to or through the Services, you give Casavi a worldwide license to use, host, store, reproduce, modify, create derivative works, communicate, publish, publicly perform, publicly display and distribute such content.`}
           </Typography>
           <Typography paragraph>
-            b. Casavi Content: Except for User Content, all content made available through the Services, including texts, graphics, logos, images, as well as the compilation thereof, and any software used on the Services ("Casavi Content"), is the property of Casavi or its suppliers and protected by copyright and other laws.
+            {`b. Casavi Content: Except for User Content, all content made available through the Services, including texts, graphics, logos, images, as well as the compilation thereof, and any software used on the Services ("Casavi Content"), is the property of Casavi or its suppliers and protected by copyright and other laws.`}
           </Typography>
           <Typography variant="h6">3. Prohibited Conduct</Typography>
           <Typography paragraph>
