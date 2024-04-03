@@ -579,7 +579,7 @@ export default function Home() {
 function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined) {
 
   const backImage = 'images/roof.svg';
-  const images = ['images/carousel1.png', 'images/roof.svg', 'images/roof.svg'];
+  const images = ['images/carousel2.png', 'images/roof.svg', 'images/roof.svg'];
   return (
     <Box
       id="home"
