@@ -88,7 +88,7 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({ handleClickOpen }) 
             onClick={handleClickOpen}
             sx={{
               my: 1,
-              width: { xs: '100px', sm: 'auto' },
+              width: { xs: 'fit-content', sm: 'fit-content' },
               height: { xs: '36px', sm: '48px' }, // Smaller height on xs screens
               fontSize: { xs: '0.75rem', sm: '1rem' }, // Smaller font size on xs screens
               borderRadius: '8px',

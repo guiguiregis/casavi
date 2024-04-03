@@ -311,7 +311,7 @@ const Footer = () => {
                   sx={{
                     px: 4,
                     whiteSpace: 'nowrap',
-                    width: { xs: '100px', sm: 'fit-content' },
+                    width: { xs: 'fit-content', sm: 'fit-content' },
                     fontSize: { xs: 10, lg: 14 }, // Smaller font size on xs screens
                     borderRadius: "4px",
                     backgroundColor: "#8771D1",
