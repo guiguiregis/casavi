@@ -10,6 +10,7 @@ import {
   Snackbar,
   Alert,
 } from "@mui/material";
+import axios from "axios";
 
 interface JoinWaitlistFormProps {
   open: boolean;
@@ -24,17 +25,29 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
 }) => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
 
-  const handleSubmit = (event:any) => {
+  const handleSubmit = async (event:any) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const data = {
       name: formData.get('name'),
+      lastName: formData.get('lastname'),
       email: formData.get('email'),
       agency: formData.get('agency')
     };
-    // Handle the form submission here (e.g., send data to the server)
-    console.log(data);
-    setSnackbarOpen(true);
+    try {
+      await axios.post("/api/klaviyoWishList", {
+        name: data.name,
+        lastName: data.lastName,
+        email: data.email,
+        companyName: data.agency,
+      }).then((response) => {
+        console.log(response);
+        setSnackbarOpen(true);
+      });
+    } catch (e) {
+      
+      console.log(e);
+    }
     handleClose();
   };
 
@@ -91,6 +104,54 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
               hiddenLabel
               id="name"
               name="name"
+              type="text"
+              fullWidth
+              required
+              error={false} // Set to true to show error state
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: "#EFEFF2", // Custom border color
+                    borderWidth: "1px", // Custom border width
+                    borderRadius: "8px", // Custom border radius
+                  },
+                  "&:hover fieldset": {
+                    borderColor: "#8771D1", // Color on hover
+                  },
+                  "&.Mui-focused fieldset": {
+                    borderColor: "#8771D1", // Color when the TextField is focused
+                  },
+                },
+                // Apply custom styles for the input text color, label color, etc., if needed
+                "& .MuiInputLabel-root": {
+                  color: "#a9a9a9", // Custom color for the label
+                },
+                "& .MuiOutlinedInput-input": {
+                  color: "#333333", // Custom color for the input text
+                },
+                "& .MuiInputLabel-root.Mui-focused": {
+                  color: "#F2CC8F", // Custom color for the label when focused
+                },
+              }}
+            />
+            <Typography
+              sx={{
+                fontFamily: "Poppins",
+                fontStyle: "normal",
+                fontWeight: "medium",
+                fontSize: "16px",
+                color: "#180D39",
+                mt: 2,
+                mb: 1,
+              }}
+            >
+              Last Name
+            </Typography>
+            <TextField
+              autoFocus
+              hiddenLabel
+              id="lastname"
+              name="lastname"
               type="text"
               fullWidth
               required

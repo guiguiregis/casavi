@@ -12,27 +12,40 @@ import {
 } from "@mui/material";
 import PrivacyPolicyModal from "./privacyPolicyModal";
 import TermsModal from "./termsModal";
-
+import axios from "axios";
+{/* <div class="klaviyo-form-UuQvqv"></div> */}
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [openSnackErrorbar, setOpenSnackErrorbar] = useState(false);
   const [openLegal, setOpenLegal] = useState(false);
     const [openTerms, setOpenTerms] = useState(false);
 
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
 
-  const handleSubmit = (event: any) => {
+  const handleSubmit = async (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
     console.log("Submitting email:", email); // Replace this with your API call or logic to handle the email submission
-
+    try {
+      await axios.post("/api/klaviyoListSubscriber", {
+        email: email,
+      }).then((response) => {
+        console.log(response);
+        setOpenSnackbar(true);
+      });
+    } catch (e) {
+      setOpenSnackErrorbar(true);
+      console.log(e);
+    }
     // Assuming the submission is successful, you can show a Snackbar or Alert here
-    setOpenSnackbar(true);
     setEmail(""); // Reset the email field after submission
+    setOpenSnackErrorbar(false);
   };
 
   const handleCloseSnackbar = () => {
     setOpenSnackbar(false);
+    setOpenSnackErrorbar(false);
   };
 
   const handleClose = () => {
@@ -302,6 +315,19 @@ const Footer = () => {
                     sx={{ width: "100%" }}
                   >
                     Thank you for subscribing!
+                  </Alert>
+                </Snackbar>
+                <Snackbar
+                  open={openSnackErrorbar}
+                  autoHideDuration={6000}
+                  onClose={handleCloseSnackbar}
+                >
+                  <Alert
+                    onClose={handleCloseSnackbar}
+                    severity="error"
+                    sx={{ width: "100%" }}
+                  >
+                    Something went wrong. Please try again.
                   </Alert>
                 </Snackbar>
               </Box>

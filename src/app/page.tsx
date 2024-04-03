@@ -195,10 +195,10 @@ export default function Home() {
 
   return (
     <>
-      <Script
+      {/* <Script
         src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN"
         strategy="afterInteractive"
-      />
+      /> */}
       {/* <script type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN" ></script> */}
       <Header handleClickOpen={handleClickOpen} />
       <Container maxWidth="xl" sx={{ mt: { xs: 10, md: 10, lg: 12 } }}>
