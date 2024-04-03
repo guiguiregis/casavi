@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
 import {
   Box,
@@ -391,17 +392,17 @@ const Footer = () => {
             <img
               src="/images/facebook.svg" // Replace with your social media icons
               alt="Facebook"
-              style={{ width: "20px", height: "20px", mr: 2 }}
+              style={{ width: "20px", height: "20px", marginRight: 2 }}
             />
             <img
               src="/images/instagram.svg"
               alt="Twitter"
-              style={{ width: "20px", height: "20px", mr: 2 }}
+              style={{ width: "20px", height: "20px", marginRight: 2 }}
             />
             <img
               src="/images/linkedin.svg"
               alt="LinkedIn"
-              style={{ width: "20px", height: "20px", mr: 2 }}
+              style={{ width: "20px", height: "20px", marginRight: 2 }}
             />
           </Box>
         </Grid>

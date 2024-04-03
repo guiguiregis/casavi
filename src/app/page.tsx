@@ -604,7 +604,8 @@ function homeSection(
   handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined
 ) {
   const backImage = "images/roof.svg";
-  const images = ["images/carousel5.png", "images/roof.svg", "images/roof.svg"];
+  const backImage1 = "images/buildings.svg";
+  const images = ["images/carousel4.png", "images/carousel5.png"];
   return (
     <Box
       id="home"
@@ -625,19 +626,19 @@ function homeSection(
       {/* First inner Box */}
       <Box
         sx={{
-          "::before": {
-            // For the left background image
-            content: '""',
-            position: "absolute",
-            top: { xs: 500, md: 150, lg: 100 },
-            left: { xs: 0, md: 0, lg: 0 },
-            bottom: 0,
-            width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
-            backgroundImage: `url(${backImage})`,
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "contain",
-            pointerEvents: "none",
-          },
+          // "::before": {
+          //   // For the left background image
+          //   content: '""',
+          //   position: "absolute",
+          //   top: { xs: 500, md: 150, lg: 100 },
+          //   left: { xs: 0, md: 0, lg: 0 },
+          //   bottom: 0,
+          //   width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
+          //   backgroundImage: `url(${backImage})`,
+          //   backgroundRepeat: "no-repeat",
+          //   backgroundSize: "contain",
+          //   pointerEvents: "none",
+          // },
           color: "black", // Text color
           display: "flex",
           alignItems: "center",
@@ -648,6 +649,19 @@ function homeSection(
       >
         <Box
           sx={{
+            // "::before": {
+            //   content: '""',
+            //   position: "absolute",
+            //   right: 0, // Align image to the right
+            //   bottom: 0, // Align image to the bottom
+            //   width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
+            //   height: "auto", // Adjust the height as needed
+            //   backgroundImage: `url(${backImage1})`,
+            //   backgroundRepeat: "no-repeat",
+            //   backgroundSize: "contain",
+            //   backgroundPosition: "bottom right", // Position the image at the bottom right
+            //   pointerEvents: "none",
+            // },
             width: "100%", // Set a specific width
             height: "100%",
             display: "flex",
@@ -815,6 +829,19 @@ function homeSection(
       {/* Second inner Box */}
       <Box
         sx={{
+          "::before": {
+            // For the left background image
+            content: '""',
+            position: "absolute",
+            top: { xs: 500, md: 150, lg: 0 },
+            left: { xs: 0, md: 0, lg: 0 },
+            bottom: 0,
+            width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
+            backgroundImage: `url(${backImage1})`,
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "contain",
+            pointerEvents: "none",
+          },
           position: "relative",
           zIndex: 2,
           display: "flex",
@@ -839,7 +866,7 @@ function homeSection(
           }}
         >
           <img
-            src={images[0]}
+            src={images[1]}
             alt="casavi"
             style={{ width: "100%", height: "auto" }}
           />
