@@ -1,7 +1,8 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 "use client"; // This line tells Next.js that this is a Client Component
 import Image from "next/image";
 import styles from "./page.module.css";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Container,
   Box,
@@ -37,6 +38,12 @@ import Footer from "./components/Footer";
 import JoinWaitlistForm from "./components/JoinWaitlistForm";
 import Script from "next/script";
 import SendMailModal from "./components/sendMailModal";
+import SwipeableViews from "react-swipeable-views";
+import MobileStepper from "@mui/material/MobileStepper";
+import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
+import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
+import { useTheme } from "@mui/material/styles";
+import Pagination from "@mui/lab/Pagination";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -600,12 +607,68 @@ export default function Home() {
   }
 }
 
+function DotStepper({ steps, activeStep, onStepChange }) {
+  const theme = useTheme();
+
+  return (
+    <MobileStepper
+      steps={steps}
+      position="static"
+      activeStep={activeStep}
+      variant="dots"
+      sx={{
+        backgroundColor: theme.palette.background.default,
+      }}
+      backButton={null}
+      nextButton={null}
+      // This will remove the built-in back and next buttons
+    />
+  );
+}
+
 function homeSection(
   handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined
 ) {
-  const backImage = "images/roof.svg";
   const backImage1 = "images/buildings.svg";
   const images = ["images/carousel4.png", "images/carousel5.png"];
+  const theme = useTheme();
+  const [activeStep, setActiveStep] = useState(0);
+  const maxSteps = images.length;
+  const intervalTime = 8000; // 3 seconds for each slide
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveStep((prevActiveStep) => {
+        if (prevActiveStep === maxSteps - 1) {
+          // Last image, go back to the first one
+          return 0;
+        }
+        return prevActiveStep + 1;
+      });
+    }, intervalTime);
+
+    return () => {
+      clearInterval(interval); // Clean up the interval on component unmount
+    };
+  }, [maxSteps]);
+
+  const handleNext = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  };
+
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
+
+  const handleStepChange = (step: React.SetStateAction<number>) => {
+    setActiveStep(step);
+  };
+
+  // Call this function when a dot is clicked
+  const handleDotClick = (index: React.SetStateAction<number>) => {
+    setActiveStep(index);
+  };
+
   return (
     <Box
       id="home"
@@ -626,19 +689,6 @@ function homeSection(
       {/* First inner Box */}
       <Box
         sx={{
-          // "::before": {
-          //   // For the left background image
-          //   content: '""',
-          //   position: "absolute",
-          //   top: { xs: 500, md: 150, lg: 100 },
-          //   left: { xs: 0, md: 0, lg: 0 },
-          //   bottom: 0,
-          //   width: { xs: "100%", md: "50%", lg: "900px" }, // Width of your image or as required
-          //   backgroundImage: `url(${backImage})`,
-          //   backgroundRepeat: "no-repeat",
-          //   backgroundSize: "contain",
-          //   pointerEvents: "none",
-          // },
           color: "black", // Text color
           display: "flex",
           alignItems: "center",
@@ -828,6 +878,7 @@ function homeSection(
         <Box
           sx={{
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
             width: { xs: "100%", md: 510, lg: 780 }, // Smaller width on xs, fixed width on md
@@ -855,11 +906,62 @@ function homeSection(
             },
           }}
         >
-          <img
-            src={images[1]}
-            alt="casavi"
-            style={{ width: "100%", height: "auto", position: "relative", zIndex: 1 }}
-          />
+          <Box
+            sx={{
+              mb: 2,
+            }}
+          >
+            <SwipeableViews
+              axis={theme.direction === "rtl" ? "x-reverse" : "x"}
+              index={activeStep}
+              onChangeIndex={handleStepChange}
+              enableMouseEvents
+            >
+              {images.map((imgSrc, index) => (
+                <Box
+                  key={index}
+                  component="img"
+                  sx={{
+                    overflow: "hidden",
+                    p : 1,
+                    width: "100%",
+                  }}
+                  src={imgSrc}
+                  alt={`Carousel image ${index}`}
+                />
+              ))}
+            </SwipeableViews>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              mt: 2,
+            }}
+          >
+            {Array.from({ length: maxSteps }, (_, index) => (
+              <Button
+                key={index}
+                size="small"
+                onClick={() => handleDotClick(index)}
+                sx={{
+                  borderRadius: "50%",
+                  width: theme.spacing(1),
+                  height: theme.spacing(1),
+                  margin: "0 2px",
+                  padding: 0,
+                  minWidth: 0,
+                  "&.MuiButtonBase-root": {
+                    backgroundColor:
+                      activeStep !== index ? "#f5f5f57a" : "white",
+                    width: activeStep === index ? theme.spacing(4) : "white",
+                    borderRadius: activeStep === index ? "10px" : "50%",
+                  },
+                }}
+              />
+            ))}
+          </Box>
         </Box>
       </Box>
     </Box>
