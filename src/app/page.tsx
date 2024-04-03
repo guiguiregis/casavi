@@ -607,7 +607,7 @@ export default function Home() {
   }
 }
 
-function DotStepper({ steps, activeStep, onStepChange }) {
+function DotStepper({ steps, activeStep, onStepChange }: { steps: any, activeStep: any, onStepChange: any }) {
   const theme = useTheme();
 
   return (
