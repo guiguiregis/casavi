@@ -35,6 +35,9 @@ import Header from "./components/Header";
 import { ThemeProvider } from "@mui/material/styles";
 import Footer from "./components/Footer";
 import JoinWaitlistForm from './components/JoinWaitlistForm';
+import Slider from 'react-slick';
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -573,19 +576,23 @@ export default function Home() {
       </Container>
     );
   }
+  
 }
 
 function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined) {
+
   const backImage = 'images/roof.svg';
+  const images = ['images/carousel1.png', 'images/roof.svg', 'images/roof.svg'];
   return (
     <Box
       id="home"
       sx={{
         display: "flex",
         flexDirection: { xs: "column-reverse", md: "row" }, // Box 2 on top for xs to sm, side by side for md and up
-        alignItems: "center",
+        alignItems: "top",
         justifyContent: "center",
         gap: 2,
+        height: "calc(100vh - 110px)",
       }}
     >
       {/* First inner Box */}
@@ -598,28 +605,27 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
             left: {xs:0,md:0,lg:0},
             bottom: 0,
             width: {xs:'100%',md:'50%',lg:'900px'}, // Width of your image or as required
-            //height:{lg:600},
             backgroundImage: `url(${backImage})`,
             backgroundRepeat: 'no-repeat',
             backgroundSize: 'contain',
-            //opacity:.3
           },
           color: "black", // Text color
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          px: { xs: 0, md: 5, lg: 10 }, // Padding left and right
+          height:'100%',
+          px: { xs: 0, md: 5, lg: 0 }, // Padding left and right
         }}
       >
         <Box
           sx={{
             width: "100%", // Set a specific width
-            height: { xs: "100%", lg: 816 }, // Set a specific height
+            height: '100%',
             display: "flex",
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
             justifyContent: "top",
-            pt: { xs: 3, lg: 20 }, // Padding top
+            pt: { xs: 5,md:17, lg: 15 }, // Padding top
           }}
         >
           <Typography
@@ -781,6 +787,8 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          height: 'auto', // Set the height to the viewport height
+          pt: { xs: 2,lg:0}, // Padding top
         }}
       >
         <Box
@@ -788,14 +796,15 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: { xs: "80vh", md: 500, lg: 696 }, // Smaller width on xs, fixed width on md
-            height: { xs: 400, md: 816 }, // Smaller height on xs, fixed height on md
+            width: { xs: "100%", md: 500, lg: 696 }, // Smaller width on xs, fixed width on md
+            height: "100%",
             backgroundColor: "#8771D1",
             color: "white",
             borderRadius: 4,
+            p:8
           }}
         >
-          Box 2
+          <img src={images[0]} alt="ok" style={{ width: '100%', height: 'auto' }} />
         </Box>
       </Box>
     </Box>

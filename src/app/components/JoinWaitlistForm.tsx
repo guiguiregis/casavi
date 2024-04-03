@@ -178,7 +178,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                 mb: 1,
               }}
             >
-              Name of Realty Agency
+              Company Name
             </Typography>
             <TextField
               hiddenLabel
