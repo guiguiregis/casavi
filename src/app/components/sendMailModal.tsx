@@ -5,7 +5,7 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
-import { DialogContentText, Typography } from "@mui/material";
+import { Box, DialogContentText, Typography } from "@mui/material";
 import axios from "axios";
 
 interface JoinWaitlistFormProps {
@@ -17,6 +17,9 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
   open,
   handleClose,
 }) => {
+
+    const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
+
   const handleSubmit = async (event: any) => {
     event.preventDefault();
 
@@ -37,8 +40,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
             message: data.message,
         });
         if (response.data.success) {
-            console.log("Email sent successfully");
-            // Update the UI to show a success message
+            setConfirmationDialogOpen(true);
         }
     } catch (error: any) {
       console.error(
@@ -66,6 +68,10 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
 
     return true; // If all checks pass, the message is valid
   }
+
+  const handleConfirmationDialogClose = () => {
+    setConfirmationDialogOpen(false);
+  };
 
   return (
     <div>
@@ -268,6 +274,79 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
             </Button>
           </DialogActions>
         </form>
+      </Dialog>
+      {/* Confirmation Dialog */}
+      <Dialog
+        open={confirmationDialogOpen}
+        onClose={handleConfirmationDialogClose}
+        fullWidth={true}
+        maxWidth="xs"
+        sx={{
+          "& .MuiDialog-paper": {
+            borderRadius: "16px",
+            maxWidth: "238px",
+            height: "184px",
+          },
+        }}
+      >
+        <DialogContent sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          pt: 2,
+          pb:0
+        }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
+            <img
+              src="/images/confirmation.svg"
+              alt="Confirmation"
+              width="46"
+              height="46"
+            />
+          </Box>
+          <Typography
+            align="center"
+            sx={{
+              mt: 2,
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "medium",
+              fontSize: "12px",
+              color: "#333333",
+            }}
+          >
+            Your message has been successfully sent!
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={handleConfirmationDialogClose}
+            fullWidth
+            sx={{
+              m: 1,
+              height: "38px",
+              fontSize: "12px",
+              borderRadius: "8px",
+              backgroundColor: "#F5F5F5",
+              color: "#3B404A",
+              fontFamily: "Poppins, sans-serif",
+              fontWeight: "medium",
+              textTransform: "none",
+              "&:hover": {
+                backgroundColor: "#F5F5F5aa",
+              },
+            }}
+          >
+            Back to Dashboard
+          </Button>
+        </DialogActions>
       </Dialog>
     </div>
   );

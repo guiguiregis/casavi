@@ -25,6 +25,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
   handleClose,
 }) => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
 
   const handleSubmit = async (event: any) => {
     event.preventDefault();
@@ -44,8 +45,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
           companyName: data.agency,
         })
         .then((response) => {
-          console.log(response);
-          setSnackbarOpen(true);
+          setConfirmationDialogOpen(true);
         });
     } catch (e) {
       console.log(e);
@@ -58,6 +58,10 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
       return;
     }
     setSnackbarOpen(false);
+  };
+
+  const handleConfirmationDialogClose = () => {
+    setConfirmationDialogOpen(false);
   };
 
   return (
@@ -91,7 +95,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                 sx={{
                   display: "flex",
                   flexDirection: "row",
-                  gap:2
+                  gap: 2,
                 }}
               >
                 <Box
@@ -344,6 +348,79 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
           Submitted successfully!
         </Alert>
       </Snackbar>
+      {/* Confirmation Dialog */}
+      <Dialog
+        open={confirmationDialogOpen}
+        onClose={handleConfirmationDialogClose}
+        fullWidth={true}
+        maxWidth="xs"
+        sx={{
+          "& .MuiDialog-paper": {
+            borderRadius: "16px",
+            maxWidth: "238px",
+            height: "184px",
+          },
+        }}
+      >
+        <DialogContent sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          pt: 2,
+          pb:0
+        }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
+            <img
+              src="/images/confirmation.svg"
+              alt="Confirmation"
+              width="46"
+              height="46"
+            />
+          </Box>
+          <Typography
+            align="center"
+            sx={{
+              mt: 2,
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "medium",
+              fontSize: "12px",
+              color: "#333333",
+            }}
+          >
+            Your invitation has been successfully sent!
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={handleConfirmationDialogClose}
+            fullWidth
+            sx={{
+              m: 1,
+              height: "38px",
+              fontSize: "12px",
+              borderRadius: "8px",
+              backgroundColor: "#F5F5F5",
+              color: "#3B404A",
+              fontFamily: "Poppins, sans-serif",
+              fontWeight: "medium",
+              textTransform: "none",
+              "&:hover": {
+                backgroundColor: "#F5F5F5aa",
+              },
+            }}
+          >
+            Back to Dashboard
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 };

@@ -10,17 +10,23 @@ import {
   Button,
   Snackbar,
   Alert,
+  DialogContent,
+  DialogActions,
+  Dialog,
 } from "@mui/material";
 import PrivacyPolicyModal from "./privacyPolicyModal";
 import TermsModal from "./termsModal";
 import axios from "axios";
-{/* <div class="klaviyo-form-UuQvqv"></div> */}
+{
+  /* <div class="klaviyo-form-UuQvqv"></div> */
+}
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [openSnackErrorbar, setOpenSnackErrorbar] = useState(false);
   const [openLegal, setOpenLegal] = useState(false);
-    const [openTerms, setOpenTerms] = useState(false);
+  const [openTerms, setOpenTerms] = useState(false);
+  const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
 
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
@@ -29,19 +35,18 @@ const Footer = () => {
     event.preventDefault(); // Prevent the default form submission behavior
     console.log("Submitting email:", email); // Replace this with your API call or logic to handle the email submission
     try {
-      await axios.post("/api/klaviyoListSubscriber", {
-        email: email,
-      }).then((response) => {
-        console.log(response);
-        setOpenSnackbar(true);
-      });
+      await axios
+        .post("/api/klaviyoListSubscriber", {
+          email: email,
+        })
+        .then((response) => {
+          setConfirmationDialogOpen(true);
+        });
     } catch (e) {
-      setOpenSnackErrorbar(true);
       console.log(e);
     }
     // Assuming the submission is successful, you can show a Snackbar or Alert here
     setEmail(""); // Reset the email field after submission
-    setOpenSnackErrorbar(false);
   };
 
   const handleCloseSnackbar = () => {
@@ -56,6 +61,10 @@ const Footer = () => {
 
   const handleClickOpen = () => {
     setOpenLegal(true);
+  };
+
+  const handleConfirmationDialogClose = () => {
+    setConfirmationDialogOpen(false);
   };
 
   return (
@@ -195,7 +204,7 @@ const Footer = () => {
               Legal
             </Typography>
             <Typography
-                onClick={() => setOpenTerms(true)}
+              onClick={() => setOpenTerms(true)}
               sx={{
                 color: "#ffffff8c",
                 fontFamily: "Poppins",
@@ -286,7 +295,7 @@ const Footer = () => {
                     width: "100%",
                     "& .MuiOutlinedInput-root": {
                       "& fieldset": {
-                       border: "none",
+                        border: "none",
                       },
                       "&:hover fieldset": {
                         borderColor: "#8771D1", // Color on hover
@@ -311,8 +320,8 @@ const Footer = () => {
                   type="submit"
                   sx={{
                     px: 4,
-                    whiteSpace: 'nowrap',
-                    width: { xs: 'fit-content', sm: 'fit-content' },
+                    whiteSpace: "nowrap",
+                    width: { xs: "fit-content", sm: "fit-content" },
                     fontSize: { xs: 10, lg: 14 }, // Smaller font size on xs screens
                     borderRadius: "4px",
                     backgroundColor: "#8771D1",
@@ -327,32 +336,80 @@ const Footer = () => {
                 >
                   Subscribe
                 </Button>
-                <Snackbar
-                  open={openSnackbar}
-                  autoHideDuration={6000}
-                  onClose={handleCloseSnackbar}
+                <Dialog
+                  open={confirmationDialogOpen}
+                  onClose={handleConfirmationDialogClose}
+                  fullWidth={true}
+                  maxWidth="xs"
+                  sx={{
+                    "& .MuiDialog-paper": {
+                      borderRadius: "16px",
+                      maxWidth: "238px",
+                      height: "184px",
+                    },
+                  }}
                 >
-                  <Alert
-                    onClose={handleCloseSnackbar}
-                    severity="success"
-                    sx={{ width: "100%" }}
+                  <DialogContent
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      pt: 2,
+                      pb: 0,
+                    }}
                   >
-                    Thank you for subscribing!
-                  </Alert>
-                </Snackbar>
-                <Snackbar
-                  open={openSnackErrorbar}
-                  autoHideDuration={6000}
-                  onClose={handleCloseSnackbar}
-                >
-                  <Alert
-                    onClose={handleCloseSnackbar}
-                    severity="error"
-                    sx={{ width: "100%" }}
-                  >
-                    Something went wrong. Please try again.
-                  </Alert>
-                </Snackbar>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                      }}
+                    >
+                      <img
+                        src="/images/confirmation.svg"
+                        alt="Confirmation"
+                        width="46"
+                        height="46"
+                      />
+                    </Box>
+                    <Typography
+                      align="center"
+                      sx={{
+                        mt: 2,
+                        fontFamily: "Poppins",
+                        fontStyle: "normal",
+                        fontWeight: "medium",
+                        fontSize: "12px",
+                        color: "#333333",
+                      }}
+                    >
+                      You successfully subscribed!
+                    </Typography>
+                  </DialogContent>
+                  <DialogActions>
+                    <Button
+                      onClick={handleConfirmationDialogClose}
+                      fullWidth
+                      sx={{
+                        m: 1,
+                        height: "38px",
+                        fontSize: "12px",
+                        borderRadius: "8px",
+                        backgroundColor: "#F5F5F5",
+                        color: "#3B404A",
+                        fontFamily: "Poppins, sans-serif",
+                        fontWeight: "medium",
+                        textTransform: "none",
+                        "&:hover": {
+                          backgroundColor: "#F5F5F5aa",
+                        },
+                      }}
+                    >
+                      Back to Dashboard
+                    </Button>
+                  </DialogActions>
+                </Dialog>
               </Box>
             </form>
           </Grid>
@@ -371,13 +428,15 @@ const Footer = () => {
           >
             Copyright ©2024 Casavi Technology Inc. All rights reserved.
           </Typography>
-          <Box sx={{
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '10px',
-          }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "10px",
+            }}
+          >
             <Typography
               sx={{
                 color: "#ffffff8c",
@@ -386,9 +445,10 @@ const Footer = () => {
                 fontWeight: "regular",
                 fontSize: "16px",
                 textTransform: "none",
-              }}>
-                Connect with us:
-              </Typography>
+              }}
+            >
+              Connect with us:
+            </Typography>
             <img
               src="/images/facebook.svg" // Replace with your social media icons
               alt="Facebook"
