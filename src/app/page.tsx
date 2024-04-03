@@ -731,8 +731,7 @@ function homeSection(
               color: "#3B404A",
             }}
           >
-            A streamlined and affordable way to manage your property listings,
-            and realty business, all in one place.
+            A streamlined and affordable way to publish your property listings, manage your realty team, and connect with potential clients - all in one place.
           </Typography>
           <List>
             {/* Map through your items here */}
