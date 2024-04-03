@@ -593,6 +593,7 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
         justifyContent: "center",
         gap: 2,
         height: {xs:'100%',md:"calc(100vh - 110px)",lg:"calc(100vh - 110px)"}, // Set the height to the viewport height
+        maxHeight: "1000px",
       }}
     >
       {/* First inner Box */}
