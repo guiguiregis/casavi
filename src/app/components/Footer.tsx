@@ -10,13 +10,17 @@ import {
   Snackbar,
   Alert,
 } from "@mui/material";
+import PrivacyPolicyModal from "./privacyPolicyModal";
+import TermsModal from "./termsModal";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [openLegal, setOpenLegal] = useState(false);
+    const [openTerms, setOpenTerms] = useState(false);
 
-  const leftImage = 'images/Ellipse4.svg';
-  const rightImage = 'images/Ellipse5.svg'
+  const leftImage = "images/Ellipse4.svg";
+  const rightImage = "images/Ellipse5.svg";
 
   const handleSubmit = (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
@@ -31,6 +35,15 @@ const Footer = () => {
     setOpenSnackbar(false);
   };
 
+  const handleClose = () => {
+    setOpenLegal(false);
+    setOpenTerms(false);
+  };
+
+  const handleClickOpen = () => {
+    setOpenLegal(true);
+  };
+
   return (
     <Box
       sx={{
@@ -39,33 +52,37 @@ const Footer = () => {
         py: 5,
         margin: 2,
         borderRadius: 2,
-        position: 'relative',
-        overflow:'hidden',
-        '::before': { // For the left background image
-            content: '""',
-            position: 'absolute',
-            top: 0,
-            left: {xs:-300,md:0,lg:0},
-            bottom: 0,
-            width: {xs:'1400px',md:'1000px',lg:'400px'}, // Width of your image or as required
-            backgroundImage: `url(${leftImage})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: 'contain',
-            opacity:.3
-          },
-          '::after': { // For the right background image
-            content: '""',
-            position: 'absolute',
-            top: 140,
-            right: -230,
-            bottom: 0,
-            width: '500px', // Width of your image or as required
-            backgroundImage: `url(${rightImage})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: 'contain',
-            opacity:.3,
-            display:{xs:'none',md:'none',lg:'flex'}
-          }
+        position: "relative",
+        overflow: "hidden",
+        "::before": {
+          // For the left background image
+          content: '""',
+          position: "absolute",
+          top: 0,
+          left: { xs: -300, md: 0, lg: 0 },
+          bottom: 0,
+          width: { xs: "1400px", md: "1000px", lg: "400px" }, // Width of your image or as required
+          backgroundImage: `url(${leftImage})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "contain",
+          opacity: 0.3,
+          pointerEvents: "none",
+        },
+        "::after": {
+          // For the right background image
+          content: '""',
+          position: "absolute",
+          top: 140,
+          right: -230,
+          bottom: 0,
+          width: "500px", // Width of your image or as required
+          backgroundImage: `url(${rightImage})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "contain",
+          opacity: 0.3,
+          display: { xs: "none", md: "none", lg: "flex" },
+          pointerEvents: "none",
+        },
       }}
     >
       <Container maxWidth="xl">
@@ -163,10 +180,8 @@ const Footer = () => {
             >
               Legal
             </Typography>
-            <Link
-              href="/terms-of-service"
-              color="inherit"
-              underline="hover"
+            <Typography
+                onClick={() => setOpenTerms(true)}
               sx={{
                 color: "#ffffff8c",
                 fontFamily: "Poppins",
@@ -174,16 +189,14 @@ const Footer = () => {
                 fontWeight: "regular",
                 fontSize: "16px",
                 textTransform: "none",
+                pointerEvents: "pointer",
               }}
             >
               Terms of Service
-            </Link>
+            </Typography>
             <br />
-            <br />
-            <Link
-              href="/privacy-policy"
-              color="inherit"
-              underline="hover"
+            <Typography
+              onClick={() => setOpenLegal(true)}
               sx={{
                 color: "#ffffff8c",
                 fontFamily: "Poppins",
@@ -191,10 +204,11 @@ const Footer = () => {
                 fontWeight: "regular",
                 fontSize: "16px",
                 textTransform: "none",
+                pointerEvents: "pointer",
               }}
             >
               Privacy Policy
-            </Link>
+            </Typography>
           </Grid>
           <Grid item xs={12} md={3}>
             <Typography
@@ -224,73 +238,73 @@ const Footer = () => {
               Subscribe to our newsletter and keep updated with the news.
             </Typography>
             <form onSubmit={handleSubmit}>
-            <Box
-              sx={{
-                height: "54px",
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                border: "1px solid #8771D1",
-                borderRadius: "8px",
-                padding: "8px",
-              }}
-            >
-              <TextField
-                size="small"
-                placeholder="Your email"
-                type="email"
-                value={email}
-                required
-                onChange={(e) => setEmail(e.target.value)}
-                inputProps={{
-                  style: {
+              <Box
+                sx={{
+                  height: "54px",
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  border: "1px solid #8771D1",
+                  borderRadius: "8px",
+                  padding: "8px",
+                }}
+              >
+                <TextField
+                  size="small"
+                  placeholder="Your email"
+                  type="email"
+                  value={email}
+                  required
+                  onChange={(e) => setEmail(e.target.value)}
+                  inputProps={{
+                    style: {
+                      color: "white",
+                      fontFamily: "Poppins, sans-serif",
+                      fontStyle: "normal",
+                      fontWeight: "regular",
+                      fontSize: "16px",
+                      textTransform: "none",
+                      border: "none",
+                    },
+                  }}
+                  sx={{
+                    width: "auto",
+                  }}
+                />
+                <Button
+                  type="submit"
+                  sx={{
+                    px: 2,
+                    fontSize: { xs: 10, lg: 14 }, // Smaller font size on xs screens
+                    borderRadius: "4px",
+                    backgroundColor: "#8771D1",
                     color: "white",
+                    width: "103px",
                     fontFamily: "Poppins, sans-serif",
-                    fontStyle: "normal",
-                    fontWeight: "regular",
-                    fontSize: "16px",
                     textTransform: "none",
-                    border: "none",
-                  },
-                }}
-                sx={{
-                  width: "auto",
-                }}
-              />
-              <Button
-                type="submit"
-                sx={{
-                  px: 2,
-                  fontSize: { xs: 10, lg: 14 }, // Smaller font size on xs screens
-                  borderRadius: "4px",
-                  backgroundColor: "#8771D1",
-                  color: "white",
-                  width: "103px",
-                  fontFamily: "Poppins, sans-serif",
-                  textTransform: "none",
-                  fontWeight: "medium",
-                  "&:hover": {
-                    backgroundColor: "#7651aa",
-                  },
-                }}
-              >
-                Subscribe
-              </Button>
-              <Snackbar
-                open={openSnackbar}
-                autoHideDuration={6000}
-                onClose={handleCloseSnackbar}
-              >
-                <Alert
-                  onClose={handleCloseSnackbar}
-                  severity="success"
-                  sx={{ width: "100%" }}
+                    fontWeight: "medium",
+                    "&:hover": {
+                      backgroundColor: "#7651aa",
+                    },
+                  }}
                 >
-                  Thank you for subscribing!
-                </Alert>
-              </Snackbar>
-            </Box>
+                  Subscribe
+                </Button>
+                <Snackbar
+                  open={openSnackbar}
+                  autoHideDuration={6000}
+                  onClose={handleCloseSnackbar}
+                >
+                  <Alert
+                    onClose={handleCloseSnackbar}
+                    severity="success"
+                    sx={{ width: "100%" }}
+                  >
+                    Thank you for subscribing!
+                  </Alert>
+                </Snackbar>
+              </Box>
             </form>
           </Grid>
         </Grid>
@@ -309,6 +323,8 @@ const Footer = () => {
             Copyright ©2024 Casavi Technology Inc. All rights reserved.
           </Typography>
         </Grid>
+        <PrivacyPolicyModal open={openLegal} handleClose={handleClose} />
+        <TermsModal open={openTerms} handleClose={handleClose} />
       </Container>
     </Box>
   );

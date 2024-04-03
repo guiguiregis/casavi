@@ -606,6 +606,7 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
             backgroundImage: `url(${backImage})`,
             backgroundRepeat: 'no-repeat',
             backgroundSize: 'contain',
+            pointerEvents: 'none',
           },
           color: "black", // Text color
           display: "flex",
