@@ -786,7 +786,7 @@ function homeSection(
             onClick={handleClickOpen}
             sx={{
               mt: 10,
-              width: "137px",
+              width: { xs: '100px', sm: 'fit-content' },
               px: 4,
               whiteSpace: 'nowrap',
               borderRadius: "8px",

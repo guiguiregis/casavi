@@ -309,14 +309,13 @@ const Footer = () => {
                 <Button
                   type="submit"
                   sx={{
-                    px: 2,
+                    px: 4,
                     whiteSpace: 'nowrap',
-                    
+                    width: { xs: '100px', sm: 'fit-content' },
                     fontSize: { xs: 10, lg: 14 }, // Smaller font size on xs screens
                     borderRadius: "4px",
                     backgroundColor: "#8771D1",
                     color: "white",
-                    width: "150px",
                     fontFamily: "Poppins, sans-serif",
                     textTransform: "none",
                     fontWeight: "medium",
