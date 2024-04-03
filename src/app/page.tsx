@@ -313,7 +313,7 @@ export default function Home() {
                     justifyContent: "space-between",
                     borderRadius: 3,
                     backgroundColor: plan.type.includes("blue")
-                      ? "#8771D1"
+                      ? "#21173b"
                       : "#180D39",
                     //border: "1px solid",
                     borderColor: plan.type.includes("popular")
@@ -472,7 +472,7 @@ export default function Home() {
             width: "100%",
             height: { xs: "auto", md: "70px" },
             display: "flex",
-            justifyContent: "center",
+            justifyContent: "space-between",
             alignItems: "center",
             flexDirection: { xs: "column", md: "row" },
             mt: 5,
@@ -498,7 +498,7 @@ export default function Home() {
               fontFamily: "Poppins, sans-serif",
               fontSize: "16px",
               fontWeight: "medium",
-              display: "none",
+              display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
               gap: 2,
@@ -598,7 +598,7 @@ function homeSection(
   handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined
 ) {
   const backImage = "images/roof.svg";
-  const images = ["images/carousel3.png", "images/roof.svg", "images/roof.svg"];
+  const images = ["images/carousel5.png", "images/roof.svg", "images/roof.svg"];
   return (
     <Box
       id="home"
@@ -883,11 +883,12 @@ function featuresSection(
                     alignItems: "center",
                     justifyContent: "center",
                     mb: 2, // Space between icon and text
+                    ml: 2.5
                   }}
                 >
                   {/* Replace with actual icon */}
                   <Box sx={{
-                    pr: 3,
+                    pr: 2.5,
                     pt: 5,
                   }}>
                     <Image
@@ -914,7 +915,7 @@ function featuresSection(
                   }}
                 >
                   <Box sx={{ maxWidth: "230px" }}>{feature.title}</Box>
-                  <ArrowForward fontSize="large" sx={{ color: "#8A4FFF" }} />
+                  <ArrowForward fontSize="large" sx={{ color: "#8A4FFF", display:'none' }} />
                 </Typography>
               </Box>
               <List sx={{ padding: 1 }}>

@@ -280,7 +280,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
               fullWidth
               sx={{
                 mt: 2,
-                height: { xs: "36px", sm: "48px" }, // Smaller height on xs screens
+                height: '48px', // Smaller height on xs screens
                 fontSize: { xs: "0.75rem", sm: "1rem" }, // Smaller font size on xs screens
                 borderRadius: "8px",
                 backgroundColor: "#8771D1",
