@@ -165,7 +165,7 @@ export default function Home() {
     {
       question: "How does Casavi let me interact with clients?",
       answer:
-        "You can message clients within Casavi within the platform. You can also fill out your profile cards, which lets clients connect with you and your business social media platforms to further boost content engagement.",
+        "Casavi has in-app messaging. Clients will be able to message you, letting you chat with them.",
     },
     {
       question: "Is there a cost to edit property listings?",
@@ -185,14 +185,14 @@ export default function Home() {
     {
       question: "Why should I join the waitlist?",
       answer:
-        "We’re offering waitlist members a special price ongoing price and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enables businesses to scale effectively. Casavi aims to achieve that and more!",
+        "We’re offering waitlist members a special monthly price, and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enable businesses to scale effectively.",
     },
   ];
 
   return (
     <>
       <Header handleClickOpen={handleClickOpen} />
-      <Container maxWidth="xl" sx={{ mt: { xs: 10, lg: 12 } }}>
+      <Container maxWidth="xl" sx={{ mt: { xs: 10,md:10, lg: 12 } }}>
         {homeSection(handleClickOpen)}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
@@ -782,11 +782,13 @@ function homeSection(handleClickOpen: React.MouseEventHandler<HTMLButtonElement>
       {/* Second inner Box */}
       <Box
         sx={{
+          position: "relative",
+          zIndex:2,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           height: 'auto', // Set the height to the viewport height
-          pt: { xs: 2,lg:0}, // Padding top
+          pt: { xs: 2,sm:15,md:2,lg:0}, // Padding top
         }}
       >
         <Box
