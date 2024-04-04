@@ -786,11 +786,16 @@ function homeSection(
                     height: 20,
                     minWidth: 20,
                     backgroundColor: alpha("#8771D1", 0.2),
-                    // Remove the display flex and padding to allow default alignment
                     marginRight: "10px", // Adjust spacing as needed
+                    pt:.5
                   }}
                 >
-                  <CheckIcon fontSize="small" />
+                  <CheckIcon fontSize="small" sx={{
+                    height: "12px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }} />
                 </ListItemIcon>
                 <ListItemText
                   primary={text}
