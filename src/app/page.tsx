@@ -662,7 +662,11 @@ function homeSection(
     "Manage your staff, listings, and clients under one dashboard",
     "Frictionless communication & coordination with clients",
   ];
-  const companyLogos = ["images/Kenzen_management_and_rental.png", "images/h&j_real_estate.jpg"];
+  const companyLogos = [
+    "images/Kenzen_management_and_rental.png",
+    "images/h&j_real_estate.jpg",
+    "images/arkitec_group.jpg",
+  ];
 
   const theme = useTheme();
   const [activeStep, setActiveStep] = useState(0);
@@ -734,7 +738,7 @@ function homeSection(
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
             justifyContent: "center",
-            gap:1
+            gap: 1,
           }}
         >
           <Typography
@@ -764,17 +768,21 @@ function homeSection(
             manage your realty team, and connect with potential clients - all in
             one place.
           </Typography>
-          <List sx={{
-            mt: 2,
-            pt:0,
-            pb:0,
-          }}>
+          <List
+            sx={{
+              mt: 2,
+              pt: 0,
+              pb: 0,
+            }}
+          >
             {listItems.map((text, index) => (
-              <ListItem key={index} alignItems="flex-start"
-              sx={{
-                pt:0,
-                pb:0,
-              }}
+              <ListItem
+                key={index}
+                alignItems="flex-start"
+                sx={{
+                  pt: 0,
+                  pb: 0,
+                }}
               >
                 <ListItemIcon
                   sx={{
@@ -787,15 +795,18 @@ function homeSection(
                     minWidth: 20,
                     backgroundColor: alpha("#8771D1", 0.2),
                     marginRight: "10px", // Adjust spacing as needed
-                    pt:.5
+                    pt: 0.5,
                   }}
                 >
-                  <CheckIcon fontSize="small" sx={{
-                    height: "12px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }} />
+                  <CheckIcon
+                    fontSize="small"
+                    sx={{
+                      height: "12px",
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  />
                 </ListItemIcon>
                 <ListItemText
                   primary={text}
@@ -810,13 +821,15 @@ function homeSection(
               </ListItem>
             ))}
           </List>
-          <Box sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            justifyContent: "flex-start",
-            gap: 1,
-          }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              justifyContent: "flex-start",
+              gap: 1,
+            }}
+          >
             <Typography
               sx={{
                 mt: 3,
@@ -833,7 +846,7 @@ function homeSection(
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                ml:1,
+                ml: 1,
                 gap: 3,
               }}
             >
@@ -844,7 +857,7 @@ function homeSection(
                   alt={`Company logo ${index}`}
                   style={{
                     width: "auto",
-                    height: '30px',
+                    height: "30px",
                   }}
                 />
               ))}
