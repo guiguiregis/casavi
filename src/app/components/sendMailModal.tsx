@@ -345,7 +345,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
               },
             }}
           >
-            Back to Dashboard
+            Back to Site
           </Button>
         </DialogActions>
       </Dialog>

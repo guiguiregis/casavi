@@ -406,7 +406,7 @@ const Footer = () => {
                         },
                       }}
                     >
-                      Back to Dashboard
+                      Back to Site
                     </Button>
                   </DialogActions>
                 </Dialog>
