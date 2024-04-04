@@ -734,7 +734,7 @@ function homeSection(
             flexDirection: "column", // Arranges children in a column
             alignItems: "left",
             justifyContent: "center",
-            //pt: { xs: 5, md: 17, lg: 15 }, // Padding top
+            gap:1
           }}
         >
           <Typography
@@ -746,14 +746,14 @@ function homeSection(
               color: "#180D39",
               textAlign: "left",
               lineHeight: "150%",
-              mb: 3, // Margin bottom
+              mb: 2, // Margin bottom
             }}
           >
             Manage Your Realty Firm Under One Roof
           </Typography>
           <Typography
             sx={{
-              mb: 3,
+              //mb: 3,
               fontFamily: "Poppins, sans-serif",
               fontSize: { xs: "14px", md: "14px", lg: "18px" },
               fontWeight: "regular",
@@ -764,9 +764,18 @@ function homeSection(
             manage your realty team, and connect with potential clients - all in
             one place.
           </Typography>
-          <List>
+          <List sx={{
+            mt: 2,
+            pt:0,
+            pb:0,
+          }}>
             {listItems.map((text, index) => (
-              <ListItem key={index} alignItems="flex-start">
+              <ListItem key={index} alignItems="flex-start"
+              sx={{
+                pt:0,
+                pb:0,
+              }}
+              >
                 <ListItemIcon
                   sx={{
                     //mt:{ xs: .6, md: 0, lg: 0 }, // Adjust as needed to align correctly with the text
@@ -801,14 +810,13 @@ function homeSection(
             flexDirection: "column",
             alignItems: "flex-start",
             justifyContent: "flex-start",
-            gap: 2,
-            mb: 3,
+            gap: 1,
           }}>
             <Typography
               sx={{
                 mt: 3,
                 fontFamily: "Poppins, sans-serif",
-                fontSize: { xs: "15px", md: "15px", lg: "15px" },
+                fontSize: { xs: "14px", md: "14px", lg: "14px" },
                 fontWeight: "medium",
                 color: "#3B404A",
               }}
@@ -820,6 +828,7 @@ function homeSection(
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                ml:1,
                 gap: 3,
               }}
             >
