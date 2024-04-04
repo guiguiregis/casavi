@@ -635,7 +635,7 @@ function homeSection(
   handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined
 ) {
   const backImage1 = "images/buildings.svg";
-  const images = ["images/carousel4.png", "images/carousel5.png"];
+  const images = ["images/carousel4.png", "images/carousel5.png",'images/carousel6.png'];
   const imgCaptions = [
     {
       title: "List For Less",
@@ -643,9 +643,14 @@ function homeSection(
         "Access another channel for less that can help drive more traffic to your properties.",
     },
     {
-      title: "Manage your realty firm under one roof",
+      title: "Manage Your Business Better",
       subtitle:
         "Manage your property listings, and employees all under one roof.",
+    },
+    {
+      title: "Client Messaging Made Easy",
+      subtitle:
+        "Clients can message you directly and book meetings with you all within Casavi.",
     },
   ];
   const listItems = [
@@ -833,12 +838,11 @@ function homeSection(
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "flex-start",
-            width: { xs: "100%", md: 510, lg: 650 }, // Smaller width on xs, fixed width on md
+            width: { xs: "100%", md: 510, lg: 696 }, // Smaller width on xs, fixed width on md
             height: "100%",
             backgroundColor: "#8771D1",
             color: "white",
             borderRadius: 4,
-            py: 3,
             position: "relative", // Needed for absolute positioning of the pseudo-element
             "&::before": {
               // Use ::after to overlay the image on the content if needed
@@ -859,10 +863,10 @@ function homeSection(
         >
           <Box
             sx={{
-              mt: { xs: 0, sm: 0, md: 0, lg: 5 },
-              mb: 2,
+              mt: { xs: 3, sm: 3, md: 3, lg: 4 },
+              //mb: 4,
               width: "100%",
-              px: { xs: 3, sm: 3, md: 3, lg: 8 },
+              px: { xs: 3, sm: 3, md: 3, lg: 3 },
             }}
           >
             <SwipeableViews
@@ -882,6 +886,41 @@ function homeSection(
                     justifyContent: "center",
                   }}
                 >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "top",
+                      //mt: 5,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        mb: 2,
+                        fontFamily: "Poppins",
+                        fontSize: "35px",
+                        fontWeight: "bold",
+                        color: "white",
+                        textAlign: "center",
+                      }}
+                    >
+                      {imgCaptions[index].title}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        mb: 4,
+                        fontFamily: "Poppins",
+                        fontSize: "17px",
+                        fontWeight: "thin",
+                        color: "white",
+                        textAlign: "center",
+                        //maxWidth: "400px",
+                      }}
+                    >
+                      {imgCaptions[index].subtitle}
+                    </Typography>
+                  </Box>
                   <img
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
@@ -894,40 +933,6 @@ function homeSection(
                       objectFit: "contain", // Ensures the image is fully visible without stretching
                     }}
                   />
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "top",
-                      mt: 5,
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins, sans-serif",
-                        fontSize: "24px",
-                        fontWeight: "extraBold",
-                        color: "white",
-                        textAlign: "center",
-                        mb: 3,
-                      }}
-                    >
-                      {imgCaptions[index].title}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins, sans-serif",
-                        fontSize: "14px",
-                        fontWeight: "regular",
-                        color: "white",
-                        textAlign: "center",
-                        maxWidth: "400px",
-                      }}
-                    >
-                      {imgCaptions[index].subtitle}
-                    </Typography>
-                  </Box>
                 </Box>
               ))}
             </SwipeableViews>
@@ -941,8 +946,8 @@ function homeSection(
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              mt: { xs: 1, sm: 1, md: 1, lg: 3 }, // Margin top
-              mb: { xs: 2, sm: 5, md: 3, lg: 3 }, // Margin bottom
+              mt: { xs: 3, sm: 3, md: 3, lg: 4 }, // Margin top
+              mb: { xs: 3, sm: 3, md: 3, lg: 4 }, // Margin bottom
             }}
           >
             {Array.from({ length: maxSteps }, (_, index) => (
