@@ -423,7 +423,7 @@ export default function Home() {
                     </Typography>
                     <List>
                       {plan.features.map((feature) => (
-                        <ListItem key={feature} alignItems="flex-start" >
+                        <ListItem key={feature} alignItems="flex-start">
                           <ListItemIcon
                             sx={{
                               color: "#ffffff",
@@ -635,7 +635,11 @@ function homeSection(
   handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined
 ) {
   const backImage1 = "images/buildings.svg";
-  const images = ["images/carousel4.png", "images/carousel5.png",'images/carousel6.png'];
+  const images = [
+    "images/carousel4.png",
+    "images/carousel5.png",
+    "images/carousel6.png",
+  ];
   const imgCaptions = [
     {
       title: "List For Less",
@@ -658,6 +662,8 @@ function homeSection(
     "Manage your staff, listings, and clients under one dashboard",
     "Frictionless communication & coordination with clients",
   ];
+  const companyLogos = ["images/Kenzen_management_and_rental.png", "images/h&j_real_estate.jpg"];
+
   const theme = useTheme();
   const [activeStep, setActiveStep] = useState(0);
   const maxSteps = images.length;
@@ -760,10 +766,7 @@ function homeSection(
           </Typography>
           <List>
             {listItems.map((text, index) => (
-              <ListItem
-                key={index}
-                alignItems="flex-start"
-              >
+              <ListItem key={index} alignItems="flex-start">
                 <ListItemIcon
                   sx={{
                     //mt:{ xs: .6, md: 0, lg: 0 }, // Adjust as needed to align correctly with the text
@@ -787,12 +790,52 @@ function homeSection(
                     fontSize: { xs: "15px", md: "15px", lg: "18px" },
                     fontWeight: "medium",
                     color: "#3B404A",
-                    pt:.38,
+                    pt: 0.38,
                   }}
                 />
               </ListItem>
             ))}
           </List>
+          <Box sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            justifyContent: "flex-start",
+            gap: 2,
+            mb: 3,
+          }}>
+            <Typography
+              sx={{
+                mt: 3,
+                fontFamily: "Poppins, sans-serif",
+                fontSize: { xs: "15px", md: "15px", lg: "15px" },
+                fontWeight: "medium",
+                color: "#3B404A",
+              }}
+            >
+              Companies supporting Casavi:
+            </Typography>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 3,
+              }}
+            >
+              {companyLogos.map((logo, index) => (
+                <img
+                  key={index}
+                  src={logo}
+                  alt={`Company logo ${index}`}
+                  style={{
+                    width: "auto",
+                    height: '30px',
+                  }}
+                />
+              ))}
+            </Box>
+          </Box>
           <Button
             onClick={handleClickOpen}
             sx={{
@@ -1062,10 +1105,7 @@ function featuresSection(
               </Box>
               <List>
                 {feature.points.map((point) => (
-                  <ListItem
-                    key={point}
-                    alignItems="flex-start"
-                  >
+                  <ListItem key={point} alignItems="flex-start">
                     <ListItemIcon
                       sx={{
                         color: "#180D39",
@@ -1090,7 +1130,7 @@ function featuresSection(
                         fontSize: "18px",
                         fontWeight: "regular",
                         color: "#000000",
-                        pt: .38,
+                        pt: 0.38,
                       }}
                     />
                   </ListItem>
