@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/rules-of-hooks */
 "use client"; // This line tells Next.js that this is a Client Component
 import Image from "next/image";
@@ -63,7 +64,7 @@ export default function Home() {
       title: "Manage Property Listings",
       points: [
         "Affordably list and manage properties",
-        "Gain international reach to clients via the platform to expand your sales funnel and sell-through rate.",
+        "Gain an additional marketing channel to drive organic growth.",
       ],
       image: "images/property.svg",
     },
@@ -205,18 +206,8 @@ export default function Home() {
 
   return (
     <>
-      {/* <Script
-        src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN"
-        strategy="afterInteractive"
-      /> */}
-      {/* <script type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=Y6q2vN" ></script> */}
       <Header handleClickOpen={handleClickOpen} />
-      <Container
-        maxWidth="xl"
-        sx={{
-          //mt: { xs: 16, sm: 25, md: 12, lg: 12 },
-        }}
-      >
+      <Container maxWidth="xl">
         {homeSection(handleClickOpen)}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
@@ -432,7 +423,7 @@ export default function Home() {
                     </Typography>
                     <List>
                       {plan.features.map((feature) => (
-                        <ListItem key={feature} sx={{ p: 0.2 }}>
+                        <ListItem key={feature} alignItems="flex-start" >
                           <ListItemIcon
                             sx={{
                               color: "#ffffff",
@@ -466,6 +457,7 @@ export default function Home() {
                               fontWeight: "medium",
                               color: "#ffffffbd",
                               maxWidth: "300px",
+                              pt: 0.3,
                             }}
                           />
                         </ListItem>
@@ -656,6 +648,11 @@ function homeSection(
         "Manage your property listings, and employees all under one roof.",
     },
   ];
+  const listItems = [
+    "List properties for as low as $12 USD per month",
+    "Manage your staff, listings, and clients under one dashboard",
+    "Frictionless communication & coordination with clients",
+  ];
   const theme = useTheme();
   const [activeStep, setActiveStep] = useState(0);
   const maxSteps = images.length;
@@ -702,14 +699,8 @@ function homeSection(
         flexDirection: { xs: "column-reverse", md: "row" }, // Box 2 on top for xs to sm, side by side for md and up
         alignItems: "center",
         justifyContent: "center",
-        //gap: { md: 4, lg: "102px" },
+        gap: { md: "80px", lg: "102px" },
         mt: 12,
-        // height: {
-        //   xs: "100%",
-        //   md: "calc(100vh - 110px)",
-        //   lg: "calc(100vh - 110px)",
-        // }, // Set the height to the viewport height
-        //maxHeight: "1000px",
       }}
     >
       {/* First inner Box */}
@@ -721,7 +712,7 @@ function homeSection(
           justifyContent: "center",
           height: "100%",
           px: { xs: 0, md: 0, lg: 5 }, // Padding left and right
-          mt: { xs: '30px', md: 0, lg: 0 }, // Margin top
+          mt: { xs: "30px", md: 0, lg: 0 }, // Margin top
         }}
       >
         <Box
@@ -738,7 +729,7 @@ function homeSection(
           <Typography
             sx={{
               fontFamily: "Poppins, sans-serif",
-              fontSize: "40px",
+              fontSize: { xs: "30px", md: "35px", lg: "40px" },
               width: { xs: "100%", lg: "462px" },
               fontWeight: "bold",
               color: "#180D39",
@@ -753,7 +744,7 @@ function homeSection(
             sx={{
               mb: 3,
               fontFamily: "Poppins, sans-serif",
-              fontSize: "18px",
+              fontSize: { xs: "14px", md: "14px", lg: "18px" },
               fontWeight: "regular",
               color: "#3B404A",
             }}
@@ -763,138 +754,44 @@ function homeSection(
             one place.
           </Typography>
           <List>
-            {/* Map through your items here */}
-            <ListItem
-              alignItems="flex-start"
-              sx={{
-                pl: 0,
-              }}
-            >
-              <ListItemIcon
-                sx={{
-                  color: "#8771D1",
-                  borderRadius: "50%", // Creates a circle
-                  width: 20, // Circle size
-                  height: 20, // Circle size
-                  minWidth: "20px",
-                  backgroundColor: alpha("#8771D1", 0.2), // Circle color
-                  display: "flex",
-                  justifyContent: "center",
-                  marginRight: 1,
-                  padding: "4px",
-                }}
+            {listItems.map((text, index) => (
+              <ListItem
+                key={index}
+                alignItems="flex-start"
               >
-                {/* Set the color you want here */}
-                <CheckIcon
-                  fontSize="small"
+                <ListItemIcon
                   sx={{
-                    height: "13px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    //mt:{ xs: .6, md: 0, lg: 0 }, // Adjust as needed to align correctly with the text
+                    //mt: .35,
+                    color: "#8771D1",
+                    borderRadius: "50%",
+                    width: 20,
+                    height: 20,
+                    minWidth: 20,
+                    backgroundColor: alpha("#8771D1", 0.2),
+                    // Remove the display flex and padding to allow default alignment
+                    marginRight: "10px", // Adjust spacing as needed
+                  }}
+                >
+                  <CheckIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText
+                  primary={text}
+                  sx={{
+                    fontFamily: "Poppins, sans-serif",
+                    fontSize: { xs: "15px", md: "15px", lg: "18px" },
+                    fontWeight: "medium",
+                    color: "#3B404A",
+                    pt:.38,
                   }}
                 />
-              </ListItemIcon>
-              <Typography
-                sx={{
-                  fontFamily: "Poppins, sans-serif",
-                  fontSize: "18px",
-                  fontWeight: "medium",
-                  color: "#3B404A",
-                }}
-              >
-                List properties for as low as $12 USD per month
-              </Typography>
-            </ListItem>
-            <ListItem
-              alignItems="flex-start"
-              sx={{
-                pl: 0,
-              }}
-            >
-              <ListItemIcon
-                sx={{
-                  color: "#8771D1",
-                  borderRadius: "50%", // Creates a circle
-                  width: 20, // Circle size
-                  height: 20, // Circle size
-                  minWidth: "20px",
-                  backgroundColor: alpha("#8771D1", 0.2), // Circle color
-                  display: "flex",
-                  justifyContent: "center",
-                  marginRight: 1,
-                  padding: "4px",
-                }}
-              >
-                {/* Set the color you want here */}
-                <CheckIcon
-                  fontSize="small"
-                  sx={{
-                    height: "13px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                />
-              </ListItemIcon>
-              <Typography
-                sx={{
-                  fontFamily: "Poppins, sans-serif",
-                  fontSize: "18px",
-                  fontWeight: "medium",
-                  color: "#3B404A",
-                }}
-              >
-                Manage your staff, listings, and clients under one dashboard
-              </Typography>
-            </ListItem>
-            <ListItem
-              alignItems="flex-start"
-              sx={{
-                pl: 0,
-              }}
-            >
-              <ListItemIcon
-                sx={{
-                  color: "#8771D1",
-                  borderRadius: "50%", // Creates a circle
-                  width: 20, // Circle size
-                  height: 20, // Circle size
-                  minWidth: "20px",
-                  backgroundColor: alpha("#8771D1", 0.2), // Circle color
-                  display: "flex",
-                  justifyContent: "center",
-                  marginRight: 1,
-                  padding: "4px",
-                }}
-              >
-                {/* Set the color you want here */}
-                <CheckIcon
-                  fontSize="small"
-                  sx={{
-                    height: "13px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                />
-              </ListItemIcon>
-              <Typography
-                sx={{
-                  fontFamily: "Poppins, sans-serif",
-                  fontSize: "18px",
-                  fontWeight: "medium",
-                  color: "#3B404A",
-                }}
-              >
-                Frictionless communication & coordination with clients
-              </Typography>
-            </ListItem>
+              </ListItem>
+            ))}
           </List>
           <Button
             onClick={handleClickOpen}
             sx={{
-              mt: { xs: 5, sm: 5, lg: 10 },
+              mt: { xs: 5, sm: 5, lg: 4 },
               width: { xs: "fit-content", sm: "fit-content" },
               px: 4,
               whiteSpace: "nowrap",
@@ -925,8 +822,9 @@ function homeSection(
           alignItems: "center",
           justifyContent: "center",
           height: "auto", // Set the height to the viewport height
+          width: { xs: "100%", md: 510, lg: 650 }, // Smaller width on xs, fixed width on md
           pt: { lg: 0 }, // Padding top
-          mt: { xs: '10px', md: 0, lg: 0 }, // Margin top
+          mt: { xs: "10px", md: 0, lg: 0 }, // Margin top
         }}
       >
         <Box
@@ -935,16 +833,8 @@ function homeSection(
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "flex-start",
-            width: { xs: "100%", md: 510, lg: 780 }, // Smaller width on xs, fixed width on md
-            //height: "100%",
-            minHeight: { xs: "100%", sm: "100%", md: "100%", lg: "600px" },
-            height: {
-              xs: "100%",
-              sm: "100%",
-              md: "calc(100vh - 110px)",
-              lg: "calc(100vh - 110px)",
-            },
-            maxHeight: "1000px",
+            width: { xs: "100%", md: 510, lg: 650 }, // Smaller width on xs, fixed width on md
+            height: "100%",
             backgroundColor: "#8771D1",
             color: "white",
             borderRadius: 4,
@@ -969,9 +859,9 @@ function homeSection(
         >
           <Box
             sx={{
-              mt: { xs: 0, sm: 0,md: 0, lg: 5 },
+              mt: { xs: 0, sm: 0, md: 0, lg: 5 },
               mb: 2,
-              //backgroundColor:'green',
+              width: "100%",
               px: { xs: 3, sm: 3, md: 3, lg: 8 },
             }}
           >
@@ -980,24 +870,32 @@ function homeSection(
               index={activeStep}
               onChangeIndex={handleStepChange}
               enableMouseEvents
+              style={{ overflow: "hidden" }} // Ensure the SwipeableViews container itself does not create scrollbars
             >
               {images.map((imgSrc, index) => (
-                <>
-                  <Box
-                    key={index}
-                    component="img"
-                    sx={{
-                      overflow: "hidden",
-                      width: "100%",
-                      //maxHeight: "200vh",
-                      //backgroundColor:'yellow'
-                    }}
+                <Box
+                  key={index}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <img
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
+                    style={{
+                      position: "relative",
+                      top: 0,
+                      width: "100%", // Image takes the full width of its parent
+                      height: "auto", // Image height adjusts to its width
+                      maxHeight: "none", // Remove any max-height restrictions
+                      objectFit: "contain", // Ensures the image is fully visible without stretching
+                    }}
                   />
                   <Box
                     sx={{
-                      key: index,
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
@@ -1030,20 +928,21 @@ function homeSection(
                       {imgCaptions[index].subtitle}
                     </Typography>
                   </Box>
-                </>
+                </Box>
               ))}
             </SwipeableViews>
           </Box>
 
           <Box
             sx={{
-              position: "absolute",
-              backgroundPosition: "bottom",
-              bottom: 0,
+              //position: "absolute",
+              //backgroundPosition: "bottom",
+              //bottom: 0,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              mb: { xs: 5, sm: 5, md: 5, lg: 10 }, // Margin bottom
+              mt: { xs: 1, sm: 1, md: 1, lg: 3 }, // Margin top
+              mb: { xs: 2, sm: 5, md: 3, lg: 3 }, // Margin bottom
             }}
           >
             {Array.from({ length: maxSteps }, (_, index) => (
@@ -1156,18 +1055,10 @@ function featuresSection(
                   />
                 </Typography>
               </Box>
-              <List
-                sx={{
-                  padding: 1,
-                }}
-              >
+              <List>
                 {feature.points.map((point) => (
                   <ListItem
                     key={point}
-                    sx={{
-                      p: 0.2,
-                      marginBottom: "16px",
-                    }}
                     alignItems="flex-start"
                   >
                     <ListItemIcon
@@ -1194,7 +1085,7 @@ function featuresSection(
                         fontSize: "18px",
                         fontWeight: "regular",
                         color: "#000000",
-                        //width: "300px",
+                        pt: .38,
                       }}
                     />
                   </ListItem>
@@ -1240,6 +1131,7 @@ function featureTitleSection(featuresTitles: {
           textTransform: "none",
           fontSize: "40px",
           fontWeight: "medium",
+          color: featuresTitles.title1 === "PRICING" ? "#ffffff" : "#1E2034",
         }}
       >
         {featuresTitles.title2}

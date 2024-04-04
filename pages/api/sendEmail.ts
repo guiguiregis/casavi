@@ -16,9 +16,9 @@ export default async function handler(req: NextApiRequest, res: { status: (arg0:
 
     // Setup email data
     let mailOptions = {
-      from: '"Casavi" <your-email-address>', // sender address
-      to: email, // list of receivers
-      subject: 'Custom pricing available request', // Subject line
+      from: `"Casavi" <${email}>`, // sender address
+      to: process.env.EMAIL, // list of receivers
+      subject: 'Casavi Custom Pricing Inquiry', // Subject line
       text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`, // plain text body
       html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong> ${message}</p>`, // html body
     };
