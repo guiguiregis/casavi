@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -74,7 +75,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
   };
 
   return (
-    <div>
+    <Box>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -348,7 +349,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
           </Button>
         </DialogActions>
       </Dialog>
-    </div>
+    </Box>
   );
 };
 
