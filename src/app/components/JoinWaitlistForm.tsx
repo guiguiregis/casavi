@@ -115,7 +115,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                       mb: 1,
                     }}
                   >
-                    Firt Name
+                    First Name
                   </Typography>
                   <TextField
                     autoFocus
@@ -173,7 +173,6 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                     Last Name
                   </Typography>
                   <TextField
-                    autoFocus
                     hiddenLabel
                     id="lastname"
                     name="lastname"
