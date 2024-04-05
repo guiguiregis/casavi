@@ -636,7 +636,7 @@ function homeSection(
 ) {
   const backImage1 = "images/buildings.svg";
   const images = [
-    "/images/carousel4.png",
+    "/images/carousel42.png",
     "/images/carousel5.png",
     "/images/carousel6.png",
   ];
