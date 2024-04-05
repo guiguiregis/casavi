@@ -990,7 +990,7 @@ function homeSection(
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    gap: 5,
+                    gap: 4,
                   }}
                 >
                   <Box
@@ -998,12 +998,15 @@ function homeSection(
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
-                      justifyContent: "top",
+                      justifyContent: "center",
+                      gap: 1,
                     }}
                   >
                     <Typography
                       sx={{
-                        mb: 2,
+                        //mb: 1,
+                        mt: 1,
+                        height: "104px",
                         fontFamily: "Poppins",
                         fontSize: "35px",
                         fontWeight: "bold",
@@ -1015,7 +1018,7 @@ function homeSection(
                     </Typography>
                     <Typography
                       sx={{
-                        mb: { xs: 1, sm: 2, md: 3, lg: 4 },
+                        mb: { xs: 0, sm: 2, md: 3, lg: 4 },
                         fontFamily: "Poppins",
                         fontSize: "17px",
                         fontWeight: "thin",
