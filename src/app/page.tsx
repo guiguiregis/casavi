@@ -45,6 +45,7 @@ import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import { useTheme } from "@mui/material/styles";
 import Pagination from "@mui/lab/Pagination";
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -634,6 +635,7 @@ function DotStepper({
 function homeSection(
   handleClickOpen: React.MouseEventHandler<HTMLButtonElement> | undefined
 ) {
+  const matches = useMediaQuery('(max-width:600px)');
   const backImage1 = "images/buildings.svg";
   const images = [
     "/images/carousel42.png",
@@ -934,7 +936,6 @@ function homeSection(
           <Box
             sx={{
               mt: { xs: 3, sm: 3, md: 3, lg: 4 },
-              //mb: 4,
               width: "100%",
               px: { xs: 3, sm: 3, md: 3, lg: 3 },
             }}
@@ -979,7 +980,7 @@ function homeSection(
                     </Typography>
                     <Typography
                       sx={{
-                        mb: 4,
+                        mb: { xs: 1, sm: 2, md: 3, lg: 4 },
                         fontFamily: "Poppins",
                         fontSize: "17px",
                         fontWeight: "thin",
@@ -995,12 +996,12 @@ function homeSection(
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
                     width={602}
-                    height={488}
+                    height= {matches ? 288 : 388}
                     style={{
                       position: "relative",
                       top: 0,
                       width: "100%", // Image takes the full width of its parent
-                      height: "auto", // Image height adjusts to its width
+                      //height: "fit-content", // Image height adjusts to its width
                       maxHeight: "none", // Remove any max-height restrictions
                       objectFit: "contain", // Ensures the image is fully visible without stretching
                     }}
