@@ -636,9 +636,9 @@ function homeSection(
 ) {
   const backImage1 = "images/buildings.svg";
   const images = [
-    "images/carousel4.png",
-    "images/carousel5.png",
-    "images/carousel6.png",
+    "/images/carousel4.png",
+    "/images/carousel5.png",
+    "/images/carousel6.png",
   ];
   const imgCaptions = [
     {
@@ -991,9 +991,11 @@ function homeSection(
                       {imgCaptions[index].subtitle}
                     </Typography>
                   </Box>
-                  <img
+                  <Image
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
+                    width={500}
+                    height={500}
                     style={{
                       position: "relative",
                       top: 0,
