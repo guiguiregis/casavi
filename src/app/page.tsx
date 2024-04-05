@@ -945,7 +945,7 @@ function homeSection(
             justifyContent: "space-between",
             width: { xs: "100%", md: 510, lg: 696 }, // Smaller width on xs, fixed width on md 696
             height: "100%", //{ xs: "576px", md: 488, lg: "100%" }, // Smaller height on xs, fixed height on md
-            minHeight: { xs: "680px",sm:'753px', md: '875px', lg: "782px" },
+            //minHeight: { xs: "563px",sm:'593px', md: '875px', lg: "782px" },
             //minHeight: "743.44px",
             backgroundColor: "#8771D1",
             color: "white",
@@ -999,7 +999,6 @@ function homeSection(
                       flexDirection: "column",
                       alignItems: "center",
                       justifyContent: "top",
-                      //mt: 5,
                     }}
                   >
                     <Typography
@@ -1022,7 +1021,6 @@ function homeSection(
                         fontWeight: "thin",
                         color: "white",
                         textAlign: "center",
-                        //maxWidth: "400px",
                       }}
                     >
                       {imgCaptions[index].subtitle}
@@ -1031,7 +1029,6 @@ function homeSection(
                   <Image
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
-                   
                     // style={{
                     //   width:'100%',
                     //   //minHeight:'487px',
