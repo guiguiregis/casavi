@@ -1029,15 +1029,10 @@ function homeSection(
                   <Image
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
-                    // style={{
-                    //   width:'100%',
-                    //   //minHeight:'487px',
-                    //   height:'auto'
-                    // }}
                     width={602}
                     height={488}
                     layout="responsive"
-                    objectFit="cover"
+                    objectFit="fit"
                   />
                 </Box>
               ))}
