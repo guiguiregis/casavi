@@ -945,7 +945,7 @@ function homeSection(
             justifyContent: "space-between",
             width: { xs: "100%", md: 510, lg: 696 }, // Smaller width on xs, fixed width on md 696
             height: "100%", //{ xs: "576px", md: 488, lg: "100%" }, // Smaller height on xs, fixed height on md
-            minHeight: { xs: "auto", md: '744px', lg: "744px" },
+            minHeight: { xs: "680px",sm:'753px', md: '875px', lg: "782px" },
             //minHeight: "743.44px",
             backgroundColor: "#8771D1",
             color: "white",
