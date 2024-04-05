@@ -994,8 +994,8 @@ function homeSection(
                   <Image
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
-                    width={500}
-                    height={500}
+                    width={602}
+                    height={488}
                     style={{
                       position: "relative",
                       top: 0,
