@@ -17,6 +17,7 @@ import {
   Accordion,
   AccordionSummary,
   AccordionDetails,
+  Link,
 } from "@mui/material";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
@@ -46,6 +47,7 @@ import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import { useTheme } from "@mui/material/styles";
 import Pagination from "@mui/lab/Pagination";
 import useMediaQuery from '@mui/material/useMediaQuery';
+import TwoSidedLayout from "./components/TwoSidedLayout";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -205,11 +207,50 @@ export default function Home() {
     },
   ];
 
+  function homeSec(): React.ReactNode {
+    return (
+      <TwoSidedLayout>
+      <Typography color="primary" fontSize="lg" fontWeight="lg">
+        The power to do more
+      </Typography>
+      <Typography
+        fontSize="xl"
+        fontWeight="xl"
+        lineHeight="xl"
+        color="text.primary"
+      >
+        A large headlinerer about our product features & services
+      </Typography>
+      <Typography>
+        A descriptive secondary text placeholder. Use it to explain your business
+        offer better.
+      </Typography>
+      <Button>
+        Get Started
+      </Button>
+      <Typography>
+        Already a member? <Link fontWeight="lg">Sign in</Link>
+      </Typography>
+      <Typography
+        sx={{
+          position: 'absolute',
+          top: '2rem',
+          left: '50%',
+          transform: 'translateX(-50%)',
+        }}
+      >
+        HeroLeft01
+      </Typography>
+    </TwoSidedLayout>
+    );
+  }
+
   return (
     <>
       <Header handleClickOpen={handleClickOpen} />
       <Container maxWidth="xl">
         {homeSection(handleClickOpen)}
+        {/* {homeSec()} */}
         {featuresSection(features, featuresTitles[0])}
         {pricingSection()}
         {faqSection()}
@@ -638,7 +679,7 @@ function homeSection(
   const matches = useMediaQuery('(max-width:600px)');
   const backImage1 = "images/buildings.svg";
   const images = [
-    "/images/carousel42.png",
+    "/images/carousel4.png",
     "/images/carousel5.png",
     "/images/carousel6.png",
   ];
@@ -649,12 +690,12 @@ function homeSection(
         "Access another channel for less that can help drive more traffic to your properties.",
     },
     {
-      title: "Manage Your Business Better",
+      title: "Manage Your Business",
       subtitle:
         "Manage your property listings, and employees all under one roof.",
     },
     {
-      title: "Client Messaging Made Easy",
+      title: "Client Messaging",
       subtitle:
         "Clients can message you directly and book meetings with you all within Casavi.",
     },
@@ -690,14 +731,6 @@ function homeSection(
       clearInterval(interval); // Clean up the interval on component unmount
     };
   }, [maxSteps]);
-
-  const handleNext = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
-  };
-
-  const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
-  };
 
   const handleStepChange = (step: React.SetStateAction<number>) => {
     setActiveStep(step);
@@ -909,9 +942,11 @@ function homeSection(
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "flex-start",
-            width: { xs: "100%", md: 510, lg: 696 }, // Smaller width on xs, fixed width on md
-            height: "100%",
+            justifyContent: "space-between",
+            width: { xs: "100%", md: 510, lg: 696 }, // Smaller width on xs, fixed width on md 696
+            height: "100%", //{ xs: "576px", md: 488, lg: "100%" }, // Smaller height on xs, fixed height on md
+            minHeight: { xs: "auto", md: '744px', lg: "744px" },
+            //minHeight: "743.44px",
             backgroundColor: "#8771D1",
             color: "white",
             borderRadius: 4,
@@ -954,7 +989,8 @@ function homeSection(
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
-                    justifyContent: "center",
+                    justifyContent: "space-between",
+                    gap: 5,
                   }}
                 >
                   <Box
@@ -995,16 +1031,16 @@ function homeSection(
                   <Image
                     src={imgSrc}
                     alt={`Carousel image ${index}`}
+                   
+                    // style={{
+                    //   width:'100%',
+                    //   //minHeight:'487px',
+                    //   height:'auto'
+                    // }}
                     width={602}
-                    height= {matches ? 288 : 388}
-                    style={{
-                      position: "relative",
-                      top: 0,
-                      width: "100%", // Image takes the full width of its parent
-                      //height: "fit-content", // Image height adjusts to its width
-                      maxHeight: "none", // Remove any max-height restrictions
-                      objectFit: "contain", // Ensures the image is fully visible without stretching
-                    }}
+                    height={488}
+                    layout="responsive"
+                    objectFit="cover"
                   />
                 </Box>
               ))}
