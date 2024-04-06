@@ -10,10 +10,12 @@ import Container from "@mui/material/Container";
 import { IconButton, Drawer } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
+import { useLocale } from "@/context/LocaleContext";
 
 const Header: React.FC<{ handleClickOpen: () => void }> = ({
   handleClickOpen,
 }) => {
+  const { locale } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleDrawerToggle = () => {
@@ -36,13 +38,13 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({
     >
       {/* Navigation links can be repeated here for mobile */}
       <Button href="#home" sx={navButtonStyle}>
-        Home
+        {locale === "es" ? "Inicio" : "Home"}
       </Button>
       <Button href="#features" sx={navButtonStyle}>
-        Features
+        {locale === "es" ? "Características" : "Features"}
       </Button>
       <Button href="#pricing" sx={navButtonStyle}>
-        Pricing
+        {locale === "es" ? "Precios" : "Pricing"}
       </Button>
     </Box>
   );
@@ -102,13 +104,13 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({
             }}
           >
             <Button href="#home" sx={navButtonStyle}>
-              Home
+              {locale === "es" ? "Inicio" : "Home"}
             </Button>
             <Button href="#features" sx={navButtonStyle}>
-              Features
+              {locale === "es" ? "Características" : "Features"}
             </Button>
             <Button href="#pricing" sx={navButtonStyle}>
-              Pricing
+              {locale === "es" ? "Precios" : "Pricing"}
             </Button>
           </Box>
           {/* Join Waitlist Button - always visible */}
@@ -132,7 +134,7 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({
               },
             }}
           >
-            Join Waitlist
+            {locale === "es" ? "Únete lista" : "Join Waitlist"}
           </Button>
           {/* Drawer for smaller screens */}
           <Drawer
