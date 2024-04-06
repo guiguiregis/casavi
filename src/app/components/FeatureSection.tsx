@@ -27,10 +27,10 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
         pt: { xs: 10, sm: 10, lg: 10 },
       }}
     >
-      <FeatureTitleSection featureTitle={featureTitle} features={[]} />
+      <FeatureTitleSection featureTitle={featureTitle} />
       <Grid container spacing={4} sx={{}}>
         {features?.map((feature) => (
-          <Grid item xs={12} sm={6} md={4} lg={4} key={feature.title} sx={{}}>
+          <Grid item xs={12} sm={6} md={4} lg={4} key={locale === 'es' ? feature.title.es : feature.title.en} sx={{}}>
             <Box sx={{ textAlign: "center" }}>
               <Box
                 sx={{
@@ -70,7 +70,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
                   >
                     <Image
                       src={feature.image}
-                      alt={feature.title}
+                      alt={locale === 'es' ? feature.title.es : feature.title.en}
                       width={80}
                       height={80}
                     />
@@ -91,7 +91,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
                     mb: 2,
                   }}
                 >
-                  <Box sx={{ maxWidth: "230px" }}>{feature.title}</Box>
+                  <Box sx={{ maxWidth: "230px" }}>{locale === 'es' ? feature.title.es : feature.title.en}</Box>
                   <ArrowForward
                     fontSize="large"
                     sx={{ color: "#8A4FFF", display: "none" }}
@@ -100,7 +100,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
               </Box>
               <List>
                 {feature.points.map((point) => (
-                  <ListItem key={point} alignItems="flex-start">
+                  <ListItem key={point.toString()} alignItems="flex-start">
                     <ListItemIcon
                       sx={{
                         color: "#180D39",
@@ -119,7 +119,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
                       <ChevronRightIcon fontSize="small" />
                     </ListItemIcon>
                     <ListItemText
-                      primary={point}
+                      primary={locale === 'es' ? point.es : point.en}
                       sx={{
                         fontFamily: "Poppins, sans-serif",
                         fontSize: "18px",

@@ -1,16 +1,15 @@
 // FaqSection.tsx
 import React, { useState } from 'react';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Container, Typography } from "@mui/material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CheckIcon from "@mui/icons-material/Check";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import FeatureTitleSection from './FeatureTitleSection';
 import { HomeProps } from '../utils/interfaces';
+import { useLocale } from "@/context/LocaleContext";
 
 const FaqSection: React.FC<HomeProps> = ({featureTitle,faqs}) => {
+    const { locale } = useLocale();
     const [expanded, setExpanded] = useState(false);
-
     const handleChange = (panel: any) => (event: any, isExpanded: any) => {
       setExpanded(isExpanded ? panel : false);
     };
@@ -74,7 +73,7 @@ const FaqSection: React.FC<HomeProps> = ({featureTitle,faqs}) => {
                   color: "#000000",
                 }}
               >
-                {faq.question}
+                {locale === "es" ? faq.question.es : faq.question.en}
               </Typography>
             </AccordionSummary>
             <AccordionDetails
@@ -92,7 +91,7 @@ const FaqSection: React.FC<HomeProps> = ({featureTitle,faqs}) => {
                   color: "#333333",
                 }}
               >
-                {faq.answer}
+                {locale === "es" ? faq.answer.es : faq.answer.en}
               </Typography>
             </AccordionDetails>
           </Accordion>

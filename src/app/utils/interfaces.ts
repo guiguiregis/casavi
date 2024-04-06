@@ -1,29 +1,69 @@
 export interface FeatureProps {
-  title: string;
-  points: string[];
+  title: {
+    en: string;
+    es: string;
+  };
+  points: {
+    en: string;
+    es: string;
+  }[];
   image: string;
 }
 
 export interface FeatureTitleProps {
-    title1: string,
-    title2: string,
-    description: string[],
+  title1: {
+      en: string;
+      es: string;
+  };
+  title2: {
+      en: string;
+      es: string;
+  };
+  description: {
+      en: string;
+      es: string;
+  }[];
 }
 
 export interface PricingProps {
-    title: string,
-    price: string,
-    priceFrequency: string,
-    priceDetails: string,
-    description: string,
-    features: string[],
-    cta: string,
-    type: string,
+  title: {
+      en: string,
+      es: string,
+  },
+  price: string,
+  priceFrequency: {
+      en: string,
+      es: string,
+  },
+  priceDetails: {
+      en: string,
+      es: string,
+  },
+  description: {
+      en: string,
+      es: string,
+  },
+  features: {
+      en: string,
+      es: string,
+  }[],
+  cta: {
+      en: string,
+      es: string,
+  },
+  type: string,
 }
 
+
 export interface FaqProps {
-    question: string,
-    answer: string,
+    question: {
+        en: string,
+        es: string,
+    },
+    answer: {
+        en: string,
+        es: string,
+    },
 }
 
 export interface HomeProps {

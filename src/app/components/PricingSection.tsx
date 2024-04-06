@@ -6,8 +6,10 @@ import FeatureTitleSection from './FeatureTitleSection';
 import { HomeProps } from '../utils/interfaces';
 import { alpha } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
+import { useLocale } from "@/context/LocaleContext";
 
 const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) => {
+    const { locale } = useLocale();
     return (
         <Box
           id="pricing"
@@ -30,7 +32,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
           <FeatureTitleSection featureTitle={featureTitle} />
           <Grid container spacing={4}>
             {pricings?.map((plan) => (
-              <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title}>
+              <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title.en}>
                 <Box sx={{ position: "relative", marginTop: "25px" }}>
                   {plan.type.includes("popular") && (
                     <Box
@@ -133,10 +135,10 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
                               : "white",
                           }}
                         >
-                          {plan.title.split(" ")[0]}
+                          {locale === "es" ? plan.title.es.split(" ")[0] : plan.title.en.split(" ")[0]}
                         </span>{" "}
-                        {plan.title.split(" ").length > 1 &&
-                          plan.title.split(" ").slice(1).join(" ")}
+                        {(locale === 'es' ? plan.title.es : plan.title.en).split(" ").length > 1 &&
+                          (locale === 'es' ? plan.title.es : plan.title.en).split(" ").slice(1).join(" ")}
                       </Typography>
                       <Typography
                         component="div"
@@ -160,7 +162,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
                             fontWeight: "regular",
                           }}
                         >
-                          {plan.priceFrequency}
+                          {locale === "es"  ? plan.priceFrequency.es : plan.priceFrequency.en}
                         </Typography>
                       </Typography>
                       <Typography
@@ -173,7 +175,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
                           mb: 3,
                         }}
                       >
-                        {plan.priceDetails}
+                        {locale === "es" ? plan.priceDetails.es : plan.priceDetails.en}
                       </Typography>
                       <Typography
                         sx={{
@@ -185,11 +187,11 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
                           mb: 2,
                         }}
                       >
-                        {plan.description}
+                        {locale === "es" ? plan.description.es : plan.description.en}
                       </Typography>
                       <List>
                         {plan.features.map((feature) => (
-                          <ListItem key={feature} alignItems="flex-start">
+                          <ListItem key={feature.en} alignItems="flex-start">
                             <ListItemIcon
                               sx={{
                                 color: "#ffffff",
@@ -216,7 +218,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
                               />
                             </ListItemIcon>
                             <ListItemText
-                              primary={feature}
+                              primary={locale === 'es' ? feature.es : feature.en}
                               sx={{
                                 fontFamily: "Poppins, sans-serif",
                                 fontSize: "14px",
@@ -263,7 +265,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
                 textAlign: "center",
               }}
             >
-              Custom pricing available for Enterprises.
+              {locale === 'es' ? "Precios personalizados disponibles para Empresas." : "Custom pricing available for Enterprises."}
             </Typography>
             <Typography
               onClick={() => setOpen(true)}
@@ -279,7 +281,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
                 cursor: "pointer",
               }}
             >
-              Contact us
+              {locale === 'es' ? "Contáctanos" : "Contact Us"}
               <ArrowForward fontSize="medium" sx={{ color: "#8771D1" }} />
             </Typography>
           </Box>

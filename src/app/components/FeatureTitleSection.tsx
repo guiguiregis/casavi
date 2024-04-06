@@ -3,8 +3,10 @@ import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { alpha } from '@mui/system';
 import { HomeProps } from '../utils/interfaces';
+import { useLocale } from "@/context/LocaleContext";
 
 const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
+    const { locale } = useLocale();
     return (
         <Box sx={{ textAlign: "center", mb: { xs: 6, lg: 10 } }}>
           <Typography
@@ -23,7 +25,7 @@ const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
               color: "#8771D1", // text color
             }}
           >
-            {featureTitle?.title1}
+            {locale === "es" ? featureTitle?.title1.es: featureTitle?.title1.en}
           </Typography>
           <Typography
             sx={{
@@ -32,10 +34,10 @@ const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
               textTransform: "none",
               fontSize: "40px",
               fontWeight: "medium",
-              color: featureTitle?.title1 === "PRICING" ? "#ffffff" : "#1E2034",
+              color: featureTitle?.title1.en === "PRICING" ? "#ffffff" : "#1E2034",
             }}
           >
-            {featureTitle?.title2}
+            {locale === "es" ? featureTitle?.title2.es : featureTitle?.title2.en}
           </Typography>
           <Typography
             sx={{
@@ -43,12 +45,12 @@ const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
               textTransform: "none",
               fontSize: "20px",
               fontWeight: "medium",
-              color: featureTitle?.title1 === "PRICING" ? "#ffffff67" : "#3B404A",
+              color: featureTitle?.title1.en === "PRICING" ? "#ffffff67" : "#3B404A",
             }}
           >
             {featureTitle?.description.map((text, index) => (
               <React.Fragment key={index}>
-                {text}
+                {locale === "es" ? text.es : text.en}
                 {index < featureTitle?.description.length - 1 && <br />}
               </React.Fragment>
             ))}

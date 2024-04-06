@@ -134,7 +134,7 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({
               },
             }}
           >
-            {locale === "es" ? "Únete lista" : "Join Waitlist"}
+            {locale === "es" ? "Join Waitlist" : "Join Waitlist"}
           </Button>
           {/* Drawer for smaller screens */}
           <Drawer

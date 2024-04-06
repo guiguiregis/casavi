@@ -1,145 +1,219 @@
 // data.ts
 export const features = [
-    {
-      title: "Manage Property Listings",
-      points: [
-        "Affordably list and manage properties",
-        "Gain an additional marketing channel to drive organic growth.",
-      ],
-      image: "images/property.svg",
+  {
+    title: {
+      en: "Manage Property Listings",
+      es: "Gestionar Listados de Propiedades",
     },
-    {
-      title: "Manage your Realty Team",
-      points: [
-        "Invite and manage your realty team",
-        "Manage your teams listings",
-        "Track valuable sales analytics for your team such as sales history, average monthly sales, and more",
-      ],
-      image: "images/team.svg",
+    points: [
+      {
+        en: "Affordably list and manage properties",
+        es: "Listar y gestionar propiedades de manera asequible.",
+      },
+      {
+        en: "Gain an additional marketing channel to drive organic growth.",
+        es: "Obtener un canal adicional de marketing para impulsar el crecimiento orgánico.",
+      },
+    ],
+    image: "images/property.svg",
+  },
+  {
+    title: {
+      en: "Manage your Realty Team",
+      es: "Gestiona tu Equipo Inmobiliario",
     },
-    {
-      title: "Connect with Clients Globally & Easily",
-      points: [
-        "Leverage our in-app video calling and booking system to quickly and easily connect with clients",
-        "Connect your social media accounts so that clients can see your business content in one click!",
-      ],
-      image: "images/connect.svg",
+    points: [
+      {
+        en: "Invite and manage your realty team",
+        es: "Invitar y gestionar tu equipo inmobiliario",
+      },
+      {
+        en: "Manage your teams listings",
+        es: "Gestiona los listados de tu equipo.",
+      },
+      {
+        en: "Track valuable sales analytics for your team such as sales history, average monthly sales, and more",
+        es: "Realiza un seguimiento de valiosos análisis de ventas para tu equipo, como el historial de ventas, las ventas mensuales promedio y más.",
+      },
+    ],
+    image: "images/team.svg",
+  },
+  {
+    title: {
+      en: "Connect with Clients Globally & Easily",
+      es: "Conéctate Fácilmente con Clientes a Nivel Global.",
     },
-  ];
+    points: [
+      {
+        en: "Leverage our in-app video calling and booking system to quickly and easily connect with clients",
+        es: "Aprovechar nuestro sistema de videollamadas y reservas en la aplicación para conectar rápidamente y fácilmente con los clientes",
+      },
+      {
+        en: "Clients can schedule appointments with you directly through Casavi.",
+        es: "Los clientes pueden programar citas contigo directamente a través de Casavi.",
+      },
+      {
+        en: "Connect your social media accounts so that clients can see your business content in one click!",
+        es: "Conecta tus cuentas de redes sociales para que los clientes puedan ver el contenido de tu negocio con un solo clic!",
+      },
+    ],
+    image: "images/connect.svg",
+  },
+];
 
-  export const featuresTitles = [
-    {
-      title1: "FEATURES",
-      title2: "Casavi Features",
-      description: [
-        "A streamlined and affordable way to manage your property",
-        "listings, and realty business, all in one place.",
-      ],
+export const featuresTitles = [
+  {
+    title1: { en: "FEATURES", es: "CARACTERÍSTICAS" },
+    title2: { en: "Casavi Features", es: "Características de Casavi" },
+    description: [
+      {
+        en: "A streamlined and affordable way to manage your property",
+        es: "Una forma simplificada y asequible de gestionar tus listados de",
+      },
+      {
+        en: "listings, and realty business, all in one place.",
+        es: "propiedades y tu negocio inmobiliario, todo en un solo lugar.",
+      },
+    ],
+  },
+  {
+    title1: { en: "PRICING", es: "PRECIOS" },
+    title2: {
+      en: "Simple, transparent pricing",
+      es: "Precios simples y transparentes",
     },
-    {
-      title1: "PRICING",
-      title2: "Simple, transparent pricing",
-      description: ["Pricing you can trust, for a product you can rely on"],
+    description: [
+      {
+        en: "Pricing you can trust, for a product you can rely on",
+        es: "Elige el plan que mejor se adapte a ti",
+      },
+      {
+        en: "",
+        es: "Precios en los que puedes confiar, para un producto en el ",
+      }
+    ],
+  },
+  {
+    title1: { en: "FAQ's", es: "FAQ’s" },
+    title2: { 
+      en: "Let’s get down to business", 
+      es: "Vamos al grano" 
     },
-    {
-      title1: "FAQ's",
-      title2: "Let’s get down to business",
-      description: ["How can we help?"],
-    },
-  ];
+    description: [
+      {
+        en: "How can we help?",
+        es: "¿En qué podemos ayudarte?",
+      },
+    ],
+  },
+];
 
-  export const pricing = [
-    {
-      title: "Basic Plan",
-      price: "$25",
-      priceFrequency: "/mo",
-      priceDetails: "$12.50 USD per listing",
-      description: "List up to 2 properties for 30 days",
-      features: [
-        "Up to 10 photos & 1 video",
-        "Unlimited edits to listings",
-        "Ability to manage your team",
-        "Ability to message with clients",
-      ],
-      cta: "Select Plan",
-      type: "normal",
-    },
-    {
-      title: "Plus Plan",
-      price: "$49",
-      priceFrequency: "/mo",
-      priceDetails: "$9.80 USD per listing",
-      description: "List up to 5 properties for 30 days",
-      features: [
-        "Up to 10 photos & 1 video",
-        "Unlimited edits to listings",
-        "Ability to manage your team",
-        "Ability to message with clients",
-      ],
-      cta: "Select Plan",
-      type: "blue,popular",
-    },
-    {
-      title: "Premium Plan",
-      price: "$75",
-      priceFrequency: "/mo",
-      priceDetails: "$7.50 USD per listing",
-      description: "List up to 10 properties for 30 days",
-      features: [
-        "Up to 10 photos & 1 video",
-        "Unlimited edits to listings",
-        "Ability to manage your team",
-        "Ability to message with clients",
-      ],
-      cta: "Select Plan",
-      type: "normal",
-    },
-    {
-      title: "Max Plan",
-      price: "195",
-      priceFrequency: "/mo",
-      priceDetails: "$3.90 USD per listing",
-      description: "List up to 50 properties for 30 days",
-      features: [
-        "Up to 10 photos & 1 video",
-        "Unlimited edits to listings",
-        "Ability to manage your team",
-        "Ability to message with clients",
-      ],
-      cta: "Select Plan",
-      type: "normal,max",
-    },
-  ];
+export const pricing = [
+  {
+    title: { en: "Basic Plan", es: "Plan Básico" },
+    price: "$25",
+    priceFrequency: { en: "/mo", es: "/mes" },
+    priceDetails: { en: "$12.50 USD per listing", es: "$12.50 USD por listado" },
+    description: { en: "List up to 2 properties for 30 days", es: "Enumere hasta 2 propiedades durante 30 días" },
+    features: [
+      { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
+      { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
+      { en: "Ability to manage your team", es: "Capacidad para gestionar tu equipo" },
+      { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
+    ],
+    cta: { en: "Select Plan", es: "Seleccionar Plan" },
+    type: "normal",
+  },
+  {
+    title: { en: "Plus Plan", es: "Plan Plus" },
+    price: "$49",
+    priceFrequency: { en: "/mo", es: "/mes" },
+    priceDetails: { en: "$9.80 USD per listing", es: "$9.80 USD por listado" },
+    description: { en: "List up to 5 properties for 30 days", es: "Enumere hasta 5 propiedades durante 30 días" },
+    features: [
+      { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
+      { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
+      { en: "Ability to manage your team", es: "Capacidad para gestionar tu equipo" },
+      { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
+    ],
+    cta: { en: "Select Plan", es: "Seleccionar Plan" },
+    type: "blue,popular",
+  },
+  {
+    title: { en: "Premium Plan", es: "Plan Premium" },
+    price: "$75",
+    priceFrequency: { en: "/mo", es: "/mes" },
+    priceDetails: { en: "$7.50 USD per listing", es: "$7.50 USD por listado" },
+    description: { en: "List up to 10 properties for 30 days", es: "Enumere hasta 10 propiedades durante 30 días" },
+    features: [
+      { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
+      { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
+      { en: "Ability to manage your team", es: "Capacidad para gestionar tu equipo" },
+      { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
+    ],
+    cta: { en: "Select Plan", es: "Seleccionar Plan" },
+    type: "normal",
+  },
+  {
+    title: { en: "Max Plan", es: "Plan Max" },
+    price: "$195",
+    priceFrequency: { en: "/mo", es: "/mes" },
+    priceDetails: { en: "$3.90 USD per listing", es: "$3.90 USD por listado" },
+    description: { en: "List up to 50 properties for 30 days", es: "Enumere hasta 50 propiedades durante 30 días" },
+    features: [
+      { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
+      { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
+      { en: "Ability to manage your team", es: "Capacidad para gestionar tu equipo" },
+      { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
+    ],
+    cta: { en: "Select Plan", es: "Seleccionar Plan" },
+    type: "normal,max",
+  },
+];
 
-  export const faqs = [
-    {
-      question: "What can I manage within Casavi?",
-      answer:
-        "Casavi is built to onboard your realty team and properties for easy and seamless management. You can invite and manage your team, list and manage properties, and communicate with clients all within the app.",
+
+export const faqs = [
+  {
+    question: { en: "What can I manage within Casavi?", es: "¿Qué puedo gestionar dentro de Casavi?" },
+    answer: {
+      en: "Casavi is built to onboard your realty team and properties for easy and seamless management. You can invite and manage your team, list and manage properties, and communicate with clients all within the app.",
+      es: "Casavi está diseñado para incorporar fácilmente a tu equipo inmobiliario y propiedades para una gestión sencilla y sin problemas. Puedes invitar y gestionar a tu equipo, listar y gestionar propiedades, y comunicarte con clientes, todo dentro de la aplicación."
     },
-    {
-      question: "How does Casavi let me interact with clients?",
-      answer:
-        "Casavi has in-app messaging. Clients will be able to message you, letting you chat with them.",
+  },
+  {
+    question: { en: "How does Casavi let me interact with clients?", es: "¿Cómo me permite Casavi interactuar con los clientes?" },
+    answer: {
+      en: "Casavi has in-app messaging. Clients will be able to message you, letting you chat with them.",
+      es: "Casavi cuenta con mensajería dentro de la aplicación. Los clientes podrán enviarte mensajes, permitiéndote chatear con ellos."
     },
-    {
-      question: "Is there a cost to edit property listings?",
-      answer:
-        "No. Casavi lets you edit listings as much as you’d like to make sure you can get that sale!",
+  },
+  {
+    question: { en: "Is there a cost to edit property listings?", es: "¿Hay algún costo por editar listados de propiedades?" },
+    answer: {
+      en: "No. Casavi lets you edit listings as much as you’d like to make sure you can get that sale!",
+      es: "¡No! ¡Casavi te permite editar los listados tanto como desees para asegurarte de conseguir esa venta!"
     },
-    {
-      question: "Are there any hidden fees?",
-      answer:
-        "No. Our pricing is fully transparent. We understand the importance of cost management to maximize value on each listing.",
+  },
+  {
+    question: { en: "Are there any hidden fees?", es: "¿Hay algún cargo oculto?" },
+    answer: {
+      en: "No. Our pricing is fully transparent. We understand the importance of cost management to maximize value on each listing.",
+      es: "No. Nuestra tarificación es completamente transparente. Entendemos la importancia de la gestión de costos para maximizar el valor en cada listado."
     },
-    {
-      question: "What happens if I hit my monthly limit on listings?",
-      answer:
-        "You’ll be able to either upgrade your monthly plan to access more listings per month, or you can purchase additional listings at your convenience.",
+  },
+  {
+    question: { en: "What happens if I hit my monthly limit on listings?", es: "¿Qué sucede si alcanzo mi límite mensual de listados?" },
+    answer: {
+      en: "You’ll be able to either upgrade your monthly plan to access more listings per month, or you can purchase additional listings at your convenience.",
+      es: "Podrás actualizar tu plan mensual para acceder a más listados por mes, o puedes comprar listados adicionales según tu conveniencia."
     },
-    {
-      question: "Why should I join the waitlist?",
-      answer:
-        "We’re offering waitlist members a special monthly price, and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enable businesses to scale effectively.",
+  },
+  {
+    question: { en: "Why should I join the waitlist?", es: "¿Por qué debería unirme a la lista de espera?" },
+    answer: {
+      en: "We’re offering waitlist members a special monthly price, and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enables businesses to scale effectively.",
+      es: "¡Estamos ofreciendo a los miembros de la lista de espera un precio mensual especial y 5 listados adicionales para el primer mes para ayudar a iniciar tu experiencia! Entendemos la importancia de tener un producto confiable y capaz que permita a las empresas escalar eficazmente."
     },
-  ];
+  },
+];
+

@@ -19,38 +19,57 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import Image from "next/image";
 import { HomeProps } from "../utils/interfaces";
+import { useLocale } from "@/context/LocaleContext";
 
 const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
 
+  const { locale } = useLocale();
   const matches = useMediaQuery("(max-width:600px)");
   const backImage1 = "images/buildings.svg";
   const images = [
-    "/images/carousel44.png",
-    "/images/carousel55.png",
-    "/images/carousel6.png",
+    {en: "/images/carousel44.png", es: "/images/carousel44es.png"},
+    {en: "/images/carousel55.png", es: "/images/carousel55es.png"},
+    {en: "/images/carousel6.png", es: "/images/carousel6es.png"},
   ];
   const imgCaptions = [
     {
-      title: "List For Less",
-      subtitle:
-        "Access another channel for less that can help drive more traffic to your properties.",
+      title: { en: "List For Less", es: "Lista Por Menos" },
+      subtitle: {
+        en: "Access another channel for less that can help drive more traffic to your properties.",
+        es: "Accede a otro canal por menos que puede ayudar a dirigir más tráfico a tus propiedades.",
+      },
     },
     {
-      title: "Manage Your Business",
-      subtitle:
-        "Manage your property listings, and employees all under one roof.",
+      title: { en: "Manage Your Business", es: "Gestiona Tu Negocio" },
+      subtitle: {
+        en: "Manage your property listings, and employees all under one roof.",
+        es: "Gestiona tus listados de propiedades y empleados, todo bajo un mismo techo.",
+      },
     },
     {
-      title: "Client Messaging made easy",
-      subtitle:
-        "Clients can message you directly and book meetings with you all within Casavi.",
+      title: { en: "Client Messaging made easy", es: "Mensajería Con Clientes Hecha Fácil" },
+      subtitle: {
+        en: "Clients can message you directly and book meetings with you all within Casavi.",
+        es: "Los clientes pueden enviarte mensajes directamente y reservar reuniones contigo, todo dentro de Casavi.",
+      },
     },
   ];
+  
   const listItems = [
-    "List properties for as low as $12 USD per month",
-    "Manage your staff, listings, and clients under one dashboard",
-    "Frictionless communication & coordination with clients",
+    {
+      en: "List properties for as low as $12 USD per month",
+      es: "Lista de propiedades por tan solo $12 USD al mes",
+    },
+    {
+      en: "Manage your staff, listings, and clients under one dashboard",
+      es: "Gestiona tu personal, listados y clientes desde un único panel",
+    },
+    {
+      en: "Frictionless communication & coordination with clients",
+      es: "Comunicación y coordinación sin fricciones con los clientes",
+    },
   ];
+
   const companyLogos = [
     "images/Kenzen_management_and_rental.png",
     "images/h&j_real_estate.jpg",
@@ -87,6 +106,10 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
     setActiveStep(index);
   };
 
+  const localImages = locale === "es" ? images.map((img) => img.es) : images.map((img) => img.en);
+  const localCaptions = locale === "es" ? imgCaptions.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
+  const localListItems = locale === "es" ? listItems.map((item) => item.es) : listItems.map((item) => item.en);
+
   return (
     <Box
       id="home"
@@ -99,8 +122,8 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
         mt: 12,
       }}
     >
-      {leftSide(listItems, companyLogos, setOpen)}
-      {rightSide(backImage1, theme, activeStep, handleStepChange, images, imgCaptions, maxSteps, handleDotClick)}
+      {leftSide(localListItems, companyLogos, setOpen)}
+      {rightSide(backImage1, theme, activeStep, handleStepChange,localImages , localCaptions, maxSteps, handleDotClick)}
     </Box>
   );
 };
@@ -273,7 +296,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any) {
   </Box>;
 }
 
-function rightSide(backImage1: string, theme: Theme, activeStep: number, handleStepChange: (step: React.SetStateAction<number>) => void, images: string[], imgCaptions: { title: string; subtitle: string; }[], maxSteps: number, handleDotClick: (index: React.SetStateAction<number>) => void) {
+function rightSide(backImage1: string, theme: Theme, activeStep: number, handleStepChange: (step: React.SetStateAction<number>) => void,images: string[], imgCaptions: { title: string; subtitle: string; }[], maxSteps: number, handleDotClick: (index: React.SetStateAction<number>) => void) {
   return <Box
     id="bluebox"
     sx={{
