@@ -188,7 +188,7 @@ export default function Home() {
         const { locale } = response.data;
         console.log('Detected locale:', locale);
         
-        if (locale === 'es' && router.locale !== 'es') {
+        if (locale === 'es') {
           router.push(router.asPath, router.asPath, { locale: 'es' });
         }
 
