@@ -23,7 +23,7 @@ const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
               color: "#8771D1", // text color
             }}
           >
-            {featureTitle.title1}
+            {featureTitle?.title1}
           </Typography>
           <Typography
             sx={{
@@ -32,10 +32,10 @@ const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
               textTransform: "none",
               fontSize: "40px",
               fontWeight: "medium",
-              color: featureTitle.title1 === "PRICING" ? "#ffffff" : "#1E2034",
+              color: featureTitle?.title1 === "PRICING" ? "#ffffff" : "#1E2034",
             }}
           >
-            {featureTitle.title2}
+            {featureTitle?.title2}
           </Typography>
           <Typography
             sx={{
@@ -43,13 +43,13 @@ const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
               textTransform: "none",
               fontSize: "20px",
               fontWeight: "medium",
-              color: featureTitle.title1 === "PRICING" ? "#ffffff67" : "#3B404A",
+              color: featureTitle?.title1 === "PRICING" ? "#ffffff67" : "#3B404A",
             }}
           >
-            {featureTitle.description.map((text, index) => (
+            {featureTitle?.description.map((text, index) => (
               <React.Fragment key={index}>
                 {text}
-                {index < featureTitle.description.length - 1 && <br />}
+                {index < featureTitle?.description.length - 1 && <br />}
               </React.Fragment>
             ))}
           </Typography>

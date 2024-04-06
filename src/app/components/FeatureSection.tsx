@@ -29,7 +29,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
     >
       <FeatureTitleSection featureTitle={featureTitle} features={[]} />
       <Grid container spacing={4} sx={{}}>
-        {features.map((feature) => (
+        {features?.map((feature) => (
           <Grid item xs={12} sm={6} md={4} lg={4} key={feature.title} sx={{}}>
             <Box sx={{ textAlign: "center" }}>
               <Box
