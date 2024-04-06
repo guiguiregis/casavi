@@ -2,7 +2,7 @@
 import geoip from 'geoip-lite';
 
 export default function handler(req: { headers: { [x: string]: string; }; connection: { remoteAddress: any; }; }, res: { json: (arg0: { locale: string; }) => void; }) {
-  const ip = req.headers['x-forwarded-for']?.split(',').shift() || req.connection.remoteAddress;
+  const ip = req.headers['x-forwarded-for'] || 'IP not detected';
   //const ip = '192.145.38.218';
   const geo = geoip.lookup(ip);
   console.log('Detected geo:', geo);
