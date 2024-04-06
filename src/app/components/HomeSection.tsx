@@ -357,10 +357,8 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "center",
+                  justifyContent: "flex-start",
                   height: "104px",
-                  mb: 1,
-                  mt: 1,
                 }}
                 >
                 <Typography
