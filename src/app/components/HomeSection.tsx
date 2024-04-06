@@ -41,7 +41,7 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
         "Manage your property listings, and employees all under one roof.",
     },
     {
-      title: "Client Messaging",
+      title: "Client Messaging made easy",
       subtitle:
         "Clients can message you directly and book meetings with you all within Casavi.",
     },
@@ -296,6 +296,7 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
         justifyContent: "space-between",
         width: { xs: "100%", md: 510, lg: 696 }, // Smaller width on xs, fixed width on md 696
         height: "100%", //{ xs: "576px", md: 488, lg: "100%" }, // Smaller height on xs, fixed height on md
+        //minHeight: "766px",
         backgroundColor: "#8771D1",
         color: "white",
         borderRadius: 4,
@@ -357,8 +358,8 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "flex-start",
-                  height: "104px",
+                  justifyContent: 'center',
+                  //height: "104px",
                 }}
                 >
                 <Typography
@@ -383,6 +384,7 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
                     fontWeight: "thin",
                     color: "white",
                     textAlign: "center",
+                    //height: "50px",
                   }}
                 >
                   {imgCaptions[index].subtitle}

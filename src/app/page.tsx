@@ -1,59 +1,22 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/rules-of-hooks */
-"use client"; // This line tells Next.js that this is a Client Component
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 import { NextSeo } from 'next-seo';
 import React, { useEffect, useState } from "react";
+import router, { useRouter } from 'next/router';
 import {
   Container,
-  Box,
-  AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  Grid,
-  Card,
-  CardContent,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Link,
 } from "@mui/material";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { ArrowForward } from "@mui/icons-material";
-import { CheckSharp } from "@mui/icons-material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CheckIcon from "@mui/icons-material/Check";
-import AddIcon from "@mui/icons-material/Add";
-import RemoveIcon from "@mui/icons-material/Remove";
-import { alpha } from "@mui/system";
 import "@fontsource/poppins"; // Defaults to weight 400 with all styles included.
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Header from "./components/Header";
-import { ThemeProvider } from "@mui/material/styles";
 import Footer from "./components/Footer";
 import JoinWaitlistForm from "./components/JoinWaitlistForm";
-import Script from "next/script";
 import SendMailModal from "./components/sendMailModal";
-import SwipeableViews from "react-swipeable-views";
-import MobileStepper from "@mui/material/MobileStepper";
-import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
-import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
-import { useTheme } from "@mui/material/styles";
-import Pagination from "@mui/lab/Pagination";
-import useMediaQuery from '@mui/material/useMediaQuery';
-import TwoSidedLayout from "./components/TwoSidedLayout";
 import HomeSection from "./components/HomeSection";
 import FeatureSection from "./components/FeatureSection";
-import FeatureTitleSection from "./components/FeatureTitleSection";
 import PricingSection from "./components/PricingSection";
 import FaqSection from "./components/FaqSection";
+import axios from 'axios';
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -212,6 +175,33 @@ export default function Home() {
         "We’re offering waitlist members a special monthly price, and an additional 5 listings for the first month to help kickstart your experience! We understand the importance of having a reliable and capable product that enable businesses to scale effectively.",
     },
   ];
+
+  //const router = useRouter();
+
+  useEffect(() => {
+    const handleLocaleDetection = async () => {
+      // Check if the locale was already detected during this session
+      //if (sessionStorage.getItem('localeDetected')) return;
+
+      try {
+        const response = await axios.get('/api/localeDetect');
+        const { locale } = response.data;
+        console.log('Detected locale:', locale);
+        
+        if (locale === 'es' && router.locale !== 'es') {
+          router.push(router.asPath, router.asPath, { locale: 'es' });
+        }
+
+        // Mark that locale detection has occurred
+        //sessionStorage.setItem('localeDetected', 'true');
+      } catch (error) {
+        console.error('Error detecting locale:', error);
+        // Handle error or fallback scenario as needed
+      }
+    };
+
+    handleLocaleDetection();
+  }, []);
 
   return (
     <>
