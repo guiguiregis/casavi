@@ -21,8 +21,8 @@ export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const handleLocaleDetection = async () => {
       try {
         const response = await axios.get('/api/localeDetect');
-        const { locale } = response.data;
-        setLocale(locale);
+        const { message } = response.data;
+        setLocale(message);
       } catch (error) {
         console.error('Error detecting locale:', error);
       }

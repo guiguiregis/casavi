@@ -1,30 +1,30 @@
-// pages/api/localeDetect.js
-import axios from 'axios';
-import geoip from 'geoip-lite';
+import axios from "axios";
 
-export default async function handler(req: { headers: { [x: string]: string; }; connection: { remoteAddress: any; }; }, res: { status: (arg0: number) => { (): any; new(): any; json: { (arg0: { message?: string; error?: string; }): void; new(): any; }; }; }) {
-  const ip = req.headers['x-forwarded-for']?.split(',').shift() || req.connection.remoteAddress;
-  //const ip = '192.145.38.218';
-  //const ip = '95.214.113.30'
+export default async function handler(
+  req: { headers: { [x: string]: string }; connection: { remoteAddress: any } },
+  res: {
+    status: (arg0: number) => {
+      (): any;
+      new (): any;
+      json: { (arg0: { message?: string; error?: string }): void; new (): any };
+    };
+  }
+) {
+  const ip =
+    req.headers["x-forwarded-for"]?.split(",").shift() ||
+    req.connection.remoteAddress;
+  //const ip = "95.214.113.30";
+  let locale = "en"; // Default locale to 'en'
+
   try {
-    const { data } = await axios.get(`http://ip-api.com/json/${ip}?fields=status,message,country,regionName,city,zip,lat,lon`);
-
-    if (data.status === 'success') {
-      // List of country codes for Spanish-speaking countries
-      const spanishSpeakingCountries = ['Dominican Republic','Spain'];
-      //console.log('Detected country:', data.country);
-      
-      // Check if the country code is in the list of Spanish-speaking countries
-      const locale = spanishSpeakingCountries.includes(data.country) ? 'es' : 'en';
-      //console.log('Detected language is:', locale);
-      
-      res.status(200).json({ ...data, locale });
-    } else {
-      const locale = 'en';
-      res.status(500).json({ ...data, locale });
-    }
+    const request = await fetch(
+      `https://ipinfo.io/${ip}/json?token=${process.env.GEO_API_KEY}`
+    );
+    const jsonResponse = await request.json();
+    console.log("Geolocation response:", jsonResponse);
+    res.status(200).json({ message: jsonResponse.country === "DO" ? "es" : "en" });
   } catch (error) {
-    const locale = 'en';
-    res.status(500).json({ ...data, locale });
+    console.error("Error fetching geolocation:", error);
+    res.status(200).json({ message: "en" });
   }
 }
