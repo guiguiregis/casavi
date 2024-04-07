@@ -20,10 +20,11 @@ export default async function handler(req: { headers: { [x: string]: string; }; 
       
       res.status(200).json({ ...data, locale });
     } else {
-      res.status(500).json({ message: 'Geolocation failed' });
+      const locale = 'en';
+      res.status(500).json({ ...data, locale });
     }
   } catch (error) {
-    console.error('Error fetching geolocation:', error);
-    res.status(500).json({ error: "Failed to fetch geolocation" });
+    const locale = 'en';
+    res.status(500).json({ ...data, locale });
   }
 }
