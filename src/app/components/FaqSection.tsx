@@ -5,7 +5,7 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import FeatureTitleSection from './FeatureTitleSection';
 import { HomeProps } from '../utils/interfaces';
-import { useLocale } from "@/context/LocaleContext";
+import { useLocale } from "@/app/context/LocaleContext";
 
 const FaqSection: React.FC<HomeProps> = ({featureTitle,faqs}) => {
     const { locale } = useLocale();

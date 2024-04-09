@@ -16,7 +16,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { ArrowForward } from "@mui/icons-material";
 import { HomeProps } from "../utils/interfaces";
 import FeatureTitleSection from "./FeatureTitleSection";
-import { useLocale } from "@/context/LocaleContext";
+import { useLocale } from "@/app/context/LocaleContext";
 
 const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
   const { locale } = useLocale();

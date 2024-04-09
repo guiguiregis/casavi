@@ -19,7 +19,7 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import Image from "next/image";
 import { HomeProps } from "../utils/interfaces";
-import { useLocale } from "@/context/LocaleContext";
+import { useLocale } from "@/app/context/LocaleContext";
 
 const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
 
@@ -47,7 +47,7 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
       },
     },
     {
-      title: { en: "Client Messaging made easy", es: "Mensajería Con Clientes Hecha Fácil" },
+      title: { en: "Client Messaging Made Easy", es: "Mensajería Con Clientes Hecha Fácil" },
       subtitle: {
         en: "Clients can message you directly and book meetings with you all within Casavi.",
         es: "Los clientes pueden enviarte mensajes directamente y reservar reuniones contigo, todo dentro de Casavi.",
