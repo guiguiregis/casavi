@@ -10,7 +10,7 @@ import Container from "@mui/material/Container";
 import { IconButton, Drawer } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
-import { useLocale } from "@/context/LocaleContext";
+import { useLocale } from "@/app/context/LocaleContext";
 
 const Header: React.FC<{ handleClickOpen: () => void }> = ({
   handleClickOpen,
