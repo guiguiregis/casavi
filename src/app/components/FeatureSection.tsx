@@ -26,7 +26,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale })
         pt: { xs: 10, sm: 10, lg: 10 },
       }}
     >
-      <FeatureTitleSection featureTitle={featureTitle} />
+      <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
       <Grid container spacing={4} sx={{}}>
         {features?.map((feature) => (
           <Grid item xs={12} sm={6} md={4} lg={4} key={locale === 'es' ? feature.title.es : feature.title.en} sx={{}}>

@@ -28,7 +28,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
             borderRadius: 4,
           }}
         >
-          <FeatureTitleSection featureTitle={featureTitle} />
+          <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
           <Grid container spacing={4}>
             {pricings?.map((plan) => (
               <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title.en}>

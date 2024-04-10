@@ -24,7 +24,7 @@ const FaqSection: React.FC<HomeProps> = ({featureTitle,faqs,locale}) => {
         mb: 10,
       }}
     >
-      <FeatureTitleSection featureTitle={featureTitle}/>
+      <FeatureTitleSection featureTitle={featureTitle} locale={locale}/>
       <Container maxWidth="lg">
         {faqs?.map((faq, index) => (
           <Accordion

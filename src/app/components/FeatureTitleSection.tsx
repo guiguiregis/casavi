@@ -3,10 +3,8 @@ import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { alpha } from '@mui/system';
 import { HomeProps } from '../utils/interfaces';
-import { useLocale } from '../context/localeContext';
 
-const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle }) => {
-    const { locale } = useLocale();
+const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle,locale }) => {
     return (
         <Box sx={{ textAlign: "center", mb: { xs: 6, lg: 10 } }}>
           <Typography
