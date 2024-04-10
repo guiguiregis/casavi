@@ -16,9 +16,8 @@ import FeatureSection from "./components/FeatureSection";
 import PricingSection from "./components/PricingSection";
 import FaqSection from "./components/FaqSection";
 import { faqs, features, featuresTitles, pricing,waitlistForm,navItems,sendMailModal,footerItems } from './utils/data';
-import { LocaleProvider, useLocale } from "@/app/context/localeContext";
+import { LocaleProvider, useLocale } from './context/localeContext';
 
-//{ country }: { country: string }
 const Home = () => {
   const { locale } = useLocale();
   const router = useRouter();
