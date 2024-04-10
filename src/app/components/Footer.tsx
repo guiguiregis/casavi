@@ -28,7 +28,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
-
+  const items = navItems || [];
   const handleSubmit = async (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
     try {
@@ -149,7 +149,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? navItems[0].es : navItems[0].en}
+              {locale === 'es' ? items[0].es : items[0].en}
             </Link>
             <br />
             <br />
@@ -166,7 +166,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? navItems[1].es : navItems[1].en}
+              {locale === 'es' ? items[1].es : items[1].en}
             </Link>
             <br />
             <br />
@@ -183,7 +183,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? navItems[2].es : navItems[2].en}
+              {locale === 'es' ? items[2].es : items[2].en}
             </Link>
           </Grid>
           <Grid item xs={6} md={2}>
