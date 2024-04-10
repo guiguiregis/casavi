@@ -81,4 +81,5 @@ export interface HomeProps {
   footerItems?: any;
   faqs?: FaqProps[];
   setOpen?: any;
+  locale?: string;
 }

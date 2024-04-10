@@ -6,10 +6,9 @@ import FeatureTitleSection from './FeatureTitleSection';
 import { HomeProps } from '../utils/interfaces';
 import { alpha } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
-import { useLocale } from '../context/localeContext';
 
-const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) => {
-    const { locale } = useLocale();
+const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,locale}) => {
+    
     return (
         <Box
           id="pricing"

@@ -12,7 +12,7 @@ import {
   DialogActions,
 } from "@mui/material";
 import axios from "axios";
-import { useLocale } from '../context/localeContext';
+import { HomeProps } from "../utils/interfaces";
 
 
 interface JoinWaitlistFormProps {
@@ -20,6 +20,7 @@ interface JoinWaitlistFormProps {
   handleClickOpen: () => void;
   handleClose: () => void;
   waitlistForm: any
+  locale: HomeProps["locale"];
 }
 
 const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
@@ -27,10 +28,10 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
   handleClickOpen,
   handleClose,
   waitlistForm,
+  locale,
 }) => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
-  const { locale } = useLocale();
 
   const handleSubmit = async (event: any) => {
     event.preventDefault();

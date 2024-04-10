@@ -1,6 +1,5 @@
 // LocaleContext.tsx
 import React, { createContext, useState, useEffect, useContext } from 'react';
-import axios from 'axios';
 
 interface LocaleContextProps {
   locale: string;
@@ -13,6 +12,7 @@ export const LocaleContext = createContext<LocaleContextProps>({
 });
 
 export const useLocale = () => useContext(LocaleContext);
+
 
 export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [locale, setLocale] = useState('es');

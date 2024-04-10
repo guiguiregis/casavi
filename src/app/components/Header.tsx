@@ -11,19 +11,19 @@ import { IconButton, Drawer } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
 import { HomeProps, NavItemProps } from "../utils/interfaces";
-import { useLocale } from '../context/localeContext';
+
 
 interface Props {
   handleClickOpen: () => void;
   navItems: NavItemProps[];
+  locale: string;
 } 
 
 const Header: React.FC<Props> = ({
-  handleClickOpen, navItems
+  handleClickOpen, navItems, locale
 }) => {
-  const { locale } = useLocale();
-  const [mobileOpen, setMobileOpen] = useState(false);
 
+  const [mobileOpen, setMobileOpen] = useState(false);
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };

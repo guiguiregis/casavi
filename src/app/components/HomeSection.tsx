@@ -19,11 +19,9 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import Image from "next/image";
 import { HomeProps } from "../utils/interfaces";
-import { useLocale } from '../context/localeContext';
 
-const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems }) => {
+const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
 
-  const { locale } = useLocale();
   const matches = useMediaQuery("(max-width:600px)");
   const backImage1 = "images/buildings.svg";
   const images = [

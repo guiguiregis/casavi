@@ -17,11 +17,12 @@ import PricingSection from "./components/PricingSection";
 import FaqSection from "./components/FaqSection";
 import axios from 'axios';
 import { faqs, features, featuresTitles, pricing,waitlistForm,navItems,sendMailModal,footerItems } from './utils/data';
-import { LocaleProvider } from "./context/localeContext";
+import { LocaleProvider, useLocale } from "./context/localeContext";
 
 //{ country }: { country: string }
 const Home = () => {
-  //const locale = country === 'DO' ? 'es' : 'en';
+  const { locale } = useLocale();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [openSendModal, setOpenSendModal] = useState(false);
 
@@ -36,21 +37,22 @@ const Home = () => {
 
   return (
     <LocaleProvider >
-      <Header handleClickOpen={handleClickOpen} navItems={navItems}  />
+      <Header handleClickOpen={handleClickOpen} navItems={navItems} locale={locale} />
       <Container maxWidth="xl">
-        <HomeSection setOpen={setOpen} navItems={navItems}  />
-        <FeatureSection features={features} featureTitle={featuresTitles[0]} />
-        <PricingSection pricings={pricing} setOpen={setOpenSendModal} featureTitle={featuresTitles[1]} />
-        <FaqSection faqs={faqs} featureTitle={featuresTitles[2]} />
+        <HomeSection setOpen={setOpen} navItems={navItems} locale={locale}  />
+        <FeatureSection features={features} featureTitle={featuresTitles[0]} locale={locale} />
+        <PricingSection pricings={pricing} setOpen={setOpenSendModal} featureTitle={featuresTitles[1]} locale={locale} />
+        <FaqSection faqs={faqs} featureTitle={featuresTitles[2]} locale={locale} />
         <JoinWaitlistForm
+          locale={locale}
           open={open}
           handleClickOpen={handleClickOpen}
           handleClose={handleClose}
           waitlistForm={waitlistForm[0]}
         />
-        <SendMailModal open={openSendModal} handleClose={handleClose} sendMailModal={sendMailModal[0]} />
+        <SendMailModal open={openSendModal} handleClose={handleClose} sendMailModal={sendMailModal[0]} locale={locale} />
       </Container>
-      <Footer footerItems = {footerItems} navItems={navItems} />
+      <Footer footerItems = {footerItems} navItems={navItems} locale={locale} />
     </LocaleProvider>
   );
 }

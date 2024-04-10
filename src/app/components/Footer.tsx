@@ -18,17 +18,14 @@ import PrivacyPolicyModal from "./privacyPolicyModal";
 import TermsModal from "./termsModal";
 import axios from "axios";
 import { HomeProps } from "../utils/interfaces";
-import { useLocale } from '../context/localeContext';
 
-const Footer: React.FC<HomeProps> = ({footerItems,navItems}) => {
+const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
   const [email, setEmail] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [openSnackErrorbar, setOpenSnackErrorbar] = useState(false);
   const [openLegal, setOpenLegal] = useState(false);
   const [openTerms, setOpenTerms] = useState(false);
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
-
-  const { locale } = useLocale();
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
 

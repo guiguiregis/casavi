@@ -8,22 +8,23 @@ import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import { Box, DialogContentText, Typography } from "@mui/material";
 import axios from "axios";
-import { useLocale } from '../context/localeContext';
+import { HomeProps } from "../utils/interfaces";
 
 interface JoinWaitlistFormProps {
   open: boolean;
   handleClose: () => void;
   sendMailModal: any;
+  locale: HomeProps["locale"];
 }
 
 const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
   open,
   handleClose,
   sendMailModal,
+  locale,
 }) => {
 
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
-  const { locale } = useLocale();
   const handleSubmit = async (event: any) => {
     event.preventDefault();
 
