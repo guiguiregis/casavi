@@ -17,8 +17,7 @@ import PricingSection from "./components/PricingSection";
 import FaqSection from "./components/FaqSection";
 import axios from 'axios';
 import { faqs, features, featuresTitles, pricing,waitlistForm,navItems,sendMailModal,footerItems } from './utils/data';
-import { LocaleProvider } from "@/app/context/localeContext";
-import { NextApiRequest } from 'next';
+import { LocaleProvider } from "./context/localeContext";
 
 //{ country }: { country: string }
 const Home = () => {
