@@ -66,10 +66,20 @@ export interface FaqProps {
     },
 }
 
+export interface NavItemProps {
+  en: string;
+  es: string;
+}
+
 export interface HomeProps {
   features?: FeatureProps[];
   featureTitle?: FeatureTitleProps;
   pricings?: PricingProps[];
+  navItems?: NavItemProps[];
+  waitListForm?: any;
+  sendMailModal?: any;
+  footerItems?: any;
   faqs?: FaqProps[];
   setOpen?: any;
+  locale?: string;
 }

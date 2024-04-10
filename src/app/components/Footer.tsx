@@ -17,23 +17,20 @@ import {
 import PrivacyPolicyModal from "./privacyPolicyModal";
 import TermsModal from "./termsModal";
 import axios from "axios";
-{
-  /* <div class="klaviyo-form-UuQvqv"></div> */
-}
-const Footer = () => {
+import { HomeProps } from "../utils/interfaces";
+
+const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
   const [email, setEmail] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [openSnackErrorbar, setOpenSnackErrorbar] = useState(false);
   const [openLegal, setOpenLegal] = useState(false);
   const [openTerms, setOpenTerms] = useState(false);
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
-
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
-
+  const items = navItems || [];
   const handleSubmit = async (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
-    console.log("Submitting email:", email); // Replace this with your API call or logic to handle the email submission
     try {
       await axios
         .post("/api/klaviyoListSubscriber", {
@@ -152,7 +149,7 @@ const Footer = () => {
                 textTransform: "none",
               }}
             >
-              Home
+              {locale === 'es' ? items[0].es : items[0].en}
             </Link>
             <br />
             <br />
@@ -169,7 +166,7 @@ const Footer = () => {
                 textTransform: "none",
               }}
             >
-              Features
+              {locale === 'es' ? items[1].es : items[1].en}
             </Link>
             <br />
             <br />
@@ -186,7 +183,7 @@ const Footer = () => {
                 textTransform: "none",
               }}
             >
-              Pricing
+              {locale === 'es' ? items[2].es : items[2].en}
             </Link>
           </Grid>
           <Grid item xs={6} md={2}>
@@ -201,7 +198,7 @@ const Footer = () => {
                 color: "#FFFFFF",
               }}
             >
-              Legal
+              {locale === 'es' ? footerItems[5].es : footerItems[5].en}
             </Typography>
             <Typography
               onClick={() => setOpenTerms(true)}
@@ -215,7 +212,7 @@ const Footer = () => {
                 cursor: "pointer",
               }}
             >
-              Terms of Service
+              {locale === 'es' ? footerItems[0].es : footerItems[0].en}
             </Typography>
             <br />
             <Typography
@@ -230,7 +227,7 @@ const Footer = () => {
                 cursor: "pointer",
               }}
             >
-              Privacy Policy
+             {locale === 'es' ? footerItems[1].es : footerItems[1].en}
             </Typography>
           </Grid>
           <Grid item xs={12} md={3}>
@@ -245,7 +242,7 @@ const Footer = () => {
                 color: "#FFFFFF",
               }}
             >
-              Stay In Touch
+              {locale === 'es' ? footerItems[4].es : footerItems[4].en}
             </Typography>
             <Typography
               sx={{
@@ -258,7 +255,7 @@ const Footer = () => {
                 textTransform: "none",
               }}
             >
-              Subscribe to our newsletter and keep updated with the news.
+              {locale === 'es' ? footerItems[6].es : footerItems[6].en}
             </Typography>
             <form onSubmit={handleSubmit}>
               <Box
@@ -275,7 +272,7 @@ const Footer = () => {
               >
                 <TextField
                   size="small"
-                  placeholder="Your email"
+                  placeholder={locale === 'es' ? footerItems[7].es : footerItems[7].en}
                   type="email"
                   value={email}
                   required
@@ -334,7 +331,7 @@ const Footer = () => {
                     },
                   }}
                 >
-                  Subscribe
+                  {locale === 'es' ? footerItems[8].es : footerItems[8].en}
                 </Button>
                 <Dialog
                   open={confirmationDialogOpen}
@@ -426,7 +423,7 @@ const Footer = () => {
               textTransform: "none",
             }}
           >
-            Copyright ©2024 Casavi Technology Inc. All rights reserved.
+            {locale === 'es' ? footerItems[9].es : footerItems[9].en}
           </Typography>
           <Box
             sx={{
@@ -447,7 +444,7 @@ const Footer = () => {
                 textTransform: "none",
               }}
             >
-              Connect with us:
+              {locale === 'es' ? footerItems[10].es : footerItems[10].en}
             </Typography>
             <img
               src="/images/facebook.svg" // Replace with your social media icons

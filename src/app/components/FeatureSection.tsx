@@ -16,10 +16,9 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { ArrowForward } from "@mui/icons-material";
 import { HomeProps } from "../utils/interfaces";
 import FeatureTitleSection from "./FeatureTitleSection";
-import { useLocale } from "@/app/context/LocaleContext";
 
-const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
-  const { locale } = useLocale();
+
+const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale }) => {
   return (
     <Box
       id="features"
@@ -27,7 +26,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle }) => {
         pt: { xs: 10, sm: 10, lg: 10 },
       }}
     >
-      <FeatureTitleSection featureTitle={featureTitle} />
+      <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
       <Grid container spacing={4} sx={{}}>
         {features?.map((feature) => (
           <Grid item xs={12} sm={6} md={4} lg={4} key={locale === 'es' ? feature.title.es : feature.title.en} sx={{}}>

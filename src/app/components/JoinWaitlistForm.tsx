@@ -12,17 +12,23 @@ import {
   DialogActions,
 } from "@mui/material";
 import axios from "axios";
+import { HomeProps } from "../utils/interfaces";
+
 
 interface JoinWaitlistFormProps {
   open: boolean;
   handleClickOpen: () => void;
   handleClose: () => void;
+  waitlistForm: any
+  locale: HomeProps["locale"];
 }
 
 const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
   open,
   handleClickOpen,
   handleClose,
+  waitlistForm,
+  locale,
 }) => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
@@ -84,9 +90,11 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
             fontStyle: "normal",
             fontWeight: "medium",
             fontSize: "18px",
+            display: "flex",
+            justifyContent: "center",
           }}
         >
-          Get In Early! Join our waitlist.
+          {locale === "es" ? waitlistForm.title.es : waitlistForm.title.en}
         </DialogTitle>
         <form onSubmit={handleSubmit}>
           <DialogContent>
@@ -115,7 +123,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                       mb: 1,
                     }}
                   >
-                    First Name
+                    {locale === "es"? waitlistForm.firstName.es : waitlistForm.firstName.en}
                   </Typography>
                   <TextField
                     autoFocus
@@ -170,7 +178,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                       mb: 1,
                     }}
                   >
-                    Last Name
+                    {locale === "es"? waitlistForm.lastName.es : waitlistForm.lastName.en}
                   </Typography>
                   <TextField
                     hiddenLabel
@@ -219,7 +227,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                   mb: 1,
                 }}
               >
-                Email
+                {locale === "es"? waitlistForm.email.es : waitlistForm.email.en}
               </Typography>
               <TextField
                 margin="dense"
@@ -266,7 +274,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                   mb: 1,
                 }}
               >
-                Company
+                {locale === "es"? waitlistForm.company.es : waitlistForm.company.en}
               </Typography>
               <TextField
                 hiddenLabel
@@ -329,7 +337,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                 },
               }}
             >
-              Join Waitlist
+              {locale === "es"? waitlistForm.cta.es : waitlistForm.cta.en}
             </Button>
           </DialogActions>
         </form>

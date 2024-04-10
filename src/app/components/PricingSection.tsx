@@ -6,10 +6,9 @@ import FeatureTitleSection from './FeatureTitleSection';
 import { HomeProps } from '../utils/interfaces';
 import { alpha } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
-import { useLocale } from "@/app/context/LocaleContext";
 
-const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) => {
-    const { locale } = useLocale();
+const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,locale}) => {
+    
     return (
         <Box
           id="pricing"
@@ -29,7 +28,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen}) =>
             borderRadius: 4,
           }}
         >
-          <FeatureTitleSection featureTitle={featureTitle} />
+          <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
           <Grid container spacing={4}>
             {pricings?.map((plan) => (
               <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title.en}>

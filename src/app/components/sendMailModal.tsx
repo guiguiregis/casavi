@@ -8,19 +8,23 @@ import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import { Box, DialogContentText, Typography } from "@mui/material";
 import axios from "axios";
+import { HomeProps } from "../utils/interfaces";
 
 interface JoinWaitlistFormProps {
   open: boolean;
   handleClose: () => void;
+  sendMailModal: any;
+  locale: HomeProps["locale"];
 }
 
 const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
   open,
   handleClose,
+  sendMailModal,
+  locale,
 }) => {
 
-    const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
-
+  const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
   const handleSubmit = async (event: any) => {
     event.preventDefault();
 
@@ -97,7 +101,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
             fontSize: "18px",
           }}
         >
-          Contact Us
+          {locale === "es" ? sendMailModal.title.es : sendMailModal.title.en}
         </DialogTitle>
         <form onSubmit={handleSubmit}>
           <DialogContent>
@@ -112,7 +116,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 mb: 1,
               }}
             >
-              Name
+              {locale === "es" ? sendMailModal.name.es : sendMailModal.name.en}
             </Typography>
             <TextField
               autoFocus
@@ -160,7 +164,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 mb: 1,
               }}
             >
-              Email
+              {locale === "es" ? sendMailModal.email.es : sendMailModal.email.en}
             </Typography>
             <TextField
               margin="dense"
@@ -207,7 +211,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 mb: 1,
               }}
             >
-              Message
+              {locale === "es" ? sendMailModal.message.es : sendMailModal.message.en}
             </Typography>
             <TextField
               margin="dense"
@@ -218,7 +222,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
               multiline
               rows={8}
               error={false} // Set to true to show error state
-              placeholder="Type your message here..."
+              placeholder={locale === "es" ? sendMailModal.placeholder.es : sendMailModal.placeholder.en}
               sx={{
                 "& .MuiOutlinedInput-root": {
                   "& fieldset": {
@@ -271,7 +275,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 },
               }}
             >
-              Send
+              {locale === "es" ? sendMailModal.send.es : sendMailModal.send.en}
             </Button>
           </DialogActions>
         </form>
