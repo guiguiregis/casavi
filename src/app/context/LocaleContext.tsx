@@ -13,7 +13,6 @@ export const LocaleContext = createContext<LocaleContextProps>({
 
 export const useLocale = () => useContext(LocaleContext);
 
-
 export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [locale, setLocale] = useState('es');
 
