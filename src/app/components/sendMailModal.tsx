@@ -8,7 +8,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import { Box, DialogContentText, Typography } from "@mui/material";
 import axios from "axios";
-import { useLocale } from "@/app/context/localeContext";
+import { useLocale } from '../context/localeContext';
 
 interface JoinWaitlistFormProps {
   open: boolean;

@@ -12,7 +12,7 @@ import {
   DialogActions,
 } from "@mui/material";
 import axios from "axios";
-import { useLocale } from "@/app/context/localeContext";
+import { useLocale } from '../context/localeContext';
 
 
 interface JoinWaitlistFormProps {

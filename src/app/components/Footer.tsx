@@ -18,7 +18,7 @@ import PrivacyPolicyModal from "./privacyPolicyModal";
 import TermsModal from "./termsModal";
 import axios from "axios";
 import { HomeProps } from "../utils/interfaces";
-import { useLocale } from "@/app/context/localeContext";
+import { useLocale } from '../context/localeContext';
 
 const Footer: React.FC<HomeProps> = ({footerItems,navItems}) => {
   const [email, setEmail] = useState("");
