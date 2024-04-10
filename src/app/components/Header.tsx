@@ -10,10 +10,16 @@ import Container from "@mui/material/Container";
 import { IconButton, Drawer } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
-import { useLocale } from "@/app/context/LocaleContext";
+import { HomeProps, NavItemProps } from "../utils/interfaces";
+import { useLocale } from "@/app/context/localeContext";
 
-const Header: React.FC<{ handleClickOpen: () => void }> = ({
-  handleClickOpen,
+interface Props {
+  handleClickOpen: () => void;
+  navItems: NavItemProps[];
+} 
+
+const Header: React.FC<Props> = ({
+  handleClickOpen, navItems
 }) => {
   const { locale } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -38,13 +44,13 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({
     >
       {/* Navigation links can be repeated here for mobile */}
       <Button href="#home" sx={navButtonStyle}>
-        {locale === "es" ? "Inicio" : "Home"}
+        {locale === "es" ? navItems[0].es : navItems[0].en}
       </Button>
       <Button href="#features" sx={navButtonStyle}>
-        {locale === "es" ? "Características" : "Features"}
+        {locale === "es" ? navItems[1].es : navItems[0].en}
       </Button>
       <Button href="#pricing" sx={navButtonStyle}>
-        {locale === "es" ? "Precios" : "Pricing"}
+        {locale === "es" ? navItems[2].es : navItems[2].en}
       </Button>
     </Box>
   );
@@ -104,13 +110,13 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({
             }}
           >
             <Button href="#home" sx={navButtonStyle}>
-              {locale === "es" ? "Inicio" : "Home"}
+              {locale === "es" ? navItems[0].es : navItems[0].en}
             </Button>
             <Button href="#features" sx={navButtonStyle}>
-              {locale === "es" ? "Características" : "Features"}
+              {locale === "es" ? navItems[1].es : navItems[1].en}
             </Button>
             <Button href="#pricing" sx={navButtonStyle}>
-              {locale === "es" ? "Precios" : "Pricing"}
+              {locale === "es" ? navItems[2].es : navItems[2].en}
             </Button>
           </Box>
           {/* Join Waitlist Button - always visible */}
@@ -134,7 +140,7 @@ const Header: React.FC<{ handleClickOpen: () => void }> = ({
               },
             }}
           >
-            {locale === "es" ? "Join Waitlist" : "Join Waitlist"}
+            {locale === "es" ? navItems[3].es : navItems[3].en}
           </Button>
           {/* Drawer for smaller screens */}
           <Drawer

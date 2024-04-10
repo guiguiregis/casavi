@@ -8,28 +8,28 @@ interface LocaleContextProps {
 }
 
 export const LocaleContext = createContext<LocaleContextProps>({
-  locale: 'en',
+  locale: 'es',
   setLocale: () => {},
 });
 
 export const useLocale = () => useContext(LocaleContext);
 
 export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocale] = useState('en');
+  const [locale, setLocale] = useState('es');
 
-  useEffect(() => {
-    const handleLocaleDetection = async () => {
-      try {
-        const response = await axios.get('/api/localeDetect');
-        const { message } = response.data;
-        setLocale(message);
-      } catch (error) {
-        console.error('Error detecting locale:', error);
-      }
-    };
-
-    handleLocaleDetection();
-  }, []);
+  // useEffect(() => {
+  //   const fetchLocale = async () => {
+  //     try {
+  //       const response = await fetch('/api/localeDetect');
+  //       const { locale } = await response.json();
+  //       setLocale(locale);
+  //     } catch (error) {
+  //       console.error("Failed to fetch locale:", error);
+  //     }
+  //   };
+    
+  //   fetchLocale();
+  // }, []);
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale }}>

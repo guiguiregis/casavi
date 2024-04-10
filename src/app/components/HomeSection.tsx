@@ -19,9 +19,9 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import Image from "next/image";
 import { HomeProps } from "../utils/interfaces";
-import { useLocale } from "@/app/context/LocaleContext";
+import { useLocale } from "@/app/context/localeContext";
 
-const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
+const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems }) => {
 
   const { locale } = useLocale();
   const matches = useMediaQuery("(max-width:600px)");
@@ -76,6 +76,21 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
     "images/arkitec_group.jpg",
   ];
 
+  const titles = [
+    {
+      en: "Manage Your Realty Firm Under One Roof",
+      es: "Gestiona Tu Empresa Inmobiliaria Bajo Un Mismo Techo",
+    },
+    {
+      en: "A streamlined and affordable way to publish your property listings, manage your realty team, and connect with potential clients - all in one place.",
+      es: "Una forma simplificada y asequible de publicar tus listados de propiedades, gestionar tu equipo inmobiliario y conectarte con posibles clientes, todo en un solo lugar.",
+    },
+    {
+      en: "Companies supporting Casavi:",
+      es: "Empresas que apoyan a Casavi:",
+    },
+  ]
+
   const theme = useTheme();
   const [activeStep, setActiveStep] = useState(0);
   const maxSteps = images.length;
@@ -109,6 +124,8 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
   const localImages = locale === "es" ? images.map((img) => img.es) : images.map((img) => img.en);
   const localCaptions = locale === "es" ? imgCaptions.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
   const localListItems = locale === "es" ? listItems.map((item) => item.es) : listItems.map((item) => item.en);
+  const localnavItems = locale === "es" ? navItems?.map((item) => item.es) : navItems?.map((item) => item.en);
+  const localTitles = locale === "es" ? titles.map((title) => title.es) : titles.map((title) => title.en);
 
   return (
     <Box
@@ -122,13 +139,14 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen }) => {
         mt: 12,
       }}
     >
-      {leftSide(localListItems, companyLogos, setOpen)}
+      {leftSide(localListItems, companyLogos, setOpen,localnavItems,localTitles)}
       {rightSide(backImage1, theme, activeStep, handleStepChange,localImages , localCaptions, maxSteps, handleDotClick)}
     </Box>
   );
 };
 
-function leftSide(listItems: string[], companyLogos: string[], setOpen: any) {
+function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navItem: any,localeTitle: any) {
+  
   return <Box
     sx={{
       color: "black", // Text color
@@ -163,7 +181,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any) {
           mb: 2, // Margin bottom
         }}
       >
-        Manage Your Realty Firm Under One Roof
+        {localeTitle[0]} 
       </Typography>
       <Typography
         sx={{
@@ -174,9 +192,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any) {
           color: "#3B404A",
         }}
       >
-        A streamlined and affordable way to publish your property listings,
-        manage your realty team, and connect with potential clients - all in
-        one place.
+         {localeTitle[1]} 
       </Typography>
       <List
         sx={{
@@ -247,7 +263,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any) {
             color: "#3B404A",
           }}
         >
-          Companies supporting Casavi:
+           {localeTitle[2]} 
         </Typography>
         <Box
           sx={{
@@ -290,7 +306,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any) {
           },
         }}
       >
-        Join Waitlist
+        {navItem[3]}
       </Button>
     </Box>
   </Box>;

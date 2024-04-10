@@ -1,4 +1,47 @@
 // data.ts
+export const navItems = [
+  { en: "Home", es: "Inicio" },
+  { en: "Features", es: "Características" },
+  { en: "Pricing", es: "Precios o Planes" },
+  { en: "Join Waitlist", es: "Registrate a la Lista De Espera" },
+];
+
+export const footerItems = [
+  { en: "Terms of Service", es: "Términos de Servicio" },
+  { en: "Privacy Policy", es: "Política de Privacidad" },
+  { en: "Contact Us", es: "Contáctanos" },
+  { en: "Join Waitlist", es: "Únete a la Lista de Espera" },
+  { en: "Stay In Touch", es: "Mantente en Contacto" },
+  { en: "Legal", es: "Legal" },
+  { en: "Subscribe to our newsletter and keep updated with the news.", es: "Suscríbete a nuestro newsletter y mantente informado de las novedades." },
+  { en: "Email", es: "Tu correo Electrónico" },
+  { en: "Subscribe", es: "Suscribir" },
+  { en: "© 2021 Casavi Technology Inc. All rights reserved", es: "© 2021 Casavi Technology Inc. Todos los derechos reservados"},
+  { en: "Connect with us:", es: "Conéctate con nosotros:" },
+];
+
+export const waitlistForm = [
+  {
+    title: { en: "Get In Early! Join our waitlist.", es: "Llegas temprano! Unete a nuestra Lista de Espera" },
+    cta: { en: "Join Waitlist", es: "Registrate a la Lista De Espera" },
+    firstName: { en: "First Name", es: "Primer Nombre" },
+    lastName: { en: "Last Name", es: "Apellido" },
+    email: { en: "Email", es: "Correo Electrónico" },
+    company: { en: "Company", es: "Empresa" },
+  },
+];
+
+export const sendMailModal = [
+  {
+    title: { en: "Contact Us", es: "Contáctanos" },
+    name: { en: "Name", es: "Nombre" },
+    email: { en: "Email", es: "Correo Electrónico" },
+    message: { en: "Message", es: "Mensaje" },
+    placeholder: { en: "Type your message here...", es: "Escribe tu comentario aca..." },
+    send: { en: "Send", es: "Enviar" },
+  },
+];
+
 export const features = [
   {
     title: {
@@ -20,20 +63,20 @@ export const features = [
   {
     title: {
       en: "Manage your Realty Team",
-      es: "Gestiona tu Equipo Inmobiliario",
+      es: "Administra tu equipo de bienes raices",
     },
     points: [
       {
         en: "Invite and manage your realty team",
-        es: "Invitar y gestionar tu equipo inmobiliario",
+        es: "Invita y gestiona tu equipo de bienes raíces.",
       },
       {
         en: "Manage your teams listings",
-        es: "Gestiona los listados de tu equipo.",
+        es: "Administra los listados de tus equipos.",
       },
       {
         en: "Track valuable sales analytics for your team such as sales history, average monthly sales, and more",
-        es: "Realiza un seguimiento de valiosos análisis de ventas para tu equipo, como el historial de ventas, las ventas mensuales promedio y más.",
+        es: "Realice un seguimiento de análisis de ventas para su equipo, como el historial de ventas, el promedio de ventas mensuales y más.",
       },
     ],
     image: "images/team.svg",
@@ -41,12 +84,12 @@ export const features = [
   {
     title: {
       en: "Connect with Clients Globally & Easily",
-      es: "Conéctate Fácilmente con Clientes a Nivel Global.",
+      es: "Conéctese con clientes a nivel mundial y fácilmente",
     },
     points: [
       {
         en: "Leverage our in-app video calling and booking system to quickly and easily connect with clients",
-        es: "Aprovechar nuestro sistema de videollamadas y reservas en la aplicación para conectar rápidamente y fácilmente con los clientes",
+        es: "Aproveche nuestro sistema de reservas y videollamadas en la aplicación para conectarse rápida y fácilmente con los clientes.",
       },
       {
         en: "Clients can schedule appointments with you directly through Casavi.",
@@ -54,7 +97,7 @@ export const features = [
       },
       {
         en: "Connect your social media accounts so that clients can see your business content in one click!",
-        es: "Conecta tus cuentas de redes sociales para que los clientes puedan ver el contenido de tu negocio con un solo clic!",
+        es: "¡Conecte sus cuentas de redes sociales para que los clientes puedan ver el contenido de su negocio con un solo click!",
       },
     ],
     image: "images/connect.svg",
@@ -77,7 +120,7 @@ export const featuresTitles = [
     ],
   },
   {
-    title1: { en: "PRICING", es: "PRECIOS" },
+    title1: { en: "PRICING", es: "PRECIOS O PLANES" },
     title2: {
       en: "Simple, transparent pricing",
       es: "Precios simples y transparentes",
@@ -85,11 +128,11 @@ export const featuresTitles = [
     description: [
       {
         en: "Pricing you can trust, for a product you can rely on",
-        es: "Elige el plan que mejor se adapte a ti",
+        es: "Precios en los que puedes confiar,",
       },
       {
         en: "",
-        es: "Precios en los que puedes confiar, para un producto en el ",
+        es: "para un producto en el que puedes depender.",
       }
     ],
   },
@@ -97,7 +140,7 @@ export const featuresTitles = [
     title1: { en: "FAQ's", es: "FAQ’s" },
     title2: { 
       en: "Let’s get down to business", 
-      es: "Vamos al grano" 
+      es: "Vamos al punto ¿En qué podemos ayudarte?" 
     },
     description: [
       {
@@ -114,7 +157,7 @@ export const pricing = [
     price: "$25",
     priceFrequency: { en: "/mo", es: "/mes" },
     priceDetails: { en: "$12.50 USD per listing", es: "$12.50 USD por listado" },
-    description: { en: "List up to 2 properties for 30 days", es: "Enumere hasta 2 propiedades durante 30 días" },
+    description: { en: "List up to 2 properties for 30 days", es: "Listar hasta 2 propiedades por 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
       { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
@@ -129,7 +172,7 @@ export const pricing = [
     price: "$49",
     priceFrequency: { en: "/mo", es: "/mes" },
     priceDetails: { en: "$9.80 USD per listing", es: "$9.80 USD por listado" },
-    description: { en: "List up to 5 properties for 30 days", es: "Enumere hasta 5 propiedades durante 30 días" },
+    description: { en: "List up to 5 properties for 30 days", es: "Listar hasta 5 propiedades por 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
       { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
@@ -155,7 +198,7 @@ export const pricing = [
     type: "normal",
   },
   {
-    title: { en: "Max Plan", es: "Plan Max" },
+    title: { en: "Max Plan", es: "Plan Máximo" },
     price: "$195",
     priceFrequency: { en: "/mo", es: "/mes" },
     priceDetails: { en: "$3.90 USD per listing", es: "$3.90 USD por listado" },
@@ -171,6 +214,12 @@ export const pricing = [
   },
 ];
 
+export const pricingContact = [
+  {
+    title: { en: "Custom pricing available for Enterprises.", es: "Precios personalizados disponibles para Empresas." },
+    cta: { en: "Contact Us", es: "Contáctanos" },
+  },
+];
 
 export const faqs = [
   {
@@ -181,7 +230,7 @@ export const faqs = [
     },
   },
   {
-    question: { en: "How does Casavi let me interact with clients?", es: "¿Cómo me permite Casavi interactuar con los clientes?" },
+    question: { en: "How does Casavi let me interact with clients?", es: "¿Cómo me permite CASAVI interactuar con los clientes?" },
     answer: {
       en: "Casavi has in-app messaging. Clients will be able to message you, letting you chat with them.",
       es: "Casavi cuenta con mensajería dentro de la aplicación. Los clientes podrán enviarte mensajes, permitiéndote chatear con ellos."
@@ -195,10 +244,10 @@ export const faqs = [
     },
   },
   {
-    question: { en: "Are there any hidden fees?", es: "¿Hay algún cargo oculto?" },
+    question: { en: "Are there any hidden fees?", es: "¿Hay algún cargo extra?" },
     answer: {
       en: "No. Our pricing is fully transparent. We understand the importance of cost management to maximize value on each listing.",
-      es: "No. Nuestra tarificación es completamente transparente. Entendemos la importancia de la gestión de costos para maximizar el valor en cada listado."
+      es: "No. Nuestro tarifario es completamente transparente. Entendemos la importancia de la gestión de costos para maximizar el valor en cada listado."
     },
   },
   {

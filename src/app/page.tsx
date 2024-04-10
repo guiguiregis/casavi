@@ -16,8 +16,8 @@ import FeatureSection from "./components/FeatureSection";
 import PricingSection from "./components/PricingSection";
 import FaqSection from "./components/FaqSection";
 import axios from 'axios';
-import { faqs, features, featuresTitles, pricing } from './utils/data';
-import { LocaleProvider } from "@/app/context/LocaleContext";
+import { faqs, features, featuresTitles, pricing,waitlistForm,navItems,sendMailModal,footerItems } from './utils/data';
+import { LocaleProvider } from "@/app/context/localeContext";
 import { NextApiRequest } from 'next';
 
 //{ country }: { country: string }
@@ -37,9 +37,9 @@ const Home = () => {
 
   return (
     <LocaleProvider >
-      <Header handleClickOpen={handleClickOpen} />
+      <Header handleClickOpen={handleClickOpen} navItems={navItems}  />
       <Container maxWidth="xl">
-        <HomeSection setOpen={setOpen} />
+        <HomeSection setOpen={setOpen} navItems={navItems}  />
         <FeatureSection features={features} featureTitle={featuresTitles[0]} />
         <PricingSection pricings={pricing} setOpen={setOpenSendModal} featureTitle={featuresTitles[1]} />
         <FaqSection faqs={faqs} featureTitle={featuresTitles[2]} />
@@ -47,10 +47,11 @@ const Home = () => {
           open={open}
           handleClickOpen={handleClickOpen}
           handleClose={handleClose}
+          waitlistForm={waitlistForm[0]}
         />
-        <SendMailModal open={openSendModal} handleClose={handleClose} />
+        <SendMailModal open={openSendModal} handleClose={handleClose} sendMailModal={sendMailModal[0]} />
       </Container>
-      <Footer />
+      <Footer footerItems = {footerItems} navItems={navItems} />
     </LocaleProvider>
   );
 }
