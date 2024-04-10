@@ -11,7 +11,7 @@ import { IconButton, Drawer } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
 import { HomeProps, NavItemProps } from "../utils/interfaces";
-import { useLocale } from "@/app/context/localeContext";
+import { useLocale } from '../context/localeContext';
 
 interface Props {
   handleClickOpen: () => void;
