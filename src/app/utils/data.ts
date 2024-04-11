@@ -51,7 +51,7 @@ export const features = [
     points: [
       {
         en: "Affordably list and manage properties",
-        es: "Listar y gestionar propiedades de manera asequible.",
+        es: "Lista y gestiona propiedades de manera màs sencilla.",
       },
       {
         en: "Gain an additional marketing channel to drive organic growth.",
@@ -84,12 +84,12 @@ export const features = [
   {
     title: {
       en: "Connect with Clients Globally & Easily",
-      es: "Conéctese con clientes a nivel mundial y fácilmente",
+      es: "Contáctate con clientes fácilmente a nivel global",
     },
     points: [
       {
         en: "Leverage our in-app video calling and booking system to quickly and easily connect with clients",
-        es: "Aproveche nuestro sistema de reservas y videollamadas en la aplicación para conectarse rápida y fácilmente con los clientes.",
+        es: "Aprovecha nuestro sistema de reservas y videollamadas en la aplicación para conectarse rápida y fácilmente con los clientes.",
       },
       {
         en: "Clients can schedule appointments with you directly through Casavi.",
@@ -97,7 +97,7 @@ export const features = [
       },
       {
         en: "Connect your social media accounts so that clients can see your business content in one click!",
-        es: "¡Conecte sus cuentas de redes sociales para que los clientes puedan ver el contenido de su negocio con un solo click!",
+        es: "¡Conecta sus cuentas de redes sociales para que los clientes puedan ver el contenido de su negocio con un solo click!",
       },
     ],
     image: "images/connect.svg",
@@ -140,7 +140,7 @@ export const featuresTitles = [
     title1: { en: "FAQ's", es: "FAQ’s" },
     title2: { 
       en: "Let’s get down to business", 
-      es: "Vamos al punto ¿En qué podemos ayudarte?" 
+      es: "Vamos al punto" 
     },
     description: [
       {
