@@ -16,11 +16,12 @@ import FeatureSection from "./components/FeatureSection";
 import PricingSection from "./components/PricingSection";
 import FaqSection from "./components/FaqSection";
 import { faqs, features, featuresTitles, pricing,waitlistForm,navItems,sendMailModal,footerItems } from './utils/data';
-import { useLocale, LocaleProvider } from "./context/LocaleContext";
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+//import { useLocale, LocaleProvider } from "./context/LocaleContext";
+//import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
 const Home = () => {
-  const { locale } = useLocale();
+  //const { locale } = useLocale();
+  const locale = 'es';
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [openSendModal, setOpenSendModal] = useState(false);
@@ -35,7 +36,7 @@ const Home = () => {
   };
 
   return (
-    <LocaleProvider >
+    <>
       <Header handleClickOpen={handleClickOpen} navItems={navItems} locale={locale} />
       <Container maxWidth="xl">
         <HomeSection setOpen={setOpen} navItems={navItems} locale={locale}  />
@@ -52,7 +53,7 @@ const Home = () => {
         <SendMailModal open={openSendModal} handleClose={handleClose} sendMailModal={sendMailModal[0]} locale={locale} />
       </Container>
       <Footer footerItems = {footerItems} navItems={navItems} locale={locale} />
-    </LocaleProvider>
+    </>
   );
 }
 

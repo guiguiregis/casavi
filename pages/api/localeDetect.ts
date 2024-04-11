@@ -1,9 +1,9 @@
 import axios from "axios";
 
 export default async function handler(req: { headers: { [x: string]: string; }; connection: { remoteAddress: any; }; }, res: { status: (arg0: number) => { (): any; new(): any; json: { (arg0: { locale: string; }): void; new(): any; }; }; }) {
-  //const ip = req.headers["x-forwarded-for"]?.split(",").shift() || req.connection.remoteAddress;
-  //console.log("IP Address:", ip);
-  //console.log("API Key:", req.connection.remoteAddress);
+  const ip = req.headers["x-forwarded-for"]?.split(",").shift() || req.connection.remoteAddress;
+  console.log("IP Address:", ip);
+  console.log("API Key:", req.connection.remoteAddress);
   
   
   let locale = "es"; // Default locale to 'en'
