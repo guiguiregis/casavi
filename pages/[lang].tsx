@@ -23,12 +23,13 @@ import { useState } from "react";
 
 const LanguagePage = () => {
   const router = useRouter();
-  const { lang } = router.query;
+
+  const { defaultLocale,locale } = router;
+  
   const [open, setOpen] = useState(false);
   const [openSendModal, setOpenSendModal] = useState(false);
   const availableLanguages = ["en", "es"];
-  const locale = availableLanguages.includes(lang as string) ? lang || "" : "en";
-  console.log("LOCALE",locale);
+  const slocale = availableLanguages.includes(locale as string) ? locale : "en";
   
   const handleClickOpen = () => {
     setOpen(true);
@@ -44,28 +45,28 @@ const LanguagePage = () => {
       <Header
         handleClickOpen={handleClickOpen}
         navItems={navItems}
-        locale={locale as string}
+        locale={slocale as string}
       />
       <Container maxWidth="xl">
-        <HomeSection setOpen={setOpen} navItems={navItems} locale={locale as string} />
+        <HomeSection setOpen={setOpen} navItems={navItems} locale={slocale as string} />
         <FeatureSection
           features={features}
           featureTitle={featuresTitles[0]}
-          locale={locale as string}
+          locale={slocale as string}
         />
         <PricingSection
           pricings={pricing}
           setOpen={setOpenSendModal}
           featureTitle={featuresTitles[1]}
-          locale={locale as string}
+          locale={slocale as string}
         />
         <FaqSection
           faqs={faqs}
           featureTitle={featuresTitles[2]}
-          locale={locale as string}
+          locale={slocale as string}
         />
         <JoinWaitlistForm
-          locale={locale as string}
+          locale={slocale as string}
           open={open}
           handleClickOpen={handleClickOpen}
           handleClose={handleClose}
@@ -75,10 +76,10 @@ const LanguagePage = () => {
           open={openSendModal}
           handleClose={handleClose}
           sendMailModal={sendMailModal[0]}
-          locale={locale as string}
+          locale={slocale as string}
         />
       </Container>
-      <Footer footerItems={footerItems} navItems={navItems} locale={locale as string} />
+      <Footer footerItems={footerItems} navItems={navItems} locale={slocale as string} />
     </>
   );
 };
