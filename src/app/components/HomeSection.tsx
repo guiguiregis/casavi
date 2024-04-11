@@ -27,21 +27,21 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
   ];
   const imgCaptions = [
     {
-      title: { en: "List For Less", es: "Lista Por Menos" },
+      title: { en: "List For Less", es: "Mas Por Menos" },
       subtitle: {
         en: "Access another channel for less that can help drive more traffic to your properties.",
-        es: "Accede a otro canal por menos que puede ayudar a dirigir más tráfico a tus propiedades.",
+        es: "Te ayudamos a dirigir más tráfico a tus propiedades a un menor costo.",
       },
     },
     {
       title: { en: "Manage Your Business", es: "Gestiona Tu Negocio" },
       subtitle: {
         en: "Manage your property listings, and employees all under one roof.",
-        es: "Gestiona tus listados de propiedades y empleados, todo bajo un mismo techo.",
+        es: "Gestiona tu listado de propiedades y empleados, todo bajo un mismo techo.",
       },
     },
     {
-      title: { en: "Client Messaging Made Easy", es: "Mensajería Con Clientes Hecha Fácil" },
+      title: { en: "Client Messaging Made Easy", es: "Mensajes Fáciles con tus clientes" },
       subtitle: {
         en: "Clients can message you directly and book meetings with you all within Casavi.",
         es: "Los clientes pueden enviarte mensajes directamente y reservar reuniones contigo, todo dentro de Casavi.",
@@ -77,7 +77,7 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
     },
     {
       en: "A streamlined and affordable way to publish your property listings, manage your realty team, and connect with potential clients - all in one place.",
-      es: "Una forma simplificada y asequible de publicar tus listados de propiedades, gestionar tu equipo inmobiliario y conectarte con posibles clientes, todo en un solo lugar.",
+      es: "Una forma simplificada y asequible de publicar tu listado de propiedades, gestionar tu equipo inmobiliario y conectarte con posibles clientes, todo en un solo lugar.",
     },
     {
       en: "Companies supporting Casavi:",
