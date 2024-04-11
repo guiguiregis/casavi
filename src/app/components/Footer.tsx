@@ -381,7 +381,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                         color: "#333333",
                       }}
                     >
-                      You successfully subscribed!
+                      {locale === 'es' ? '¡Te suscribiste!' : 'You successfully subscribed!'}
                     </Typography>
                   </DialogContent>
                   <DialogActions>
@@ -403,7 +403,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                         },
                       }}
                     >
-                      Back to Site
+                      {locale === 'es' ? 'Volver al sitio' : 'Back to Site'}
                     </Button>
                   </DialogActions>
                 </Dialog>

@@ -326,7 +326,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
               color: "#333333",
             }}
           >
-            Your message has been successfully sent!
+            {locale === 'es' ? 'Su mensaje ha sido enviado con éxito!' : 'Your message has been successfully sent!'}
           </Typography>
         </DialogContent>
         <DialogActions>
@@ -348,7 +348,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
               },
             }}
           >
-            Back to Site
+            {locale === 'es' ? 'Volver al sitio' : 'Back to Site'}
           </Button>
         </DialogActions>
       </Dialog>

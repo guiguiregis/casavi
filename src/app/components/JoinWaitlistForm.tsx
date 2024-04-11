@@ -402,7 +402,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
               color: "#333333",
             }}
           >
-            Your invitation has been successfully sent!
+            {locale === 'es' ? 'Su mensaje ha sido enviado con éxito!' : 'Your message has been successfully sent!'}
           </Typography>
         </DialogContent>
         <DialogActions>
@@ -424,7 +424,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
               },
             }}
           >
-            Back to Site
+            {locale === 'es' ? 'Volver al sitio' : 'Back to Site'}
           </Button>
         </DialogActions>
       </Dialog>
