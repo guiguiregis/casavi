@@ -463,8 +463,8 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
             />
           </Box>
         </Grid>
-        <PrivacyPolicyModal open={openLegal} handleClose={handleClose} />
-        <TermsModal open={openTerms} handleClose={handleClose} />
+        <PrivacyPolicyModal open={openLegal} handleClose={handleClose} locale={locale === 'en'? 'en': 'es'} />
+        <TermsModal open={openTerms} handleClose={handleClose} locale={locale === 'en'? 'en': 'es'} />
       </Container>
     </Box>
   );

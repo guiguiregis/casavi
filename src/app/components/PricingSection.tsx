@@ -71,7 +71,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                           fontFamily: "poppins",
                         }}
                       >
-                        Most Popular
+                        {locale === "es" ? 'Más Popular' : 'Most Popular'}
                       </Typography>
                     </Box>
                   )}

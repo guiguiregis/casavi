@@ -17,6 +17,7 @@ import PricingSection from "./components/PricingSection";
 import FaqSection from "./components/FaqSection";
 import { faqs, features, featuresTitles, pricing,waitlistForm,navItems,sendMailModal,footerItems } from './utils/data';
 import { useLocale, LocaleProvider } from "./context/LocaleContext";
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
 const Home = () => {
   const { locale } = useLocale();
