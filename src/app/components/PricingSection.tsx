@@ -17,13 +17,13 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
             pb: 4,
             px: 3,
             mt: 10,
-            width: "100%",
+            width: "auto",
             height: "100%",
             color: "white",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "top",
+            justifyContent: "center",
             backgroundColor: "#180D39",
             borderRadius: 4,
           }}
@@ -195,10 +195,10 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                               sx={{
                                 color: "#ffffff",
                                 borderRadius: "50%", // Creates a circle
-                                width: 20, // Circle size
-                                height: 20, // Circle size
+                                width: 13, // Circle size
+                                height: 13, // Circle size
                                 backgroundColor: alpha("#ffffff", 0.2), // Circle color
-                                minWidth: "20px",
+                                minWidth: "8px",
                                 display: "flex",
                                 justifyContent: "center",
                                 marginRight: 1,
@@ -244,13 +244,14 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
           <Box
             sx={{
               width: "100%",
-              height: { xs: "auto", md: "70px" },
+              //height: { xs: "auto", md: "70px" },
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
               flexDirection: { xs: "column", md: "row" },
               mt: 5,
-              p: 3,
+              py: 3,
+              mx: 0,
               borderRadius: 4,
               backgroundColor: alpha("#ffffff", 0.1),
             }}
@@ -262,6 +263,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                 fontSize: "16px",
                 fontWeight: "medium",
                 textAlign: "center",
+                mx: 3,
               }}
             >
               {locale === 'es' ? "Precios personalizados disponibles para Empresas." : "Custom pricing available for Enterprises."}
@@ -278,6 +280,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                 alignItems: "center",
                 gap: 2,
                 cursor: "pointer",
+                mx: 3,
               }}
             >
               {locale === 'es' ? "Contáctanos" : "Contact Us"}
