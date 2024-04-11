@@ -402,7 +402,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
               color: "#333333",
             }}
           >
-            {locale === 'es' ? 'Tu registración ha sido enviado con éxito!' : 'Your registration has been successfully sent!'}
+            {locale === 'es' ? 'Tu registro ha sido enviado con éxito!' : 'Your registration has been successfully sent!'}
           </Typography>
         </DialogContent>
         <DialogActions>
