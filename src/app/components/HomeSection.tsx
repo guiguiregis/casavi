@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import {
   Box,
   Button,
@@ -9,20 +8,17 @@ import {
   Theme,
   Typography,
   alpha,
-  useMediaQuery,
   useTheme,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import SwipeableViews from "react-swipeable-views";
 import CheckIcon from "@mui/icons-material/Check";
-import AddIcon from "@mui/icons-material/Add";
-import RemoveIcon from "@mui/icons-material/Remove";
 import Image from "next/image";
 import { HomeProps } from "../utils/interfaces";
 
 const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
 
-  const matches = useMediaQuery("(max-width:600px)");
+  // const matches = useMediaQuery("(max-width:600px)");
   const backImage1 = "images/buildings.svg";
   const images = [
     {en: "/images/carousel44.png", es: "/images/carousel44es.png"},
@@ -135,6 +131,7 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
         justifyContent: "center",
         gap: { md: "80px", lg: "102px" },
         mt: 12,
+        px: { xs: 1,sm:0, md: 0, lg: 0 }, // Padding left and right
       }}
     >
       {leftSide(localListItems, companyLogos, setOpen,localnavItems,localTitles)}
@@ -215,8 +212,9 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navI
                 color: "#8771D1",
                 borderRadius: "50%",
                 width: 20,
-                height: 20,
+                height: 15,
                 minWidth: 20,
+                minHeight: 15,
                 backgroundColor: alpha("#8771D1", 0.2),
                 marginRight: "10px", // Adjust spacing as needed
                 pt: 0.5,
@@ -331,6 +329,7 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "space-between",
+        px: { xs: 3, sm: 3, md: 3, lg: 3 }, // Padding left and right
         width: { xs: "100%", md: 510, lg: 696 }, // Smaller width on xs, fixed width on md 696
         height: "100%", //{ xs: "576px", md: 488, lg: "100%" }, // Smaller height on xs, fixed height on md
         //minHeight: "766px",

@@ -92,7 +92,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
           // For the right background image
           content: '""',
           position: "absolute",
-          top: 140,
+          top: 150,
           right: -230,
           bottom: 0,
           width: "500px", // Width of your image or as required
@@ -260,7 +260,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
             <form onSubmit={handleSubmit}>
               <Box
                 sx={{
-                  height: "54px",
+                  //height: "54px",
                   display: "flex",
                   flexDirection: "row",
                   alignItems: "center",

@@ -27,9 +27,9 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale })
       }}
     >
       <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
-      <Grid container spacing={4} sx={{}}>
+      <Grid container spacing={4}>
         {features?.map((feature) => (
-          <Grid item xs={12} sm={6} md={4} lg={4} key={locale === 'es' ? feature.title.es : feature.title.en} sx={{}}>
+          <Grid item xs={12} sm={6} md={4} lg={4} key={locale === 'es' ? feature.title.es : feature.title.en}>
             <Box sx={{ textAlign: "center" }}>
               <Box
                 sx={{
@@ -38,7 +38,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale })
                   alignItems: "left",
                   padding: 3,
                   flexDirection: "column",
-                  width: "100%",
+                  //width: "100%",
                   height: "280px",
                   borderRadius: "20px",
                   backgroundColor: alpha("#8771D1", 0.1), // 10% opacity
@@ -88,9 +88,10 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale })
                     color: "#000000",
                     textAlign: "left",
                     mb: 2,
+                    maxWidth: "230px"
                   }}
                 >
-                  <Box sx={{ maxWidth: "230px" }}>{locale === 'es' ? feature.title.es : feature.title.en}</Box>
+                  {locale === 'es' ? feature.title.es : feature.title.en}
                   <ArrowForward
                     fontSize="large"
                     sx={{ color: "#8A4FFF", display: "none" }}
