@@ -230,7 +230,7 @@ export const faqs = [
     },
   },
   {
-    question: { en: "How does Casavi let me interact with clients?", es: "¿Cómo me permite CASAVI interactuar con los clientes?" },
+    question: { en: "How does Casavi let me interact with clients?", es: "¿Cómo me permite Casavi interactuar con los clientes?" },
     answer: {
       en: "Casavi has in-app messaging. Clients will be able to message you, letting you chat with them.",
       es: "Casavi cuenta con mensajería dentro de la aplicación. Los clientes podrán enviarte mensajes, permitiéndote chatear con ellos."
