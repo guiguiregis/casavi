@@ -89,7 +89,7 @@ export const features = [
     points: [
       {
         en: "Chat with clients in-app.",
-        es: "Chatea con clientes en la aplicación.",
+        es: "Chatea con tus clientes en línea",
       },
       {
         en: "Clients can schedule appointments with you directly through Casavi.",
@@ -171,7 +171,7 @@ export const pricing = [
     title: { en: "Plus Plan", es: "Plan Plus" },
     price: "$49",
     priceFrequency: { en: "/mo", es: "/mes" },
-    priceDetails: { en: "$9.80 USD per listing", es: "$9.80 USD por listado" },
+    priceDetails: { en: "$9.80 USD per listing", es: "USD $9.80 por listado" },
     description: { en: "List up to 5 properties for 30 days", es: "Listar hasta 5 propiedades por 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
@@ -186,7 +186,7 @@ export const pricing = [
     title: { en: "Premium Plan", es: "Plan Premium" },
     price: "$75",
     priceFrequency: { en: "/mo", es: "/mes" },
-    priceDetails: { en: "$7.50 USD per listing", es: "$7.50 USD por listado" },
+    priceDetails: { en: "$7.50 USD per listing", es: "USD $7.50 por listado" },
     description: { en: "List up to 10 properties for 30 days", es: "Enumere hasta 10 propiedades durante 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
@@ -201,7 +201,7 @@ export const pricing = [
     title: { en: "Max Plan", es: "Plan Máximo" },
     price: "$195",
     priceFrequency: { en: "/mo", es: "/mes" },
-    priceDetails: { en: "$3.90 USD per listing", es: "$3.90 USD por listado" },
+    priceDetails: { en: "$3.90 USD per listing", es: "USD $3.90 por listado" },
     description: { en: "List up to 50 properties for 30 days", es: "Enumere hasta 50 propiedades durante 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
