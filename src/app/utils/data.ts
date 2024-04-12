@@ -226,7 +226,7 @@ export const faqs = [
     question: { en: "What can I manage within Casavi?", es: "¿Qué puedo gestionar dentro de Casavi?" },
     answer: {
       en: "Casavi is built to onboard your realty team and properties for easy and seamless management. You can invite and manage your team, list and manage properties, and communicate with clients all within the app.",
-      es: "Casavi está diseñado para incorporar fácilmente a tu equipo inmobiliario y propiedades para una gestión sencilla y sin problemas. Puedes invitar y gestionar a tu equipo, listar y gestionar propiedades, y comunicarte con clientes, todo dentro de la aplicación."
+      es: "Casavi está diseñado para incorporar fácilmente a tu equipo inmobiliario junto a tus propiedades para una gestión sencilla y sin problemas. Puedes gestionar a tu equipo, listar y administrar propiedades, además de comunicarte con clientes. Todo dentro de la aplicación."
     },
   },
   {
