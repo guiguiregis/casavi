@@ -88,8 +88,8 @@ export const features = [
     },
     points: [
       {
-        en: "Leverage our in-app video calling and booking system to quickly and easily connect with clients",
-        es: "Aprovecha nuestro sistema de reservas y videollamadas en la aplicación para conectarse rápida y fácilmente con los clientes.",
+        en: "Chat with clients in-app.",
+        es: "Chatea con clientes en la aplicación.",
       },
       {
         en: "Clients can schedule appointments with you directly through Casavi.",

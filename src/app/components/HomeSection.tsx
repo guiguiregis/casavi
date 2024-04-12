@@ -51,7 +51,7 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
   
   const listItems = [
     {
-      en: "List properties for as low as USD $12 per month",
+      en: "List properties for as low as $12 USD per month",
       es: "Lista de propiedades por tan solo USD $12 al mes",
     },
     {
