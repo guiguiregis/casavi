@@ -39,7 +39,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale })
                   padding: 3,
                   flexDirection: "column",
                   //width: "100%",
-                  height: "280px",
+                  height: { xs: "200px", sm: "200px", md: "280px", lg: "280px" },
                   borderRadius: "20px",
                   backgroundColor: alpha("#8771D1", 0.1), // 10% opacity
                   color: "white",
