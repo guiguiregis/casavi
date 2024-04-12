@@ -156,7 +156,7 @@ export const pricing = [
     title: { en: "Basic Plan", es: "Plan Básico" },
     price: "$25",
     priceFrequency: { en: "/mo", es: "/mes" },
-    priceDetails: { en: "USD $12.50 per listing", es: "USD $12.50 por listado" },
+    priceDetails: { en: "$12.50 USD per listing", es: "USD $12.50 por listado" },
     description: { en: "List up to 2 properties for 30 days", es: "Listar hasta 2 propiedades por 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
