@@ -88,7 +88,7 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale })
                     color: "#000000",
                     textAlign: "left",
                     mb: 2,
-                    maxWidth: "230px"
+                    maxWidth: { xs: "auto", sm: "auto", md: "230px", lg: "230px" },
                   }}
                 >
                   {locale === 'es' ? feature.title.es : feature.title.en}
