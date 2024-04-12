@@ -55,7 +55,7 @@ export const features = [
       },
       {
         en: "Gain an additional marketing channel to drive organic growth.",
-        es: "Obtener un canal adicional de marketing para impulsar el crecimiento orgánico.",
+        es: "Obtén un canal adicional de marketing para impulsar el crecimiento orgánico.",
       },
     ],
     image: "images/property.svg",
