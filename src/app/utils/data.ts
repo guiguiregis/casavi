@@ -51,7 +51,7 @@ export const features = [
     points: [
       {
         en: "Affordably list and manage properties",
-        es: "Lista y gestiona propiedades de manera màs sencilla.",
+        es: "Enlista y gestiona propiedades de manera màs sencilla.",
       },
       {
         en: "Gain an additional marketing channel to drive organic growth.",
@@ -76,7 +76,7 @@ export const features = [
       },
       {
         en: "Track valuable sales analytics for your team such as sales history, average monthly sales, and more",
-        es: "Realice un seguimiento de análisis de ventas para su equipo, como el historial de ventas, el promedio de ventas mensuales y más.",
+        es: "Realiza un seguimiento de análisis de ventas para su equipo, como el historial de ventas, el promedio de ventas mensuales y más.",
       },
     ],
     image: "images/team.svg",
@@ -97,7 +97,7 @@ export const features = [
       },
       {
         en: "Connect your social media accounts so that clients can see your business content in one click!",
-        es: "¡Conecta sus cuentas de redes sociales para que los clientes puedan ver el contenido de su negocio con un solo click!",
+        es: "Conecta tus redes sociales para que los clientes puedan ver el contenido de tu negocio con un solo click",
       },
     ],
     image: "images/connect.svg",
