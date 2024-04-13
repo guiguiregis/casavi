@@ -45,7 +45,7 @@ const Header: React.FC<Props> = ({
         {locale === "es" ? navItems[0].es : navItems[0].en}
       </Button>
       <Button href="#features" sx={navButtonStyle}>
-        {locale === "es" ? navItems[1].es : navItems[0].en}
+        {locale === "es" ? navItems[1].es : navItems[1].en}
       </Button>
       <Button href="#pricing" sx={navButtonStyle}>
         {locale === "es" ? navItems[2].es : navItems[2].en}
