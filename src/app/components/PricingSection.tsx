@@ -266,7 +266,7 @@ const PricingSection: React.FC<HomeProps> = ({joinPageProps,setOpen,locale}) => 
                 mx: 3,
               }}
             >
-              {locale === 'es' ? joinPageProps.pricings.contact.es : joinPageProps.pricings.contact.en}
+              {locale === 'es' ? joinPageProps!.pricings.contact.es : joinPageProps!.pricings.contact.en}
             </Typography>
             <Typography
               onClick={() => setOpen(true)}
@@ -283,7 +283,7 @@ const PricingSection: React.FC<HomeProps> = ({joinPageProps,setOpen,locale}) => 
                 mx: 3,
               }}
             >
-              {locale === 'es' ? joinPageProps.pricings.ctaContact.es : joinPageProps.pricings.ctaContact.en}
+              {locale === 'es' ? joinPageProps!.pricings.ctaContact.es : joinPageProps!.pricings.ctaContact.en}
               <ArrowForward fontSize="medium" sx={{ color: "#8771D1" }} />
             </Typography>
           </Box>
