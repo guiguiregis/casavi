@@ -199,7 +199,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 color: "#FFFFFF",
               }}
             >
-              {locale === 'es' ? footerItems[5].es : footerItems[5].en}
+              {locale === 'es' ? footerItems![5].es : footerItems![5].en}
             </Typography>
             <Typography
               onClick={() => setOpenTerms(true)}
@@ -213,7 +213,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 cursor: "pointer",
               }}
             >
-              {locale === 'es' ? footerItems[0].es : footerItems[0].en}
+              {locale === 'es' ? footerItems![0].es : footerItems![0].en}
             </Typography>
             <br />
             <Typography
