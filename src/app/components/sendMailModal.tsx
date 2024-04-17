@@ -221,7 +221,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
               multiline
               rows={8}
               error={false} // Set to true to show error state
-              placeholder={locale === "es" ? sendMailModal.placeholder.es : sendMailModal.placeholder.en}
+              placeholder={locale === "es" ? sendMailModal.placeHolder.es : sendMailModal.placeHolder.en}
               sx={{
                 "& .MuiOutlinedInput-root": {
                   "& fieldset": {

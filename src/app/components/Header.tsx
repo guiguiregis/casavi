@@ -8,19 +8,20 @@ import Container from "@mui/material/Container";
 import { IconButton, Drawer } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
-import { HomeProps, NavItemProps } from "../utils/interfaces";
+import { HomeProps, NavItemProps, MenuItem, LocaleStringField } from "../utils/interfaces";
 
 
 interface Props {
   handleClickOpen: () => void;
-  navItems: NavItemProps[];
+  menuItems: MenuItem[];
+  joinButton: LocaleStringField;
   locale: string;
 } 
 
 const Header: React.FC<Props> = ({
-  handleClickOpen, navItems, locale
+  handleClickOpen, menuItems,joinButton, locale
 }) => {
-
+  
   const [mobileOpen, setMobileOpen] = useState(false);
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -41,14 +42,14 @@ const Header: React.FC<Props> = ({
       }}
     >
       {/* Navigation links can be repeated here for mobile */}
-      <Button href="#home" sx={navButtonStyle}>
-        {locale === "es" ? navItems[0].es : navItems[0].en}
+      <Button href={menuItems[0].link} sx={navButtonStyle}>
+        {locale === "es" ? menuItems[0].name.es : menuItems[0].name.en}
       </Button>
-      <Button href="#features" sx={navButtonStyle}>
-        {locale === "es" ? navItems[1].es : navItems[1].en}
+      <Button href={menuItems[1].link} sx={navButtonStyle}>
+        {locale === "es" ? menuItems[1].name.es : menuItems[1].name.en}
       </Button>
-      <Button href="#pricing" sx={navButtonStyle}>
-        {locale === "es" ? navItems[2].es : navItems[2].en}
+      <Button href={menuItems[2].link} sx={navButtonStyle}>
+        {locale === "es" ? menuItems[2].name.es : menuItems[2].name.en}
       </Button>
     </Box>
   );
@@ -107,14 +108,14 @@ const Header: React.FC<Props> = ({
               justifyContent: "center",
             }}
           >
-            <Button href="#home" sx={navButtonStyle}>
-              {locale === "es" ? navItems[0].es : navItems[0].en}
+            <Button href={menuItems[0].link} sx={navButtonStyle}>
+              {locale === "es" ? menuItems[0].name.es : menuItems[0].name.en}
             </Button>
-            <Button href="#features" sx={navButtonStyle}>
-              {locale === "es" ? navItems[1].es : navItems[1].en}
+            <Button href={menuItems[1].link} sx={navButtonStyle}>
+              {locale === "es" ? menuItems[1].name.es : menuItems[1].name.en}
             </Button>
-            <Button href="#pricing" sx={navButtonStyle}>
-              {locale === "es" ? navItems[2].es : navItems[2].en}
+            <Button href={menuItems[2].link} sx={navButtonStyle}>
+              {locale === "es" ? menuItems[2].name.es : menuItems[2].name.en}
             </Button>
           </Box>
           {/* Join Waitlist Button - always visible */}
@@ -138,7 +139,7 @@ const Header: React.FC<Props> = ({
               },
             }}
           >
-            {locale === "es" ? navItems[3].es : navItems[3].en}
+            {locale === "es" ? joinButton.es : joinButton.en}
           </Button>
           {/* Drawer for smaller screens */}
           <Drawer

@@ -7,6 +7,7 @@ import HomeSection from "@/app/components/HomeSection";
 import JoinWaitlistForm from "@/app/components/JoinWaitlistForm";
 import PricingSection from "@/app/components/PricingSection";
 import SendMailModal from "@/app/components/sendMailModal";
+import { GetStaticPaths, GetStaticProps } from 'next';
 import {
   navItems,
   featuresTitles,
@@ -19,12 +20,47 @@ import {
 } from "@/app/utils/data";
 import { Container } from "@mui/material";
 import { useRouter } from "next/router";
-import { useState } from "react";
+import { FC, useState } from "react";
+import { client } from "../lib/sanity.client"
+import { joinPageQuery } from "../helpers/queries/joinPage";
+import { HomeProps, JoinPageProps,MenuItem } from "@/app/utils/interfaces";
 
-const LanguagePage = () => {
+import { ParsedUrlQuery } from 'querystring';
+
+interface IParams extends ParsedUrlQuery {
+    lang: string;
+}
+
+
+// export async function getStaticProps() {
+//   console.log('JOIN:');
+  
+//   const data = await client.fetch<JoinPageProps[]>(`*[_type == "joinPage"]`);
+//   console.log('JOINin:', data);
+
+//   // Check if data is fetched correctly
+//   if (!data) {
+//     return {
+//       notFound: true,
+//     };
+//   }
+
+//   return {
+//     props: {
+//       joinPage: data,
+//     },
+//     revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+//   };
+// };
+
+const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
+  //const { joinPage } = props;
   const router = useRouter();
 
-  const { defaultLocale,locale } = router;
+  const { locale } = router;
+
+  console.log('join page:',joinPageProps);
+  
   
   const [open, setOpen] = useState(false);
   const [openSendModal, setOpenSendModal] = useState(false);
@@ -44,25 +80,26 @@ const LanguagePage = () => {
     <>
       <Header
         handleClickOpen={handleClickOpen}
-        navItems={navItems}
+        menuItems={joinPageProps?.menu_items||[]}
+        joinButton={joinPageProps?.joinButton||{en:'',es:''}}
         locale={slocale as string}
       />
       <Container maxWidth="xl">
-        <HomeSection setOpen={setOpen} navItems={navItems} locale={slocale as string} />
+        <HomeSection setOpen={setOpen} navItems={navItems} locale={slocale as string} joinPageProps={joinPageProps} />
         <FeatureSection
-          features={features}
-          featureTitle={featuresTitles[0]}
+          features={joinPageProps?.features}
+          featureTitle={joinPageProps?.featureTitles[0]}
           locale={slocale as string}
         />
         <PricingSection
-          pricings={pricing}
+          pricings={joinPageProps?.pricings}
           setOpen={setOpenSendModal}
-          featureTitle={featuresTitles[1]}
+          featureTitle={joinPageProps?.featureTitles[1]}
           locale={slocale as string}
         />
         <FaqSection
-          faqs={faqs}
-          featureTitle={featuresTitles[2]}
+          faqs={joinPageProps?.faqs}
+          featureTitle={joinPageProps?.featureTitles[2]}
           locale={slocale as string}
         />
         <JoinWaitlistForm
@@ -70,18 +107,28 @@ const LanguagePage = () => {
           open={open}
           handleClickOpen={handleClickOpen}
           handleClose={handleClose}
-          waitlistForm={waitlistForm[0]}
+          waitlistForm={joinPageProps?.waitListForm}
         />
         <SendMailModal
           open={openSendModal}
           handleClose={handleClose}
-          sendMailModal={sendMailModal[0]}
+          sendMailModal={joinPageProps?.sendEmail}
           locale={slocale as string}
         />
       </Container>
-      <Footer footerItems={footerItems} navItems={navItems} locale={slocale as string} />
+      <Footer footerItems={joinPageProps?.footer.items} navItems={joinPageProps?.menu_items} locale={slocale as string} />
     </>
   );
 };
 
 export default LanguagePage;
+
+// export const getStaticProps: GetStaticProps = async () =>{
+//   //const joinPage =  await client.fetch(joinPageQuery);
+//   //console.log('JOINin:',joinPage);
+//   return {
+//     props: {
+//       joinPage,
+//     },
+//   };
+// }

@@ -6,6 +6,9 @@ const nextConfig = {
         // If you want to redirect the root to /en, you can add:
         // localeDetection: false,
       },
+      images: {
+        domains: ['cdn.sanity.io'], // Add Sanity.io CDN domain here
+      },
 };
 
 export default nextConfig;

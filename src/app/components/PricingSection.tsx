@@ -30,7 +30,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
         >
           <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
           <Grid container spacing={4}>
-            {pricings?.map((plan) => (
+            {pricings?.pricingItems?.map((plan) => (
               <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title.en}>
                 <Box sx={{ position: "relative", marginTop: "25px" }}>
                   {plan.type.includes("popular") && (
@@ -266,7 +266,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                 mx: 3,
               }}
             >
-              {locale === 'es' ? "Precios personalizados disponibles para Empresas." : "Custom pricing available for Enterprises."}
+              {locale === 'es' ? pricings?.contact.es : pricings?.contact.en}
             </Typography>
             <Typography
               onClick={() => setOpen(true)}
@@ -283,7 +283,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                 mx: 3,
               }}
             >
-              {locale === 'es' ? "Contáctanos" : "Contact Us"}
+              {locale === 'es' ? pricings?.ctaContact.es : pricings?.ctaContact.en}
               <ArrowForward fontSize="medium" sx={{ color: "#8771D1" }} />
             </Typography>
           </Box>

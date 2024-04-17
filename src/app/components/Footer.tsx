@@ -28,7 +28,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
-  const items = navItems || [];
+  const items = navItems;
   const handleSubmit = async (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
     try {
@@ -137,7 +137,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
               Casavi
             </Typography>
             <Link
-              href="#home"
+              href={items[0].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -149,12 +149,12 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items[0].es : items[0].en}
+              {locale === 'es' ? items[0].name.es : items[0].name.en}
             </Link>
             <br />
             <br />
             <Link
-              href="#features"
+              href={items[1].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -166,12 +166,12 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items[1].es : items[1].en}
+              {locale === 'es' ? items[1].name.es : items[1].name.en}
             </Link>
             <br />
             <br />
             <Link
-              href="#pricing"
+              href={items[2].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -183,7 +183,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items[2].es : items[2].en}
+              {locale === 'es' ? items[2].name.es : items[2].name.en}
             </Link>
           </Grid>
           <Grid item xs={6} md={2}>

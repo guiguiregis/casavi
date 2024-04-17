@@ -46,10 +46,10 @@ const FeatureTitleSection: React.FC<HomeProps> = ({ featureTitle,locale }) => {
               color: featureTitle?.title1.en === "PRICING" ? "#ffffff67" : "#3B404A",
             }}
           >
-            {featureTitle?.description.map((text, index) => (
+            {featureTitle?.descriptionLines.map((text, index) => (
               <React.Fragment key={index}>
                 {locale === "es" ? text.es : text.en}
-                {index < featureTitle?.description.length - 1 && <br />}
+                {index < featureTitle?.descriptionLines.length - 1 && <br />}
               </React.Fragment>
             ))}
           </Typography>
