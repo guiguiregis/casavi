@@ -27,39 +27,13 @@ import { HomeProps, JoinPageProps,MenuItem } from "@/app/utils/interfaces";
 
 import { ParsedUrlQuery } from 'querystring';
 
-interface IParams extends ParsedUrlQuery {
-    lang: string;
-}
-
-
-// export async function getStaticProps() {
-//   console.log('JOIN:');
-  
-//   const data = await client.fetch<JoinPageProps[]>(`*[_type == "joinPage"]`);
-//   console.log('JOINin:', data);
-
-//   // Check if data is fetched correctly
-//   if (!data) {
-//     return {
-//       notFound: true,
-//     };
-//   }
-
-//   return {
-//     props: {
-//       joinPage: data,
-//     },
-//     revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
-//   };
-// };
-
 const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
-  //const { joinPage } = props;
+
   const router = useRouter();
 
   const { locale } = router;
 
-  console.log('join page:',joinPageProps);
+  //console.log('join page:',joinPageProps);
   
   
   const [open, setOpen] = useState(false);
@@ -119,13 +93,3 @@ const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
 };
 
 export default LanguagePage;
-
-// export const getStaticProps: GetStaticProps = async () =>{
-//   //const joinPage =  await client.fetch(joinPageQuery);
-//   //console.log('JOINin:',joinPage);
-//   return {
-//     props: {
-//       joinPage,
-//     },
-//   };
-// }
