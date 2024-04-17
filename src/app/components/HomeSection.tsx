@@ -295,7 +295,7 @@ function leftSide(listItems: string[], companyLogos: any, setOpen: any,navItem: 
             gap: 3,
           }}
         >
-          {companyLogos.map((logo, index) => (
+          {companyLogos.map((logo:any, index:any) => (
             <img
               key={index}
               src={logo}
