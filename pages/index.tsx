@@ -38,6 +38,17 @@ export async function getStaticProps() {
         }
       },
     },
+    socialMedia{
+      ...,
+      items[] {
+        ...,
+        icon{
+          asset-> {
+            url
+          }
+        }
+      }
+    }
   }`
 );
 

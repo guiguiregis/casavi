@@ -18,7 +18,7 @@ import { HomeProps } from "../utils/interfaces";
 import FeatureTitleSection from "./FeatureTitleSection";
 
 
-const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale }) => {
+const FeatureSection: React.FC<HomeProps> = ({ joinPageProps, locale }) => {
   return (
     <Box
       id="features"
@@ -26,9 +26,9 @@ const FeatureSection: React.FC<HomeProps> = ({ features, featureTitle, locale })
         pt: { xs: 10, sm: 10, lg: 10 },
       }}
     >
-      <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
+      <FeatureTitleSection featureTitle={joinPageProps?.featureTitles[0]} locale={locale} />
       <Grid container spacing={4}>
-        {features?.map((feature) => (
+        {joinPageProps?.features?.map((feature) => (
           <Grid item xs={12} sm={6} md={4} lg={4} key={locale === 'es' ? feature.title.es : feature.title.en}>
             <Box sx={{ textAlign: "center" }}>
               <Box

@@ -32,11 +32,6 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale,joinPagePr
     es: item.image.es.asset.url
 }));;
 
-  console.log('ing:',joinPageProps?.right_carousel[0].image.en.asset.url); //https://cdn.sanity.io/images/m8fw1vng/production/eaad6e23126618cc57573946f39cc01104a4f296-2503x2013.png
-
-
-  
-
   // const imgCaptions = [
   //   {
   //     title: { en: "List For Less", es: "Mas Por Menos" },
@@ -92,8 +87,6 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale,joinPagePr
   // ];
 
   const companyLogos = joinPageProps?.SupportingCompany.companyImages.map(item => item.asset.url);
-
-  console.log('companyLogos:',companyLogos);
   
   // const titles = [
   //   {
@@ -146,11 +139,11 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale,joinPagePr
     setActiveStep(index);
   };
 
-  const localImages = locale === "es" ? images.map((img) => img.es) : images.map((img) => img.en);
-  const localCaptions = locale === "es" ? imgCaptions.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
+  const localImages = locale === "es" ? images!.map((img) => img.es) : images!.map((img) => img.en);
+  const localCaptions = locale === "es" ? imgCaptions!.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
   const localListItems = locale === "es" ? listItems.map((item) => item.es) : listItems.map((item) => item.en);
-  const localnavItems = locale === "es" ? navItems?.map((item) => item.es) : navItems?.map((item) => item.en);
-  const localTitles = locale === "es" ? titles.map((title) => title.es) : titles.map((title) => title.en);
+  const localnavItems = locale === "es" ? navItems?.map((item) => item.name.es) : navItems?.map((item) => item.name.en);
+  const localTitles = locale === "es" ? titles.map((title) => title!.es) : titles.map((title) => title!.en);
   const joinButton = locale === "es" ? joinPageProps?.joinButton.es : joinPageProps?.joinButton.en;
 
   return (

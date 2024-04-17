@@ -85,21 +85,18 @@ const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
         locale={slocale as string}
       />
       <Container maxWidth="xl">
-        <HomeSection setOpen={setOpen} navItems={navItems} locale={slocale as string} joinPageProps={joinPageProps} />
+        <HomeSection setOpen={setOpen} navItems={joinPageProps?.menu_items} locale={slocale as string} joinPageProps={joinPageProps} />
         <FeatureSection
-          features={joinPageProps?.features}
-          featureTitle={joinPageProps?.featureTitles[0]}
+          joinPageProps={joinPageProps}
           locale={slocale as string}
         />
         <PricingSection
-          pricings={joinPageProps?.pricings}
           setOpen={setOpenSendModal}
-          featureTitle={joinPageProps?.featureTitles[1]}
+          joinPageProps={joinPageProps}
           locale={slocale as string}
         />
         <FaqSection
-          faqs={joinPageProps?.faqs}
-          featureTitle={joinPageProps?.featureTitles[2]}
+          joinPageProps={joinPageProps}
           locale={slocale as string}
         />
         <JoinWaitlistForm
@@ -116,7 +113,7 @@ const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
           locale={slocale as string}
         />
       </Container>
-      <Footer footerItems={joinPageProps?.footer.items} navItems={joinPageProps?.menu_items} locale={slocale as string} />
+      <Footer joinPageProps={joinPageProps} locale={slocale as string} />
     </>
   );
 };

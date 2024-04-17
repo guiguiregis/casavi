@@ -6,7 +6,7 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import FeatureTitleSection from './FeatureTitleSection';
 import { HomeProps } from '../utils/interfaces';
 
-const FaqSection: React.FC<HomeProps> = ({featureTitle,faqs,locale}) => {
+const FaqSection: React.FC<HomeProps> = ({joinPageProps,locale}) => {
     const [expanded, setExpanded] = useState(false);
     const handleChange = (panel: any) => (event: any, isExpanded: any) => {
       setExpanded(isExpanded ? panel : false);
@@ -24,9 +24,9 @@ const FaqSection: React.FC<HomeProps> = ({featureTitle,faqs,locale}) => {
         mb: 10,
       }}
     >
-      <FeatureTitleSection featureTitle={featureTitle} locale={locale}/>
+      <FeatureTitleSection featureTitle={joinPageProps?.featureTitles[2]} locale={locale}/>
       <Container maxWidth="lg">
-        {faqs?.map((faq, index) => (
+        {joinPageProps?.faqs?.map((faq, index) => (
           <Accordion
             key={index}
             expanded={expanded === (`panel${index}` as any)}

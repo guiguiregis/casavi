@@ -182,6 +182,14 @@ export interface FooterItem {
   items: LocaleStringField[];
 }
 
+export interface Socials{
+  items: {
+    link: string;
+    icon: any;
+    name: string;
+  }[];
+}
+
 export interface JoinPageProps {
   _id: string;
   title: LocaleStringField;
@@ -204,4 +212,5 @@ export interface JoinPageProps {
   sendEmail: EmailField;
   waitListForm: WaitListFormField;
   footer: FooterItem;
+  socialMedia: Socials;
 }

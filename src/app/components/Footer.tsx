@@ -19,7 +19,7 @@ import TermsModal from "./termsModal";
 import axios from "axios";
 import { HomeProps } from "../utils/interfaces";
 
-const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
+const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
   const [email, setEmail] = useState("");
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [openSnackErrorbar, setOpenSnackErrorbar] = useState(false);
@@ -28,7 +28,8 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
-  const items = navItems;
+  const items = joinPageProps?.menu_items;
+  const footerItems = joinPageProps?.footer.items;
   const handleSubmit = async (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
     try {
@@ -137,7 +138,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
               Casavi
             </Typography>
             <Link
-              href={items[0].link}
+              href={items![0].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -149,12 +150,12 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items[0].name.es : items[0].name.en}
+              {locale === 'es' ? items![0].name.es : items![0].name.en}
             </Link>
             <br />
             <br />
             <Link
-              href={items[1].link}
+              href={items![1].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -166,12 +167,12 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items[1].name.es : items[1].name.en}
+              {locale === 'es' ? items![1].name.es : items![1].name.en}
             </Link>
             <br />
             <br />
             <Link
-              href={items[2].link}
+              href={items![2].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -183,7 +184,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items[2].name.es : items[2].name.en}
+              {locale === 'es' ? items![2].name.es : items![2].name.en}
             </Link>
           </Grid>
           <Grid item xs={6} md={2}>
@@ -227,7 +228,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 cursor: "pointer",
               }}
             >
-             {locale === 'es' ? footerItems[1].es : footerItems[1].en}
+             {locale === 'es' ? footerItems![1].es : footerItems![1].en}
             </Typography>
           </Grid>
           <Grid item xs={12} md={3}>
@@ -242,7 +243,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 color: "#FFFFFF",
               }}
             >
-              {locale === 'es' ? footerItems[4].es : footerItems[4].en}
+              {locale === 'es' ? footerItems![4].es : footerItems![4].en}
             </Typography>
             <Typography
               sx={{
@@ -255,7 +256,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? footerItems[6].es : footerItems[6].en}
+              {locale === 'es' ? footerItems![6].es : footerItems![6].en}
             </Typography>
             <form onSubmit={handleSubmit}>
               <Box
@@ -272,7 +273,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
               >
                 <TextField
                   size="small"
-                  placeholder={locale === 'es' ? footerItems[7].es : footerItems[7].en}
+                  placeholder={locale === 'es' ? footerItems![7].es : footerItems![7].en}
                   type="email"
                   value={email}
                   required
@@ -331,7 +332,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                     },
                   }}
                 >
-                  {locale === 'es' ? footerItems[8].es : footerItems[8].en}
+                  {locale === 'es' ? footerItems![8].es : footerItems![8].en}
                 </Button>
                 <Dialog
                   open={confirmationDialogOpen}
@@ -423,7 +424,7 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
               textTransform: "none",
             }}
           >
-            {locale === 'es' ? footerItems[9].es : footerItems[9].en}
+            {locale === 'es' ? footerItems![9].es : footerItems![9].en}
           </Typography>
           <Box
             sx={{
@@ -444,23 +445,22 @@ const Footer: React.FC<HomeProps> = ({footerItems,navItems,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? footerItems[10].es : footerItems[10].en}
+              {locale === 'es' ? footerItems![10].es : footerItems![10].en}
             </Typography>
-            <img
-              src="/images/facebook.svg" // Replace with your social media icons
-              alt="Facebook"
-              style={{ width: "20px", height: "20px", marginRight: 2 }}
-            />
-            <img
-              src="/images/instagram.svg"
-              alt="Twitter"
-              style={{ width: "20px", height: "20px", marginRight: 2 }}
-            />
-            <img
-              src="/images/linkedin.svg"
-              alt="LinkedIn"
-              style={{ width: "20px", height: "20px", marginRight: 2 }}
-            />
+            {joinPageProps?.socialMedia.items.map((social, index) =>(
+              <Link
+                href={social.link}
+                key={index}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src={social.icon.asset.url}
+                  alt={social.name}
+                  style={{ width: "20px", height: "20px" }}
+                />
+              </Link>
+            ))}
           </Box>
         </Grid>
         <PrivacyPolicyModal open={openLegal} handleClose={handleClose} locale={locale === 'en'? 'en': 'es'} />
