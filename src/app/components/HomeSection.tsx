@@ -165,7 +165,7 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale,joinPagePr
   );
 };
 
-function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navItem: any,localeTitle: any,join: any) {
+function leftSide(listItems: string[], companyLogos: any, setOpen: any,navItem: any,localeTitle: any,join: any) {
   
   return <Box
     sx={{
