@@ -140,7 +140,7 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale,joinPagePr
   };
 
   const localImages = locale === "es" ? images!.map((img) => img.es) : images!.map((img) => img.en);
-  const localCaptions = locale === "es" ? imgCaptions!.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
+  const localCaptions = locale === "es" ? imgCaptions!.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions!.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
   const localListItems = locale === "es" ? listItems.map((item) => item.es) : listItems.map((item) => item.en);
   const localnavItems = locale === "es" ? navItems?.map((item) => item.name.es) : navItems?.map((item) => item.name.en);
   const localTitles = locale === "es" ? titles.map((title) => title!.es) : titles.map((title) => title!.en);
