@@ -28,7 +28,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
   const [confirmationDialogOpen, setConfirmationDialogOpen] = useState(false);
   const leftImage = "images/Ellipse4.svg";
   const rightImage = "images/Ellipse5.svg";
-  const items = joinPageProps?.menu_items;
+  //const items = joinPageProps?.menu_items;
   const footerItems = joinPageProps?.footer.items;
   const handleSubmit = async (event: any) => {
     event.preventDefault(); // Prevent the default form submission behavior
@@ -138,7 +138,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
               Casavi
             </Typography>
             <Link
-              href={items![0].link}
+              href={joinPageProps?.menu_items[0].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -150,12 +150,12 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items![0].name.es : items![0].name.en}
+              {locale === 'es' ? joinPageProps?.menu_items[0].name.es : joinPageProps?.menu_items[0].name.en}
             </Link>
             <br />
             <br />
             <Link
-              href={items![1].link}
+              href={joinPageProps?.menu_items[1].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -167,12 +167,12 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items![1].name.es : items![1].name.en}
+              {locale === 'es' ? joinPageProps?.menu_items[1].name.es : joinPageProps?.menu_items[1].name.en}
             </Link>
             <br />
             <br />
             <Link
-              href={items![2].link}
+              href={joinPageProps?.menu_items[2].link}
               color="inherit"
               underline="hover"
               sx={{
@@ -184,7 +184,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? items![2].name.es : items![2].name.en}
+              {locale === 'es' ? joinPageProps?.menu_items[2].name.es : joinPageProps?.menu_items[2].name.en}
             </Link>
           </Grid>
           <Grid item xs={6} md={2}>
@@ -199,7 +199,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 color: "#FFFFFF",
               }}
             >
-              {locale === 'es' ? footerItems![5].es : footerItems![5].en}
+              {locale === 'es' ? joinPageProps?.footer.items[5].es : joinPageProps?.footer.items[5].en}
             </Typography>
             <Typography
               onClick={() => setOpenTerms(true)}
@@ -213,7 +213,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 cursor: "pointer",
               }}
             >
-              {locale === 'es' ? footerItems![0].es : footerItems![0].en}
+              {locale === 'es' ? joinPageProps?.footer.items[0].es : joinPageProps?.footer.items[0].en}
             </Typography>
             <br />
             <Typography
@@ -228,7 +228,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 cursor: "pointer",
               }}
             >
-             {locale === 'es' ? footerItems![1].es : footerItems![1].en}
+             {locale === 'es' ? joinPageProps?.footer.items[1].es : joinPageProps?.footer.items[1].en}
             </Typography>
           </Grid>
           <Grid item xs={12} md={3}>
@@ -243,7 +243,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 color: "#FFFFFF",
               }}
             >
-              {locale === 'es' ? footerItems![4].es : footerItems![4].en}
+              {locale === 'es' ? joinPageProps?.footer.items[4].es : joinPageProps?.footer.items[4].en}
             </Typography>
             <Typography
               sx={{
@@ -256,7 +256,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? footerItems![6].es : footerItems![6].en}
+              {locale === 'es' ? joinPageProps?.footer.items[6].es : joinPageProps?.footer.items[6].en}
             </Typography>
             <form onSubmit={handleSubmit}>
               <Box
@@ -273,7 +273,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
               >
                 <TextField
                   size="small"
-                  placeholder={locale === 'es' ? footerItems![7].es : footerItems![7].en}
+                  placeholder={locale === 'es' ? joinPageProps?.footer.items[7].es : joinPageProps?.footer.items[7].en}
                   type="email"
                   value={email}
                   required
@@ -332,7 +332,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                     },
                   }}
                 >
-                  {locale === 'es' ? footerItems![8].es : footerItems![8].en}
+                  {locale === 'es' ? joinPageProps?.footer.items[8].es : joinPageProps?.footer.items[8].en}
                 </Button>
                 <Dialog
                   open={confirmationDialogOpen}
@@ -424,7 +424,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
               textTransform: "none",
             }}
           >
-            {locale === 'es' ? footerItems![9].es : footerItems![9].en}
+            {locale === 'es' ? joinPageProps?.footer.items[9].es : joinPageProps?.footer.items[9].en}
           </Typography>
           <Box
             sx={{
@@ -445,7 +445,7 @@ const Footer: React.FC<HomeProps> = ({joinPageProps,locale}) => {
                 textTransform: "none",
               }}
             >
-              {locale === 'es' ? footerItems![10].es : footerItems![10].en}
+              {locale === 'es' ? joinPageProps?.footer.items[10].es : joinPageProps?.footer.items[10].en}
             </Typography>
             {joinPageProps?.socialMedia.items.map((social, index) =>(
               <Link

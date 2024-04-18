@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
 import {
   Box,
@@ -23,11 +24,10 @@ interface JoinWaitlistFormProps {
   locale: HomeProps["locale"];
 }
 
-const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
+const JoinWaitlistForm: React.FC<HomeProps> = ({
   open,
-  handleClickOpen,
   handleClose,
-  waitlistForm,
+  joinPageProps,
   locale,
 }) => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
@@ -94,7 +94,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
             justifyContent: "center",
           }}
         >
-          {locale === "es" ? waitlistForm.title.es : waitlistForm.title.en}
+          {locale === "es" ? joinPageProps?.waitListForm.title.es : joinPageProps?.waitListForm.title.en}
         </DialogTitle>
         <form onSubmit={handleSubmit}>
           <DialogContent>
@@ -123,7 +123,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                       mb: 1,
                     }}
                   >
-                    {locale === "es"? waitlistForm.firstName.es : waitlistForm.firstName.en}
+                    {locale === "es"? joinPageProps?.waitListForm.firstName.es : joinPageProps?.waitListForm.firstName.en}
                   </Typography>
                   <TextField
                     autoFocus
@@ -178,7 +178,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                       mb: 1,
                     }}
                   >
-                    {locale === "es"? waitlistForm.lastName.es : waitlistForm.lastName.en}
+                    {locale === "es"? joinPageProps?.waitListForm.lastName.es : joinPageProps?.waitListForm.lastName.en}
                   </Typography>
                   <TextField
                     hiddenLabel
@@ -227,7 +227,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                   mb: 1,
                 }}
               >
-                {locale === "es"? waitlistForm.email.es : waitlistForm.email.en}
+                {locale === "es"? joinPageProps?.waitListForm.email.es : joinPageProps?.waitListForm.email.en}
               </Typography>
               <TextField
                 margin="dense"
@@ -274,7 +274,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                   mb: 1,
                 }}
               >
-                {locale === "es"? waitlistForm.company.es : waitlistForm.company.en}
+                {locale === "es"? joinPageProps?.waitListForm.company.es : joinPageProps?.waitListForm.company.en}
               </Typography>
               <TextField
                 hiddenLabel
@@ -337,7 +337,7 @@ const JoinWaitlistForm: React.FC<JoinWaitlistFormProps> = ({
                 },
               }}
             >
-              {locale === "es"? waitlistForm.cta.es : waitlistForm.cta.en}
+              {locale === "es"? joinPageProps?.waitListForm.cta.es : joinPageProps?.waitListForm.cta.en}
             </Button>
           </DialogActions>
         </form>

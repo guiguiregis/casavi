@@ -85,6 +85,8 @@ export interface HomeProps {
   footerItems?: FooterItem;
   faqs?: FaqProps[];
   setOpen?: any;
+  open?: any;
+  handleClose?: any;
   locale?: string;
   joinPageProps?: JoinPageProps;
 }

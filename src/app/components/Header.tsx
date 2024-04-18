@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -8,18 +9,17 @@ import Container from "@mui/material/Container";
 import { IconButton, Drawer } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
-import { HomeProps, NavItemProps, MenuItem, LocaleStringField } from "../utils/interfaces";
+import { HomeProps } from "../utils/interfaces";
 
 
-interface Props {
-  handleClickOpen: () => void;
-  menuItems: MenuItem[];
-  joinButton: LocaleStringField;
-  locale: string;
-} 
+// interface Props {
+//   handleClickOpen: () => void;
+//   joinPageProps: HomeProps;
+//   locale: string;
+// } 
 
-const Header: React.FC<Props> = ({
-  handleClickOpen, menuItems,joinButton, locale
+const Header: React.FC<HomeProps> = ({
+  setOpen, joinPageProps, locale
 }) => {
   
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -42,14 +42,14 @@ const Header: React.FC<Props> = ({
       }}
     >
       {/* Navigation links can be repeated here for mobile */}
-      <Button href={menuItems[0].link} sx={navButtonStyle}>
-        {locale === "es" ? menuItems[0].name.es : menuItems[0].name.en}
+      <Button href={joinPageProps?.menu_items[0].link} sx={navButtonStyle}>
+        {locale === "es" ? joinPageProps?.menu_items[0].name.es : joinPageProps?.menu_items[0].name.en}
       </Button>
-      <Button href={menuItems[1].link} sx={navButtonStyle}>
-        {locale === "es" ? menuItems[1].name.es : menuItems[1].name.en}
+      <Button href={joinPageProps?.menu_items[1].link} sx={navButtonStyle}>
+        {locale === "es" ? joinPageProps?.menu_items[1].name.es : joinPageProps?.menu_items[1].name.en}
       </Button>
-      <Button href={menuItems[2].link} sx={navButtonStyle}>
-        {locale === "es" ? menuItems[2].name.es : menuItems[2].name.en}
+      <Button href={joinPageProps?.menu_items[2].link} sx={navButtonStyle}>
+        {locale === "es" ? joinPageProps?.menu_items[2].name.es : joinPageProps?.menu_items[2].name.en}
       </Button>
     </Box>
   );
@@ -108,19 +108,19 @@ const Header: React.FC<Props> = ({
               justifyContent: "center",
             }}
           >
-            <Button href={menuItems[0].link} sx={navButtonStyle}>
-              {locale === "es" ? menuItems[0].name.es : menuItems[0].name.en}
+            <Button href={`menuItems[0].link`} sx={navButtonStyle}>
+              {locale === "es" ? joinPageProps?.menu_items[0].name.es : joinPageProps?.menu_items[0].name.en}
             </Button>
-            <Button href={menuItems[1].link} sx={navButtonStyle}>
-              {locale === "es" ? menuItems[1].name.es : menuItems[1].name.en}
+            <Button href={`menuItems[1].link`} sx={navButtonStyle}>
+              {locale === "es" ? joinPageProps?.menu_items[1].name.es : joinPageProps?.menu_items[1].name.en}
             </Button>
-            <Button href={menuItems[2].link} sx={navButtonStyle}>
-              {locale === "es" ? menuItems[2].name.es : menuItems[2].name.en}
+            <Button href={`menuItems[2].link`} sx={navButtonStyle}>
+              {locale === "es" ? joinPageProps?.menu_items[2].name.es : joinPageProps?.menu_items[2].name.en}
             </Button>
           </Box>
           {/* Join Waitlist Button - always visible */}
           <Button
-            onClick={handleClickOpen}
+            onClick={setOpen}
             sx={{
               my: 1,
               width: { xs: "fit-content", sm: "fit-content" },
@@ -139,7 +139,7 @@ const Header: React.FC<Props> = ({
               },
             }}
           >
-            {locale === "es" ? joinButton.es : joinButton.en}
+            {locale === "es" ? joinPageProps?.joinButton.es : joinPageProps?.joinButton.en}
           </Button>
           {/* Drawer for smaller screens */}
           <Drawer

@@ -53,13 +53,12 @@ const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
   return (
     <>
       <Header
-        handleClickOpen={handleClickOpen}
-        menuItems={joinPageProps?.menu_items||[]}
-        joinButton={joinPageProps?.joinButton||{en:'',es:''}}
+        setOpen={handleClickOpen}
+        joinPageProps={joinPageProps}
         locale={slocale as string}
       />
       <Container maxWidth="xl">
-        <HomeSection setOpen={setOpen} navItems={joinPageProps?.menu_items} locale={slocale as string} joinPageProps={joinPageProps} />
+        <HomeSection setOpen={setOpen} locale={slocale as string} joinPageProps={joinPageProps} />
         <FeatureSection
           joinPageProps={joinPageProps}
           locale={slocale as string}
@@ -76,14 +75,13 @@ const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
         <JoinWaitlistForm
           locale={slocale as string}
           open={open}
-          handleClickOpen={handleClickOpen}
           handleClose={handleClose}
-          waitlistForm={joinPageProps?.waitListForm}
+          joinPageProps={joinPageProps}
         />
         <SendMailModal
           open={openSendModal}
           handleClose={handleClose}
-          sendMailModal={joinPageProps?.sendEmail}
+          joinPageProps={joinPageProps}
           locale={slocale as string}
         />
       </Container>
