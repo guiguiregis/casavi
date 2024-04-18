@@ -1,10 +1,69 @@
 import { useRouter } from 'next/router';
 import LanguageSpecificPage from './[lang]';
+import { client } from "../lib/sanity.client"
+import { FC, useState } from "react";
+import { joinPageQuery } from "../helpers/queries/joinPage";
+import { HomeProps, JoinPageProps } from "@/app/utils/interfaces";
 
-export default function HomePage() {
-  const { defaultLocale } = useRouter();
+const HomePage: FC<HomeProps> = ({joinPageProps}) => {
   
-  // Render the English version by default or detect the browser's language
-  // If you have language detection enabled in Next.js config, you might not need to pass the locale
-  return <LanguageSpecificPage />;
+  return <LanguageSpecificPage joinPageProps = {joinPageProps} />;
 }
+
+export async function getStaticProps() {
+
+  const data = await client.fetch<JoinPageProps[]>(`*[_type == "joinPage"]
+  {
+    ...,
+    right_carousel[] {
+      ...,
+      image {
+        en {
+          asset-> {
+            url
+          }
+        },
+        es {
+          asset-> {
+            url
+          }
+        }
+      },
+    },
+    SupportingCompany{
+      ...,
+      companyImages[]{
+        asset-> {
+          url
+        }
+      },
+    },
+    socialMedia{
+      ...,
+      items[] {
+        ...,
+        icon{
+          asset-> {
+            url
+          }
+        }
+      }
+    }
+  }`
+);
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      joinPageProps: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
+};
+
+export default HomePage;

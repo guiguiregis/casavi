@@ -9,8 +9,8 @@
 
 import { createClient } from "next-sanity";
 
-export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "invalid";
-export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? "invalid"; // "production"
+export const projectId = process.env.SANITY_PROJECT_ID ?? "invalid";
+export const dataset = process.env.SANITY_DATASET ?? "invalid"; // "production"
 export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION; // "2023-01-01"
 
 export const client = createClient({
@@ -18,5 +18,5 @@ export const client = createClient({
   dataset,
   apiVersion,
   useCdn: false,
-  token: process.env.SANITY_TOKEN,
+  //token: process.env.SANITY_TOKEN,
 });

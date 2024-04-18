@@ -72,14 +72,147 @@ export interface NavItemProps {
 }
 
 export interface HomeProps {
-  features?: FeatureProps[];
-  featureTitle?: FeatureTitleProps;
-  pricings?: PricingProps[];
-  navItems?: NavItemProps[];
+  features?: Feature[];
+  featureTitle?: FeatureTitle;
+  pricings?: {
+    pricingItems: Pricing[];
+    contact: LocaleStringField;
+    ctaContact: LocaleStringField;
+  };
+  navItems?: MenuItem[];
   waitListForm?: any;
   sendMailModal?: any;
-  footerItems?: any;
+  footerItems?: FooterItem;
   faqs?: FaqProps[];
   setOpen?: any;
+  open?: any;
+  handleClose?: any;
   locale?: string;
+  joinPageProps?: JoinPageProps;
+}
+
+// export interface joinPageProps {
+//   _id: string;
+//   title: {
+//     en: string;
+//     es: string;
+//   };
+//   description: {
+//     en: string;
+//     es: string;
+//   };
+//   supp
+//   features: FeatureProps[];
+//   featureTitle: FeatureTitleProps;
+//   pricing: PricingProps[];
+//   faqs: FaqProps[];
+//   navItems: NavItemProps[];
+//   waitlistForm: any;
+//   sendMailModal: any;
+//   footerItems: any;
+// }
+
+export interface LocaleStringField {
+  en: string;
+  es: string;
+}
+
+export interface LocaleImageField {
+  en: any;
+  es: any;
+}
+
+export interface MenuItem {
+  name: LocaleStringField;
+  link: string;
+}
+
+export interface CarouselItem {
+  title: LocaleStringField;
+  subtitle: LocaleStringField;
+  image: LocaleImageField;
+}
+
+export interface FeatureTitle {
+  title1: LocaleStringField;
+  title2: LocaleStringField;
+  descriptionLines: LocaleStringField[];
+}
+
+export interface FAQ {
+  question: LocaleStringField;
+  answer: LocaleStringField;
+}
+
+export interface Pricing {
+  title: LocaleStringField;
+  price: string;
+  priceFrequency: LocaleStringField;
+  priceDetails: LocaleStringField;
+  description: LocaleStringField;
+  features: LocaleStringField[];
+  cta: LocaleStringField;
+  link: string;
+  type: string;
+}
+
+export interface Feature {
+  title: LocaleStringField;
+  points: LocaleStringField[];
+  image: string;
+}
+
+export interface EmailField {
+  title: LocaleStringField;
+  name: LocaleStringField;
+  email: LocaleStringField;
+  message: LocaleStringField;
+  placeHolder: LocaleStringField;
+  send: LocaleStringField;
+}
+
+export interface WaitListFormField {
+  title: LocaleStringField;
+  firstName: LocaleStringField;
+  lastName: LocaleStringField;
+  email: LocaleStringField;
+  company: LocaleStringField;
+  cta: LocaleStringField;
+}
+
+export interface FooterItem {
+  items: LocaleStringField[];
+}
+
+export interface Socials{
+  items: {
+    link: string;
+    icon: any;
+    name: string;
+  }[];
+}
+
+export interface JoinPageProps {
+  _id: string;
+  title: LocaleStringField;
+  description: LocaleStringField;
+  SupportingCompany: {
+    supportingCompanyTitle: LocaleStringField;
+    companyImages: any[];
+  };
+  menu_items: MenuItem[];
+  joinButton: LocaleStringField;
+  right_carousel: CarouselItem[];
+  featureTitles: FeatureTitle[];
+  faqs: FAQ[];
+  pricings: {
+    pricingItems: Pricing[];
+    contact: LocaleStringField;
+    ctaContact: LocaleStringField;
+  };
+  features: Feature[];
+  sendEmail: EmailField;
+  waitListForm: WaitListFormField;
+  footer: FooterItem;
+  socialMedia: Socials;
 }

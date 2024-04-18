@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import {
   Box,
   Button,
@@ -14,40 +15,23 @@ import React, { useEffect, useState } from "react";
 import SwipeableViews from "react-swipeable-views";
 import CheckIcon from "@mui/icons-material/Check";
 import Image from "next/image";
-import { HomeProps } from "../utils/interfaces";
+import { CarouselItem, HomeProps, JoinPageProps, LocaleImageField } from "../utils/interfaces";
+import { join } from "path";
 
-const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
+const HomeSection: React.FC<HomeProps> = ({ setOpen, locale,joinPageProps }) => {
 
   // const matches = useMediaQuery("(max-width:600px)");
   const backImage1 = "images/buildings.svg";
-  const images = [
-    {en: "/images/carousel44.png", es: "/images/carousel44es.png"},
-    {en: "/images/carousel55.png", es: "/images/carousel55es.png"},
-    {en: "/images/carousel6.png", es: "/images/carousel6es.png"},
-  ];
-  const imgCaptions = [
-    {
-      title: { en: "List For Less", es: "Mas Por Menos" },
-      subtitle: {
-        en: "Access another channel for less that can help drive more traffic to your properties.",
-        es: "Te ayudamos a dirigir más tráfico a tus propiedades a un menor costo.",
-      },
-    },
-    {
-      title: { en: "Manage Your Business", es: "Gestiona Tu Negocio" },
-      subtitle: {
-        en: "Manage your property listings, and employees all under one roof.",
-        es: "Gestiona tu listado de propiedades y empleados, todo bajo un mismo techo.",
-      },
-    },
-    {
-      title: { en: "Client Messaging Made Easy", es: "Mensajes Fáciles con tus clientes" },
-      subtitle: {
-        en: "Clients can message you directly and book meetings with you all within Casavi.",
-        es: "Los clientes pueden enviarte mensajes directamente y reservar reuniones contigo, todo dentro de Casavi.",
-      },
-    },
-  ];
+
+//   const images = joinPageProps?.right_carousel?.map(item => ({
+//     en: item.image.en.asset.url,
+//     es: item.image.es.asset.url
+// }));;
+
+
+  // const imgCaptions = joinPageProps?.right_carousel?.map(item => ({
+  //   title: { en: item.title.en, es: item.title.es },
+  //   subtitle: { en: item.subtitle.en, es: item.subtitle.es }}))
   
   const listItems = [
     {
@@ -64,30 +48,17 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
     },
   ];
 
-  const companyLogos = [
-    "images/Kenzen_management_and_rental.png",
-    "images/h&j_real_estate.jpg",
-    "images/arkitec_group.jpg",
-  ];
-
-  const titles = [
-    {
-      en: "Manage Your Realty Firm Under One Roof",
-      es: "Gestiona Tu Empresa Inmobiliaria Bajo Un Mismo Techo",
-    },
-    {
-      en: "A streamlined and affordable way to publish your property listings, manage your realty team, and connect with potential clients - all in one place.",
-      es: "Una forma simplificada y asequible de publicar tu listado de propiedades, gestionar tu equipo inmobiliario y conectarte con posibles clientes, todo en un solo lugar.",
-    },
-    {
-      en: "Companies supporting Casavi:",
-      es: "Empresas que apoyan a Casavi:",
-    },
-  ]
+  //const companyLogos = joinPageProps?.SupportingCompany.companyImages?.map(item => item.asset.url);
+  
+  // const titles = [
+  //   joinPageProps?.title,
+  //   joinPageProps?.description,
+  //   joinPageProps?.SupportingCompany.supportingCompanyTitle
+  // ];
 
   const theme = useTheme();
   const [activeStep, setActiveStep] = useState(0);
-  const maxSteps = images.length;
+  const maxSteps = joinPageProps?.right_carousel.length||1;
   const intervalTime = 8000; // 3 seconds for each slide
 
   useEffect(() => {
@@ -115,11 +86,13 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
     setActiveStep(index);
   };
 
-  const localImages = locale === "es" ? images.map((img) => img.es) : images.map((img) => img.en);
-  const localCaptions = locale === "es" ? imgCaptions.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
-  const localListItems = locale === "es" ? listItems.map((item) => item.es) : listItems.map((item) => item.en);
-  const localnavItems = locale === "es" ? navItems?.map((item) => item.es) : navItems?.map((item) => item.en);
-  const localTitles = locale === "es" ? titles.map((title) => title.es) : titles.map((title) => title.en);
+  //const localImages = locale === "es" ? images?.map((img) => img.es) : images?.map((img) => img.en);
+  //const localCaptions = locale === "es" ? imgCaptions?.map((caption) => ({ title: caption.title.es, subtitle: caption.subtitle.es })) : imgCaptions?.map((caption) => ({ title: caption.title.en, subtitle: caption.subtitle.en }));
+  //const localnavItems = locale === "es" ? joinPageProps?.menu_items?.map((item) => item.name.es) : joinPageProps?.menu_items?.map((item) => item.name.en);
+  
+  const localListItems = locale === "es" ? listItems?.map((item) => item.es) : listItems?.map((item) => item.en);
+  //const localTitles = locale === "es" ? titles?.map((title) => title!.es) : titles?.map((title) => title!.en);
+  //const joinButton = locale === "es" ? joinPageProps?.joinButton.es : joinPageProps?.joinButton.en;
 
   return (
     <Box
@@ -134,13 +107,13 @@ const HomeSection: React.FC<HomeProps> = ({ setOpen, navItems, locale }) => {
         px: { xs: 1,sm:0, md: 0, lg: 0 }, // Padding left and right
       }}
     >
-      {leftSide(localListItems, companyLogos, setOpen,localnavItems,localTitles)}
-      {rightSide(backImage1, theme, activeStep, handleStepChange,localImages , localCaptions, maxSteps, handleDotClick)}
+      {leftSide(localListItems, setOpen,joinPageProps!,locale)}
+      {rightSide(backImage1, theme, activeStep, handleStepChange,joinPageProps?.right_carousel||[], maxSteps, handleDotClick,locale)}
     </Box>
   );
 };
 
-function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navItem: any,localeTitle: any) {
+function leftSide(listItems: string[], setOpen: any,join: JoinPageProps,locale:any) {
   
   return <Box
     sx={{
@@ -176,7 +149,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navI
           mb: 2, // Margin bottom
         }}
       >
-        {localeTitle[0]} 
+        {locale === "es" ? join?.title.es : join?.title.en}
       </Typography>
       <Typography
         sx={{
@@ -187,7 +160,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navI
           color: "#3B404A",
         }}
       >
-         {localeTitle[1]} 
+        {locale === "es" ? join?.description.es||'' : join?.description.en||''}
       </Typography>
       <List
         sx={{
@@ -259,7 +232,7 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navI
             color: "#3B404A",
           }}
         >
-           {localeTitle[2]} 
+          {locale === "es" ? join?.SupportingCompany.supportingCompanyTitle.es : join?.SupportingCompany.supportingCompanyTitle.en}
         </Typography>
         <Box
           sx={{
@@ -270,10 +243,10 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navI
             gap: 3,
           }}
         >
-          {companyLogos.map((logo, index) => (
+          {join?.SupportingCompany.companyImages.map((logo:any, index:any) => (
             <img
               key={index}
-              src={logo}
+              src={logo.asset.url}
               alt={`Company logo ${index}`}
               style={{
                 width: "auto",
@@ -302,13 +275,13 @@ function leftSide(listItems: string[], companyLogos: string[], setOpen: any,navI
           },
         }}
       >
-        {navItem[3]}
+        {locale === "es" ? join?.joinButton.es : join?.joinButton.en}
       </Button>
     </Box>
   </Box>;
 }
 
-function rightSide(backImage1: string, theme: Theme, activeStep: number, handleStepChange: (step: React.SetStateAction<number>) => void,images: string[], imgCaptions: { title: string; subtitle: string; }[], maxSteps: number, handleDotClick: (index: React.SetStateAction<number>) => void) {
+function rightSide(backImage1: string, theme: Theme, activeStep: number, handleStepChange: (step: React.SetStateAction<number>) => void,right_carousel: CarouselItem[], maxSteps: number, handleDotClick: (index: React.SetStateAction<number>) => void,locale: any) {
   return <Box
     id="bluebox"
     sx={{
@@ -368,7 +341,7 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
           enableMouseEvents
           style={{ overflow: "hidden" }} // Ensure the SwipeableViews container itself does not create scrollbars
         >
-          {images.map((imgSrc, index) => (
+          {right_carousel.map((item:any, index:any) => (
             <Box
               key={index}
               sx={{
@@ -409,7 +382,7 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
                     textAlign: "center",
                   }}
                 >
-                  {imgCaptions[index].title}
+                  {locale === "es" ? item.title.es : item.title.en}
                 </Typography>
                 </Box>
                 <Typography
@@ -423,11 +396,11 @@ function rightSide(backImage1: string, theme: Theme, activeStep: number, handleS
                     //height: "50px",
                   }}
                 >
-                  {imgCaptions[index].subtitle}
+                   {locale === "es" ? item.subtitle.es : item.subtitle.en}
                 </Typography>
               </Box>
               <Image
-                src={imgSrc}
+                src={locale === "es" ? item.image.es.asset.url : item.image.en.asset.url}
                 alt={`Carousel image ${index}`}
                 width={602}
                 height={488}

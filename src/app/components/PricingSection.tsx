@@ -7,7 +7,7 @@ import { HomeProps } from '../utils/interfaces';
 import { alpha } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 
-const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,locale}) => {
+const PricingSection: React.FC<HomeProps> = ({joinPageProps,setOpen,locale}) => {
     
     return (
         <Box
@@ -28,9 +28,9 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
             borderRadius: 4,
           }}
         >
-          <FeatureTitleSection featureTitle={featureTitle} locale={locale} />
+          <FeatureTitleSection featureTitle={joinPageProps?.featureTitles[1]} locale={locale} />
           <Grid container spacing={4}>
-            {pricings?.map((plan) => (
+            {joinPageProps?.pricings?.pricingItems?.map((plan) => (
               <Grid item xs={12} sm={6} md={4} lg={3} key={plan.title.en}>
                 <Box sx={{ position: "relative", marginTop: "25px" }}>
                   {plan.type.includes("popular") && (
@@ -266,7 +266,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                 mx: 3,
               }}
             >
-              {locale === 'es' ? "Precios personalizados disponibles para Empresas." : "Custom pricing available for Enterprises."}
+              {locale === 'es' ? joinPageProps?.pricings?.contact.es : joinPageProps?.pricings?.contact.en}
             </Typography>
             <Typography
               onClick={() => setOpen(true)}
@@ -283,7 +283,7 @@ const PricingSection: React.FC<HomeProps> = ({featureTitle,pricings,setOpen,loca
                 mx: 3,
               }}
             >
-              {locale === 'es' ? "Contáctanos" : "Contact Us"}
+              {locale === 'es' ? joinPageProps?.pricings?.ctaContact.es : joinPageProps?.pricings?.ctaContact.en}
               <ArrowForward fontSize="medium" sx={{ color: "#8771D1" }} />
             </Typography>
           </Box>

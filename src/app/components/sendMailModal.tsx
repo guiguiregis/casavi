@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -9,17 +10,17 @@ import { Box, DialogContentText, Typography } from "@mui/material";
 import axios from "axios";
 import { HomeProps } from "../utils/interfaces";
 
-interface JoinWaitlistFormProps {
-  open: boolean;
-  handleClose: () => void;
-  sendMailModal: any;
-  locale: HomeProps["locale"];
-}
+// interface JoinWaitlistFormProps {
+//   open: boolean;
+//   handleClose: () => void;
+//   sendMailModal: any;
+//   locale: HomeProps["locale"];
+// }
 
-const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
+const SendMailModal: React.FC<HomeProps> = ({
   open,
   handleClose,
-  sendMailModal,
+  joinPageProps,
   locale,
 }) => {
 
@@ -100,7 +101,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
             fontSize: "18px",
           }}
         >
-          {locale === "es" ? sendMailModal.title.es : sendMailModal.title.en}
+          {locale === "es" ? joinPageProps?.sendEmail.title.es : joinPageProps?.sendEmail.title.en}
         </DialogTitle>
         <form onSubmit={handleSubmit}>
           <DialogContent>
@@ -115,7 +116,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 mb: 1,
               }}
             >
-              {locale === "es" ? sendMailModal.name.es : sendMailModal.name.en}
+              {locale === "es" ? joinPageProps?.sendEmail.name.es : joinPageProps?.sendEmail.name.en}
             </Typography>
             <TextField
               autoFocus
@@ -163,7 +164,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 mb: 1,
               }}
             >
-              {locale === "es" ? sendMailModal.email.es : sendMailModal.email.en}
+              {locale === "es" ? joinPageProps?.sendEmail.email.es : joinPageProps?.sendEmail.email.en}
             </Typography>
             <TextField
               margin="dense"
@@ -210,7 +211,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 mb: 1,
               }}
             >
-              {locale === "es" ? sendMailModal.message.es : sendMailModal.message.en}
+              {locale === "es" ? joinPageProps?.sendEmail.message.es : joinPageProps?.sendEmail.message.en}
             </Typography>
             <TextField
               margin="dense"
@@ -221,7 +222,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
               multiline
               rows={8}
               error={false} // Set to true to show error state
-              placeholder={locale === "es" ? sendMailModal.placeholder.es : sendMailModal.placeholder.en}
+              placeholder={locale === "es" ? joinPageProps?.sendEmail.placeHolder.es : joinPageProps?.sendEmail.placeHolder.en}
               sx={{
                 "& .MuiOutlinedInput-root": {
                   "& fieldset": {
@@ -274,7 +275,7 @@ const SendMailModal: React.FC<JoinWaitlistFormProps> = ({
                 },
               }}
             >
-              {locale === "es" ? sendMailModal.send.es : sendMailModal.send.en}
+              {locale === "es" ? joinPageProps?.sendEmail.send.es : joinPageProps?.sendEmail.send.en}
             </Button>
           </DialogActions>
         </form>
