@@ -108,13 +108,13 @@ const Header: React.FC<HomeProps> = ({
               justifyContent: "center",
             }}
           >
-            <Button href={`menuItems[0].link`} sx={navButtonStyle}>
+            <Button href={joinPageProps?.menu_items[0].link} sx={navButtonStyle}>
               {locale === "es" ? joinPageProps?.menu_items[0].name.es : joinPageProps?.menu_items[0].name.en}
             </Button>
-            <Button href={`menuItems[1].link`} sx={navButtonStyle}>
+            <Button href={joinPageProps?.menu_items[1].link} sx={navButtonStyle}>
               {locale === "es" ? joinPageProps?.menu_items[1].name.es : joinPageProps?.menu_items[1].name.en}
             </Button>
-            <Button href={`menuItems[2].link`} sx={navButtonStyle}>
+            <Button href={joinPageProps?.menu_items[2].link} sx={navButtonStyle}>
               {locale === "es" ? joinPageProps?.menu_items[2].name.es : joinPageProps?.menu_items[2].name.en}
             </Button>
           </Box>
