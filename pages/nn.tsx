@@ -27,7 +27,7 @@ import { HomeProps, JoinPageProps,MenuItem } from "@/app/utils/interfaces";
 
 import { ParsedUrlQuery } from 'querystring';
 
-const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
+const JoinPage: FC<HomeProps> = ({joinPageProps}) => {
 
   const router = useRouter();
 
@@ -90,4 +90,4 @@ const LanguagePage: FC<HomeProps> = ({joinPageProps}) => {
   );
 };
 
-export default LanguagePage;
+export default JoinPage;

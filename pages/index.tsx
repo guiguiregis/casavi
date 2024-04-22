@@ -1,14 +1,29 @@
 import { useRouter } from 'next/router';
-import LanguageSpecificPage from './[lang]';
-import { client } from "../lib/sanity.client"
 import { FC, useState } from "react";
 import { joinPageQuery } from "../helpers/queries/joinPage";
 import { HomeProps, JoinPageProps } from "@/app/utils/interfaces";
+import { useEffect } from 'react';
+import Landing from './[lang]';
+import Join from './[lang]/join';
+import Message from './[lang]/messages';
+import Team from './[lang]/team';
+import Favs from './[lang]/favorites';
+import '../src/app/globals.css';
+import Box from '@mui/joy/Box';
+import { client } from "../lib/sanity.client"
 
-const HomePage: FC<HomeProps> = ({joinPageProps}) => {
-  
-  return <LanguageSpecificPage joinPageProps = {joinPageProps} />;
-}
+const supportedLanguages = ['en', 'es']; // Add more languages as needed
+
+const HomePage: FC<HomeProps> = ({joinPageProps}) =>  {
+  const router = useRouter();
+  const { locale,pathname } = router;
+  console.log(pathname);
+  return (
+    <Box sx={{marginTop:'90px',marginX:'10px'}}>
+      <Landing />
+    </Box>
+  );
+};
 
 export async function getStaticProps() {
 
@@ -51,6 +66,9 @@ export async function getStaticProps() {
     }
   }`
 );
+
+console.log("look",data);
+
 
   if (!data) {
     return {
