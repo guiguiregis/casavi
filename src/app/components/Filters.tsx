@@ -71,6 +71,8 @@ const Filters: FC<FilterProps> = (props) => {
           //height:'80px',
           boxShadow: "none",
           backgroundColor: "#FAFAFA",
+          width: "100%",
+          pl: '80px'
         }}
       >
         <Tabs
