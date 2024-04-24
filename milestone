@@ -1,0 +1,80 @@
+= SPEC-001: Property Renting and Buying Website
+:sectnums:
+:toc:
+
+== Background
+
+The purpose of this project is to develop a database and website for property renting and buying, using Supabase as the backend and Next.js for the frontend. The project aims to facilitate easy management of properties, users, teams, and messaging between users.
+
+== Requirements
+
+- *Must have*:
+  - Secure user authentication.
+  - CRUD operations for properties.
+  - Messaging system between users.
+  - Team management for real estate groups.
+- *Should have*:
+  - Advanced search for properties based on location and price.
+  - Responsive web design for mobile and desktop.
+- *Could have*:
+  - Real-time notifications for messaging and property status updates.
+- *Won't have* (for now):
+  - Payment integration for property transactions.
+
+== Method
+
+The architecture involves a relational database managed by Supabase, featuring:
+- Users with roles such as admin, team member, and buyer/renter.
+- Properties with comprehensive details including geolocation.
+- Teams comprising multiple users.
+- A messaging system to facilitate communication among users.
+
+.Diagram of Database Schema
+[plantuml, schema-001, png]
+----
+include::./schema-001.puml[]
+----
+
+== Implementation
+
+1. Supabase Setup: Establish the database and configure authentication.
+2. API Integration: Develop API routes in Next.js for interacting with the database.
+3. Front-end Development: Build interactive UI components in Next.js.
+4. Testing: Perform extensive testing to ensure reliability and security.
+5. Deployment: Deploy the application on Vercel and configure Supabase for production.
+
+== Milestones
+
+. Project Milestones
+|===
+| Milestone | Duration | Tasks
+
+| Database and Backend Setup
+| 2 weeks
+| Setup database, authentication, and basic API endpoints.
+
+| Basic Functionality Implementation
+| 4 weeks
+| Core feature development including property listings and messaging.
+
+| Advanced Features and Team Functionality
+| 3 weeks
+| Implementation of advanced property management and team features.
+
+| UI/UX Integration and Testing
+| 3 weeks
+| Front-end development, integration, and comprehensive testing.
+
+| Final Review and Launch
+| 2 weeks
+| User acceptance testing, final adjustments, deployment preparations.
+
+| Post-Launch Monitoring and Updates
+| Ongoing
+| Monitor performance, collect feedback, update as necessary.
+|===
+
+== Gathering Results
+
+Post-launch, the system will be monitored for performance and user feedback. Adjustments and updates will be implemented based on the feedback to ensure the website meets the needs of its users and operates efficiently.
+

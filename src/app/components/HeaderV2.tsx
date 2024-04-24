@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import * as React from "react";
+import "@fontsource/poppins"; // Defaults to weight 400 with all styles included.
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/joy/Typography";
@@ -8,44 +9,204 @@ import { Notifications, AccountCircle } from "@mui/icons-material";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import Box from "@mui/material/Box";
 import Link from "next/link";
+import { useAuth } from "../contexts/AuthContext";
+import {
+  Button,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Dropdown,
+  MenuButton,
+  Menu,
+  MenuItem,
+} from "@mui/joy";
+import AuthModal, { handleLogout } from "./AuthModal";
+import { useState } from "react";
+import { Dialog } from "@mui/material";
+import { useRouter } from "next/router";
+import IconComponent from "./IconComponent";
 
 const Header = () => {
+  const { user, profile } = useAuth();
+  const locale = useRouter().locale;
+  const [open, setOpen] = useState(false);
+
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  const profileMenu = [
+    {
+      text: locale === "en" ? "Settings" : "Ajustes",
+      onClick: () => console.log("Profile"),
+    },
+    {
+      text: locale === "en" ? "Profile" : "Perfil",
+      onClick: () => console.log("Profile"),
+    },
+    {
+      text: locale === "en" ? "Logout" : "Cerrar sesión",
+      onClick: () => handleLogout({ closeDialog: handleClose }),
+    },
+  ];
+
   return (
-    <AppBar
-    position="fixed"
-      sx={{
-        boxShadow: "none",
-        backgroundColor: "white",
-        zIndex: 9000,
-        //borderBottom: "1px solid #dddddd", // Conditionally hide bottom border
-      }}
-    >
-      <Toolbar
+    <>
+      <AppBar
+        position="fixed"
         sx={{
-          justifyContent: "space-between",
-          alignItems: "center",
-          height: "80px",
+          boxShadow: "none",
+          backgroundColor: "white",
+          zIndex: 9000,
+          borderBottom: "1px solid #dddddd", // Conditionally hide bottom border
         }}
       >
-        <Box>
-          <Link href="/">
-            <img
-              src="/images/CasaviLogoSmall.png"
-              alt="logo"
-              style={{ width: "30px" }}
-            />
-          </Link>
-        </Box>
-        <Box>
-          <IconButton aria-label="notifications">
-            <NotificationsNoneIcon />
-          </IconButton>
-          <IconButton aria-label="account">
-            <AccountCircle />
-          </IconButton>
-        </Box>
-      </Toolbar>
-    </AppBar>
+        <Toolbar
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+            height: "80px",
+          }}
+        >
+          <Box>
+            <Link href="/">
+              <img
+                src="/images/CasaviLogoSmall.png"
+                alt="logo"
+                style={{ width: "30px" }}
+              />
+            </Link>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              alignContent: "center",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
+            <IconButton
+              aria-label="notifications"
+              sx={{
+                color: "#A2A0B0",
+              }}
+            >
+              {/* <NotificationsNoneIcon fontSize="large" /> */}
+              <IconComponent
+                src="/images/notification.png"
+                alt="Notifications"
+                width={24}
+                height={24}/>
+            </IconButton>
+            {user && profile ? (
+              <Dropdown>
+                <MenuButton
+                  sx={{
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: '10px',
+                    '&:hover': {
+                      padding: '10px',
+                      borderRadius: '25px',
+                    }
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignContent: "center",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      gap: "10px",
+                    }}
+                  >
+                    <AccountCircle
+                      fontSize="large"
+                      sx={{
+                        color: "#A2A0B0",
+                      }}
+                    />
+                    <Typography
+                      sx={{
+                        display: "inline",
+                        fontFamily: "Poppins",
+                        fontSize: "14px",
+                        fontWeight: 500,
+                        color: "#535861",
+                      }}
+                    >
+                      {user && profile
+                        ? `${profile.first_name} ${profile.last_name}`
+                        : "Sign In"}
+                    </Typography>
+                  </Box>
+                </MenuButton>
+                <Menu
+                  sx={{
+                    zIndex: 10000,
+                    width: "200px",
+                    borderRadius: "12px",
+                    boxShadow: "none",
+                    px: 1,
+                  }}
+                >
+                  {profileMenu.map((item, index) => (
+                    <MenuItem
+                      key={index}
+                      onClick={item.onClick}
+                      sx={{
+                        "&:hover": {
+                          backgroundColor: "#f5f5f5",
+                          borderRadius: "8px",
+                        },
+                      }}
+                    >
+                      {item.text}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </Dropdown>
+            ) : (
+              <IconButton
+                aria-label="account"
+                onClick={handleOpen}
+                sx={{
+                  color: "#A2A0B0",
+                  gap: "10px",
+                  padding: '10px',
+                  '&:hover': {
+                    padding: '10px',
+                    borderRadius: '25px',
+                  }
+                }}
+              >
+                <AccountCircle fontSize="large" />
+                <Typography
+                  sx={{
+                    display: "inline",
+                    fontweight: 'bold',
+                    fontFamily: "Poppins",
+                    fontSize: "14px",
+                    color: "#535861",
+                  }}
+                >
+                  {locale === "en" ? "Sign Up/Login" : "Iniciar sesión/Registrarse"}
+                </Typography>
+              </IconButton>
+            )}
+          </Box>
+        </Toolbar>
+      </AppBar>
+      <Dialog open={open} sx={{}} onClose={handleClose}>
+        <DialogTitle>Sign Up / Log In</DialogTitle>
+        <DialogContent>
+          <AuthModal closeDialog={handleClose} />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}>Cancel</Button>
+        </DialogActions>
+      </Dialog>
+    </>
   );
 };
 

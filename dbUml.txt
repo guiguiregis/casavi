@@ -1,0 +1,47 @@
+@startuml
+entity "Users" {
+    * User ID: int [PK]
+    * Name: varchar
+    * Email: varchar [UQ]
+    * Password: varchar
+    * Contact Information: varchar
+    * Role: enum('admin', 'team_member', 'buyer_renter')
+}
+
+entity "Properties" {
+    * Property ID: int [PK]
+    * Owner ID: int [FK]
+    * Title: varchar
+    * Latitude: double
+    * Longitude: double
+    * Price: decimal
+    * Type: enum('rent', 'sale')
+    * Description: text
+    * Images: text
+    * Status: enum('available', 'sold', 'rented')
+}
+
+entity "Teams" {
+    * Team ID: int [PK]
+    * Team Name: varchar
+}
+
+entity "Team Memberships" {
+    * Membership ID: int [PK]
+    * Team ID: int [FK]
+    * User ID: int [FK]
+}
+
+entity "Messages" {
+    * Message ID: int [PK]
+    * Sender ID: int [FK]
+    * Receiver ID: int [FK]
+    * Content: text
+    * Timestamp: datetime
+}
+
+Users ||--o{ Properties : "owns/manages"
+Users }o--{ Team Memberships : "belongs to"
+Teams }o--{ Team Memberships : "includes"
+Users }o..{ Messages : "sends"
+@enduml

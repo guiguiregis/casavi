@@ -20,9 +20,9 @@ import {
 } from "@/app/utils/data";
 import { Container } from "@mui/material";
 import { useRouter } from "next/router";
-import { client } from "../../lib/sanity.client"
+import { client } from "../lib/sanity.client"
 import { FC, useState } from "react";
-import { joinPageQuery } from "../../helpers/queries/joinPage";
+import { joinPageQuery } from "../helpers/queries/joinPage";
 import { HomeProps, JoinPageProps,MenuItem } from "@/app/utils/interfaces";
 
 import { ParsedUrlQuery } from 'querystring';
