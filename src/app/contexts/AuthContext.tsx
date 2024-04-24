@@ -1,29 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { createContext, useContext, useEffect, useState } from "react";
 import supabase from "../../../lib/supabaseClient";
-
-interface UserProfile {
-    user_id: any;
-    first_name: string;
-    last_name: string;
-    email: string;
-    role: string;
-    contact_information: {
-      phone_number: string;
-      address: string;
-      city: string;
-      state: string;
-      zip_code: string;
-    };
-    created_at: any;
-    updated_at: any;
-    avatar: string;
-  }
-  
-  interface AuthContextType {
-    user: any | null;
-    profile: UserProfile | null;
-  }
+import { AuthContextType, UserProfile } from "../utils/interfaces";
 
 const AuthContext = createContext<AuthContextType | null>(null);
 

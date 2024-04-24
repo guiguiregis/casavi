@@ -15,7 +15,7 @@ export const handleLogout = async ({ closeDialog }: any) => {
 };
 
 function AuthModal({ closeDialog }: any) {
-    const { user } = useAuth();
+    const { user }:any = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLogin, setIsLogin] = useState(true);

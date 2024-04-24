@@ -216,3 +216,26 @@ export interface JoinPageProps {
   footer: FooterItem;
   socialMedia: Socials;
 }
+
+export interface UserProfile {
+  user_id: any;
+  first_name: string;
+  last_name: string;
+  email: string;
+  role: string;
+  contact_information: {
+    phone_number: string;
+    address: string;
+    city: string;
+    state: string;
+    zip_code: string;
+  };
+  created_at: any;
+  updated_at: any;
+  avatar: string;
+}
+
+export interface AuthContextType {
+  user: any | null;
+  profile: UserProfile | null;
+}

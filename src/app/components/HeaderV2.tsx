@@ -25,9 +25,10 @@ import { useState } from "react";
 import { Dialog } from "@mui/material";
 import { useRouter } from "next/router";
 import IconComponent from "./IconComponent";
+import { AuthContextType } from "../utils/interfaces";
 
 const Header = () => {
-  const { user, profile } = useAuth();
+  const { user, profile }: any = useAuth();
   const locale = useRouter().locale;
   const [open, setOpen] = useState(false);
 
