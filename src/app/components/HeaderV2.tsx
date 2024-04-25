@@ -19,10 +19,13 @@ import {
   MenuButton,
   Menu,
   MenuItem,
+  Modal,
+  ModalDialog,
+  ModalClose,
 } from "@mui/joy";
 import AuthModal, { handleLogout } from "./AuthModal";
 import { useState } from "react";
-import { Dialog } from "@mui/material";
+import { Dialog, Divider } from "@mui/material";
 import { useRouter } from "next/router";
 import IconComponent from "./IconComponent";
 import { AuthContextType } from "../utils/interfaces";
@@ -97,19 +100,20 @@ const Header = () => {
                 src="/images/notification.png"
                 alt="Notifications"
                 width={24}
-                height={24}/>
+                height={24}
+              />
             </IconButton>
-            {user && profile ? (
+            {user ? (
               <Dropdown>
                 <MenuButton
                   sx={{
                     border: "none",
                     borderRadius: "8px",
-                    padding: '10px',
-                    '&:hover': {
-                      padding: '10px',
-                      borderRadius: '25px',
-                    }
+                    padding: "10px",
+                    "&:hover": {
+                      padding: "10px",
+                      borderRadius: "25px",
+                    },
                   }}
                 >
                   <Box
@@ -129,16 +133,21 @@ const Header = () => {
                     />
                     <Typography
                       sx={{
-                        display: "inline",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        maxWidth: "100px",
+                        textOverflow: "ellipsis",
                         fontFamily: "Poppins",
-                        fontSize: "14px",
                         fontWeight: 500,
+                        fontSize: "16px",
                         color: "#535861",
                       }}
                     >
-                      {user && profile
-                        ? `${profile.first_name} ${profile.last_name}`
-                        : "Sign In"}
+                      {user && (profile?.first_name || profile?.last_name) // Checks if user is logged in and either name field has content
+                        ? `${profile?.first_name || ""} ${
+                            profile?.last_name || ""
+                          }`.trim() // Trims any extra whitespace if one of the names is missing
+                        : "Sign Up/Log In"}
                     </Typography>
                   </Box>
                 </MenuButton>
@@ -174,39 +183,43 @@ const Header = () => {
                 sx={{
                   color: "#A2A0B0",
                   gap: "10px",
-                  padding: '10px',
-                  '&:hover': {
-                    padding: '10px',
-                    borderRadius: '25px',
-                  }
+                  padding: "10px",
+                  "&:hover": {
+                    padding: "10px",
+                    borderRadius: "25px",
+                  },
                 }}
               >
                 <AccountCircle fontSize="large" />
                 <Typography
                   sx={{
                     display: "inline",
-                    fontweight: 'bold',
+                    fontweight: "bold",
                     fontFamily: "Poppins",
                     fontSize: "14px",
                     color: "#535861",
                   }}
                 >
-                  {locale === "en" ? "Sign Up/Login" : "Iniciar sesión/Registrarse"}
+                  {locale === "en"
+                    ? "Sign Up/Login"
+                    : "Iniciar sesión/Registrarse"}
                 </Typography>
               </IconButton>
             )}
           </Box>
         </Toolbar>
       </AppBar>
-      <Dialog open={open} sx={{}} onClose={handleClose}>
-        <DialogTitle>Sign Up / Log In</DialogTitle>
-        <DialogContent>
-          <AuthModal closeDialog={handleClose} />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
-        </DialogActions>
-      </Dialog>
+      <Modal open={open} sx={{zIndex:11000,overflow:'scroll'}} onClose={handleClose}>
+        <ModalDialog
+          sx={{
+            width: "450px",
+          }}
+        >
+          <DialogContent>
+            <AuthModal closeDialog={handleClose} />
+          </DialogContent>
+        </ModalDialog>
+      </Modal>
     </>
   );
 };

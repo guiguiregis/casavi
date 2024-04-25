@@ -33,15 +33,17 @@ import AspectRatio from "@mui/joy/AspectRatio";
 import Checkbox from "@mui/joy/Checkbox";
 import { Card, CardContent, Box, Container } from "@mui/joy";
 import { CssVarsProvider } from "@mui/joy/styles";
+import Skeleton from "@mui/joy/Skeleton";
 
 interface FilterProps {
   filters: { text: string; icon: any }[];
   index: number;
   setIndex: (index: number) => void;
+  loading?: boolean;
 }
 
 const Filters: FC<FilterProps> = (props) => {
-  const { filters, index, setIndex } = props;
+  const { filters, index, setIndex, loading } = props;
   // const [index, setIndex] = React.useState(0);
   const [open, setOpen] = React.useState(false);
   const [type, setType] = React.useState("Guesthouse");
@@ -66,13 +68,13 @@ const Filters: FC<FilterProps> = (props) => {
         position="fixed"
         sx={{
           flexGrow: 1,
-          mt: '85px',
+          mt: "85px",
           overflowX: "hidden",
           //height:'80px',
           boxShadow: "none",
           backgroundColor: "#FAFAFA",
           width: "100%",
-          pl: '80px'
+          pl: "68px",
         }}
       >
         <Tabs
@@ -82,7 +84,7 @@ const Filters: FC<FilterProps> = (props) => {
             marginTop: "5px",
             marginLeft: "10px",
             //height:'80px',
-            backgroundColor: 'transparent',
+            backgroundColor: "transparent",
           }}
           onChange={(event, value) => setIndex(value as number)}
         >
@@ -105,7 +107,7 @@ const Filters: FC<FilterProps> = (props) => {
                     height: 2,
                     borderTopLeftRadius: 3,
                     borderTopRightRadius: 3,
-                    bgcolor: "primary.500",
+                    bgcolor: loading ? "transparent" : "#7b6cd8",
                   },
                 },
               },
@@ -129,22 +131,29 @@ const Filters: FC<FilterProps> = (props) => {
                     paddingBottom: "10px",
                   }}
                 >
-                  {filter.icon}
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontSize: "12px",
-                      fontWeight: "regular",
-                      //color: "#A2A0B0",
-                      lineHeight: "14px",
-                      marginTop: "5px",
-                    }}
-                  >
-                    {filter.text}
-                  </Typography>
+                  <Skeleton key={i} variant='circular' width={35} loading={loading}>
+                    {filter.icon}
+                  </Skeleton>
+                  <Skeleton key={i} variant='inline' width={50} loading={loading}>
+                    <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        fontSize: "12px",
+                        fontWeight: "regular",
+                        //color: "#A2A0B0",
+                        lineHeight: "14px",
+                        marginTop: "5px",
+                      }}
+                    >
+                      {filter.text}
+                    </Typography>
+                  </Skeleton>
                 </Tab>
               ))}
             </Box>
+            <Skeleton variant='rectangular' width={100} height={40} loading={loading} sx={{
+              mx: 4,
+            }}>
             <Button
               startDecorator={<TuneIcon />}
               sx={{
@@ -164,6 +173,7 @@ const Filters: FC<FilterProps> = (props) => {
             >
               Filters
             </Button>
+            </Skeleton>
           </TabList>
         </Tabs>
       </AppBar>

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 // src/app/components/LeftNavBar.tsx
-import { useState } from 'react';
+import { useEffect, useState } from "react";
 import * as React from "react";
 import { styled } from "@mui/system";
 import Drawer from "@mui/material/Drawer";
@@ -14,6 +14,7 @@ import ListAltIcon from "@mui/icons-material/ListAlt";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import IconComponent from "./IconComponent";
+import { Tooltip } from "@mui/joy";
 
 const drawerWidth = 80;
 
@@ -27,12 +28,6 @@ const DrawerHeader = styled("div")(({ theme }) => ({
 export default function LeftNavBar() {
   const router = useRouter();
   const { locale } = router;
-  const [selectedIndex, setSelectedIndex] = useState(null);
-
-  const handleNavigation = (path: string,index:any,locale:any) => {
-    router.push(`/${locale}${path}`);
-    setSelectedIndex(index);
-  };
 
   const menu = [
     {
@@ -117,6 +112,24 @@ export default function LeftNavBar() {
     },
   ];
 
+  const [selectedIndex, setSelectedIndex] = useState(() => {
+    const path = router.pathname;
+    const index = menu.findIndex((item) => item.path === path);
+    return index >= 0 ? index : 0;
+  });
+
+  const handleNavigation = (path: string, index: any, locale: any) => {
+    router.push(`/${locale}${path}`);
+    setSelectedIndex(index);
+    localStorage.setItem("selectedIndex", JSON.stringify(index));
+  };
+
+  // useEffect(() => {
+  //   const path = router.pathname;
+  //   const index = menu.findIndex((item) => item.path === path);
+  //   setSelectedIndex(index);
+  // }, [router]);
+
   return (
     <Drawer
       sx={{
@@ -164,45 +177,49 @@ export default function LeftNavBar() {
         }}
       >
         {menu.map((item, index) => (
-          <ListItem
-            button
-            key={item.text}
-            selected={selectedIndex === index}
-            onClick={() => handleNavigation(item.path, index,locale)}
-            sx={{
-              width: '48px', // adjust the width to match your screenshot
-              height: '48px', // adjust the height to match your screenshot
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
+          <Tooltip key={index} title={item.text} arrow placement="bottom" sx={{
+            //backgroundColor: "#8771D1", // adjust the color to match your screenshot
+          }}>
+            <ListItem
+              button
+              key={item.text}
+              selected={selectedIndex === index}
+              onClick={() => handleNavigation(item.path, index, locale)}
+              sx={{
+                width: "48px", // adjust the width to match your screenshot
+                height: "48px", // adjust the height to match your screenshot
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
 
-              '&:hover': {
-                backgroundColor: '#8771D1', // adjust the color to match your screenshot
-                borderRadius: '8px', // adjust the border radius to match your screenshot
-                width: '48px', // adjust the width to match your screenshot
-                height: '48px', // adjust the height to match your screenshot
-              },
-              '&.Mui-selected': {
-                backgroundColor: '#8771D1', // adjust the color to match your screenshot
-                borderRadius: '8px', // adjust the border radius to match your screenshot
-                width: '48px', // adjust the width to match your screenshot
-                height: '48px', // adjust the height to match your screenshot
-                '&:hover': {
-                  backgroundColor: '#8871d1', // adjust the color for hover on selected item
-                }
-              },
-              '& .MuiListItemIcon-root': {
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                minWidth: 0 // this is to prevent default MUI styles
-              }
-            }}
-          >
-            <ListItemIcon>
-              {selectedIndex === index ? item.selectedIcon : item.icon}
-            </ListItemIcon>
-          </ListItem>
+                "&:hover": {
+                  backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                  borderRadius: "8px", // adjust the border radius to match your screenshot
+                  width: "48px", // adjust the width to match your screenshot
+                  height: "48px", // adjust the height to match your screenshot
+                },
+                "&.Mui-selected": {
+                  backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                  borderRadius: "8px", // adjust the border radius to match your screenshot
+                  width: "48px", // adjust the width to match your screenshot
+                  height: "48px", // adjust the height to match your screenshot
+                  "&:hover": {
+                    backgroundColor: "#8871d1", // adjust the color for hover on selected item
+                  },
+                },
+                "& .MuiListItemIcon-root": {
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  minWidth: 0, // this is to prevent default MUI styles
+                },
+              }}
+            >
+              <ListItemIcon>
+                {selectedIndex === index ? item.selectedIcon : item.icon}
+              </ListItemIcon>
+            </ListItem>
+          </Tooltip>
         ))}
       </List>
       {/* Add more items or sections here */}

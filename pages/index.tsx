@@ -17,12 +17,15 @@ import { Stack } from "@mui/joy";
 import { Card, CardContent, Box, Container } from "@mui/joy";
 import { CssVarsProvider } from "@mui/joy/styles";
 import CsGoogleMap from "@/app/components/GoogleMaps";
+import Skeleton from '@mui/joy/Skeleton';
 
 const supportedLanguages = ["en", "es"]; // Add more languages as needed
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
   const [index, setIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+
   const filters = [
     {
       text: "Houses",
@@ -102,33 +105,51 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
   ];
+
+  useEffect(() => {
+    // Set a timeout to switch loading to false after 3 seconds
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 3000); // Adjust time as necessary
+
+    // Clear the timeout if the component unmounts
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <Box sx={{ marginTop: "90px" }}>
       <Stack>
-        <Filters index={index} setIndex={setIndex} filters={filters} />
+        <Filters index={index} setIndex={setIndex} filters={filters} loading={loading} />
         <Box
           sx={{
             display: "flex",
             justifyContent: "flex-start",
             mt: 7.5,
-            //height: '100vh'
           }}
         >
           <CssVarsProvider>
-            <Box sx={{ width: "60%", px: 1 }}>
+            <Box sx={{ width: "60%",
+              px: 1,
+              py:1,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "flex-start",
+              }}>
               {/* <AccommodationList /> */}
               {index}
             </Box>
             <Box sx={{ 
               width: "40%",
+              height: 'calc(100vh - 150px)',
               backgroundColor: "#706cf76b",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
               
              }}>
-              {/* Here you would insert your map component */}
-              <CsGoogleMap />
+              <Skeleton variant='rectangular' width="100%" height="100%" loading={loading}>
+                <CsGoogleMap />
+              </Skeleton>
             </Box>
           </CssVarsProvider>
         </Box>

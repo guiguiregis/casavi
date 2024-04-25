@@ -26,6 +26,7 @@ useEffect(() => {
         supabase.auth.onAuthStateChange((_event, session) => {
         const currentUser = session?.user ?? null;
         setUser(currentUser);
+        console.log("currentUser", currentUser);
         
         if (currentUser) {
           fetchUserProfile(currentUser.id);
@@ -37,6 +38,13 @@ useEffect(() => {
 
     fetchUser();
 }, []);
+
+// Add a method to update the user
+const updateUser = (userData:any) => {
+    setUser(userData);
+    // Fetch additional profile data if needed
+    fetchUserProfile(userData?.id);
+  };
 
 const fetchUserProfile = async (userId: any) => {
     
@@ -54,8 +62,14 @@ const fetchUserProfile = async (userId: any) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user,profile }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user,profile, updateUser }}>{children}</AuthContext.Provider>
   );
 }
+
+export const useUpdateUser = () => {
+    const context = useContext(AuthContext);
+    if (context === null) throw new Error('useUpdateUser must be used within a AuthProvider');
+    return context.updateUser;
+  };
 
 export const useAuth = () => useContext(AuthContext);

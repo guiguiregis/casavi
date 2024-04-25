@@ -238,4 +238,5 @@ export interface UserProfile {
 export interface AuthContextType {
   user: any | null;
   profile: UserProfile | null;
+  updateUser: (userData: any) => void;
 }
