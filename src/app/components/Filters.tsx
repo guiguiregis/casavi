@@ -39,11 +39,14 @@ interface FilterProps {
   filters: { text: string; icon: any }[];
   index: number;
   setIndex: (index: number) => void;
+  setLoading: any;
   loading?: boolean;
+  searchLoading?: boolean;
+  setSearchLoading?: any;
 }
 
 const Filters: FC<FilterProps> = (props) => {
-  const { filters, index, setIndex, loading } = props;
+  const { filters, index, setIndex,setLoading, loading,setSearchLoading,searchLoading } = props;
   // const [index, setIndex] = React.useState(0);
   const [open, setOpen] = React.useState(false);
   const [type, setType] = React.useState("Guesthouse");
@@ -68,7 +71,7 @@ const Filters: FC<FilterProps> = (props) => {
         position="fixed"
         sx={{
           flexGrow: 1,
-          mt: "85px",
+          mt: "80px",
           overflowX: "hidden",
           //height:'80px',
           boxShadow: "none",
@@ -83,10 +86,12 @@ const Filters: FC<FilterProps> = (props) => {
           sx={{
             marginTop: "5px",
             marginLeft: "10px",
-            //height:'80px',
             backgroundColor: "transparent",
           }}
-          onChange={(event, value) => setIndex(value as number)}
+          onChange={(event, value) => {
+            setIndex(value as number)
+            setSearchLoading(true)
+          }}
         >
           <TabList
             sx={{
