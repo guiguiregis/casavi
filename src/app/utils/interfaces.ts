@@ -240,3 +240,25 @@ export interface AuthContextType {
   profile: UserProfile | null;
   updateUser: (userData: any) => void;
 }
+
+export interface Property {
+  title: string;
+  id: string;
+  created_at: string;
+  updated_at: string|null;
+  owner_id: string;
+  geolocation: {lat: number, lng: number};
+  description: string|null;
+  price: number[];
+  type: any[]|null;
+  images: {link:string,featured:boolean}[]|undefined;
+  draft: boolean;
+  status: string|null;
+  address:{
+    street: string;
+    city: string;
+    state: string;
+    zip: string;
+    country: string;
+  };
+};

@@ -75,7 +75,7 @@ const Filters: FC<FilterProps> = (props) => {
           overflowX: "hidden",
           //height:'80px',
           boxShadow: "none",
-          backgroundColor: "#FAFAFA",
+          backgroundColor: "#f8f5f5",
           width: "100%",
           pl: "68px",
         }}
@@ -136,10 +136,10 @@ const Filters: FC<FilterProps> = (props) => {
                     paddingBottom: "10px",
                   }}
                 >
-                  <Skeleton key={i} variant='circular' width={35} loading={loading}>
+                  <Skeleton key={i} variant='circular' width={50} loading={loading}>
                     {filter.icon}
                   </Skeleton>
-                  <Skeleton key={i} variant='inline' width={50} loading={loading}>
+                  <Skeleton key={i} variant='text' width={60} loading={loading}>
                     <Typography
                       sx={{
                         fontFamily: "Poppins",
@@ -165,7 +165,7 @@ const Filters: FC<FilterProps> = (props) => {
                 mx: 4,
                 mb: 0.6,
                 height: 40,
-                backgroundColor: "#FAFAFA",
+                backgroundColor: "#f8f5f5",
                 border: "1px solid #A2A0B0",
                 color: "#A2A0B0",
                 "&:hover": {

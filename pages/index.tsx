@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { FC, useState } from "react";
+import { FC, use, useState } from "react";
 import { joinPageQuery } from "../helpers/queries/joinPage";
 import { HomeProps, JoinPageProps } from "@/app/utils/interfaces";
 import { useEffect } from "react";
@@ -28,6 +28,9 @@ import CsGoogleMap from "@/app/components/GoogleMaps";
 import Skeleton from "@mui/joy/Skeleton";
 import { Favorite } from "@mui/icons-material";
 import PropertyCard from "@/app/components/PropertyCard";
+import useProperties from "@/app/contexts/useProperties";
+import Fab from "@mui/material/Fab";
+import MapIcon from "@mui/icons-material/Map";
 
 const supportedLanguages = ["en", "es"]; // Add more languages as needed
 
@@ -35,9 +38,13 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
   const { locale } = router;
   const [index, setIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loader, setLoading] = useState(true);
   const [searchLoading, setSearchLoading] = useState(true);
-  const [collection, setCollection] = useState(null);
+  const { properties, loading, error } = useProperties();
+  const [mapMarkers, setMapMarkers] = useState<any>([]);
+  const [showMap, setShowMap] = useState(true);
+
+  //console.log(properties);
 
   const filters = [
     {
@@ -119,15 +126,15 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     },
   ];
 
-  useEffect(() => {
-    // Set a timeout to switch loading to false after 3 seconds
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000); // Adjust time as necessary
+  // useEffect(() => {
+  //   // Set a timeout to switch loading to false after 3 seconds
+  //   const timer = setTimeout(() => {
+  //     setLoading(false);
+  //   }, 2000); // Adjust time as necessary
 
-    // Clear the timeout if the component unmounts
-    return () => clearTimeout(timer);
-  }, [loading]);
+  //   // Clear the timeout if the component unmounts
+  //   return () => clearTimeout(timer);
+  // }, [loader]);
 
   useEffect(() => {
     // Set a timeout to switch loading to false after 3 seconds
@@ -138,6 +145,13 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     // Clear the timeout if the component unmounts
     return () => clearTimeout(timer);
   }, [searchLoading]);
+
+  useEffect(() => {
+    if (properties && !loading) {
+      const markers = properties.filter((property) => property.geolocation);
+      setMapMarkers(markers);
+    }
+  }, [properties, loading]);
 
   return (
     <Box sx={{ marginTop: "90px" }}>
@@ -161,28 +175,40 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           <CssVarsProvider>
             <Box
               sx={{
-                maxWidth: "60%",
+                width: showMap ? { xs: "60%", md: "70%" } : "100%",
                 px: 4,
                 py: 4,
               }}
             >
-              {searchLoading ? (
+              {loading ? (
                 <Grid
                   container
                   rowSpacing={2}
-                  spacing={{ xs: 2, md: 3 }}
-                  columns={{ xs: 1, sm: 3, md: 12 }}
                   sx={{ flexGrow: 1, width: "100%" }}
                 >
                   {Array.from({ length: 12 }).map((_, i) => (
                     <Grid xs={1} sm={1} md={4} key={i}>
                       <Skeleton
-                        variant='rectangular'
+                        variant="rectangular"
                         width="100%"
                         height="100%"
                       >
-                        <PropertyCard />
+                        <Box></Box>
                       </Skeleton>
+                    </Grid>
+                  ))}
+                </Grid>
+              ) : properties ? (
+                <Grid
+                  container
+                  rowSpacing={2}
+                  columnSpacing={{ xs: 2, md: 2 }}
+                  columns= {showMap ? { xs: 2, sm: 2, md: 5 } : 12}
+                  // sx={{ flexGrow: 1, width: "100%" }}
+                >
+                  {properties.map((property, index) => (
+                    <Grid xs={2} sm={2} md={2} lg= {showMap ? 1.5 : 2.5} key={index}>
+                      <PropertyCard property={property} locale={locale} />
                     </Grid>
                   ))}
                 </Grid>
@@ -201,9 +227,10 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 </Card>
               )}
             </Box>
-            <Box
+            {showMap && (
+              <Box
               sx={{
-                minWidth: "40%",
+                minWidth: "35%",
                 height: "calc(100vh - 150px)",
                 backgroundColor: "#706cf76b",
                 display: "flex",
@@ -219,68 +246,28 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 height="100%"
                 loading={searchLoading}
               >
-                <CsGoogleMap />
+                <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} />
               </Skeleton>
             </Box>
+            )}
           </CssVarsProvider>
+         { !showMap && (
+            <Fab variant="extended" onClick={() => setShowMap(true)} sx={{
+            position: "fixed",
+            bottom: 50,
+            right: 30,
+            backgroundColor: "white",
+          }}>
+            <Typography sx={{ color: "black",textTransform:'none', fontFamily:'poppins' }}>
+              Show Map
+            </Typography>
+            <MapIcon sx={{ ml: 1 }} />
+          </Fab>
+          )}
         </Box>
       </Stack>
     </Box>
   );
 };
-
-export async function getStaticProps() {
-  const data = await client.fetch<JoinPageProps[]>(`*[_type == "joinPage"]
-  {
-    ...,
-    right_carousel[] {
-      ...,
-      image {
-        en {
-          asset-> {
-            url
-          }
-        },
-        es {
-          asset-> {
-            url
-          }
-        }
-      },
-    },
-    SupportingCompany{
-      ...,
-      companyImages[]{
-        asset-> {
-          url
-        }
-      },
-    },
-    socialMedia{
-      ...,
-      items[] {
-        ...,
-        icon{
-          asset-> {
-            url
-          }
-        }
-      }
-    }
-  }`);
-
-  if (!data) {
-    return {
-      notFound: true,
-    };
-  }
-
-  return {
-    props: {
-      joinPageProps: data[0],
-    },
-    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
-  };
-}
 
 export default HomePage;
