@@ -251,7 +251,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             </Box>
             )}
           </CssVarsProvider>
-         { !showMap && (
+         
             <Fab variant="extended" onClick={() => setShowMap(true)} sx={{
             position: "fixed",
             bottom: 50,
@@ -263,7 +263,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             </Typography>
             <MapIcon sx={{ ml: 1 }} />
           </Fab>
-          )}
+          
         </Box>
       </Stack>
     </Box>
