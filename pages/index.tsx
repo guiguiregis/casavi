@@ -252,7 +252,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             )}
           </CssVarsProvider>
          
-            <Fab variant="extended" onClick={() => setShowMap(true)} sx={{
+            <Fab variant="extended" onClick={() => setShowMap(!showMap)} sx={{
             position: "fixed",
             bottom: 50,
             right: 30,
