@@ -203,11 +203,11 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   container
                   rowSpacing={2}
                   columnSpacing={{ xs: 2, md: 2 }}
-                  columns= {showMap ? { xs: 2, sm: 2, md: 5 } : 12}
+                  columns= {showMap ? { xs: 2, sm: 2, md: 5 } : { xs: 5, sm: 5, md: 12 }}
                   // sx={{ flexGrow: 1, width: "100%" }}
                 >
                   {properties.map((property, index) => (
-                    <Grid xs={2} sm={2} md={2} lg= {showMap ? 1.5 : 2.5} key={index}>
+                    <Grid xs={showMap ? 2 : 4.5} sm={showMap ? 2 : 2} md={showMap ? 2 : 3.5} lg= {showMap ? 1.5 : 2.5} key={index}>
                       <PropertyCard property={property} locale={locale} />
                     </Grid>
                   ))}
@@ -259,7 +259,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             backgroundColor: "white",
           }}>
             <Typography sx={{ color: "black",textTransform:'none', fontFamily:'poppins' }}>
-              Show Map
+              {showMap ? locale === 'es'? 'Ocultar mapa' : 'Hide map' : locale === 'es'? 'Mostrar mapa' : 'Show map'}
             </Typography>
             <MapIcon sx={{ ml: 1 }} />
           </Fab>
