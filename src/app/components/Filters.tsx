@@ -36,17 +36,18 @@ import { CssVarsProvider } from "@mui/joy/styles";
 import Skeleton from "@mui/joy/Skeleton";
 
 interface FilterProps {
-  filters: { text: string; icon: any }[];
+  filters: { text: {en:string,es:string}; icon: any }[];
   index: number;
   setIndex: (index: number) => void;
   setLoading: any;
   loading?: boolean;
   searchLoading?: boolean;
   setSearchLoading?: any;
+  locale: any;
 }
 
 const Filters: FC<FilterProps> = (props) => {
-  const { filters, index, setIndex,setLoading, loading,setSearchLoading,searchLoading } = props;
+  const { filters, index, setIndex,setLoading, loading,setSearchLoading,searchLoading,locale } = props;
   // const [index, setIndex] = React.useState(0);
   const [open, setOpen] = React.useState(false);
   const [type, setType] = React.useState("Guesthouse");
@@ -150,7 +151,7 @@ const Filters: FC<FilterProps> = (props) => {
                         marginTop: "5px",
                       }}
                     >
-                      {filter.text}
+                      {locale === "en" ? filter.text.en : filter.text.es}
                     </Typography>
                   </Skeleton>
                 </Tab>
@@ -176,7 +177,7 @@ const Filters: FC<FilterProps> = (props) => {
               }}
               onClick={toggleDrawer(true)}
             >
-              Filters
+              {locale === "en" ? "Filters" : "Filtros"}
             </Button>
             </Skeleton>
           </TabList>

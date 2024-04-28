@@ -48,7 +48,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
 
   const filters = [
     {
-      text: "Houses",
+      text: { es: "Casas", en: "Houses" },
       icon: (
         <IconComponent
           src="/images/tabHouse.png"
@@ -59,7 +59,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      text: "Appartments",
+      text: { es: "Apartamentos", en: "Apartments" },
       icon: (
         <IconComponent
           src="/images/tabAppartment.png"
@@ -70,7 +70,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      text: "Villas",
+      text: { es: "Villas", en: "Villas" },
       icon: (
         <IconComponent
           src="/images/tabVilla.png"
@@ -81,7 +81,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      text: "Penthouse",
+      text: { es: "Penthouse", en: "Penthouses" },
       icon: (
         <IconComponent
           src="/images/tabPenthouse.png"
@@ -92,7 +92,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      text: "Business",
+      text: { es: "Negocios", en: "Businesses" },
       icon: (
         <IconComponent
           src="/images/tabBusiness.png"
@@ -103,7 +103,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      text: "Buildings",
+      text: { es: "Edificios", en: "Buildings" },
       icon: (
         <IconComponent
           src="/images/tabBuilding.png"
@@ -114,7 +114,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      text: "Farms",
+      text: { es: "Fincas", en: "Farms" },
       icon: (
         <IconComponent
           src="/images/tabFarm.png"
@@ -164,6 +164,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           searchLoading={searchLoading}
           setLoading={setLoading}
           loading={loading}
+          locale={locale}
         />
         <Box
           sx={{
@@ -172,7 +173,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             mt: 7.5,
           }}
         >
-          <CssVarsProvider>
+          <CssVarsProvider >
             <Box
               sx={{
                 width: showMap ? { xs: "60%", md: "70%" } : "100%",
