@@ -78,7 +78,7 @@ const Header = () => {
             alignContent: "center",
             justifyContent: "center",
             alignItems: "center",
-            gap: "55px",
+            gap: {xs:'20px',sm:'55px',lg:"55px"},
           
           }}>
             <Link href="/">
@@ -139,9 +139,9 @@ const Header = () => {
               aria-label="notifications"
               sx={{
                 color: "#A2A0B0",
+                display: {xs:'none',sm:'flex',lg:"flex"},
               }}
             >
-              {/* <NotificationsNoneIcon fontSize="large" /> */}
               <IconComponent
                 src="/images/notification.png"
                 alt="Notifications"
@@ -179,6 +179,7 @@ const Header = () => {
                     />
                     <Typography
                       sx={{
+                        display: {xs:'none',sm:'inline',lg:"inline"},
                         whiteSpace: "nowrap",
                         overflow: "hidden",
                         maxWidth: "100px",
@@ -239,7 +240,7 @@ const Header = () => {
                 <AccountCircle fontSize="large" />
                 <Typography
                   sx={{
-                    display: "inline",
+                    display: {xs:'none',lg:"inline"},
                     fontweight: "bold",
                     fontFamily: "Poppins",
                     fontSize: "14px",

@@ -104,7 +104,7 @@ const Filters: FC<FilterProps> = (props) => {
             marginTop: "5px",
             marginLeft: "10px",
             backgroundColor: "transparent",
-            width: matchesFilter ? '50vw' : '70vw',
+            width: matchesFilter ? '55vw' : '70vw',
           }}
           onChange={(event, value) => {
             setIndex(value as number);
