@@ -55,7 +55,12 @@ export default function PropertyCard({ property,locale }: PropertyCardProps) {
         </IconButton>
       {/* </CardOverflow> */}
       <CardContent>
-        <Typography level="title-md">
+        <Typography level="title-md" sx={{
+           whiteSpace: "nowrap",
+           overflow: "hidden",
+           maxWidth: "90%",
+           textOverflow: "ellipsis",
+        }}>
           <Link href="#multiple-actions" overlay underline="none"  sx={{
             color: "black",
           }}>
@@ -65,7 +70,10 @@ export default function PropertyCard({ property,locale }: PropertyCardProps) {
         <Typography level="body-sm" sx={{
           display: "flex",
           alignItems: "center",
-          color: "black",
+          whiteSpace: "nowrap",
+           overflow: "hidden",
+           maxWidth: "90%",
+           textOverflow: "ellipsis",
         }}>
           <IconComponent  src="/images/location.png" alt="Location" width={16} height={16} />
           <Link href="#multiple-actions" sx={{

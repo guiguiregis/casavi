@@ -3,16 +3,11 @@ import { FC, use, useState } from "react";
 import { joinPageQuery } from "../helpers/queries/joinPage";
 import { HomeProps, JoinPageProps } from "@/app/utils/interfaces";
 import { useEffect } from "react";
-import Landing from "./[lang]";
-import Join from "./join";
-import Message from "./messages";
-import Team from "./team";
-import Favs from "./favorites";
 import "../src/app/globals.css";
-import { client } from "../lib/sanity.client";
 import Filters from "@/app/components/Filters";
 import IconComponent from "@/app/components/IconComponent";
-import { Typography } from "@mui/material";
+import { Typography, duration, easing } from "@mui/material";
+import Pagination from "@mui/material/Pagination";
 import {
   AspectRatio,
   CardOverflow,
@@ -23,28 +18,31 @@ import {
   Stack,
 } from "@mui/joy";
 import { Card, CardContent, Box, Container } from "@mui/joy";
-import { CssVarsProvider } from "@mui/joy/styles";
+import { CssVarsProvider, extendTheme } from "@mui/joy/styles";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import Skeleton from "@mui/joy/Skeleton";
-import { Favorite } from "@mui/icons-material";
 import PropertyCard from "@/app/components/PropertyCard";
 import useProperties from "@/app/contexts/useProperties";
 import Fab from "@mui/material/Fab";
 import MapIcon from "@mui/icons-material/Map";
-
-const supportedLanguages = ["en", "es"]; // Add more languages as needed
+import CssBaseline from "@mui/joy/CssBaseline";
+import { TypographySystemOptions } from "@mui/joy/styles/types";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
   const { locale } = router;
   const [index, setIndex] = useState(0);
-  const [loader, setLoading] = useState(true);
   const [searchLoading, setSearchLoading] = useState(true);
-  const { properties, loading, error } = useProperties();
-  const [mapMarkers, setMapMarkers] = useState<any>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
   const [showMap, setShowMap] = useState(true);
-
-  //console.log(properties);
+  const limit = showMap ? 12 : 15;
+  const { properties, loading, setLoading, error } = useProperties({
+    page,
+    limit,
+    setTotalPages,
+  });
+  const [mapMarkers, setMapMarkers] = useState<any>([]);
 
   const filters = [
     {
@@ -126,16 +124,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     },
   ];
 
-  // useEffect(() => {
-  //   // Set a timeout to switch loading to false after 3 seconds
-  //   const timer = setTimeout(() => {
-  //     setLoading(false);
-  //   }, 2000); // Adjust time as necessary
-
-  //   // Clear the timeout if the component unmounts
-  //   return () => clearTimeout(timer);
-  // }, [loader]);
-
   useEffect(() => {
     // Set a timeout to switch loading to false after 3 seconds
     const timer = setTimeout(() => {
@@ -151,7 +139,98 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       const markers = properties.filter((property) => property.geolocation);
       setMapMarkers(markers);
     }
+    console.log(totalPages, page);
   }, [properties, loading]);
+
+  const handlePageChange = (event: any, value: any) => {
+    scrollToTop();
+    setLoading(true);
+    setPage(value);
+  };
+
+  const theme = extendTheme({
+    palette: {
+      mode: "dark",
+      primary: {
+        main: "#8771D1", // Primary color
+      },
+      secondary: {
+        main: "#19857b", // Secondary color
+      },
+      action: {
+        active: "#8771D1",
+        hover: "#8771D1",
+        selected: "#8771D1", // Change this to a contrasting color for better visibility
+        disabled: "#545454",
+        disabledBackground: "#424242",
+        focus: "#8771D1",
+        hoverOpacity: 0.08, // Corrected to be a float between 0 and 1
+        selectedOpacity: 0.5, // Corrected to be a float between 0 and 1
+        disabledOpacity: 0.38, // Corrected to be a float between 0 and 1
+        focusOpacity: 0.12, // Corrected to be a float between 0 and 1
+      },
+    },
+    transitions: {
+      create: (props: any, options: any) =>
+        `all ${options.duration || 300}ms ${options.easing || "ease-in-out"}`, // Simplified and corrected syntax
+      duration: {
+        shortest: 150,
+        shorter: 200,
+        short: 250,
+        standard: 300,
+        complex: 375,
+        enteringScreen: 225,
+        leavingScreen: 195,
+      },
+      easing: {
+        easeInOut: "cubic-bezier(0.4, 0, 0.2, 1)",
+        easeOut: "cubic-bezier(0.0, 0, 0.2, 1)",
+        easeIn: "cubic-bezier(0.4, 0, 1, 1)",
+        sharp: "cubic-bezier(0.4, 0, 0.6, 1)",
+      },
+    },
+    typography: {
+      pxToRem: (value: any) => `${value / 16}rem`,
+      fontFamily: "Poppins",
+      fontSize: 16,
+      fontWeight: "bold",
+      h1: {
+        fontSize: "2rem", // Example to set specific styles
+      },
+      body1: {
+        fontSize: "1rem",
+      },
+      body2: {
+        fontSize: "1rem",
+      },
+      button: {
+        fontSize: "16px",
+        fontWeight: "bold",
+      },
+      caption: {
+        fontSize: "1rem",
+      },
+      overline: {
+        fontSize: "1rem",
+      },
+      subtitle1: {
+        fontSize: "1rem",
+      },
+      subtitle2: {
+        fontSize: "1rem",
+      },
+      h2: {
+        fontSize: "1.5rem",
+      },
+    } as unknown as TypographySystemOptions,
+  });
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <Box sx={{ marginTop: "90px" }}>
@@ -170,149 +249,196 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           sx={{
             display: "flex",
             justifyContent: "flex-start",
+            width: "100%",
             mt: 7.5,
+            flexDirection: { xs: "column-reverse",sm:'column-reverse', md: "column-reverse", lg: "row"},
           }}
         >
-          <CssVarsProvider>
-            <Box
-              sx={{
-                width: showMap ? { xs: "60%", md: "70%" } : "100%",
-                px: 4,
-                py: 4,
-              }}
-            >
-              {loading ? (
-                <Grid
-                  container
-                  rowSpacing={2}
-                  columnSpacing={{ xs: 2, md: 2 }}
-                  columns={
-                    showMap ? { xs: 2, sm: 2, md: 5 } : { xs: 5, sm: 5, md: 12 }
-                  }
-                >
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <Grid
-                      xs={showMap ? 2 : 4.5}
-                      sm={showMap ? 2 : 2}
-                      md={showMap ? 2 : 3.5}
-                      lg={showMap ? 1.5 : 2.5}
-                      key={i}
-                    >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          justifyContent: "center",
-                          alignItems: "flex-start",
-                          height: "417px",
-                          width: "95%",
-                          flexDirection: "column",
-                          gap: "5px",
-                        }}
-                      >
-                        <Skeleton
-                          variant="rectangular"
-                          width="100%"
-                          height="258px"
-                          sx={{ borderRadius: "8px" }}
-                        />
-                        <Skeleton variant="text" width="90%" sx={{ borderRadius: "8px" }} />
-                        <Skeleton variant="text" width="90%" sx={{ borderRadius: "8px" }} />
-                        <Skeleton variant="text" width="50%" sx={{ borderRadius: "8px" }} />
-                        <Skeleton variant="text" width="70%" sx={{ borderRadius: "8px" }} />
-                      </Box>
-                    </Grid>
-                  ))}
-                </Grid>
-              ) : properties ? (
-                <Grid
-                  container
-                  rowSpacing={2}
-                  columnSpacing={{ xs: 2, md: 2 }}
-                  columns={
-                    showMap ? { xs: 2, sm: 2, md: 5 } : { xs: 5, sm: 5, md: 12 }
-                  }
-                  // sx={{ flexGrow: 1, width: "100%" }}
-                >
-                  {properties.map((property, index) => (
-                    <Grid
-                      xs={showMap ? 2 : 4.5}
-                      sm={showMap ? 2 : 2}
-                      md={showMap ? 2 : 3.5}
-                      lg={showMap ? 1.5 : 2.5}
-                      key={index}
-                    >
-                      <PropertyCard property={property} locale={locale} />
-                    </Grid>
-                  ))}
-                </Grid>
-              ) : (
-                <Card>
-                  <CardContent>
-                    <Typography variant="h4">
-                      {locale === "es" ? "Nada" : "No corresponding results"}
-                    </Typography>
-                    <Typography variant="body1">
-                      {locale === "es"
-                        ? "No se encontraron resultados para su búsqueda. Por favor, intente con otros filtros o revise los términos de su búsqueda."
-                        : "No results were found for your search. Please try other filters or check your search terms."}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              )}
-            </Box>
-            {showMap && (
-              <Box
-                sx={{
-                  minWidth: "35%",
-                  height: "calc(100vh - 150px)",
-                  backgroundColor: "#706cf76b",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  position: "fixed",
-                  right: 0,
-                }}
-              >
-                <Skeleton
-                  variant="rectangular"
-                  width="100%"
-                  height="100%"
-                  loading={searchLoading}
-                >
-                  <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} />
-                </Skeleton>
-              </Box>
-            )}
-          </CssVarsProvider>
-
-          {!loading && (
-            <Fab
-            variant="extended"
-            onClick={() => setShowMap(!showMap)}
+          <Box
             sx={{
-              position: "fixed",
-              bottom: 50,
-              right: 30,
-              backgroundColor: "white",
+              width: showMap ? { xs: "100%", md: "70%" } : "100%",
+              px: 4,
+              py: 4,
             }}
           >
-            <Typography
+            {loading ? (
+              <Grid
+                container
+                rowSpacing={2}
+                columnSpacing={{ xs: 2, md: 2 }}
+                columns={
+                  showMap ? { xs: 2, sm: 2, md: 5 } : { xs: 5, sm: 5, md: 8 }
+                }
+              >
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <Grid
+                    xs={showMap ? 2 : 4.5}
+                    sm={showMap ? 2 : 2}
+                    md={showMap ? 2 : 3.5}
+                    lg={showMap ? 1.5 : 2}
+                    key={i}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "flex-start",
+                        height: "417px",
+                        width: "95%",
+                        flexDirection: "column",
+                        gap: "5px",
+                      }}
+                    >
+                      <Skeleton
+                        variant="rectangular"
+                        width="100%"
+                        height="258px"
+                        sx={{ borderRadius: "8px" }}
+                      />
+                      <Skeleton
+                        variant="text"
+                        width="90%"
+                        sx={{ borderRadius: "8px" }}
+                      />
+                      <Skeleton
+                        variant="text"
+                        width="90%"
+                        sx={{ borderRadius: "8px" }}
+                      />
+                      <Skeleton
+                        variant="text"
+                        width="50%"
+                        sx={{ borderRadius: "8px" }}
+                      />
+                      <Skeleton
+                        variant="text"
+                        width="70%"
+                        sx={{ borderRadius: "8px" }}
+                      />
+                    </Box>
+                  </Grid>
+                ))}
+              </Grid>
+            ) : properties ? (
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexDirection: "column",
+                  gap: "20px",
+                  width: "100%",
+                  minHeight: "1000px",
+                }}
+              >
+                <CssVarsProvider theme={theme}>
+                  <Grid
+                    container
+                    rowSpacing={2}
+                    columnSpacing={{ xs: 2, md: 2 }}
+                    columns={
+                      showMap
+                        ? { xs: 2, sm: 4, md: 5 }
+                        : { xs: 5, sm: 5, md: 10 }
+                    }
+                    //sx={{ flexGrow: 1, width: "100%" }}
+                  >
+                    {properties.map((property, index) => (
+                      <Grid
+                        xs={showMap ? 2 : 5}
+                        sm={showMap ? 2 : 2.5}
+                        md={showMap ? 2.2 : 4}
+                        lg={showMap ? 1.5 : 2}
+                        key={index}
+                      >
+                        <PropertyCard property={property} locale={locale} />
+                      </Grid>
+                    ))}
+                  </Grid>
+                  <Box
+                    sx={{ display: "flex", justifyContent: "center", mt: 2 }}
+                  >
+                    {totalPages > 1 && (
+                      <Pagination
+                        count={totalPages}
+                        page={page}
+                        onChange={handlePageChange}
+                      />
+                    )}
+                  </Box>
+                </CssVarsProvider>
+              </Box>
+            ) : (
+              <Card>
+                <CardContent>
+                  <Typography variant="h4">
+                    {locale === "es" ? "Nada" : "No corresponding results"}
+                  </Typography>
+                  <Typography variant="body1">
+                    {locale === "es"
+                      ? "No se encontraron resultados para su búsqueda. Por favor, intente con otros filtros o revise los términos de su búsqueda."
+                      : "No results were found for your search. Please try other filters or check your search terms."}
+                  </Typography>
+                </CardContent>
+              </Card>
+            )}
+          </Box>
+          {showMap && (
+            <Box
               sx={{
-                color: "black",
-                textTransform: "none",
-                fontFamily: "poppins",
+                minWidth: { xs: "100%", sm:'100%' , md: "35%", },
+                height: { xs: "500px", sm:'500px', md:'200px' ,lg: "calc(100vh - 150px)" },
+                backgroundColor: "#706cf76b",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                position: { xs: "none", md: "fixed" },
+                right: {xs:'none', lg: showMap ? 0 : "-35%"}, // Animation trigger
+                transition: "right 10.5s ease-in-out", // Smooth transition for the 'right' property
               }}
             >
-              {showMap
-                ? locale === "es"
-                  ? "Ocultar mapa"
-                  : "Hide map"
-                : locale === "es"
-                ? "Mostrar mapa"
-                : "Show map"}
-            </Typography>
-            <MapIcon sx={{ ml: 1 }} />
-          </Fab>
+              <Skeleton
+                variant="rectangular"
+                width="100%"
+                height="100%"
+                animation="wave"
+                loading={searchLoading}
+                sx={{ opacity: loading ? 0.5 : 1 }} // Conditional opacity based on loading
+              >
+                <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} />
+              </Skeleton>
+            </Box>
+          )}
+          {!loading && (
+            <Fab
+              variant="extended"
+              onClick={() => {
+                setShowMap(!showMap)
+              }}
+              sx={{
+                position: "fixed",
+                bottom: 50,
+                right: 30,
+                backgroundColor: "white",
+              }}
+            >
+              <Typography
+                sx={{
+                  color: "black",
+                  textTransform: "none",
+                  fontFamily: "poppins",
+                }}
+              >
+                {showMap
+                  ? locale === "es"
+                    ? "Ocultar mapa"
+                    : "Hide map"
+                  : locale === "es"
+                  ? "Mostrar mapa"
+                  : "Show map"}
+              </Typography>
+              <MapIcon sx={{ ml: 1 }} />
+            </Fab>
           )}
         </Box>
       </Stack>
