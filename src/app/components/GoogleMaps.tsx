@@ -7,13 +7,15 @@ import {
 
 } from "@react-google-maps/api";
 import { Property } from "../utils/interfaces";
-import { Box, Button } from "@mui/material";
+import { Box, Button, useMediaQuery } from "@mui/material";
 import {APIProvider, Map, Marker,InfoWindow} from '@vis.gl/react-google-maps';
 
-const containerStyle = {
-  width: "100%",
-  height: "calc(100vh - 150px)",
-};
+//const matches = useMediaQuery("(max-width:950px)");
+
+// const containerStyle = {
+//   width: "100%",
+//   height: matches ? '100%' : "calc(100vh - 150px)",
+// };
 
 const mapStyles = [
   {
@@ -69,6 +71,9 @@ function CsGoogleMap({ markers,setShowMap }: { markers: Property[], setShowMap: 
   const onMarkerClick = (marker: Property) => {
     setSelectedMarker(marker);
   };
+
+  const matches = useMediaQuery("(max-width:950px)");
+  
   return (
     // <><LoadScript
     //   googleMapsApiKey="AIzaSyBmym8mOTJxeNeo2ZMS1yb4VTf3a4g4Gg0" // Replace with your API key
@@ -116,7 +121,10 @@ function CsGoogleMap({ markers,setShowMap }: { markers: Property[], setShowMap: 
     // </>
     <APIProvider apiKey="AIzaSyBmym8mOTJxeNeo2ZMS1yb4VTf3a4g4Gg0">
     <Map
-      style={containerStyle}
+      style={{
+        width: "100%",
+        height: matches ? '100%' : "calc(100vh - 150px)",
+      }}
       defaultCenter={center}
       defaultZoom={13}
       gestureHandling={'greedy'}

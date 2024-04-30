@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import "../src/app/globals.css";
 import Filters from "@/app/components/Filters";
 import IconComponent from "@/app/components/IconComponent";
-import { Typography, duration, easing } from "@mui/material";
+import { Typography, duration, easing, useMediaQuery } from "@mui/material";
 import Pagination from "@mui/material/Pagination";
 import {
   AspectRatio,
@@ -232,6 +232,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     });
   };
 
+  const matches = useMediaQuery("(max-width:950px)");
+
   return (
     <Box sx={{ marginTop: "90px" }}>
       <Stack>
@@ -387,7 +389,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             <Box
               sx={{
                 minWidth: { xs: "100%", sm:'100%' , md: "35%", },
-                height: { xs: "500px", sm:'500px', md:'200px' ,lg: "calc(100vh - 150px)" },
+                height: { xs: "calc(50vh - 150px)", sm:'calc(50vh - 150px)', md:'calc(50vh - 150px)' ,lg: "calc(100vh - 150px)" },
                 backgroundColor: "#706cf76b",
                 display: "flex",
                 justifyContent: "center",
@@ -417,7 +419,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               }}
               sx={{
                 position: "fixed",
-                bottom: 50,
+                bottom: matches ? 100 : 50,
                 right: 30,
                 backgroundColor: "white",
               }}

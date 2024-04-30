@@ -5,7 +5,7 @@ import TabList from "@mui/joy/TabList";
 import Tab, { tabClasses } from "@mui/joy/Tab";
 import TabPanel from "@mui/joy/TabPanel";
 import { FC } from "react";
-import { AppBar, Typography } from "@mui/material";
+import { AppBar, Typography, useMediaQuery } from "@mui/material";
 import Button from "@mui/joy/Button";
 import TuneIcon from "@mui/icons-material/Tune";
 import Drawer from "@mui/joy/Drawer";
@@ -66,6 +66,8 @@ const Filters: FC<FilterProps> = (props) => {
       setOpen(inOpen);
     };
 
+    const matches = useMediaQuery("(max-width:950px)");
+
   return (
     <>
       <AppBar
@@ -78,7 +80,7 @@ const Filters: FC<FilterProps> = (props) => {
           boxShadow: "none",
           backgroundColor: "#f8f5f5",
           width: "100%",
-          pl: "68px",
+          pl: matches ? 0 : "68px",
         }}
       >
         <Tabs
@@ -97,7 +99,7 @@ const Filters: FC<FilterProps> = (props) => {
         >
           <TabList
             sx={{
-              pl: 3,
+              pl: matches ? 0 : 3,
               justifyContent: "space-between",
               alignItems: "center",
               [`&& .${tabClasses.root}`]: {

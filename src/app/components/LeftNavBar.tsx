@@ -15,6 +15,7 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import IconComponent from "./IconComponent";
 import { Tooltip } from "@mui/joy";
+import { Tab, Tabs, useMediaQuery } from "@mui/material";
 
 const drawerWidth = 80;
 
@@ -124,13 +125,71 @@ export default function LeftNavBar() {
     localStorage.setItem("selectedIndex", JSON.stringify(index));
   };
 
-  // useEffect(() => {
-  //   const path = router.pathname;
-  //   const index = menu.findIndex((item) => item.path === path);
-  //   setSelectedIndex(index);
-  // }, [router]);
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setSelectedIndex(newValue);
+  };
 
-  return (
+  const matches = useMediaQuery("(max-width:950px)");
+
+  return matches ? (
+    <Tabs value={selectedIndex}
+    centered
+    sx={{
+      position: 'fixed',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      borderTop: '1px solid #e0e0e0',
+      backgroundColor: '#ffffff',
+      zIndex:5000
+    }}
+    >
+      {menu.map((item, index) => (
+          <Tab key={index} icon={
+            <ListItem
+            button
+            key={item.text}
+            selected={selectedIndex === index}
+            onClick={() => handleNavigation(item.path, index, locale)}
+            sx={{
+              width: "48px", // adjust the width to match your screenshot
+              height: "48px", // adjust the height to match your screenshot
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+
+              "&:hover": {
+                backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                borderRadius: "8px", // adjust the border radius to match your screenshot
+                width: "48px", // adjust the width to match your screenshot
+                height: "48px", // adjust the height to match your screenshot
+              },
+              "&.Mui-selected": {
+                backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                borderRadius: "8px", // adjust the border radius to match your screenshot
+                width: "48px", // adjust the width to match your screenshot
+                height: "48px", // adjust the height to match your screenshot
+                "&:hover": {
+                  backgroundColor: "#8871d1", // adjust the color for hover on selected item
+                },
+              },
+              "& .MuiListItemIcon-root": {
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                minWidth: 0, // this is to prevent default MUI styles
+              },
+            }}
+          >
+            <ListItemIcon>
+              {selectedIndex === index ? item.selectedIcon : item.icon}
+            </ListItemIcon>
+          </ListItem>
+          } 
+           />
+        ))}
+    </Tabs>
+  ) : (
     <Drawer
       sx={{
         //width: "80px",
@@ -177,9 +236,17 @@ export default function LeftNavBar() {
         }}
       >
         {menu.map((item, index) => (
-          <Tooltip key={index} title={item.text} arrow placement="bottom" sx={{
-            //backgroundColor: "#8771D1", // adjust the color to match your screenshot
-          }}>
+          <Tooltip
+            key={index}
+            title={item.text}
+            arrow
+            placement="bottom"
+            sx={
+              {
+                //backgroundColor: "#8771D1", // adjust the color to match your screenshot
+              }
+            }
+          >
             <ListItem
               button
               key={item.text}

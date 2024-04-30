@@ -6,8 +6,11 @@ import LeftNavBar from '../src/app/components/LeftNavBar';
 import HeaderV2 from '@/app/components/HeaderV2';
 import { AuthProvider } from '@/app/contexts/AuthContext';
 import { useRouter } from 'next/router';
+import { useMediaQuery } from '@mui/material';
 
 export default function MyApp({ Component, pageProps }: AppProps) {
+
+  const matches = useMediaQuery("(max-width:950px)");
   
   return (
     <AuthProvider>
@@ -18,7 +21,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       <LeftNavBar />
       <HeaderV2 />
       <main 
-      style={{ marginLeft: 80}}
+      style={{ marginLeft: matches ? 0 : 80}}
       > {/* Add padding equal to the drawer width */}
         <Component {...pageProps} />
       </main>
