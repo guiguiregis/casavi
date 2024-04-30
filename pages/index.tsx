@@ -148,82 +148,82 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     setPage(value);
   };
 
-  const theme = extendTheme({
-    palette: {
-      mode: "dark",
-      primary: {
-        main: "#8771D1", // Primary color
-      },
-      secondary: {
-        main: "#19857b", // Secondary color
-      },
-      action: {
-        active: "#8771D1",
-        hover: "#8771D1",
-        selected: "#8771D1", // Change this to a contrasting color for better visibility
-        disabled: "#545454",
-        disabledBackground: "#424242",
-        focus: "#8771D1",
-        hoverOpacity: 0.08, // Corrected to be a float between 0 and 1
-        selectedOpacity: 0.5, // Corrected to be a float between 0 and 1
-        disabledOpacity: 0.38, // Corrected to be a float between 0 and 1
-        focusOpacity: 0.12, // Corrected to be a float between 0 and 1
-      },
-    },
-    transitions: {
-      create: (props: any, options: any) =>
-        `all ${options.duration || 300}ms ${options.easing || "ease-in-out"}`, // Simplified and corrected syntax
-      duration: {
-        shortest: 150,
-        shorter: 200,
-        short: 250,
-        standard: 300,
-        complex: 375,
-        enteringScreen: 225,
-        leavingScreen: 195,
-      },
-      easing: {
-        easeInOut: "cubic-bezier(0.4, 0, 0.2, 1)",
-        easeOut: "cubic-bezier(0.0, 0, 0.2, 1)",
-        easeIn: "cubic-bezier(0.4, 0, 1, 1)",
-        sharp: "cubic-bezier(0.4, 0, 0.6, 1)",
-      },
-    },
-    typography: {
-      pxToRem: (value: any) => `${value / 16}rem`,
-      fontFamily: "Poppins",
-      fontSize: 16,
-      fontWeight: "bold",
-      h1: {
-        fontSize: "2rem", // Example to set specific styles
-      },
-      body1: {
-        fontSize: "1rem",
-      },
-      body2: {
-        fontSize: "1rem",
-      },
-      button: {
-        fontSize: "16px",
-        fontWeight: "bold",
-      },
-      caption: {
-        fontSize: "1rem",
-      },
-      overline: {
-        fontSize: "1rem",
-      },
-      subtitle1: {
-        fontSize: "1rem",
-      },
-      subtitle2: {
-        fontSize: "1rem",
-      },
-      h2: {
-        fontSize: "1.5rem",
-      },
-    } as unknown as TypographySystemOptions,
-  });
+  // const theme = extendTheme({
+  //   palette: {
+  //     mode: "dark",
+  //     primary: {
+  //       main: "#8771D1", // Primary color
+  //     },
+  //     secondary: {
+  //       main: "#19857b", // Secondary color
+  //     },
+  //     action: {
+  //       active: "#8771D1",
+  //       hover: "#8771D1",
+  //       selected: "#8771D1", // Change this to a contrasting color for better visibility
+  //       disabled: "#545454",
+  //       disabledBackground: "#424242",
+  //       focus: "#8771D1",
+  //       hoverOpacity: 0.08, // Corrected to be a float between 0 and 1
+  //       selectedOpacity: 0.5, // Corrected to be a float between 0 and 1
+  //       disabledOpacity: 0.38, // Corrected to be a float between 0 and 1
+  //       focusOpacity: 0.12, // Corrected to be a float between 0 and 1
+  //     },
+  //   },
+  //   transitions: {
+  //     create: (props: any, options: any) =>
+  //       `all ${options.duration || 300}ms ${options.easing || "ease-in-out"}`, // Simplified and corrected syntax
+  //     duration: {
+  //       shortest: 150,
+  //       shorter: 200,
+  //       short: 250,
+  //       standard: 300,
+  //       complex: 375,
+  //       enteringScreen: 225,
+  //       leavingScreen: 195,
+  //     },
+  //     easing: {
+  //       easeInOut: "cubic-bezier(0.4, 0, 0.2, 1)",
+  //       easeOut: "cubic-bezier(0.0, 0, 0.2, 1)",
+  //       easeIn: "cubic-bezier(0.4, 0, 1, 1)",
+  //       sharp: "cubic-bezier(0.4, 0, 0.6, 1)",
+  //     },
+  //   },
+  //   typography: {
+  //     pxToRem: (value: any) => `${value / 16}rem`,
+  //     fontFamily: "Poppins",
+  //     fontSize: 16,
+  //     fontWeight: "bold",
+  //     h1: {
+  //       fontSize: "2rem", // Example to set specific styles
+  //     },
+  //     body1: {
+  //       fontSize: "1rem",
+  //     },
+  //     body2: {
+  //       fontSize: "1rem",
+  //     },
+  //     button: {
+  //       fontSize: "16px",
+  //       fontWeight: "bold",
+  //     },
+  //     caption: {
+  //       fontSize: "1rem",
+  //     },
+  //     overline: {
+  //       fontSize: "1rem",
+  //     },
+  //     subtitle1: {
+  //       fontSize: "1rem",
+  //     },
+  //     subtitle2: {
+  //       fontSize: "1rem",
+  //     },
+  //     h2: {
+  //       fontSize: "1.5rem",
+  //     },
+  //   } as unknown as TypographySystemOptions,
+  // });
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -328,10 +328,10 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   flexDirection: "column",
                   gap: "20px",
                   width: "100%",
-                  minHeight: "1000px",
+                  //minHeight: "1000px",
                 }}
               >
-                <CssVarsProvider theme={theme}>
+                <Stack>
                   <Grid
                     container
                     rowSpacing={2}
@@ -341,7 +341,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                         ? { xs: 2, sm: 4, md: 5 }
                         : { xs: 5, sm: 5, md: 10 }
                     }
-                    //sx={{ flexGrow: 1, width: "100%" }}
+                    sx={{ flexGrow: 1, width: "100%",minHeight: "1000px"}}
                   >
                     {properties.map((property, index) => (
                       <Grid
@@ -366,7 +366,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                       />
                     )}
                   </Box>
-                </CssVarsProvider>
+                </Stack>
               </Box>
             ) : (
               <Card>
