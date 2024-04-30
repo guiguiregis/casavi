@@ -104,7 +104,7 @@ const Header = () => {
                   </IconButton>
                 }
                 sx={{
-                  width: "440px",
+                  width: {xs: 'auto', sm:'auto', lg : '440px'},
                   height: "44px",
                   borderRadius: "8px",
                   boxShadow: 'none',

@@ -36,7 +36,7 @@ import { CssVarsProvider } from "@mui/joy/styles";
 import Skeleton from "@mui/joy/Skeleton";
 
 interface FilterProps {
-  filters: { text: {en:string,es:string}; icon: any }[];
+  filters: { text: { en: string; es: string }; icon: any }[];
   index: number;
   setIndex: (index: number) => void;
   setLoading: any;
@@ -47,7 +47,16 @@ interface FilterProps {
 }
 
 const Filters: FC<FilterProps> = (props) => {
-  const { filters, index, setIndex,setLoading, loading,setSearchLoading,searchLoading,locale } = props;
+  const {
+    filters,
+    index,
+    setIndex,
+    setLoading,
+    loading,
+    setSearchLoading,
+    searchLoading,
+    locale,
+  } = props;
   // const [index, setIndex] = React.useState(0);
   const [open, setOpen] = React.useState(false);
   const [type, setType] = React.useState("Guesthouse");
@@ -66,7 +75,9 @@ const Filters: FC<FilterProps> = (props) => {
       setOpen(inOpen);
     };
 
-    const matches = useMediaQuery("(max-width:950px)");
+  const matches = useMediaQuery("(max-width:950px)");
+  const matchesFilter = useMediaQuery("(max-width:475px)");
+  const matchesFilter2 = useMediaQuery("(max-width:590px)");
 
   return (
     <>
@@ -75,26 +86,29 @@ const Filters: FC<FilterProps> = (props) => {
         sx={{
           flexGrow: 1,
           mt: "80px",
-          overflowX: "hidden",
-          //height:'80px',
-          boxShadow: "none",
+          //overflowX: "hidden",
+          //boxShadow: "none",
           backgroundColor: "#f8f5f5",
           width: "100%",
           pl: matches ? 0 : "68px",
+          display:'flex',
+          flexDirection:'row',
+          alignItems:'center',
+          justifyContent:'space-between'
         }}
       >
         <Tabs
-          aria-label="Pipeline"
           value={index}
+          
           sx={{
             marginTop: "5px",
             marginLeft: "10px",
             backgroundColor: "transparent",
-            
+            width: matchesFilter ? '50vw' : '70vw',
           }}
           onChange={(event, value) => {
-            setIndex(value as number)
-            setSearchLoading(true)
+            setIndex(value as number);
+            setSearchLoading(true);
           }}
         >
           <TabList
@@ -102,6 +116,9 @@ const Filters: FC<FilterProps> = (props) => {
               pl: matches ? 0 : 3,
               justifyContent: "space-between",
               alignItems: "center",
+              overflow: "auto",
+              scrollSnapType: "x mandatory",
+              "&::-webkit-scrollbar": { display: "none" },
               [`&& .${tabClasses.root}`]: {
                 flex: "initial",
                 bgcolor: "transparent",
@@ -138,12 +155,19 @@ const Filters: FC<FilterProps> = (props) => {
                     justifyContent: "center",
                     alignItems: "center",
                     paddingBottom: "10px",
+                    flex: "none",
+                    scrollSnapAlign: "start",
                   }}
                 >
-                  <Skeleton key={i} variant='circular' width={50} loading={loading}>
+                  <Skeleton
+                    key={i}
+                    variant="circular"
+                    width={50}
+                    loading={loading}
+                  >
                     {filter.icon}
                   </Skeleton>
-                  <Skeleton key={i} variant='text' width={60} loading={loading}>
+                  <Skeleton key={i} variant="text" width={60} loading={loading}>
                     <Typography
                       sx={{
                         fontFamily: "Poppins",
@@ -160,31 +184,37 @@ const Filters: FC<FilterProps> = (props) => {
                 </Tab>
               ))}
             </Box>
-            <Skeleton variant='rectangular' width={100} height={40} loading={loading} sx={{
-              mx: 4,
-            }}>
-            <Button
-              startDecorator={<TuneIcon />}
-              sx={{
-                mx: 4,
-                mb: 0.6,
-                height: 40,
-                backgroundColor: "#f8f5f5",
-                border: "1px solid #A2A0B0",
-                color: "#A2A0B0",
-                "&:hover": {
-                  backgroundColor: "#7b6cd8",
-                  border: "1px solid #7b6cd8",
-                  color: "white",
-                },
-              }}
-              onClick={toggleDrawer(true)}
-            >
-              {locale === "en" ? "Filters" : "Filtros"}
-            </Button>
-            </Skeleton>
           </TabList>
         </Tabs>
+        <Skeleton
+          variant="rectangular"
+          width={100}
+          height={40}
+          loading={loading}
+          sx={{
+            mx: 4,
+          }}
+        >
+          <Button
+            startDecorator={<TuneIcon />}
+            sx={{
+              mx: 4,
+              mb: 0.6,
+              height: 40,
+              backgroundColor: "#f8f5f5",
+              border: "1px solid #A2A0B0",
+              color: "#A2A0B0",
+              "&:hover": {
+                backgroundColor: "#7b6cd8",
+                border: "1px solid #7b6cd8",
+                color: "white",
+              },
+            }}
+            onClick={toggleDrawer(true)}
+          >
+            {locale === "en" ? "Filters" : "Filtros"}
+          </Button>
+        </Skeleton>
       </AppBar>
       <Drawer
         open={open}

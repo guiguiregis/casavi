@@ -253,7 +253,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             justifyContent: "flex-start",
             width: "100%",
             mt: 7.5,
-            flexDirection: { xs: "column-reverse",sm:'column-reverse', md: "column-reverse", lg: "row"},
+            flexDirection: { xs: "column-reverse",sm:'column-reverse', md: "row", lg: "row"},
           }}
         >
           <Box
@@ -336,14 +336,14 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 <Stack>
                   <Grid
                     container
-                    rowSpacing={2}
+                    rowSpacing={4}
                     columnSpacing={{ xs: 2, md: 2 }}
                     columns={
                       showMap
-                        ? { xs: 2, sm: 4, md: 5 }
+                        ? { xs: 2, sm: 4, md: 3, lg: 5 }
                         : { xs: 5, sm: 5, md: 10 }
                     }
-                    sx={{ flexGrow: 1, width: "100%",minHeight: "1000px"}}
+                    //sx={{ width: "100%",minHeight: "1000px"}}
                   >
                     {properties.map((property, index) => (
                       <Grid
@@ -358,7 +358,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                     ))}
                   </Grid>
                   <Box
-                    sx={{ display: "flex", justifyContent: "center", mt: 2 }}
+                    sx={{ display: "flex", justifyContent: "center", mt: 2,mb: matches ? 0 : 8 }}
                   >
                     {totalPages > 1 && (
                       <Pagination
@@ -388,14 +388,14 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           {showMap && (
             <Box
               sx={{
-                minWidth: { xs: "100%", sm:'100%' , md: "35%", },
-                height: { xs: "calc(50vh - 150px)", sm:'calc(50vh - 150px)', md:'calc(50vh - 150px)' ,lg: "calc(100vh - 150px)" },
+                minWidth: { xs: "100%", sm:'100%' , md: "45%", lg:'35%' },
+                height: { xs: "calc(50vh - 150px)", sm:'calc(50vh - 150px)', md:'calc(100vh - 150px)' ,lg: "calc(100vh - 150px)" },
                 backgroundColor: "#706cf76b",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                position: { xs: "none", md: "fixed" },
-                right: {xs:'none', lg: showMap ? 0 : "-35%"}, // Animation trigger
+                position: { xs: "none", sm:'fixed', lg: "fixed" },
+                right: {xs:'none',sm: showMap ? 0 : "-35%", lg: showMap ? 0 : "-35%"}, // Animation trigger
                 transition: "right 10.5s ease-in-out", // Smooth transition for the 'right' property
               }}
             >
@@ -419,7 +419,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               }}
               sx={{
                 position: "fixed",
-                bottom: matches ? 100 : 50,
+                bottom: matches ? 160 : 50,
                 right: 30,
                 backgroundColor: "white",
               }}
