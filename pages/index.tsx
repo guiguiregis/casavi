@@ -173,7 +173,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             mt: 7.5,
           }}
         >
-          <CssVarsProvider >
+          <CssVarsProvider>
             <Box
               sx={{
                 width: showMap ? { xs: "60%", md: "70%" } : "100%",
@@ -185,17 +185,41 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 <Grid
                   container
                   rowSpacing={2}
-                  sx={{ flexGrow: 1, width: "100%" }}
+                  columnSpacing={{ xs: 2, md: 2 }}
+                  columns={
+                    showMap ? { xs: 2, sm: 2, md: 5 } : { xs: 5, sm: 5, md: 12 }
+                  }
                 >
                   {Array.from({ length: 12 }).map((_, i) => (
-                    <Grid xs={1} sm={1} md={4} key={i}>
-                      <Skeleton
-                        variant="rectangular"
-                        width="100%"
-                        height="100%"
+                    <Grid
+                      xs={showMap ? 2 : 4.5}
+                      sm={showMap ? 2 : 2}
+                      md={showMap ? 2 : 3.5}
+                      lg={showMap ? 1.5 : 2.5}
+                      key={i}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "flex-start",
+                          height: "417px",
+                          width: "95%",
+                          flexDirection: "column",
+                          gap: "5px",
+                        }}
                       >
-                        <Box></Box>
-                      </Skeleton>
+                        <Skeleton
+                          variant="rectangular"
+                          width="100%"
+                          height="258px"
+                          sx={{ borderRadius: "8px" }}
+                        />
+                        <Skeleton variant="text" width="90%" sx={{ borderRadius: "8px" }} />
+                        <Skeleton variant="text" width="90%" sx={{ borderRadius: "8px" }} />
+                        <Skeleton variant="text" width="50%" sx={{ borderRadius: "8px" }} />
+                        <Skeleton variant="text" width="70%" sx={{ borderRadius: "8px" }} />
+                      </Box>
                     </Grid>
                   ))}
                 </Grid>
@@ -204,11 +228,19 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   container
                   rowSpacing={2}
                   columnSpacing={{ xs: 2, md: 2 }}
-                  columns= {showMap ? { xs: 2, sm: 2, md: 5 } : { xs: 5, sm: 5, md: 12 }}
+                  columns={
+                    showMap ? { xs: 2, sm: 2, md: 5 } : { xs: 5, sm: 5, md: 12 }
+                  }
                   // sx={{ flexGrow: 1, width: "100%" }}
                 >
                   {properties.map((property, index) => (
-                    <Grid xs={showMap ? 2 : 4.5} sm={showMap ? 2 : 2} md={showMap ? 2 : 3.5} lg= {showMap ? 1.5 : 2.5} key={index}>
+                    <Grid
+                      xs={showMap ? 2 : 4.5}
+                      sm={showMap ? 2 : 2}
+                      md={showMap ? 2 : 3.5}
+                      lg={showMap ? 1.5 : 2.5}
+                      key={index}
+                    >
                       <PropertyCard property={property} locale={locale} />
                     </Grid>
                   ))}
@@ -230,41 +262,58 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             </Box>
             {showMap && (
               <Box
-              sx={{
-                minWidth: "35%",
-                height: "calc(100vh - 150px)",
-                backgroundColor: "#706cf76b",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                position: "fixed",
-                right: 0,
-              }}
-            >
-              <Skeleton
-                variant="rectangular"
-                width="100%"
-                height="100%"
-                loading={searchLoading}
+                sx={{
+                  minWidth: "35%",
+                  height: "calc(100vh - 150px)",
+                  backgroundColor: "#706cf76b",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  position: "fixed",
+                  right: 0,
+                }}
               >
-                <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} />
-              </Skeleton>
-            </Box>
+                <Skeleton
+                  variant="rectangular"
+                  width="100%"
+                  height="100%"
+                  loading={searchLoading}
+                >
+                  <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} />
+                </Skeleton>
+              </Box>
             )}
           </CssVarsProvider>
-         
-            <Fab variant="extended" onClick={() => setShowMap(!showMap)} sx={{
-            position: "fixed",
-            bottom: 50,
-            right: 30,
-            backgroundColor: "white",
-          }}>
-            <Typography sx={{ color: "black",textTransform:'none', fontFamily:'poppins' }}>
-              {showMap ? locale === 'es'? 'Ocultar mapa' : 'Hide map' : locale === 'es'? 'Mostrar mapa' : 'Show map'}
+
+          {!loading && (
+            <Fab
+            variant="extended"
+            onClick={() => setShowMap(!showMap)}
+            sx={{
+              position: "fixed",
+              bottom: 50,
+              right: 30,
+              backgroundColor: "white",
+            }}
+          >
+            <Typography
+              sx={{
+                color: "black",
+                textTransform: "none",
+                fontFamily: "poppins",
+              }}
+            >
+              {showMap
+                ? locale === "es"
+                  ? "Ocultar mapa"
+                  : "Hide map"
+                : locale === "es"
+                ? "Mostrar mapa"
+                : "Show map"}
             </Typography>
             <MapIcon sx={{ ml: 1 }} />
           </Fab>
-          
+          )}
         </Box>
       </Stack>
     </Box>

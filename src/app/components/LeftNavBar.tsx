@@ -54,7 +54,7 @@ export default function LeftNavBar() {
       text: "Messages",
       icon: (
         <IconComponent
-          src="/images/Message.svg"
+          src="/images/message.png"
           alt="Messages"
           width={24}
           height={24}

@@ -261,4 +261,9 @@ export interface Property {
     zip: string;
     country: string;
   };
+  bedrooms: number;
+  bathrooms: number;
+  size: string;
+  amenities: string[];
+  parking: boolean;
 };

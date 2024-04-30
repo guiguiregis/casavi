@@ -29,6 +29,8 @@ import { Dialog, Divider } from "@mui/material";
 import { useRouter } from "next/router";
 import IconComponent from "./IconComponent";
 import { AuthContextType } from "../utils/interfaces";
+import FormControl from "@mui/joy/FormControl";
+import Input from "@mui/joy/Input";
 
 const Header = () => {
   const { user, profile }: any = useAuth();
@@ -71,7 +73,14 @@ const Header = () => {
             height: "80px",
           }}
         >
-          <Box>
+          <Box sx={{
+            display: "flex",
+            alignContent: "center",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "55px",
+          
+          }}>
             <Link href="/">
               <img
                 src="/images/CasaviLogoSmall.png"
@@ -79,6 +88,43 @@ const Header = () => {
                 style={{ width: "30px" }}
               />
             </Link>
+            <Box>
+            <FormControl>
+              <Input
+                type="text"
+                placeholder={locale === "en" ? "Search" : "Buscar"}
+                startDecorator={
+                  <IconButton>
+                    <IconComponent
+                      src="/images/search.png"
+                      alt="search"
+                      width={24}
+                      height={24}
+                    />
+                  </IconButton>
+                }
+                sx={{
+                  width: "440px",
+                  height: "44px",
+                  borderRadius: "8px",
+                  boxShadow: 'none',
+                  '::placeholder': { // Targeting the placeholder pseudo-element
+                    color: '#e4d8d8f', // Customize color as needed
+                    //opacity: 1, // Ensures the color is consistently rendered
+                    fontFamily: "Poppins",
+                    fontWeight: 500,
+                    fontSize: "16px",
+                  },
+                  input: { // This ensures the text input aligns well with your placeholder styles
+                    '&::placeholder': {
+                      color: 'gray', // Ensures consistency for browsers that might need this specificity
+                      fontStyle: 'italic'
+                    }
+                  }
+                }}
+              />
+            </FormControl>
+          </Box>
           </Box>
           <Box
             sx={{
@@ -209,7 +255,11 @@ const Header = () => {
           </Box>
         </Toolbar>
       </AppBar>
-      <Modal open={open} sx={{zIndex:11000,overflow:'scroll'}} onClose={handleClose}>
+      <Modal
+        open={open}
+        sx={{ zIndex: 11000, overflow: "scroll" }}
+        onClose={handleClose}
+      >
         <ModalDialog
           sx={{
             width: "450px",

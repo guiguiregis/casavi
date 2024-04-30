@@ -16,30 +16,13 @@ import useFindById from "../contexts/useFindById";
 import IconComponent from "./IconComponent";
 
 interface PropertyCardProps {
-  property: Property;
+  property: Property|any;
   locale: any;
 }
 
 export default function PropertyCard({ property,locale }: PropertyCardProps) {
 
-  // const { data , error } = await supabase
-  //   .from("Users")
-  //   .select("*")
-  //   // Filters
-  //   .eq("user_id", property.owner_id).select();
-
-  //   console.log(data);
-
   const { user, loadingUser, error } = useUsers({ id: property.owner_id });
-  // const { db, loadingDB, errorDB } = useFindById({
-  //   name: "Companies",  
-  //   filter: "property_id",
-  //   id: property.property_id,
-  // });
-
-  console.log(user,loadingUser);
-  
-    
 
   return (
     !loadingUser && (

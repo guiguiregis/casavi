@@ -88,6 +88,7 @@ const Filters: FC<FilterProps> = (props) => {
             marginTop: "5px",
             marginLeft: "10px",
             backgroundColor: "transparent",
+            
           }}
           onChange={(event, value) => {
             setIndex(value as number)
@@ -96,7 +97,7 @@ const Filters: FC<FilterProps> = (props) => {
         >
           <TabList
             sx={{
-              //pt: 1,
+              pl: 3,
               justifyContent: "space-between",
               alignItems: "center",
               [`&& .${tabClasses.root}`]: {
