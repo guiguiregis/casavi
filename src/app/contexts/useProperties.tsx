@@ -7,9 +7,10 @@ interface Props {
   limit: any;
   filter: string;
   setTotalPages: any;
+  index: number;
 }
 
-const useProperties = ({ page, limit,filter,setTotalPages }: Props) => {
+const useProperties = ({ page, limit,filter,setTotalPages,index }: Props) => {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -37,7 +38,7 @@ const useProperties = ({ page, limit,filter,setTotalPages }: Props) => {
     };
 
     fetchProperties();
-  }, [limit, page,filter, setTotalPages]);
+  }, [limit, page,filter, setTotalPages,index]);
 
   return { properties, loading, setLoading, error };
 };

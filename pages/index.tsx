@@ -30,109 +30,116 @@ import { TypographySystemOptions } from "@mui/joy/styles/types";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
-  const { locale } = router;
-  const [index, setIndex] = useState(0);
+  const { push, asPath, query, locale } = router;
+  const [filters, setFilters] = useState<any[]>([
+    {
+      id: "house",
+      text: { es: "Casas", en: "Houses" },
+      icon: (
+        <IconComponent
+          src="/images/tabHouse.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "apartment",
+      text: { es: "Apartamentos", en: "Apartments" },
+      icon: (
+        <IconComponent
+          src="/images/tabAppartment.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "villa",
+      text: { es: "Villas", en: "Villas" },
+      icon: (
+        <IconComponent
+          src="/images/tabVilla.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "penthouse",
+      text: { es: "Penthouse", en: "Penthouses" },
+      icon: (
+        <IconComponent
+          src="/images/tabPenthouse.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "business",
+      text: { es: "Negocios", en: "Businesses" },
+      icon: (
+        <IconComponent
+          src="/images/tabBusiness.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "building",
+      text: { es: "Edificios", en: "Buildings" },
+      icon: (
+        <IconComponent
+          src="/images/tabBuilding.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "farm",
+      text: { es: "Fincas", en: "Farms" },
+      icon: (
+        <IconComponent
+          src="/images/tabFarm.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+  ]);
+  const [index, setIndex] = useState(
+      query.type ? filters.findIndex((filter) => filter.id === query.type) : 0
+  );
   const [searchLoading, setSearchLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [showMap, setShowMap] = useState(true);
-  const [filters,setFilters] = useState<any[]>(
-    [
-      {
-        id:'house',
-        text: { es: "Casas", en: "Houses" },
-        icon: (
-          <IconComponent
-            src="/images/tabHouse.png"
-            alt="Discover"
-            width={24}
-            height={24}
-          />
-        ),
-      },
-      {
-        id:'apartment',
-        text: { es: "Apartamentos", en: "Apartments" },
-        icon: (
-          <IconComponent
-            src="/images/tabAppartment.png"
-            alt="Discover"
-            width={24}
-            height={24}
-          />
-        ),
-      },
-      {
-        id:'villa',
-        text: { es: "Villas", en: "Villas" },
-        icon: (
-          <IconComponent
-            src="/images/tabVilla.png"
-            alt="Discover"
-            width={24}
-            height={24}
-          />
-        ),
-      },
-      {
-        id:'penthouse',
-        text: { es: "Penthouse", en: "Penthouses" },
-        icon: (
-          <IconComponent
-            src="/images/tabPenthouse.png"
-            alt="Discover"
-            width={24}
-            height={24}
-          />
-        ),
-      },
-      {
-        id:'business',
-        text: { es: "Negocios", en: "Businesses" },
-        icon: (
-          <IconComponent
-            src="/images/tabBusiness.png"
-            alt="Discover"
-            width={24}
-            height={24}
-          />
-        ),
-      },
-      {
-        id:'building',
-        text: { es: "Edificios", en: "Buildings" },
-        icon: (
-          <IconComponent
-            src="/images/tabBuilding.png"
-            alt="Discover"
-            width={24}
-            height={24}
-          />
-        ),
-      },
-      {
-        id:'farm',
-        text: { es: "Fincas", en: "Farms" },
-        icon: (
-          <IconComponent
-            src="/images/tabFarm.png"
-            alt="Discover"
-            width={24}
-            height={24}
-          />
-        ),
-      },
-    ]
-  )
+  const [price, setPrice] = useState("");
+  const [size, setSize] = useState("");
+  const [bedrooms, setBedrooms] = useState("");
+  const [bathrooms, setBathrooms] = useState("");
+  const [status, setStatus] = useState("");
+  const [amenities, setAmenities] = useState([]);
+  const [mapMarkers, setMapMarkers] = useState<any>([]);
+  const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
   const limit = showMap ? 9 : 12;
   const { properties, loading, setLoading, error } = useProperties({
     page,
     limit,
-    filter:filters[index].id,
+    filter: filters[query.type ? filters.findIndex((filter) => filter.id === query.type) : 0].id,
+    index,
     setTotalPages,
   });
-  const [mapMarkers, setMapMarkers] = useState<any>([]);
-  const [filteredProperties,setFilteredProperties] = useState<Property[]>([])
 
   useEffect(() => {
     // Set a timeout to switch loading to false after 3 seconds
@@ -148,93 +155,55 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     if (properties && !loading) {
       const markers = properties.filter((property) => property.geolocation); //property.type.includes(filters[index].id) &&
       setMapMarkers(markers);
-      setFilteredProperties(markers)
-      //setPage(1);
+      setFilteredProperties(markers);
     }
+    
   }, [properties, loading, totalPages, page, index, filters, limit]);
+
+  useEffect(() => {
+    if (index) {
+      // Initialize an empty object to construct new query params
+      let newQuery: { [key: string]: any } = {};
+
+      // Append parameters only if they differ from default values
+      newQuery["type"] = filters[index].id;
+      if (price && price !== "") newQuery["price"] = price;
+      if (size && size !== "") newQuery["size"] = size;
+      if (bedrooms && bedrooms !== "") newQuery["bedrooms"] = bedrooms;
+      if (bathrooms && bathrooms !== "") newQuery["bathrooms"] = bathrooms;
+      if (status && status !== "") newQuery["status"] = status;
+      if (amenities.length > 0) newQuery["amenities"] = amenities.join(",");
+
+      const searchString = new URLSearchParams(newQuery).toString();
+
+      push(`/?${searchString}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [amenities, bathrooms, bedrooms, index, price, size, status, page]);
+
+  useEffect(() => {
+    if (query.type) {
+      const index = filters.findIndex((filter) => filter.id === query.type);
+      setIndex(index);
+    }
+    setPrice(query.price ? query.price.toString() : "");
+    setSize(query.size ? query.size.toString() : "");
+    setBedrooms(query.bedrooms ? query.bedrooms.toString() : "");
+    setBathrooms(query.bathrooms ? query.bathrooms.toString() : "");
+    setStatus(query.status ? query.status.toString() : "");
+    if(query.amenities) {
+      const amenities = query.amenities as string | any;
+      setAmenities(amenities.split(","));
+    }
+    setLoading(true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady]);
 
   const handlePageChange = (event: any, value: any) => {
     scrollToTop();
     setLoading(true);
     setPage(value);
   };
-
-  // const theme = extendTheme({
-  //   palette: {
-  //     mode: "dark",
-  //     primary: {
-  //       main: "#8771D1", // Primary color
-  //     },
-  //     secondary: {
-  //       main: "#19857b", // Secondary color
-  //     },
-  //     action: {
-  //       active: "#8771D1",
-  //       hover: "#8771D1",
-  //       selected: "#8771D1", // Change this to a contrasting color for better visibility
-  //       disabled: "#545454",
-  //       disabledBackground: "#424242",
-  //       focus: "#8771D1",
-  //       hoverOpacity: 0.08, // Corrected to be a float between 0 and 1
-  //       selectedOpacity: 0.5, // Corrected to be a float between 0 and 1
-  //       disabledOpacity: 0.38, // Corrected to be a float between 0 and 1
-  //       focusOpacity: 0.12, // Corrected to be a float between 0 and 1
-  //     },
-  //   },
-  //   transitions: {
-  //     create: (props: any, options: any) =>
-  //       `all ${options.duration || 300}ms ${options.easing || "ease-in-out"}`, // Simplified and corrected syntax
-  //     duration: {
-  //       shortest: 150,
-  //       shorter: 200,
-  //       short: 250,
-  //       standard: 300,
-  //       complex: 375,
-  //       enteringScreen: 225,
-  //       leavingScreen: 195,
-  //     },
-  //     easing: {
-  //       easeInOut: "cubic-bezier(0.4, 0, 0.2, 1)",
-  //       easeOut: "cubic-bezier(0.0, 0, 0.2, 1)",
-  //       easeIn: "cubic-bezier(0.4, 0, 1, 1)",
-  //       sharp: "cubic-bezier(0.4, 0, 0.6, 1)",
-  //     },
-  //   },
-  //   typography: {
-  //     pxToRem: (value: any) => `${value / 16}rem`,
-  //     fontFamily: "Poppins",
-  //     fontSize: 16,
-  //     fontWeight: "bold",
-  //     h1: {
-  //       fontSize: "2rem", // Example to set specific styles
-  //     },
-  //     body1: {
-  //       fontSize: "1rem",
-  //     },
-  //     body2: {
-  //       fontSize: "1rem",
-  //     },
-  //     button: {
-  //       fontSize: "16px",
-  //       fontWeight: "bold",
-  //     },
-  //     caption: {
-  //       fontSize: "1rem",
-  //     },
-  //     overline: {
-  //       fontSize: "1rem",
-  //     },
-  //     subtitle1: {
-  //       fontSize: "1rem",
-  //     },
-  //     subtitle2: {
-  //       fontSize: "1rem",
-  //     },
-  //     h2: {
-  //       fontSize: "1.5rem",
-  //     },
-  //   } as unknown as TypographySystemOptions,
-  // });
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -258,24 +227,35 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           setLoading={setLoading}
           loading={loading}
           locale={locale}
-          scrollBack= {scrollToTop}
+          scrollBack={scrollToTop}
         />
         <Box
           sx={{
             display: "flex",
-            justifyContent: {xs:"center",sm:'flex-start',md:"flex-start"},
+            justifyContent: {
+              xs: "center",
+              sm: "flex-start",
+              md: "flex-start",
+            },
             width: "100%",
             mt: 7.5,
-            flexDirection: { xs: "column-reverse",sm:'column-reverse', md: "row", lg: "row"},
+            flexDirection: {
+              xs: "column-reverse",
+              sm: "column-reverse",
+              md: "row",
+              lg: "row",
+            },
           }}
         >
           <Box
             sx={{
-              width: showMap ? { xs: "100%",sm:'100%', md: "49vw", lg:'70%' } : "100%",
+              width: showMap
+                ? { xs: "100%", sm: "100%", md: "49vw", lg: "70%" }
+                : "100%",
               pl: 2,
-              pr: {xs:0,sm:0,md: showMap?0:0,lg:0},
+              pr: { xs: 0, sm: 0, md: showMap ? 0 : 0, lg: 0 },
               pt: 4,
-              pb: {xs: 20, sm: 20,md:5}
+              pb: { xs: 20, sm: 20, md: 5 },
             }}
           >
             {loading ? (
@@ -347,15 +327,17 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   width: "100%",
                 }}
               >
-                <Stack sx={{
-                  width:'100%'
-                }}>
+                <Stack
+                  sx={{
+                    width: "100%",
+                  }}
+                >
                   <Grid
                     container
                     rowSpacing={4}
                     columnSpacing={{ xs: 2, md: 2 }}
                     sx={{
-                      width:'100%'
+                      width: "100%",
                     }}
                     columns={
                       showMap
@@ -376,7 +358,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                     ))}
                   </Grid>
                   <Box
-                    sx={{ display: "flex", justifyContent: "center", mt: 2}}
+                    sx={{ display: "flex", justifyContent: "center", mt: 2 }}
                   >
                     {totalPages > 1 && (
                       <Pagination
@@ -406,14 +388,24 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           {showMap && (
             <Box
               sx={{
-                minWidth: { xs: "100%", sm:'100%' , md: "45%", lg:'35%' },
-                height: { xs: "calc(50vh - 100px)", sm:'calc(50vh - 150px)', md:'calc(100vh - 150px)' ,lg: "calc(100vh - 150px)" },
+                minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "35%" },
+                height: {
+                  xs: "calc(50vh - 100px)",
+                  sm: "calc(50vh - 150px)",
+                  md: "calc(100vh - 150px)",
+                  lg: "calc(100vh - 150px)",
+                },
                 backgroundColor: "#706cf76b",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                position: { xs: "none", sm:'none',md:'fixed', lg: "fixed" },
-                right: {xs:'none',sm: 'none',md:showMap ? 0 : "-35%", lg: showMap ? 0 : "-35%"}, // Animation trigger
+                position: { xs: "none", sm: "none", md: "fixed", lg: "fixed" },
+                right: {
+                  xs: "none",
+                  sm: "none",
+                  md: showMap ? 0 : "-35%",
+                  lg: showMap ? 0 : "-35%",
+                }, // Animation trigger
                 transition: "right 10.5s ease-in-out", // Smooth transition for the 'right' property
               }}
             >
@@ -433,9 +425,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             <Fab
               variant="extended"
               onClick={() => {
-                setShowMap(!showMap)
-                if(!showMap)
-                  scrollToTop()
+                setShowMap(!showMap);
+                if (!showMap) scrollToTop();
               }}
               sx={{
                 position: "fixed",
