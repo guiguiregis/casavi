@@ -262,7 +262,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               pl: 2,
               pr: {xs:2,sm:2,md: showMap?0:2,lg:2},
               pt: 4,
-              pb: {xs: 12, sm: 12,md:5}
+              pb: {xs: 20, sm: 20,md:5}
             }}
           >
             {loading ? (
@@ -417,11 +417,13 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               variant="extended"
               onClick={() => {
                 setShowMap(!showMap)
+                if(!showMap)
+                  scrollToTop()
               }}
               sx={{
                 position: "fixed",
-                bottom: matches ? 160 : 50,
-                right: 30,
+                bottom: matches ? 90 : 20,
+                right: 20,
                 backgroundColor: "white",
               }}
             >
