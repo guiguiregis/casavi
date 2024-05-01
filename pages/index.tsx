@@ -253,12 +253,12 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             justifyContent: "flex-start",
             width: "100%",
             mt: 7.5,
-            flexDirection: { xs: "column-reverse",sm:'column-reverse', md: "row", lg: "row"},
+            flexDirection: { xs: "column-reverse",sm:'row', md: "row", lg: "row"},
           }}
         >
           <Box
             sx={{
-              width: showMap ? { xs: "100%", md: "70%" } : "100%",
+              width: showMap ? { xs: "100%",sm:'55%', md: "70%", lg:'70%' } : "100%",
               px: 4,
               py: 4,
             }}
@@ -340,16 +340,16 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                     columnSpacing={{ xs: 2, md: 2 }}
                     columns={
                       showMap
-                        ? { xs: 2, sm: 4, md: 3, lg: 5 }
+                        ? { xs: 2, sm: 2, md: 3, lg: 5 }
                         : { xs: 5, sm: 5, md: 10 }
                     }
                     //sx={{ width: "100%",minHeight: "1000px"}}
                   >
                     {properties.map((property, index) => (
                       <Grid
-                        xs={showMap ? 2 : 5}
+                        xs={showMap ? 2.2 : 5}
                         sm={showMap ? 2 : 2.5}
-                        md={showMap ? 2.2 : 4}
+                        md={showMap ? 2.15 : 4}
                         lg={showMap ? 1.5 : 2}
                         key={index}
                       >
@@ -388,8 +388,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           {showMap && (
             <Box
               sx={{
-                minWidth: { xs: "100%", sm:'100%' , md: "45%", lg:'35%' },
-                height: { xs: "calc(50vh - 150px)", sm:'calc(50vh - 150px)', md:'calc(100vh - 150px)' ,lg: "calc(100vh - 150px)" },
+                minWidth: { xs: "100%", sm:'45%' , md: "45%", lg:'35%' },
+                height: { xs: "calc(50vh - 100px)", sm:'calc(100vh - 150px)', md:'calc(100vh - 150px)' ,lg: "calc(100vh - 150px)" },
                 backgroundColor: "#706cf76b",
                 display: "flex",
                 justifyContent: "center",

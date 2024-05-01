@@ -73,14 +73,15 @@ const Header = () => {
             height: "80px",
           }}
         >
-          <Box sx={{
-            display: "flex",
-            alignContent: "center",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: {xs:'20px',sm:'55px',lg:"55px"},
-          
-          }}>
+          <Box
+            sx={{
+              display: {xs:'none',sm:'flex',md:'flex',lg:"flex"},
+              alignContent: "center",
+              justifyContent: "center",
+              alignItems: "center",
+              //gap: { xs: "20px", sm: "55px", lg: "55px" },
+            }}
+          >
             <Link href="/">
               <img
                 src="/images/CasaviLogoSmall.png"
@@ -88,7 +89,22 @@ const Header = () => {
                 style={{ width: "30px" }}
               />
             </Link>
-            <Box>
+          </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: {
+                xs: "center",
+                md: "flex-start",
+                lg: "flex-start",
+              },
+
+              width: "100%",
+              mx: { xs: 0, md: "55px", lg: "55px" },
+              ml: {xs:1, md:0}
+            }}
+          >
             <FormControl>
               <Input
                 type="text"
@@ -104,125 +120,122 @@ const Header = () => {
                   </IconButton>
                 }
                 sx={{
-                  width: {xs: 'auto', sm:'auto', lg : '440px'},
+                  width: { xs: "200px", sm: "440px", md: "440px", lg: "440px" },
                   height: "44px",
                   borderRadius: "8px",
-                  boxShadow: 'none',
-                  '::placeholder': { // Targeting the placeholder pseudo-element
-                    color: '#e4d8d8f', // Customize color as needed
+                  boxShadow: "none",
+                  "::placeholder": {
+                    // Targeting the placeholder pseudo-element
+                    color: "#e4d8d8f", // Customize color as needed
                     //opacity: 1, // Ensures the color is consistently rendered
                     fontFamily: "Poppins",
                     fontWeight: 500,
                     fontSize: "16px",
                   },
-                  input: { // This ensures the text input aligns well with your placeholder styles
-                    '&::placeholder': {
-                      color: 'gray', // Ensures consistency for browsers that might need this specificity
-                      fontStyle: 'italic'
-                    }
-                  }
+                  input: {
+                    // This ensures the text input aligns well with your placeholder styles
+                    "&::placeholder": {
+                      color: "gray", // Ensures consistency for browsers that might need this specificity
+                      fontStyle: "italic",
+                    },
+                  },
                 }}
               />
             </FormControl>
           </Box>
-          </Box>
+
           <Box
             sx={{
               display: "flex",
               alignContent: "center",
               justifyContent: "center",
               alignItems: "center",
-              gap: "10px",
+              gap: "1px",
             }}
           >
-            <IconButton
-              aria-label="notifications"
-              sx={{
-                color: "#A2A0B0",
-                display: {xs:'none',sm:'flex',lg:"flex"},
-              }}
-            >
-              <IconComponent
-                src="/images/notification.png"
-                alt="Notifications"
-                width={24}
-                height={24}
-              />
-            </IconButton>
             {user ? (
-              <Dropdown>
-                <MenuButton
-                  sx={{
-                    border: "none",
-                    borderRadius: "8px",
-                    padding: "10px",
-                    "&:hover": {
-                      padding: "10px",
-                      borderRadius: "25px",
-                    },
-                  }}
-                >
-                  <Box
+              <><IconButton
+                aria-label="notifications"
+                sx={{
+                  color: "#A2A0B0",
+                  display: {  md: 'flex', lg: "flex" },
+                }}
+              >
+                <IconComponent
+                  src="/images/notification.png"
+                  alt="Notifications"
+                  width={24}
+                  height={24} />
+              </IconButton><Dropdown>
+                  <MenuButton
                     sx={{
-                      display: "flex",
-                      alignContent: "center",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      gap: "10px",
+                      border: "none",
+                      borderRadius: "8px",
+                      padding: {xs:'0px',lg:"10px"},
+                      "&:hover": {
+                        padding: "10px",
+                        borderRadius: "25px",
+                      },
                     }}
                   >
-                    <AccountCircle
-                      fontSize="large"
+                    <Box
                       sx={{
-                        color: "#A2A0B0",
-                      }}
-                    />
-                    <Typography
-                      sx={{
-                        display: {xs:'none',sm:'inline',lg:"inline"},
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        maxWidth: "100px",
-                        textOverflow: "ellipsis",
-                        fontFamily: "Poppins",
-                        fontWeight: 500,
-                        fontSize: "16px",
-                        color: "#535861",
+                        display: "flex",
+                        alignContent: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        gap: "10px",
                       }}
                     >
-                      {user && (profile?.first_name || profile?.last_name) // Checks if user is logged in and either name field has content
-                        ? `${profile?.first_name || ""} ${
-                            profile?.last_name || ""
-                          }`.trim() // Trims any extra whitespace if one of the names is missing
-                        : "Sign Up/Log In"}
-                    </Typography>
-                  </Box>
-                </MenuButton>
-                <Menu
-                  sx={{
-                    zIndex: 10000,
-                    width: "200px",
-                    borderRadius: "12px",
-                    boxShadow: "none",
-                    px: 1,
-                  }}
-                >
-                  {profileMenu.map((item, index) => (
-                    <MenuItem
-                      key={index}
-                      onClick={item.onClick}
-                      sx={{
-                        "&:hover": {
-                          backgroundColor: "#f5f5f5",
-                          borderRadius: "8px",
-                        },
-                      }}
-                    >
-                      {item.text}
-                    </MenuItem>
-                  ))}
-                </Menu>
-              </Dropdown>
+                      <AccountCircle
+                        fontSize="large"
+                        sx={{
+                          color: "#A2A0B0",
+                        }} />
+                      <Typography
+                        sx={{
+                          display: { xs: "none", sm: "flex", lg: "flex" },
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          maxWidth: "100px",
+                          textOverflow: "ellipsis",
+                          fontFamily: "Poppins",
+                          fontWeight: 500,
+                          fontSize: "16px",
+                          color: "#535861",
+                        }}
+                      >
+                        {user && (profile?.first_name || profile?.last_name) // Checks if user is logged in and either name field has content
+                          ? `${profile?.first_name || ""} ${profile?.last_name || ""}`.trim() // Trims any extra whitespace if one of the names is missing
+                          : "Sign Up/Log In"}
+                      </Typography>
+                    </Box>
+                  </MenuButton>
+                  <Menu
+                    sx={{
+                      zIndex: 10000,
+                      width: "200px",
+                      borderRadius: "12px",
+                      boxShadow: "none",
+                      px: 1,
+                    }}
+                  >
+                    {profileMenu.map((item, index) => (
+                      <MenuItem
+                        key={index}
+                        onClick={item.onClick}
+                        sx={{
+                          "&:hover": {
+                            backgroundColor: "#f5f5f5",
+                            borderRadius: "8px",
+                          },
+                        }}
+                      >
+                        {item.text}
+                      </MenuItem>
+                    ))}
+                  </Menu>
+                </Dropdown></>
             ) : (
               <IconButton
                 aria-label="account"
@@ -240,7 +253,7 @@ const Header = () => {
                 <AccountCircle fontSize="large" />
                 <Typography
                   sx={{
-                    display: {xs:'none',lg:"inline"},
+                    display: { xs: "none", lg: "inline" },
                     fontweight: "bold",
                     fontFamily: "Poppins",
                     fontSize: "14px",

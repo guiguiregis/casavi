@@ -202,17 +202,17 @@ const Filters: FC<FilterProps> = (props) => {
               mb: 0.6,
               height: 40,
               backgroundColor: "#f8f5f5",
-              border: "1px solid #A2A0B0",
+              border: matchesFilter ? "none" : "1px solid #A2A0B0",
               color: "#A2A0B0",
               "&:hover": {
                 backgroundColor: "#7b6cd8",
-                border: "1px solid #7b6cd8",
+                border: matchesFilter ? "none" :  "1px solid #7b6cd8",
                 color: "white",
               },
             }}
             onClick={toggleDrawer(true)}
           >
-            {locale === "en" ? "Filters" : "Filtros"}
+            {matchesFilter ? "" : locale === "en" ? "Filters" : "Filtros"}
           </Button>
         </Skeleton>
       </AppBar>
