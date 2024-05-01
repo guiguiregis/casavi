@@ -45,6 +45,7 @@ interface FilterProps {
   searchLoading?: boolean;
   setSearchLoading?: any;
   locale: any;
+  scrollBack:any;
 }
 
 const Filters: FC<FilterProps> = (props) => {
@@ -58,6 +59,7 @@ const Filters: FC<FilterProps> = (props) => {
     setSearchLoading,
     searchLoading,
     locale,
+    scrollBack
   } = props;
   // const [index, setIndex] = React.useState(0);
   const [open, setOpen] = React.useState(false);
@@ -112,6 +114,7 @@ const Filters: FC<FilterProps> = (props) => {
             setIndex(value as number);
             setSearchLoading(true);
             setPage(1);
+            scrollBack();
           }}
         >
           <TabList

@@ -258,6 +258,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           setLoading={setLoading}
           loading={loading}
           locale={locale}
+          scrollBack= {scrollToTop}
         />
         <Box
           sx={{
@@ -270,9 +271,9 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
         >
           <Box
             sx={{
-              width: showMap ? { xs: "100%",sm:'100%', md: "47vw", lg:'70%' } : "100%",
+              width: showMap ? { xs: "100%",sm:'100%', md: "49vw", lg:'70%' } : "100%",
               pl: 2,
-              pr: {xs:2,sm:2,md: showMap?0:2,lg:2},
+              pr: {xs:0,sm:0,md: showMap?0:0,lg:0},
               pt: 4,
               pb: {xs: 20, sm: 20,md:5}
             }}
