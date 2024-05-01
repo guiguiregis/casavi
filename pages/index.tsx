@@ -250,17 +250,19 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
         <Box
           sx={{
             display: "flex",
-            justifyContent: "flex-start",
+            justifyContent: {xs:"center",sm:'flex-start',md:"flex-start"},
             width: "100%",
             mt: 7.5,
-            flexDirection: { xs: "column-reverse",sm:'row', md: "row", lg: "row"},
+            flexDirection: { xs: "column-reverse",sm:'column-reverse', md: "row", lg: "row"},
           }}
         >
           <Box
             sx={{
-              width: showMap ? { xs: "100%",sm:'55%', md: "70%", lg:'70%' } : "100%",
-              px: 4,
-              py: 4,
+              width: showMap ? { xs: "100%",sm:'100%', md: "47vw", lg:'70%' } : "100%",
+              pl: 2,
+              pr: {xs:2,sm:2,md: showMap?0:2,lg:2},
+              pt: 4,
+              pb: {xs: 12, sm: 12,md:5}
             }}
           >
             {loading ? (
@@ -340,16 +342,15 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                     columnSpacing={{ xs: 2, md: 2 }}
                     columns={
                       showMap
-                        ? { xs: 2, sm: 2, md: 3, lg: 5 }
-                        : { xs: 5, sm: 5, md: 10 }
+                        ? { xs: 2, sm: 6, md: 4.5, lg: 5 }
+                        : { xs: 5, sm: 6, md: 6, lg: 6 }
                     }
-                    //sx={{ width: "100%",minHeight: "1000px"}}
                   >
                     {properties.map((property, index) => (
                       <Grid
                         xs={showMap ? 2.2 : 5}
-                        sm={showMap ? 2 : 2.5}
-                        md={showMap ? 2.15 : 4}
+                        sm={showMap ? 2 : 2}
+                        md={showMap ? 2.15 : 2}
                         lg={showMap ? 1.5 : 2}
                         key={index}
                       >
@@ -358,7 +359,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                     ))}
                   </Grid>
                   <Box
-                    sx={{ display: "flex", justifyContent: "center", mt: 2,mb: matches ? 0 : 8 }}
+                    sx={{ display: "flex", justifyContent: "center", mt: 2}}
                   >
                     {totalPages > 1 && (
                       <Pagination
@@ -388,14 +389,14 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           {showMap && (
             <Box
               sx={{
-                minWidth: { xs: "100%", sm:'45%' , md: "45%", lg:'35%' },
-                height: { xs: "calc(50vh - 100px)", sm:'calc(100vh - 150px)', md:'calc(100vh - 150px)' ,lg: "calc(100vh - 150px)" },
+                minWidth: { xs: "100%", sm:'100%' , md: "45%", lg:'35%' },
+                height: { xs: "calc(50vh - 100px)", sm:'calc(50vh - 150px)', md:'calc(100vh - 150px)' ,lg: "calc(100vh - 150px)" },
                 backgroundColor: "#706cf76b",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                position: { xs: "none", sm:'fixed', lg: "fixed" },
-                right: {xs:'none',sm: showMap ? 0 : "-35%", lg: showMap ? 0 : "-35%"}, // Animation trigger
+                position: { xs: "none", sm:'none',md:'fixed', lg: "fixed" },
+                right: {xs:'none',sm: 'none',md:showMap ? 0 : "-35%", lg: showMap ? 0 : "-35%"}, // Animation trigger
                 transition: "right 10.5s ease-in-out", // Smooth transition for the 'right' property
               }}
             >
