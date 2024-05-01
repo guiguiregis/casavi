@@ -39,6 +39,7 @@ interface FilterProps {
   filters: { text: { en: string; es: string }; icon: any }[];
   index: number;
   setIndex: (index: number) => void;
+  setPage: (index: number) => void;
   setLoading: any;
   loading?: boolean;
   searchLoading?: boolean;
@@ -51,6 +52,7 @@ const Filters: FC<FilterProps> = (props) => {
     filters,
     index,
     setIndex,
+    setPage,
     setLoading,
     loading,
     setSearchLoading,
@@ -109,6 +111,7 @@ const Filters: FC<FilterProps> = (props) => {
           onChange={(event, value) => {
             setIndex(value as number);
             setSearchLoading(true);
+            setPage(1);
           }}
         >
           <TabList

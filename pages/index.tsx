@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import { FC, use, useState } from "react";
 import { joinPageQuery } from "../helpers/queries/joinPage";
-import { HomeProps, JoinPageProps } from "@/app/utils/interfaces";
+import { HomeProps, JoinPageProps, Property } from "@/app/utils/interfaces";
 import { useEffect } from "react";
 import "../src/app/globals.css";
 import Filters from "@/app/components/Filters";
@@ -36,93 +36,103 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [showMap, setShowMap] = useState(true);
-  const limit = showMap ? 12 : 15;
+  const [filters,setFilters] = useState<any[]>(
+    [
+      {
+        id:'house',
+        text: { es: "Casas", en: "Houses" },
+        icon: (
+          <IconComponent
+            src="/images/tabHouse.png"
+            alt="Discover"
+            width={24}
+            height={24}
+          />
+        ),
+      },
+      {
+        id:'apartment',
+        text: { es: "Apartamentos", en: "Apartments" },
+        icon: (
+          <IconComponent
+            src="/images/tabAppartment.png"
+            alt="Discover"
+            width={24}
+            height={24}
+          />
+        ),
+      },
+      {
+        id:'villa',
+        text: { es: "Villas", en: "Villas" },
+        icon: (
+          <IconComponent
+            src="/images/tabVilla.png"
+            alt="Discover"
+            width={24}
+            height={24}
+          />
+        ),
+      },
+      {
+        id:'penthouse',
+        text: { es: "Penthouse", en: "Penthouses" },
+        icon: (
+          <IconComponent
+            src="/images/tabPenthouse.png"
+            alt="Discover"
+            width={24}
+            height={24}
+          />
+        ),
+      },
+      {
+        id:'business',
+        text: { es: "Negocios", en: "Businesses" },
+        icon: (
+          <IconComponent
+            src="/images/tabBusiness.png"
+            alt="Discover"
+            width={24}
+            height={24}
+          />
+        ),
+      },
+      {
+        id:'building',
+        text: { es: "Edificios", en: "Buildings" },
+        icon: (
+          <IconComponent
+            src="/images/tabBuilding.png"
+            alt="Discover"
+            width={24}
+            height={24}
+          />
+        ),
+      },
+      {
+        id:'farm',
+        text: { es: "Fincas", en: "Farms" },
+        icon: (
+          <IconComponent
+            src="/images/tabFarm.png"
+            alt="Discover"
+            width={24}
+            height={24}
+          />
+        ),
+      },
+    ]
+  )
+  const limit = showMap ? 9 : 12;
   const { properties, loading, setLoading, error } = useProperties({
     page,
     limit,
+    filter:filters[index].id,
     setTotalPages,
   });
   const [mapMarkers, setMapMarkers] = useState<any>([]);
-
-  const filters = [
-    {
-      text: { es: "Casas", en: "Houses" },
-      icon: (
-        <IconComponent
-          src="/images/tabHouse.png"
-          alt="Discover"
-          width={24}
-          height={24}
-        />
-      ),
-    },
-    {
-      text: { es: "Apartamentos", en: "Apartments" },
-      icon: (
-        <IconComponent
-          src="/images/tabAppartment.png"
-          alt="Discover"
-          width={24}
-          height={24}
-        />
-      ),
-    },
-    {
-      text: { es: "Villas", en: "Villas" },
-      icon: (
-        <IconComponent
-          src="/images/tabVilla.png"
-          alt="Discover"
-          width={24}
-          height={24}
-        />
-      ),
-    },
-    {
-      text: { es: "Penthouse", en: "Penthouses" },
-      icon: (
-        <IconComponent
-          src="/images/tabPenthouse.png"
-          alt="Discover"
-          width={24}
-          height={24}
-        />
-      ),
-    },
-    {
-      text: { es: "Negocios", en: "Businesses" },
-      icon: (
-        <IconComponent
-          src="/images/tabBusiness.png"
-          alt="Discover"
-          width={24}
-          height={24}
-        />
-      ),
-    },
-    {
-      text: { es: "Edificios", en: "Buildings" },
-      icon: (
-        <IconComponent
-          src="/images/tabBuilding.png"
-          alt="Discover"
-          width={24}
-          height={24}
-        />
-      ),
-    },
-    {
-      text: { es: "Fincas", en: "Farms" },
-      icon: (
-        <IconComponent
-          src="/images/tabFarm.png"
-          alt="Discover"
-          width={24}
-          height={24}
-        />
-      ),
-    },
-  ];
+  const [filteredProperties,setFilteredProperties] = useState<Property[]>([])
 
   useEffect(() => {
     // Set a timeout to switch loading to false after 3 seconds
@@ -136,11 +146,12 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
 
   useEffect(() => {
     if (properties && !loading) {
-      const markers = properties.filter((property) => property.geolocation);
+      const markers = properties.filter((property) => property.geolocation); //property.type.includes(filters[index].id) &&
       setMapMarkers(markers);
+      setFilteredProperties(markers)
+      //setPage(1);
     }
-    console.log(totalPages, page);
-  }, [properties, loading]);
+  }, [properties, loading, totalPages, page, index, filters, limit]);
 
   const handlePageChange = (event: any, value: any) => {
     scrollToTop();
@@ -240,6 +251,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
         <Filters
           index={index}
           setIndex={setIndex}
+          setPage={setPage}
           filters={filters}
           setSearchLoading={setSearchLoading}
           searchLoading={searchLoading}
@@ -323,30 +335,34 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   </Grid>
                 ))}
               </Grid>
-            ) : properties ? (
+            ) : filteredProperties.length > 0 ? (
               <Box
                 sx={{
                   display: "flex",
                   justifyContent: "space-between",
-                  alignItems: "center",
+                  alignItems: "flex-start",
                   flexDirection: "column",
                   gap: "20px",
                   width: "100%",
-                  //minHeight: "1000px",
                 }}
               >
-                <Stack>
+                <Stack sx={{
+                  width:'100%'
+                }}>
                   <Grid
                     container
                     rowSpacing={4}
                     columnSpacing={{ xs: 2, md: 2 }}
+                    sx={{
+                      width:'100%'
+                    }}
                     columns={
                       showMap
                         ? { xs: 2, sm: 6, md: 4.5, lg: 5 }
-                        : { xs: 5, sm: 6, md: 6, lg: 6 }
+                        : { xs: 5, sm: 6, md: 6, lg: 12 }
                     }
                   >
-                    {properties.map((property, index) => (
+                    {filteredProperties.map((property, index) => (
                       <Grid
                         xs={showMap ? 2.2 : 5}
                         sm={showMap ? 2 : 2}

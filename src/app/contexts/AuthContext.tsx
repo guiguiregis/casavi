@@ -26,8 +26,6 @@ useEffect(() => {
         supabase.auth.onAuthStateChange((_event, session) => {
         const currentUser = session?.user ?? null;
         setUser(currentUser);
-        console.log("currentUser", currentUser);
-        
         if (currentUser) {
           fetchUserProfile(currentUser.id);
         } else {

@@ -250,7 +250,7 @@ export interface Property {
   geolocation: {lat: number, lng: number};
   description: string|null;
   price: number[];
-  type: any[]|null;
+  type: string[];
   images: {link:string,featured:boolean}[]|undefined;
   draft: boolean;
   status: string|null;
