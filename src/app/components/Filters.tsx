@@ -1005,15 +1005,27 @@ const Filters: FC<FilterProps> = (props) => {
           <Stack
             direction="row"
             justifyContent="space-between"
+            alignItems="center"
+
             useFlexGap
             spacing={1}
           >
             <Button
               variant="outlined"
               color="neutral"
+              sx={{
+                width:'100%'
+              }}
               onClick={() => {
                 setType('');
-                setAmenities([]);
+                setAmenities([
+                  "Free Parking",
+                  "Home security",
+                  "Gym",
+                  "Pool",
+                  "24 Hour Security",
+                  "Access Control",
+                ]);
                 setBedrooms(1);
                 setBathrooms(1);
                 setPrice([0, 100]);
@@ -1023,11 +1035,16 @@ const Filters: FC<FilterProps> = (props) => {
                 setRentalOptions('');
                 setSelectedAmenities([]);
                 setCustomAmenity('');
+                setOpenFilter(false);
               }}
             >
-              Clear
+              Cancel
             </Button>
-            <Button onClick={() => {
+            <Button 
+            sx={{
+              width:'100%'
+            }}
+            onClick={() => {
               setOpenFilter(false);
               console.log('Filters:', {
                 type,
@@ -1040,7 +1057,7 @@ const Filters: FC<FilterProps> = (props) => {
                 bathrooms,
                 selectedAmenities,
               });
-              }}>Show Resutl</Button>
+              }}>{locale === 'en' ? 'Apply anbd view results' : 'Apply anbd view results'}l</Button>
           </Stack>
         </Sheet>
       </Drawer>
