@@ -191,7 +191,7 @@ const Filters: FC<FilterProps> = (props) => {
     return Math.round(100 + (sliderValue / 100) * 6800);
   };
 
-  const handleChange = (event, newValue) => {
+  const handleChange = (event:any, newValue:any) => {
     setIndex(newValue);
     console.log('nval',newValue);
     setSearchLoading(true);
@@ -1109,8 +1109,8 @@ const Filters: FC<FilterProps> = (props) => {
               }}
             >
               {locale === "en"
-                ? "Apply anbd view results"
-                : "Apply anbd view results"}
+                ? "Apply filters"
+                : "Apply filters"}
               l
             </Button>
           </Stack>
