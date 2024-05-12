@@ -845,6 +845,9 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
+                        display:'flex',
+                        justifyContent:'center',
+                        alignItems:'center',
                         ...(bedrooms === (item.qty as unknown as number) && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
@@ -939,6 +942,9 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
+                        display:'flex',
+                        justifyContent:'center',
+                        alignItems:'center',
                         ...(bathrooms === (item.qty as unknown as number) && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
