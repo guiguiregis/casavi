@@ -1109,7 +1109,7 @@ const Filters: FC<FilterProps> = (props) => {
               }}
             >
               {locale === "en"
-                ? "Apply filters"
+                ? "Apply Filters"
                 : "Apply filters"}
               l
             </Button>
