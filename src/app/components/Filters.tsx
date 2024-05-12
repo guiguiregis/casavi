@@ -1111,7 +1111,6 @@ const Filters: FC<FilterProps> = (props) => {
               {locale === "en"
                 ? "Apply Filters"
                 : "Apply filters"}
-              l
             </Button>
           </Stack>
         </Sheet>
