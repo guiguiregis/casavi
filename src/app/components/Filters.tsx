@@ -191,6 +191,14 @@ const Filters: FC<FilterProps> = (props) => {
     return Math.round(100 + (sliderValue / 100) * 6800);
   };
 
+  const handleChange = (event, newValue) => {
+    setIndex(newValue);
+    console.log('nval',newValue);
+    setSearchLoading(true);
+    setPage(1);
+    scrollBack();
+  };
+
   const matches = useMediaQuery("(max-width:950px)");
   const matchesFilter = useMediaQuery("(max-width:768px)");
   const matchesFilter2 = useMediaQuery("(max-width:590px)");
@@ -221,12 +229,7 @@ const Filters: FC<FilterProps> = (props) => {
             backgroundColor: "transparent",
             width: "100%",
           }}
-          onChange={(event, value) => {
-            setIndex(value as number);
-            setSearchLoading(true);
-            setPage(1);
-            scrollBack();
-          }}
+          onChange={handleChange}
         >
           <TabList
             sx={{

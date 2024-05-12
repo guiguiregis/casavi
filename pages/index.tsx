@@ -156,52 +156,50 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   useEffect(() => {
     
     if (properties && !loading) {
-      console.log('properties');
       //const markers = properties.filter((property) => property.geolocation); //property.type.includes(filters[index].id) &&
       setMapMarkers(properties);
       setFilteredProperties(properties);
     }
     
-  }, [properties, loading]);
+  }, [properties, loading,router.query]);
 
-  // useEffect(() => {
-  //   if (index) {
-  //     // Initialize an empty object to construct new query params
-  //     let newQuery: { [key: string]: any } = {};
+  useEffect(() => {
+    //if (index) {
+      // Initialize an empty object to construct new query params
+      let newQuery: { [key: string]: any } = {};
+      
+      newQuery["type"] = filters[index].id;
+      if (price && price !== "") newQuery["price"] = price;
+      if (size && size !== "") newQuery["size"] = size;
+      // if (bedrooms && bedrooms !== "") newQuery["bedrooms"] = bedrooms;
+      // if (bathrooms && bathrooms !== "") newQuery["bathrooms"] = bathrooms;
+      if (status && status !== "") newQuery["status"] = status;
+      if (amenities.length > 0) newQuery["amenities"] = amenities.join(",");
 
-  //     // Append parameters only if they differ from default values
-  //     newQuery["type"] = filters[index].id;
-  //     if (price && price !== "") newQuery["price"] = price;
-  //     if (size && size !== "") newQuery["size"] = size;
-  //     if (bedrooms && bedrooms !== "") newQuery["bedrooms"] = bedrooms;
-  //     if (bathrooms && bathrooms !== "") newQuery["bathrooms"] = bathrooms;
-  //     if (status && status !== "") newQuery["status"] = status;
-  //     if (amenities.length > 0) newQuery["amenities"] = amenities.join(",");
+      const searchString = new URLSearchParams(newQuery).toString();
 
-  //     const searchString = new URLSearchParams(newQuery).toString();
+      push(`/?${searchString}`);
+    //}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [amenities, bathrooms, bedrooms, index, price, size, status, page]);
 
-  //     push(`/?${searchString}`);
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [amenities, bathrooms, bedrooms, index, price, size, status, page]);
-
-  // useEffect(() => {
-  //   if (query.type) {
-  //     const index = filters.findIndex((filter) => filter.id === query.type);
-  //     setIndex(index);
-  //   }
-  //   setPrice(query.price ? query.price.toString() : "");
-  //   setSize(query.size ? query.size.toString() : "");
-  //   setBedrooms(query.bedrooms ? query.bedrooms.toString() : "");
-  //   setBathrooms(query.bathrooms ? query.bathrooms.toString() : "");
-  //   setStatus(query.status ? query.status.toString() : "");
-  //   if(query.amenities) {
-  //     const amenities = query.amenities as string | any;
-  //     setAmenities(amenities.split(","));
-  //   }
-  //   setLoading(true);
-  // // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [router.isReady]);
+  useEffect(() => {
+    if (query.type) {
+      const index = filters.findIndex((filter) => filter.id === query.type);
+      setIndex(index);
+    }
+    setPrice(query.price ? query.price.toString() : "");
+    setSize(query.size ? query.size.toString() : "");
+    // setBedrooms(query.bedrooms ? query.bedrooms.toString() : "");
+    // setBathrooms(query.bathrooms ? query.bathrooms.toString() : "");
+    setStatus(query.status ? query.status.toString() : "");
+    if(query.amenities) {
+      const amenities = query.amenities as string | any;
+      setAmenities(amenities.split(","));
+    }
+    setLoading(true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady,router.query]);
 
   const handlePageChange = (event: any, value: any) => {
     scrollToTop();

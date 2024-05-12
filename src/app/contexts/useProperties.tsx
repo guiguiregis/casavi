@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import supabase from "../../../lib/supabaseClient";
 import { Property } from "../utils/interfaces";
+import router from "next/router";
 
 interface Props {
   page: any;
@@ -26,7 +27,7 @@ const useProperties = ({
   useEffect(() => {
     const fetchProperties = async () => {
       if (query === undefined || query === "") {
-        //console.log('index',index);
+        console.log('index',index,filter);
 
         const { data, error, count }: any = await supabase
           .from("Properties_duplicate") // Replace 'properties' with your actual table name
@@ -64,6 +65,7 @@ const useProperties = ({
     };
 
     fetchProperties();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [limit, page, filter, setTotalPages, index, query]);
 
   return { properties, loading, setLoading, error };
