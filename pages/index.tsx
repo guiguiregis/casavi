@@ -31,7 +31,7 @@ import { useSearch } from "@/app/contexts/SearchContext";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
-  const { searchQuery } = useSearch();
+  const { searchQuery,stat,rentalOptions,type,priceRange,sizeRange,bedrooms,setBedrooms,bathrooms,setBathrooms,selectedAmenities } = useSearch();
   const { push, asPath, query, locale } = router;
   const [filters, setFilters] = useState<any[]>([
     {
@@ -128,8 +128,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const [showMap, setShowMap] = useState(true);
   const [price, setPrice] = useState("");
   const [size, setSize] = useState("");
-  const [bedrooms, setBedrooms] = useState("");
-  const [bathrooms, setBathrooms] = useState("");
   const [status, setStatus] = useState("");
   const [amenities, setAmenities] = useState([]);
   const [mapMarkers, setMapMarkers] = useState<any>([]);
@@ -142,6 +140,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     index,
     setTotalPages,
     query: searchQuery,
+    
   });
 
   useEffect(() => {
@@ -217,7 +216,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     });
   };
 
-  const matches = useMediaQuery("(max-width:7680px)");
+  const matches = useMediaQuery("(max-width:768px)");
 
   return (
     <Box sx={{ marginTop: "90px" }}>

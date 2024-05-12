@@ -76,21 +76,44 @@ const Filters: FC<FilterProps> = (props) => {
     locale,
     scrollBack,
   } = props;
-  const { openFilter, setOpenFilter } = useSearch();
+  const {
+    openFilter,
+    setOpenFilter,
+    status,
+    setStatus,
+    rentalOptions,
+    setRentalOptions,
+    type,
+    setType,
+    priceRange,
+    setPriceRange,
+    sizeRange,
+    setSizeRange,
+    stat,
+    setStat,
+    bedrooms,
+    setBedrooms,
+    bathrooms,
+    setBathrooms,
+    selectedAmenities,
+    setSelectedAmenities,
+    customAmenity,
+    setCustomAmenity,
+  } = useSearch();
   //const [open, setOpen] = React.useState(false);
-  const [status, setStatus] = React.useState("For Sale");
-  const [rentalOptions, setRentalOptions] =
-    React.useState("Rental Unfurnished");
-  const [type, setType] = React.useState("house");
+  // const [status, setStatus] = React.useState("For Sale");
+  // const [rentalOptions, setRentalOptions] =
+  //   React.useState("Rental Unfurnished");
+  // const [type, setType] = React.useState("house");
   const [price, setPrice] = React.useState([0, 100]);
-  const [priceRange, setPriceRange] = React.useState([100000, 500000]);
+  // const [priceRange, setPriceRange] = React.useState([100000, 500000]);
   const [size, setSize] = React.useState([0, 100]);
-  const [sizeRange, setSizeRange] = React.useState([100, 6900]);
-  const [stat, setStat] = React.useState("New");
-  const [bedrooms, setBedrooms] = React.useState("1" as unknown as number);
-  const [bathrooms, setBathrooms] = React.useState("1" as unknown as number);
-  const [selectedAmenities, setSelectedAmenities] = React.useState<string[]>([]);
-  const [customAmenity, setCustomAmenity] = React.useState("");
+  // const [sizeRange, setSizeRange] = React.useState([100, 6900]);
+  // const [stat, setStat] = React.useState("New");
+  // const [bedrooms, setBedrooms] = React.useState("1" as unknown as number);
+  // const [bathrooms, setBathrooms] = React.useState("1" as unknown as number);
+  // const [selectedAmenities, setSelectedAmenities] = React.useState<string[]>([]);
+  // const [customAmenity, setCustomAmenity] = React.useState("");
   const [amenities, setAmenities] = React.useState([
     "Free Parking",
     "Home security",
@@ -100,7 +123,7 @@ const Filters: FC<FilterProps> = (props) => {
     "Access Control",
   ]);
 
-  const handleAmenityChange = (event:any) => {
+  const handleAmenityChange = (event: any) => {
     const {
       target: { value },
     } = event;
@@ -110,7 +133,7 @@ const Filters: FC<FilterProps> = (props) => {
     );
   };
 
-  const handleCustomAmenityChange = (event:any) => {
+  const handleCustomAmenityChange = (event: any) => {
     setCustomAmenity(event.target.value);
     //addCustomAmenity();
   };
@@ -313,7 +336,6 @@ const Filters: FC<FilterProps> = (props) => {
         )}
       </AppBar>
       <Drawer
-        
         open={openFilter}
         onClose={toggleDrawer(false)}
         anchor="right"
@@ -367,8 +389,12 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
+                        ...(status === item.name && {
+                          color: "white",
+                          backgroundColor: "#7b6cd8",
+                        }),
                         boxShadow: "none",
-                        "&:hover": { bgcolor: "background.level1" },
+                        "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                       }}
                     >
                       <CardContent>
@@ -379,7 +405,6 @@ const Filters: FC<FilterProps> = (props) => {
                         overlay
                         checked={status === item.name}
                         variant="outlined"
-                        //color="neutral"
                         value={item.name}
                         sx={{ mt: -2 }}
                         slotProps={{
@@ -438,8 +463,12 @@ const Filters: FC<FilterProps> = (props) => {
                         <Card
                           key={item.name}
                           sx={{
+                            ...(rentalOptions === item.name && {
+                              color: "white",
+                              backgroundColor: "#7b6cd8",
+                            }),
                             boxShadow: "none",
-                            "&:hover": { bgcolor: "background.level1" },
+                            "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                           }}
                         >
                           <CardContent>
@@ -497,8 +526,12 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.id}
                       sx={{
+                        ...(type === item.id && {
+                          color: "white",
+                          backgroundColor: "#7b6cd8",
+                        }),
                         boxShadow: "none",
-                        "&:hover": { bgcolor: "background.level1" },
+                        "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                       }}
                     >
                       <CardContent>
@@ -644,8 +677,12 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
+                        ...(stat === item.name && {
+                          color: "white",
+                          backgroundColor: "#7b6cd8",
+                        }),
                         boxShadow: "none",
-                        "&:hover": { bgcolor: "background.level1" },
+                        "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                       }}
                     >
                       <CardContent>
@@ -805,8 +842,12 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
+                        ...(bedrooms === (item.qty as unknown as number) && {
+                          color: "white",
+                          backgroundColor: "#7b6cd8",
+                        }),
                         boxShadow: "none",
-                        "&:hover": { bgcolor: "background.level1" },
+                        "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                       }}
                     >
                       <CardContent>
@@ -895,8 +936,12 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
+                        ...(bathrooms === (item.qty as unknown as number) && {
+                          color: "white",
+                          backgroundColor: "#7b6cd8",
+                        }),
                         boxShadow: "none",
-                        "&:hover": { bgcolor: "background.level1" },
+                        "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                       }}
                     >
                       <CardContent>
@@ -932,7 +977,7 @@ const Filters: FC<FilterProps> = (props) => {
             </FormControl>
 
             <FormControl>
-            <FormLabel
+              <FormLabel
                 sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
               >
                 Amenities
@@ -941,18 +986,15 @@ const Filters: FC<FilterProps> = (props) => {
                 multiple
                 value={selectedAmenities}
                 onChange={handleAmenityChange}
-                input={
-                  <OutlinedInput id="select-multiple-chip" />
-                }
+                input={<OutlinedInput id="select-multiple-chip" />}
                 MenuProps={{
-                  sx: { 
+                  sx: {
                     zIndex: 10001,
-                    
-                   },
-                   PaperProps: {
+                  },
+                  PaperProps: {
                     style: {
                       maxHeight: 324, // You can change this value to fit your design
-                      width: 250,     // Adjust width to match the input field or other UI elements
+                      width: 250, // Adjust width to match the input field or other UI elements
                       borderRadius: 12,
                       boxShadow: "0 2px 10px 0 rgba(0,0,0,0.1)",
                       padding: "8px",
@@ -967,7 +1009,7 @@ const Filters: FC<FilterProps> = (props) => {
                         size="sm"
                         variant="soft"
                         color="primary"
-                        sx={{ mx: 0.5 }}
+                        sx={{ m: 0.5 }}
                       >
                         {amenity}
                       </Chip>
@@ -980,19 +1022,17 @@ const Filters: FC<FilterProps> = (props) => {
                     {amenity}
                   </MenuItem>
                 ))}
-                <MenuItem value={'Custom'}>
-                    Custom
-                </MenuItem>
+                <MenuItem value={"Custom"}>Custom</MenuItem>
               </Select>
-              {selectedAmenities.includes('Custom') && (
+              {selectedAmenities.includes("Custom") && (
                 <TextField
                   label="Custom Amenity"
                   value={customAmenity}
                   onChange={handleCustomAmenityChange}
                   sx={{ mt: 2 }}
                   InputProps={{
-                    endAdornment: (
-                      customAmenity && <InputAdornment position="end">
+                    endAdornment: customAmenity && (
+                      <InputAdornment position="end">
                         <Button onClick={addCustomAmenity}>Add</Button>
                       </InputAdornment>
                     ),
@@ -1001,12 +1041,11 @@ const Filters: FC<FilterProps> = (props) => {
               )}
             </FormControl>
           </DialogContent>
-          <Divider sx={{ mt: 'auto' }} />
+          <Divider sx={{ mt: "auto" }} />
           <Stack
             direction="row"
             justifyContent="space-between"
             alignItems="center"
-
             useFlexGap
             spacing={1}
           >
@@ -1014,10 +1053,10 @@ const Filters: FC<FilterProps> = (props) => {
               variant="outlined"
               color="neutral"
               sx={{
-                width:'100%'
+                width: "100%",
               }}
               onClick={() => {
-                setType('');
+                setType("");
                 setAmenities([
                   "Free Parking",
                   "Home security",
@@ -1030,34 +1069,41 @@ const Filters: FC<FilterProps> = (props) => {
                 setBathrooms(1);
                 setPrice([0, 100]);
                 setSize([0, 100]);
-                setStatus('For Sale');
-                setStat('New');
-                setRentalOptions('');
+                setStatus("For Sale");
+                setStat("New");
+                setRentalOptions("");
                 setSelectedAmenities([]);
-                setCustomAmenity('');
+                setCustomAmenity("");
                 setOpenFilter(false);
               }}
             >
               Cancel
             </Button>
-            <Button 
-            sx={{
-              width:'100%'
-            }}
-            onClick={() => {
-              setOpenFilter(false);
-              console.log('Filters:', {
-                type,
-                status,
-                rentalOptions,
-                priceRange,
-                sizeRange,
-                stat,
-                bedrooms,
-                bathrooms,
-                selectedAmenities,
-              });
-              }}>{locale === 'en' ? 'Apply anbd view results' : 'Apply anbd view results'}l</Button>
+            <Button
+              sx={{
+                width: "100%",
+                backgroundColor:'#7b6cd8'
+              }}
+              onClick={() => {
+                setOpenFilter(false);
+                console.log("Filters:", {
+                  type,
+                  status,
+                  rentalOptions,
+                  priceRange,
+                  sizeRange,
+                  stat,
+                  bedrooms,
+                  bathrooms,
+                  selectedAmenities,
+                });
+              }}
+            >
+              {locale === "en"
+                ? "Apply anbd view results"
+                : "Apply anbd view results"}
+              l
+            </Button>
           </Stack>
         </Sheet>
       </Drawer>
