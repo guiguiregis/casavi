@@ -5,7 +5,18 @@ import TabList from "@mui/joy/TabList";
 import Tab, { tabClasses } from "@mui/joy/Tab";
 import TabPanel from "@mui/joy/TabPanel";
 import { FC } from "react";
-import { AppBar, Typography, useMediaQuery } from "@mui/material";
+import {
+  AppBar,
+  InputLabel,
+  MenuItem,
+  OutlinedInput,
+  TextField,
+  Typography,
+  useMediaQuery,
+  Select,
+  InputAdornment,
+  //Chip,
+} from "@mui/material";
 import Button from "@mui/joy/Button";
 import TuneIcon from "@mui/icons-material/Tune";
 import Drawer from "@mui/joy/Drawer";
@@ -34,9 +45,13 @@ import Checkbox from "@mui/joy/Checkbox";
 import { Card, CardContent, Box, Container } from "@mui/joy";
 import { CssVarsProvider } from "@mui/joy/styles";
 import Skeleton from "@mui/joy/Skeleton";
+import Slider, { sliderClasses } from "@mui/joy/Slider";
+import { useSearch } from "../contexts/SearchContext";
+//import Select from "@mui/joy/Select";
+//import Option from "@mui/joy/Option";
 
 interface FilterProps {
-  filters: { text: { en: string; es: string }; icon: any }[];
+  filters: { id: string; text: { en: string; es: string }; icon: any }[];
   index: number;
   setIndex: (index: number) => void;
   setPage: (index: number) => void;
@@ -45,7 +60,7 @@ interface FilterProps {
   searchLoading?: boolean;
   setSearchLoading?: any;
   locale: any;
-  scrollBack:any;
+  scrollBack: any;
 }
 
 const Filters: FC<FilterProps> = (props) => {
@@ -59,12 +74,54 @@ const Filters: FC<FilterProps> = (props) => {
     setSearchLoading,
     searchLoading,
     locale,
-    scrollBack
+    scrollBack,
   } = props;
-  // const [index, setIndex] = React.useState(0);
-  const [open, setOpen] = React.useState(false);
-  const [type, setType] = React.useState("Guesthouse");
-  const [amenities, setAmenities] = React.useState([0, 6]);
+  const { openFilter, setOpenFilter } = useSearch();
+  //const [open, setOpen] = React.useState(false);
+  const [status, setStatus] = React.useState("For Sale");
+  const [rentalOptions, setRentalOptions] =
+    React.useState("Rental Unfurnished");
+  const [type, setType] = React.useState("house");
+  const [price, setPrice] = React.useState([0, 100]);
+  const [priceRange, setPriceRange] = React.useState([100000, 500000]);
+  const [size, setSize] = React.useState([0, 100]);
+  const [sizeRange, setSizeRange] = React.useState([100, 6900]);
+  const [stat, setStat] = React.useState("New");
+  const [bedrooms, setBedrooms] = React.useState("1" as unknown as number);
+  const [bathrooms, setBathrooms] = React.useState("1" as unknown as number);
+  const [selectedAmenities, setSelectedAmenities] = React.useState<string[]>([]);
+  const [customAmenity, setCustomAmenity] = React.useState("");
+  const [amenities, setAmenities] = React.useState([
+    "Free Parking",
+    "Home security",
+    "Gym",
+    "Pool",
+    "24 Hour Security",
+    "Access Control",
+  ]);
+
+  const handleAmenityChange = (event:any) => {
+    const {
+      target: { value },
+    } = event;
+    setSelectedAmenities(
+      // On autofill we get a stringified value.
+      typeof value === "string" ? value.split(",") : value
+    );
+  };
+
+  const handleCustomAmenityChange = (event:any) => {
+    setCustomAmenity(event.target.value);
+    //addCustomAmenity();
+  };
+
+  const addCustomAmenity = () => {
+    if (customAmenity && !amenities.includes(customAmenity)) {
+      setAmenities([...amenities, customAmenity]);
+      setSelectedAmenities([...selectedAmenities, customAmenity]);
+      setCustomAmenity("");
+    }
+  };
 
   const toggleDrawer =
     (inOpen: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
@@ -76,8 +133,40 @@ const Filters: FC<FilterProps> = (props) => {
         return;
       }
 
-      setOpen(inOpen);
+      setOpenFilter(inOpen);
     };
+
+  const handlePriceChange = (event: any, newValue: any) => {
+    setPrice(newValue);
+    setPriceRange([
+      mapSliderValueToPrice(newValue[0]),
+      mapSliderValueToPrice(newValue[1]),
+    ]);
+  };
+
+  const handleSizeChange = (event: any, newValue: any) => {
+    setSize(newValue);
+    setSizeRange([
+      mapSliderValueToSize(newValue[0]),
+      mapSliderValueToSize(newValue[1]),
+    ]);
+  };
+
+  const valueText = (value: any) => {
+    // Map the slider value to actual price range
+    const realValue = mapSliderValueToPrice(value);
+    return `${realValue} USD`;
+  };
+
+  const mapSliderValueToPrice = (sliderValue: any) => {
+    // Convert slider value (0-100) to real price range (100,000 - 500,000)
+    return Math.round(100000 + (sliderValue / 100) * 400000);
+  };
+
+  const mapSliderValueToSize = (sliderValue: any) => {
+    // Convert slider value (0-100) to real price range (100,000 - 500,000)
+    return Math.round(100 + (sliderValue / 100) * 6800);
+  };
 
   const matches = useMediaQuery("(max-width:950px)");
   const matchesFilter = useMediaQuery("(max-width:475px)");
@@ -91,24 +180,23 @@ const Filters: FC<FilterProps> = (props) => {
           flexGrow: 1,
           mt: "80px",
           //overflowX: "hidden",
-          //boxShadow: "none",
+          boxShadow: "none",
           backgroundColor: "#f8f5f5",
           width: "100%",
           pl: matches ? 0 : "68px",
-          display:'flex',
-          flexDirection:'row',
-          alignItems:'center',
-          justifyContent:'space-between'
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
         }}
       >
         <Tabs
           value={index}
-          
           sx={{
             marginTop: "5px",
-            marginLeft: "10px",
+            //marginLeft: "10px",
             backgroundColor: "transparent",
-            width: matchesFilter ? '55vw' : '70vw',
+            width: "100%",
           }}
           onChange={(event, value) => {
             setIndex(value as number);
@@ -192,38 +280,41 @@ const Filters: FC<FilterProps> = (props) => {
             </Box>
           </TabList>
         </Tabs>
-        <Skeleton
-          variant="rectangular"
-          width={100}
-          height={40}
-          loading={loading}
-          sx={{
-            mx: 4,
-          }}
-        >
-          <Button
-            startDecorator={<TuneIcon />}
+        {!matchesFilter && (
+          <Skeleton
+            variant="rectangular"
+            width={100}
+            height={40}
+            loading={loading}
             sx={{
               mx: 4,
-              mb: 0.6,
-              height: 40,
-              backgroundColor: "#f8f5f5",
-              border: matchesFilter ? "none" : "1px solid #A2A0B0",
-              color: "#A2A0B0",
-              "&:hover": {
-                backgroundColor: "#7b6cd8",
-                border: matchesFilter ? "none" :  "1px solid #7b6cd8",
-                color: "white",
-              },
             }}
-            onClick={toggleDrawer(true)}
           >
-            {matchesFilter ? "" : locale === "en" ? "Filters" : "Filtros"}
-          </Button>
-        </Skeleton>
+            <Button
+              startDecorator={<TuneIcon />}
+              sx={{
+                mx: 4,
+                mb: 0.6,
+                height: 40,
+                backgroundColor: "#f8f5f5",
+                border: matchesFilter ? "none" : "1px solid #A2A0B0",
+                color: "#A2A0B0",
+                "&:hover": {
+                  backgroundColor: "#7b6cd8",
+                  border: matchesFilter ? "none" : "1px solid #7b6cd8",
+                  color: "white",
+                },
+              }}
+              onClick={toggleDrawer(true)}
+            >
+              {matchesFilter ? "" : locale === "en" ? "Filters" : "Filtros"}
+            </Button>
+          </Skeleton>
+        )}
       </AppBar>
       <Drawer
-        open={open}
+        
+        open={openFilter}
         onClose={toggleDrawer(false)}
         anchor="right"
         sx={{
@@ -246,12 +337,13 @@ const Filters: FC<FilterProps> = (props) => {
           <DialogContent sx={{ gap: 2 }}>
             <FormControl>
               <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
-                Property type
+                Property Selling Status
               </FormLabel>
               <RadioGroup
-                value={type || ""}
+                value={status || ""}
                 onChange={(event) => {
-                  setType(event.target.value);
+                  setStatus(event.target.value);
+                  setRentalOptions("");
                 }}
               >
                 <Box
@@ -264,20 +356,12 @@ const Filters: FC<FilterProps> = (props) => {
                 >
                   {[
                     {
-                      name: "House",
+                      name: "For Sale",
                       icon: <HomeRoundedIcon />,
                     },
                     {
-                      name: "Apartment",
+                      name: "For Rent",
                       icon: <ApartmentRoundedIcon />,
-                    },
-                    {
-                      name: "Guesthouse",
-                      icon: <MeetingRoomRoundedIcon />,
-                    },
-                    {
-                      name: "Hotel",
-                      icon: <HotelRoundedIcon />,
                     },
                   ].map((item) => (
                     <Card
@@ -288,24 +372,155 @@ const Filters: FC<FilterProps> = (props) => {
                       }}
                     >
                       <CardContent>
-                        {item.icon}
                         <Typography>{item.name}</Typography>
                       </CardContent>
                       <Radio
                         disableIcon
                         overlay
-                        checked={type === item.name}
+                        checked={status === item.name}
                         variant="outlined"
-                        color="neutral"
+                        //color="neutral"
                         value={item.name}
                         sx={{ mt: -2 }}
                         slotProps={{
                           action: {
                             sx: {
-                              ...(type === item.name && {
+                              ...(status === item.name && {
                                 borderWidth: 2,
-                                borderColor:
-                                  "var(--joy-palette-primary-outlinedBorder)",
+                                borderColor: "#7b6cd8",
+                              }),
+                              "&:hover": {
+                                bgcolor: "transparent",
+                              },
+                            },
+                          },
+                        }}
+                      />
+                    </Card>
+                  ))}
+                </Box>
+              </RadioGroup>
+              {status === "For Rent" && (
+                <>
+                  <FormLabel
+                    sx={{ typography: "title-sm", fontWeight: "bold" }}
+                  >
+                    Rental Options
+                  </FormLabel>
+                  <RadioGroup
+                    value={rentalOptions || ""}
+                    onChange={(event) => {
+                      setRentalOptions(event.target.value);
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns:
+                          "repeat(auto-fill, minmax(140px, 1fr))",
+                        gap: 1.5,
+                      }}
+                    >
+                      {[
+                        {
+                          name: "Rental Unfurnished",
+                          icon: <HomeRoundedIcon />,
+                        },
+                        {
+                          name: "Rental Furnished",
+                          icon: <ApartmentRoundedIcon />,
+                        },
+                        {
+                          name: "Temporary Vacation Rental",
+                          icon: <MeetingRoomRoundedIcon />,
+                        },
+                      ].map((item) => (
+                        <Card
+                          key={item.name}
+                          sx={{
+                            boxShadow: "none",
+                            "&:hover": { bgcolor: "background.level1" },
+                          }}
+                        >
+                          <CardContent>
+                            <Typography sx={{}}>{item.name}</Typography>
+                          </CardContent>
+                          <Radio
+                            disableIcon
+                            overlay
+                            checked={rentalOptions === item.name}
+                            variant="outlined"
+                            //color="neutral"
+                            value={item.name}
+                            sx={{ mt: -2 }}
+                            slotProps={{
+                              action: {
+                                sx: {
+                                  ...(rentalOptions === item.name && {
+                                    borderWidth: 2,
+                                    borderColor: "#7b6cd8",
+                                  }),
+                                  "&:hover": {
+                                    bgcolor: "transparent",
+                                  },
+                                },
+                              },
+                            }}
+                          />
+                        </Card>
+                      ))}
+                    </Box>
+                  </RadioGroup>
+                </>
+              )}
+            </FormControl>
+
+            <FormControl>
+              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+                Property Type
+              </FormLabel>
+              <RadioGroup
+                value={type || ""}
+                onChange={(event) => {
+                  setType(event.target.value);
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns:
+                      "repeat(auto-fill, minmax(120px, 1fr))",
+                    gap: 1.5,
+                  }}
+                >
+                  {filters.map((item) => (
+                    <Card
+                      key={item.id}
+                      sx={{
+                        boxShadow: "none",
+                        "&:hover": { bgcolor: "background.level1" },
+                      }}
+                    >
+                      <CardContent>
+                        {item.icon}
+                        <Typography>
+                          {locale === "en" ? item.text.en : item.text.es}
+                        </Typography>
+                      </CardContent>
+                      <Radio
+                        disableIcon
+                        overlay
+                        checked={type === item.id}
+                        variant="outlined"
+                        //color="neutral"
+                        value={item.id}
+                        sx={{ mt: -2 }}
+                        slotProps={{
+                          action: {
+                            sx: {
+                              ...(type === item.id && {
+                                borderWidth: 2,
+                                borderColor: "#7b6cd8",
                               }),
                               "&:hover": {
                                 bgcolor: "transparent",
@@ -320,51 +535,137 @@ const Filters: FC<FilterProps> = (props) => {
               </RadioGroup>
             </FormControl>
 
-            <Typography fontWeight="bold" sx={{ mt: 1 }}>
-              Amenities
-            </Typography>
-            <div role="group" aria-labelledby="rank">
-              <List
-                orientation="horizontal"
-                size="sm"
+            <FormControl>
+              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+                Price
+              </FormLabel>
+              <Box
                 sx={{
-                  "--List-gap": "12px",
-                  "--ListItem-radius": "20px",
+                  display: "flex",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
+
+                  alignItems: "flex-start",
+                  justifyContent: "center",
+                  flexDirection: "column",
+                  mx: 3,
                 }}
               >
-                {["Wi-fi", "Washer", "A/C", "Kitchen"].map((item, index) => {
-                  const selected = amenities.includes(index);
-                  return (
-                    <ListItem key={item}>
-                      <AspectRatio
-                        variant={selected ? "solid" : "outlined"}
-                        color={selected ? "primary" : "neutral"}
-                        ratio={1}
-                        sx={{ width: 20, borderRadius: 20, ml: -0.5, mr: 0.75 }}
-                      >
-                        <div>{selected && <Done />}</div>
-                      </AspectRatio>
-                      <Checkbox
-                        size="sm"
-                        color="neutral"
+                <Typography>
+                  {`Price range: ${mapSliderValueToPrice(
+                    price[0]
+                  )} USD - ${mapSliderValueToPrice(price[1])} USD`}
+                </Typography>
+                <Slider
+                  getAriaLabel={() => "Price range"}
+                  defaultValue={[10, 20]}
+                  value={price}
+                  marks={[
+                    {
+                      value: 0,
+                      label: "USD 100 000",
+                    },
+                    {
+                      value: 100,
+                      label: "USD 500 000",
+                    },
+                  ]}
+                  onChange={handlePriceChange}
+                  getAriaValueText={valueText}
+                  sx={{
+                    color: "#7b6cd8",
+                    [`& [style*="left:0%"], & [style*="left: 0%"]`]: {
+                      [`&.${sliderClasses.markLabel}`]: {
+                        transform: "none",
+                      },
+                      [`& .${sliderClasses.valueLabel}`]: {
+                        left: "calc(var(--Slider-thumbSize) / 2)",
+                        borderBottomLeftRadius: 0,
+                        "&::before": {
+                          left: 0,
+                          transform: "translateY(100%)",
+                          borderLeftColor: "currentColor",
+                        },
+                      },
+                    },
+                    [`& [style*="left:100%"], & [style*="left: 100%"]`]: {
+                      [`&.${sliderClasses.markLabel}`]: {
+                        transform: "translateX(-100%)",
+                      },
+                      [`& .${sliderClasses.valueLabel}`]: {
+                        right: "calc(var(--Slider-thumbSize) / 2)",
+                        borderBottomRightRadius: 0,
+                        "&::before": {
+                          left: "initial",
+                          right: 0,
+                          transform: "translateY(100%)",
+                          borderRightColor: "currentColor",
+                        },
+                      },
+                    },
+                  }}
+                />
+              </Box>
+            </FormControl>
+
+            <FormControl>
+              <FormLabel
+                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+              >
+                Status
+              </FormLabel>
+              <RadioGroup
+                value={stat || ""}
+                onChange={(event) => {
+                  setStat(event.target.value);
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns:
+                      "repeat(auto-fill, minmax(140px, 1fr))",
+                    gap: 1.5,
+                  }}
+                >
+                  {[
+                    {
+                      name: "New",
+                      icon: <HomeRoundedIcon />,
+                    },
+                    {
+                      name: "Pre-construction",
+                      icon: <ApartmentRoundedIcon />,
+                    },
+                    {
+                      name: "Living",
+                      icon: <MeetingRoomRoundedIcon />,
+                    },
+                  ].map((item) => (
+                    <Card
+                      key={item.name}
+                      sx={{
+                        boxShadow: "none",
+                        "&:hover": { bgcolor: "background.level1" },
+                      }}
+                    >
+                      <CardContent>
+                        <Typography>{item.name}</Typography>
+                      </CardContent>
+                      <Radio
                         disableIcon
                         overlay
-                        label={item}
+                        checked={stat === item.name}
                         variant="outlined"
-                        checked={selected}
-                        onChange={(event) =>
-                          setAmenities((prev) => {
-                            const set = new Set([...prev, index]);
-                            if (!event.target.checked) {
-                              set.delete(index);
-                            }
-                            // @ts-ignore
-                            return [...set];
-                          })
-                        }
+                        //color="neutral"
+                        value={item.name}
+                        sx={{ mt: -2 }}
                         slotProps={{
                           action: {
                             sx: {
+                              ...(stat === item.name && {
+                                borderWidth: 2,
+                                borderColor: "#7b6cd8",
+                              }),
                               "&:hover": {
                                 bgcolor: "transparent",
                               },
@@ -372,39 +673,375 @@ const Filters: FC<FilterProps> = (props) => {
                           },
                         }}
                       />
-                    </ListItem>
-                  );
-                })}
-              </List>
-            </div>
-
-            <Typography fontWeight="bold" sx={{ mt: 2 }}>
-              Booking options
-            </Typography>
-            <FormControl orientation="horizontal">
-              <Box sx={{ flex: 1, pr: 1 }}>
-                <FormLabel sx={{ typography: "title-sm" }}>
-                  Instant booking
-                </FormLabel>
-                <FormHelperText sx={{ typography: "body-sm" }}>
-                  Listings that you can book without waiting for host approval.
-                </FormHelperText>
-              </Box>
-              <Switch />
+                    </Card>
+                  ))}
+                </Box>
+              </RadioGroup>
             </FormControl>
 
-            <FormControl orientation="horizontal">
-              <Box sx={{ flex: 1, mt: 1, mr: 1 }}>
-                <FormLabel sx={{ typography: "title-sm" }}>
-                  Self check-in
-                </FormLabel>
-                <FormHelperText sx={{ typography: "body-sm" }}>
-                  Easy access to the property when you arrive.
-                </FormHelperText>
+            <FormControl>
+              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+                Size
+              </FormLabel>
+              <Box
+                sx={{
+                  display: "flex",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
+
+                  alignItems: "flex-start",
+                  justifyContent: "center",
+                  flexDirection: "column",
+                  mx: 3,
+                }}
+              >
+                <Typography>
+                  {`Size range: ${mapSliderValueToSize(
+                    size[0]
+                  )}m2 - ${mapSliderValueToSize(size[1])}m2`}
+                </Typography>
+                <Slider
+                  getAriaLabel={() => "Size range"}
+                  defaultValue={[0, 100]}
+                  value={size}
+                  marks={[
+                    {
+                      value: 0,
+                      label: "100m2",
+                    },
+                    {
+                      value: 100,
+                      label: "6900m2",
+                    },
+                  ]}
+                  onChange={handleSizeChange}
+                  getAriaValueText={valueText}
+                  sx={{
+                    color: "#7b6cd8",
+                    [`& [style*="left:0%"], & [style*="left: 0%"]`]: {
+                      [`&.${sliderClasses.markLabel}`]: {
+                        transform: "none",
+                      },
+                      [`& .${sliderClasses.valueLabel}`]: {
+                        left: "calc(var(--Slider-thumbSize) / 2)",
+                        borderBottomLeftRadius: 0,
+                        "&::before": {
+                          left: 0,
+                          transform: "translateY(100%)",
+                          borderLeftColor: "currentColor",
+                        },
+                      },
+                    },
+                    [`& [style*="left:100%"], & [style*="left: 100%"]`]: {
+                      [`&.${sliderClasses.markLabel}`]: {
+                        transform: "translateX(-100%)",
+                      },
+                      [`& .${sliderClasses.valueLabel}`]: {
+                        right: "calc(var(--Slider-thumbSize) / 2)",
+                        borderBottomRightRadius: 0,
+                        "&::before": {
+                          left: "initial",
+                          right: 0,
+                          transform: "translateY(100%)",
+                          borderRightColor: "currentColor",
+                        },
+                      },
+                    },
+                  }}
+                />
               </Box>
-              <Switch />
+            </FormControl>
+
+            <FormControl>
+              <FormLabel
+                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+              >
+                Bedrooms
+              </FormLabel>
+              <RadioGroup
+                value={bedrooms || 1}
+                onChange={(event) => {
+                  setBedrooms(event.target.value as unknown as number);
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(60px, 1fr))",
+                    gap: 1.5,
+                  }}
+                >
+                  {[
+                    {
+                      name: "1",
+                      qty: "1",
+                      icon: <HomeRoundedIcon />,
+                    },
+                    {
+                      name: "2",
+                      qty: "2",
+                      icon: <ApartmentRoundedIcon />,
+                    },
+                    {
+                      name: "3",
+                      qty: "3",
+                      icon: <MeetingRoomRoundedIcon />,
+                    },
+                    {
+                      name: "4",
+                      qty: "4",
+                      icon: <HotelRoundedIcon />,
+                    },
+                    {
+                      name: "5",
+                      qty: "5",
+                      icon: <HotelRoundedIcon />,
+                    },
+                    {
+                      name: "6+",
+                      qty: "6",
+                      icon: <HotelRoundedIcon />,
+                    },
+                  ].map((item) => (
+                    <Card
+                      key={item.name}
+                      sx={{
+                        boxShadow: "none",
+                        "&:hover": { bgcolor: "background.level1" },
+                      }}
+                    >
+                      <CardContent>
+                        <Typography>{item.name}</Typography>
+                      </CardContent>
+                      <Radio
+                        disableIcon
+                        overlay
+                        checked={bedrooms === (item.qty as unknown as number)}
+                        variant="outlined"
+                        //color="neutral"
+                        value={item.qty}
+                        sx={{ mt: -2 }}
+                        slotProps={{
+                          action: {
+                            sx: {
+                              ...(bedrooms ===
+                                (item.qty as unknown as number) && {
+                                borderWidth: 2,
+                                borderColor: "#7b6cd8",
+                              }),
+                              "&:hover": {
+                                bgcolor: "transparent",
+                              },
+                            },
+                          },
+                        }}
+                      />
+                    </Card>
+                  ))}
+                </Box>
+              </RadioGroup>
+            </FormControl>
+
+            <FormControl>
+              <FormLabel
+                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+              >
+                Bathrooms
+              </FormLabel>
+              <RadioGroup
+                value={bathrooms || 1}
+                onChange={(event) => {
+                  setBathrooms(event.target.value as unknown as number);
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(60px, 1fr))",
+                    gap: 1.5,
+                  }}
+                >
+                  {[
+                    {
+                      name: "1",
+                      qty: "1",
+                      icon: <HomeRoundedIcon />,
+                    },
+                    {
+                      name: "2",
+                      qty: "2",
+                      icon: <ApartmentRoundedIcon />,
+                    },
+                    {
+                      name: "3",
+                      qty: "3",
+                      icon: <MeetingRoomRoundedIcon />,
+                    },
+                    {
+                      name: "4",
+                      qty: "4",
+                      icon: <HotelRoundedIcon />,
+                    },
+                    {
+                      name: "5",
+                      qty: "5",
+                      icon: <HotelRoundedIcon />,
+                    },
+                    {
+                      name: "6+",
+                      qty: "6",
+                      icon: <HotelRoundedIcon />,
+                    },
+                  ].map((item) => (
+                    <Card
+                      key={item.name}
+                      sx={{
+                        boxShadow: "none",
+                        "&:hover": { bgcolor: "background.level1" },
+                      }}
+                    >
+                      <CardContent>
+                        <Typography>{item.name}</Typography>
+                      </CardContent>
+                      <Radio
+                        disableIcon
+                        overlay
+                        checked={bathrooms === (item.qty as unknown as number)}
+                        variant="outlined"
+                        //color="neutral"
+                        value={item.qty}
+                        sx={{ mt: -2 }}
+                        slotProps={{
+                          action: {
+                            sx: {
+                              ...(bathrooms ===
+                                (item.qty as unknown as number) && {
+                                borderWidth: 2,
+                                borderColor: "#7b6cd8",
+                              }),
+                              "&:hover": {
+                                bgcolor: "transparent",
+                              },
+                            },
+                          },
+                        }}
+                      />
+                    </Card>
+                  ))}
+                </Box>
+              </RadioGroup>
+            </FormControl>
+
+            <FormControl>
+            <FormLabel
+                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+              >
+                Amenities
+              </FormLabel>
+              <Select
+                multiple
+                value={selectedAmenities}
+                onChange={handleAmenityChange}
+                input={
+                  <OutlinedInput id="select-multiple-chip" />
+                }
+                MenuProps={{
+                  sx: { 
+                    zIndex: 10001,
+                    
+                   },
+                   PaperProps: {
+                    style: {
+                      maxHeight: 324, // You can change this value to fit your design
+                      width: 250,     // Adjust width to match the input field or other UI elements
+                      borderRadius: 12,
+                      boxShadow: "0 2px 10px 0 rgba(0,0,0,0.1)",
+                      padding: "8px",
+                    },
+                  },
+                }}
+                renderValue={(selected) => (
+                  <Box sx={{ display: "flex", flexWrap: "wrap" }}>
+                    {(selected as unknown as string[]).map((amenity) => (
+                      <Chip
+                        key={amenity}
+                        size="sm"
+                        variant="soft"
+                        color="primary"
+                        sx={{ mx: 0.5 }}
+                      >
+                        {amenity}
+                      </Chip>
+                    ))}
+                  </Box>
+                )}
+              >
+                {amenities.map((amenity) => (
+                  <MenuItem key={amenity} value={amenity}>
+                    {amenity}
+                  </MenuItem>
+                ))}
+                <MenuItem value={'Custom'}>
+                    Custom
+                </MenuItem>
+              </Select>
+              {selectedAmenities.includes('Custom') && (
+                <TextField
+                  label="Custom Amenity"
+                  value={customAmenity}
+                  onChange={handleCustomAmenityChange}
+                  sx={{ mt: 2 }}
+                  InputProps={{
+                    endAdornment: (
+                      customAmenity && <InputAdornment position="end">
+                        <Button onClick={addCustomAmenity}>Add</Button>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              )}
             </FormControl>
           </DialogContent>
+          <Divider sx={{ mt: 'auto' }} />
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            useFlexGap
+            spacing={1}
+          >
+            <Button
+              variant="outlined"
+              color="neutral"
+              onClick={() => {
+                setType('');
+                setAmenities([]);
+                setBedrooms(1);
+                setBathrooms(1);
+                setPrice([0, 100]);
+                setSize([0, 100]);
+                setStatus('For Sale');
+                setStat('New');
+                setRentalOptions('');
+                setSelectedAmenities([]);
+                setCustomAmenity('');
+              }}
+            >
+              Clear
+            </Button>
+            <Button onClick={() => {
+              setOpenFilter(false);
+              console.log('Filters:', {
+                type,
+                status,
+                rentalOptions,
+                priceRange,
+                sizeRange,
+                stat,
+                bedrooms,
+                bathrooms,
+                selectedAmenities,
+              });
+              }}>Show Resutl</Button>
+          </Stack>
         </Sheet>
       </Drawer>
     </>

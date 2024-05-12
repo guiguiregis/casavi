@@ -27,9 +27,11 @@ import Fab from "@mui/material/Fab";
 import MapIcon from "@mui/icons-material/Map";
 import CssBaseline from "@mui/joy/CssBaseline";
 import { TypographySystemOptions } from "@mui/joy/styles/types";
+import { useSearch } from "@/app/contexts/SearchContext";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
+  const { searchQuery } = useSearch();
   const { push, asPath, query, locale } = router;
   const [filters, setFilters] = useState<any[]>([
     {
@@ -136,9 +138,10 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const { properties, loading, setLoading, error } = useProperties({
     page,
     limit,
-    filter: filters[query.type ? filters.findIndex((filter) => filter.id === query.type) : 0].id,
+    filter: filters[query.type ? filters.findIndex((filter) => filter.id === query.type) : index].id,
     index,
     setTotalPages,
+    query: searchQuery,
   });
 
   useEffect(() => {
@@ -152,52 +155,54 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   }, [searchLoading]);
 
   useEffect(() => {
+    
     if (properties && !loading) {
-      const markers = properties.filter((property) => property.geolocation); //property.type.includes(filters[index].id) &&
-      setMapMarkers(markers);
-      setFilteredProperties(markers);
+      console.log('properties');
+      //const markers = properties.filter((property) => property.geolocation); //property.type.includes(filters[index].id) &&
+      setMapMarkers(properties);
+      setFilteredProperties(properties);
     }
     
-  }, [properties, loading, totalPages, page, index, filters, limit]);
+  }, [properties, loading]);
 
-  useEffect(() => {
-    if (index) {
-      // Initialize an empty object to construct new query params
-      let newQuery: { [key: string]: any } = {};
+  // useEffect(() => {
+  //   if (index) {
+  //     // Initialize an empty object to construct new query params
+  //     let newQuery: { [key: string]: any } = {};
 
-      // Append parameters only if they differ from default values
-      newQuery["type"] = filters[index].id;
-      if (price && price !== "") newQuery["price"] = price;
-      if (size && size !== "") newQuery["size"] = size;
-      if (bedrooms && bedrooms !== "") newQuery["bedrooms"] = bedrooms;
-      if (bathrooms && bathrooms !== "") newQuery["bathrooms"] = bathrooms;
-      if (status && status !== "") newQuery["status"] = status;
-      if (amenities.length > 0) newQuery["amenities"] = amenities.join(",");
+  //     // Append parameters only if they differ from default values
+  //     newQuery["type"] = filters[index].id;
+  //     if (price && price !== "") newQuery["price"] = price;
+  //     if (size && size !== "") newQuery["size"] = size;
+  //     if (bedrooms && bedrooms !== "") newQuery["bedrooms"] = bedrooms;
+  //     if (bathrooms && bathrooms !== "") newQuery["bathrooms"] = bathrooms;
+  //     if (status && status !== "") newQuery["status"] = status;
+  //     if (amenities.length > 0) newQuery["amenities"] = amenities.join(",");
 
-      const searchString = new URLSearchParams(newQuery).toString();
+  //     const searchString = new URLSearchParams(newQuery).toString();
 
-      push(`/?${searchString}`);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [amenities, bathrooms, bedrooms, index, price, size, status, page]);
+  //     push(`/?${searchString}`);
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [amenities, bathrooms, bedrooms, index, price, size, status, page]);
 
-  useEffect(() => {
-    if (query.type) {
-      const index = filters.findIndex((filter) => filter.id === query.type);
-      setIndex(index);
-    }
-    setPrice(query.price ? query.price.toString() : "");
-    setSize(query.size ? query.size.toString() : "");
-    setBedrooms(query.bedrooms ? query.bedrooms.toString() : "");
-    setBathrooms(query.bathrooms ? query.bathrooms.toString() : "");
-    setStatus(query.status ? query.status.toString() : "");
-    if(query.amenities) {
-      const amenities = query.amenities as string | any;
-      setAmenities(amenities.split(","));
-    }
-    setLoading(true);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router.isReady]);
+  // useEffect(() => {
+  //   if (query.type) {
+  //     const index = filters.findIndex((filter) => filter.id === query.type);
+  //     setIndex(index);
+  //   }
+  //   setPrice(query.price ? query.price.toString() : "");
+  //   setSize(query.size ? query.size.toString() : "");
+  //   setBedrooms(query.bedrooms ? query.bedrooms.toString() : "");
+  //   setBathrooms(query.bathrooms ? query.bathrooms.toString() : "");
+  //   setStatus(query.status ? query.status.toString() : "");
+  //   if(query.amenities) {
+  //     const amenities = query.amenities as string | any;
+  //     setAmenities(amenities.split(","));
+  //   }
+  //   setLoading(true);
+  // // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [router.isReady]);
 
   const handlePageChange = (event: any, value: any) => {
     scrollToTop();

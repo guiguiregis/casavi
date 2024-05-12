@@ -10,6 +10,7 @@ import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import Box from "@mui/material/Box";
 import Link from "next/link";
 import { useAuth } from "../contexts/AuthContext";
+import TuneIcon from "@mui/icons-material/Tune";
 import {
   Button,
   DialogTitle,
@@ -25,20 +26,25 @@ import {
 } from "@mui/joy";
 import AuthModal, { handleLogout } from "./AuthModal";
 import { useState } from "react";
-import { Dialog, Divider } from "@mui/material";
+import { Dialog, Divider, useMediaQuery } from "@mui/material";
 import { useRouter } from "next/router";
 import IconComponent from "./IconComponent";
 import { AuthContextType } from "../utils/interfaces";
 import FormControl from "@mui/joy/FormControl";
 import Input from "@mui/joy/Input";
+import { useSearch } from "../contexts/SearchContext";
 
 const Header = () => {
   const { user, profile }: any = useAuth();
+  const { searchQuery, setSearchQuery,openFilter,setOpenFilter } = useSearch();
   const locale = useRouter().locale;
   const [open, setOpen] = useState(false);
+  const [logType, setLogType] = useState(true);
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+
+  const matches = useMediaQuery("(max-width:950px)");
 
   const profileMenu = [
     {
@@ -75,7 +81,7 @@ const Header = () => {
         >
           <Box
             sx={{
-              display: {xs:'none',sm:'flex',md:'flex',lg:"flex"},
+              display: { xs: "none", sm: "flex", md: "flex", lg: "flex" },
               alignContent: "center",
               justifyContent: "center",
               alignItems: "center",
@@ -102,12 +108,19 @@ const Header = () => {
 
               width: "100%",
               mx: { xs: 0, md: "55px", lg: "55px" },
-              ml: {xs:1, md:0}
+              ml: { xs: 1, md: 0 },
             }}
           >
-            <FormControl>
+            <FormControl
+              sx={{
+                width: "100%",
+              }}
+            >
               <Input
+                fullWidth
                 type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={locale === "en" ? "Search" : "Buscar"}
                 startDecorator={
                   <IconButton>
@@ -119,8 +132,16 @@ const Header = () => {
                     />
                   </IconButton>
                 }
+                endDecorator={
+                  matches && (
+                    <IconButton onClick={() => setOpenFilter(true)}>
+                      <TuneIcon />
+                    </IconButton>
+                  )
+                }
                 sx={{
-                  width: { xs: "200px", sm: "440px", md: "440px", lg: "440px" },
+                  width: { xs: "auto", sm: "440px", md: "440px", lg: "440px" },
+
                   height: "44px",
                   borderRadius: "8px",
                   boxShadow: "none",
@@ -154,24 +175,27 @@ const Header = () => {
             }}
           >
             {user ? (
-              <><IconButton
-                aria-label="notifications"
-                sx={{
-                  color: "#A2A0B0",
-                  display: {  md: 'flex', lg: "flex" },
-                }}
-              >
-                <IconComponent
-                  src="/images/notification.png"
-                  alt="Notifications"
-                  width={24}
-                  height={24} />
-              </IconButton><Dropdown>
+              <>
+                <IconButton
+                  aria-label="notifications"
+                  sx={{
+                    color: "#A2A0B0",
+                    display: { md: "flex", lg: "flex" },
+                  }}
+                >
+                  <IconComponent
+                    src="/images/notification.png"
+                    alt="Notifications"
+                    width={24}
+                    height={24}
+                  />
+                </IconButton>
+                <Dropdown>
                   <MenuButton
                     sx={{
                       border: "none",
                       borderRadius: "8px",
-                      padding: {xs:'0px',lg:"10px"},
+                      padding: { xs: "0px", lg: "10px" },
                       "&:hover": {
                         padding: "10px",
                         borderRadius: "25px",
@@ -191,7 +215,8 @@ const Header = () => {
                         fontSize="large"
                         sx={{
                           color: "#A2A0B0",
-                        }} />
+                        }}
+                      />
                       <Typography
                         sx={{
                           display: { xs: "none", sm: "flex", lg: "flex" },
@@ -206,7 +231,9 @@ const Header = () => {
                         }}
                       >
                         {user && (profile?.first_name || profile?.last_name) // Checks if user is logged in and either name field has content
-                          ? `${profile?.first_name || ""} ${profile?.last_name || ""}`.trim() // Trims any extra whitespace if one of the names is missing
+                          ? `${profile?.first_name || ""} ${
+                              profile?.last_name || ""
+                            }`.trim() // Trims any extra whitespace if one of the names is missing
                           : "Sign Up/Log In"}
                       </Typography>
                     </Box>
@@ -235,36 +262,65 @@ const Header = () => {
                       </MenuItem>
                     ))}
                   </Menu>
-                </Dropdown></>
+                </Dropdown>
+              </>
             ) : (
-              <IconButton
-                aria-label="account"
-                onClick={handleOpen}
-                sx={{
-                  color: "#A2A0B0",
-                  gap: "10px",
-                  padding: "10px",
-                  "&:hover": {
-                    padding: "10px",
-                    borderRadius: "25px",
-                  },
-                }}
-              >
-                <AccountCircle fontSize="large" />
-                <Typography
+              !matches && (
+                <Box
                   sx={{
-                    display: { xs: "none", lg: "inline" },
-                    fontweight: "bold",
-                    fontFamily: "Poppins",
-                    fontSize: "14px",
-                    color: "#535861",
+                    display: "flex",
+                    alignContent: "center",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "10px",
                   }}
                 >
-                  {locale === "en"
-                    ? "Sign Up/Login"
-                    : "Iniciar sesión/Registrarse"}
-                </Typography>
-              </IconButton>
+                  <Button
+                    aria-label="account"
+                    onClick={() => {
+                      setLogType(true);
+                      handleOpen();
+                    }}
+                    sx={{
+                      width: "fit-content",
+                      minWidth: "90px",
+                      whiteSpace: "nowrap",
+                      color: "#7b6cd8",
+                      backgroundColor: "white",
+                      border: "1px solid #7b6cd8",
+                      gap: "10px",
+                      padding: "10px",
+                      "&:hover": {
+                        padding: "10px",
+                        color: "white",
+                      },
+                    }}
+                  >
+                    {locale === "en" ? "Login" : "Iniciar sesión"}
+                  </Button>
+                  <Button
+                    aria-label="account"
+                    onClick={() => {
+                      setLogType(false);
+                      handleOpen();
+                    }}
+                    sx={{
+                      width: "fit-content",
+                      minWidth: "90px",
+                      whiteSpace: "nowrap",
+                      color: "white",
+                      backgroundColor: "#7b6cd8",
+                      gap: "10px",
+                      padding: "10px",
+                      "&:hover": {
+                        padding: "10px",
+                      },
+                    }}
+                  >
+                    {locale === "en" ? "Sign Up" : "Registrarse"}
+                  </Button>
+                </Box>
+              )
             )}
           </Box>
         </Toolbar>
@@ -280,7 +336,7 @@ const Header = () => {
           }}
         >
           <DialogContent>
-            <AuthModal closeDialog={handleClose} />
+            <AuthModal closeDialog={handleClose} logType={logType} />
           </DialogContent>
         </ModalDialog>
       </Modal>

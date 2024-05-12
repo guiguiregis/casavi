@@ -28,14 +28,15 @@ export const handleLogout = async ({ closeDialog }: any) => {
   }
 };
 
-function AuthModal({ closeDialog }: any) {
+function AuthModal({ closeDialog, logType }: any) {
   //const { user }: any = useAuth();
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [password, setPassword] = useState("");
+  const [companyName, setCompanyName] = useState("");
   const [agent, setAgent] = useState(0);
-  const [isLogin, setIsLogin] = useState(true);
+  const [isLogin, setIsLogin] = useState(logType);
   const [errorMessage, setErrorMessage] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
@@ -63,17 +64,16 @@ function AuthModal({ closeDialog }: any) {
 
     const { data, error } = await action;
     if (error) {
-        console.log("error:", error);
-      setErrorMessage(error.message); 
+      console.log("error:", error);
+      setErrorMessage(error.message);
     } else if (data.user && !isLogin) {
-     
       console.log(" before User data:", data.user);
 
       await addUserToDatabase(data.user);
       closeDialog(); // Close the dialog on successful authentication
     } else {
-        console.log("end User data:", data.user);
-        closeDialog(); // Close the dialog on successful login
+      console.log("end User data:", data.user);
+      closeDialog(); // Close the dialog on successful login
     }
   };
 
@@ -108,7 +108,7 @@ function AuthModal({ closeDialog }: any) {
             role: agent === 0 ? "individual" : "realtor",
           },
         ]);
-        const { data, error } = await supabase.auth.refreshSession()
+      const { data, error } = await supabase.auth.refreshSession();
       if (insertError) {
         console.error("Error inserting new user:", insertError.message);
         setErrorMessage("Failed to create new account! try again later.");
@@ -166,38 +166,50 @@ function AuthModal({ closeDialog }: any) {
         </Box>
       )}
       {!isLogin && (
-        <Box
-        sx={{
-          width: "100%",
-          display: "flex",
-          flexDirection: "row",
-          gap: ".4rem",
-          textAlign: "center",
-        }}
-      >
-        <OutlinedInput
-          //label="First Name"
-          placeholder="First Name"
-          type="text"
-          value={firstName}
-          onChange={(e) => setFirstName(e.target.value)}
-          fullWidth
-          sx={{
-            borderRadius: "12px",
-          }}
-        />
-        <OutlinedInput
-          //label="Last Name"
-          placeholder="Last Name"
-          type="text"
-          value={lastName}
-          onChange={(e) => setLastName(e.target.value)}
-          fullWidth
-          sx={{
-            borderRadius: "12px",
-          }}
-        />
-      </Box>
+        <>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              flexDirection: "row",
+              gap: ".4rem",
+              textAlign: "center",
+            }}
+          >
+            <OutlinedInput
+              //label="First Name"
+              placeholder="First Name"
+              type="text"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              fullWidth
+              sx={{
+                borderRadius: "12px",
+              }}
+            />
+            <OutlinedInput
+              //label="Last Name"
+              placeholder="Last Name"
+              type="text"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              fullWidth
+              sx={{
+                borderRadius: "12px",
+              }}
+            />
+          </Box>
+          {agent === 1 && <OutlinedInput
+            placeholder="Company Name"
+            type="text"
+            value={lastName}
+            onChange={(e) => setCompanyName(e.target.value)}
+            fullWidth
+            sx={{
+              borderRadius: "12px",
+            }}
+          />}
+        </>
       )}
       <OutlinedInput
         //label="Email"

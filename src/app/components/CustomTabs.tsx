@@ -15,7 +15,7 @@ const CustomTabs: FC<TabsProps> = ({data, setValue, value}) => {
   };
 
   return (
-    <Box sx={{ width: "100%", bgcolor: "background.paper" }}>
+    <Box sx={{ width: "100%" }}>
       <Tabs
         value={value}
         onChange={handleChange}
@@ -45,7 +45,7 @@ const CustomTabs: FC<TabsProps> = ({data, setValue, value}) => {
           },
           ".Mui-selected": {
             backgroundColor: "#8771D1",
-            color: '#ffffffdb',
+            color: '#fff8f8db',
           },
           minHeight: '40px', // Reduced height for the overall tabs container
         }}
