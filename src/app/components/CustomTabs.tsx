@@ -45,7 +45,7 @@ const CustomTabs: FC<TabsProps> = ({data, setValue, value}) => {
           },
           ".Mui-selected": {
             backgroundColor: "#8771D1",
-            color: '#fff8f8db',
+            color: '#ffffff',
           },
           minHeight: '40px', // Reduced height for the overall tabs container
         }}
