@@ -102,13 +102,14 @@ const Header = () => {
               display: "flex",
               justifyContent: {
                 xs: "center",
+                sm: "center",
                 md: "flex-start",
                 lg: "flex-start",
               },
 
               width: "100%",
-              mx: { xs: 0, md: "55px", lg: "55px" },
-              ml: { xs: 1, md: 0 },
+              mx: { xs: 0, sm:'55px', md: "55px", lg: "55px" },
+              //ml: { xs: 1, md: 0 },
             }}
           >
             <FormControl
@@ -140,7 +141,7 @@ const Header = () => {
                   )
                 }
                 sx={{
-                  width: { xs: "auto", sm: "440px", md: "440px", lg: "440px" },
+                  width: { xs: "auto", sm: "auto", md: "440px", lg: "440px" },
 
                   height: "44px",
                   borderRadius: "8px",

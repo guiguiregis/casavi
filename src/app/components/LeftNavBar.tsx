@@ -150,7 +150,7 @@ export default function LeftNavBar() {
     setSelectedIndex(newValue);
   };
 
-  const matches = useMediaQuery("(max-width:950px)");
+  const matches = useMediaQuery("(max-width:768px)");
 
   return matches ? (
     <Tabs

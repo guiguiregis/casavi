@@ -169,7 +169,7 @@ const Filters: FC<FilterProps> = (props) => {
   };
 
   const matches = useMediaQuery("(max-width:950px)");
-  const matchesFilter = useMediaQuery("(max-width:475px)");
+  const matchesFilter = useMediaQuery("(max-width:768px)");
   const matchesFilter2 = useMediaQuery("(max-width:590px)");
 
   return (

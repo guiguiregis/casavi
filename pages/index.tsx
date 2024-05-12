@@ -217,7 +217,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     });
   };
 
-  const matches = useMediaQuery("(max-width:950px)");
+  const matches = useMediaQuery("(max-width:7680px)");
 
   return (
     <Box sx={{ marginTop: "90px" }}>
