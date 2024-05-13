@@ -432,8 +432,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               }}
               sx={{
                 position: "fixed",
-                bottom: matches ? 90 : 20,
-                right: 20,
+                bottom: matches ? 70 : 20,
+                right: 15,
                 backgroundColor: "white",
               }}
             >

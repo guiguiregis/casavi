@@ -17,6 +17,9 @@ import IconComponent from "./IconComponent";
 import { Tooltip } from "@mui/joy";
 import { Tab, Tabs, useMediaQuery } from "@mui/material";
 import { AccountCircle } from "@mui/icons-material";
+import BottomNavigation from "@mui/material/BottomNavigation";
+import BottomNavigationAction from "@mui/material/BottomNavigationAction";
+import Paper from "@mui/material/Paper";
 
 const drawerWidth = 80;
 
@@ -126,7 +129,7 @@ export default function LeftNavBar() {
         <AccountCircle
           fontSize="large"
           sx={{
-            color: "#A2A0B0",
+            color: "#ffffff",
           }}
         />
       ),
@@ -140,9 +143,16 @@ export default function LeftNavBar() {
     return index >= 0 ? index : 0;
   });
 
+  const [openProfile, setOpenProfile] = useState(false);
+
   const handleNavigation = (path: string, index: any, locale: any) => {
-    router.push(`/${locale}${path}`);
-    setSelectedIndex(index);
+    if (path === "") {
+      setSelectedIndex(index);
+      setOpenProfile(!openProfile);
+    } else {
+      router.push(`/${locale}${path}`);
+      setSelectedIndex(index);
+    }
     localStorage.setItem("selectedIndex", JSON.stringify(index));
   };
 
@@ -153,66 +163,71 @@ export default function LeftNavBar() {
   const matches = useMediaQuery("(max-width:768px)");
 
   return matches ? (
-    <Tabs
-      value={selectedIndex}
-      centered
-      sx={{
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        borderTop: "1px solid #e0e0e0",
-        backgroundColor: "#ffffff",
-        zIndex: 5000,
-      }}
+    <Paper
+      sx={{ position: "fixed", bottom: 0, left: 0, right: 0,zIndex: 5000 }}
+      elevation={3}
     >
-      {menu.map((item, index) => (
-        <Tab
-          key={index}
-          icon={
-            <ListItem
-              button
-              key={item.text}
-              selected={selectedIndex === index}
-              onClick={() => handleNavigation(item.path, index, locale)}
-              sx={{
-                width: "48px", // adjust the width to match your screenshot
-                height: "48px", // adjust the height to match your screenshot
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-
-                "&:hover": {
-                  backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                  borderRadius: "8px", // adjust the border radius to match your screenshot
-                  //width: "48px", // adjust the width to match your screenshot
+      <BottomNavigation
+        value={selectedIndex}
+        //centered
+        // sx={{
+        //   position: "fixed",
+        //   bottom: 0,
+        //   left: 0,
+        //   right: 0,
+        //   borderTop: "1px solid #e0e0e0",
+        //   backgroundColor: "#ffffff",
+        //   zIndex: 5000,
+        // }}
+      >
+        {menu.map((item, index) => (
+          <BottomNavigationAction
+            key={index}
+            icon={
+              <ListItem
+                button
+                key={item.text}
+                selected={selectedIndex === index}
+                onClick={() => handleNavigation(item.path, index, locale)}
+                sx={{
+                  width: "48px", // adjust the width to match your screenshot
                   height: "48px", // adjust the height to match your screenshot
-                },
-                "&.Mui-selected": {
-                  backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                  borderRadius: "8px", // adjust the border radius to match your screenshot
-                  //width: "48px", // adjust the width to match your screenshot
-                  height: "48px", // adjust the height to match your screenshot
-                  "&:hover": {
-                    backgroundColor: "#8871d1", // adjust the color for hover on selected item
-                  },
-                },
-                "& .MuiListItemIcon-root": {
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
-                  //minWidth: 0, // this is to prevent default MUI styles
-                },
-              }}
-            >
-              <ListItemIcon>
-                {selectedIndex === index ? item.selectedIcon : item.icon}
-              </ListItemIcon>
-            </ListItem>
-          }
-        />
-      ))}
-    </Tabs>
+
+                  "&:hover": {
+                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                    borderRadius: "8px", // adjust the border radius to match your screenshot
+                    //width: "48px", // adjust the width to match your screenshot
+                    height: "48px", // adjust the height to match your screenshot
+                  },
+                  "&.Mui-selected": {
+                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                    borderRadius: "8px", // adjust the border radius to match your screenshot
+                    //width: "48px", // adjust the width to match your screenshot
+                    height: "48px", // adjust the height to match your screenshot
+                    "&:hover": {
+                      backgroundColor: "#8871d1", // adjust the color for hover on selected item
+                    },
+                  },
+                  "& .MuiListItemIcon-root": {
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    //minWidth: 0, // this is to prevent default MUI styles
+                  },
+                }}
+              >
+                <ListItemIcon>
+                  {selectedIndex === index ? item.selectedIcon : item.icon}
+                </ListItemIcon>
+              </ListItem>
+            }
+          />
+        ))}
+      </BottomNavigation>
+    </Paper>
   ) : (
     <Drawer
       sx={{

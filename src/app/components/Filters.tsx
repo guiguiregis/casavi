@@ -348,12 +348,13 @@ const Filters: FC<FilterProps> = (props) => {
       >
         <Sheet
           sx={{
-            p: 2,
+            p: 1,
             display: "flex",
             flexDirection: "column",
             gap: 2,
             height: "100%",
             overflow: "auto",
+            mt:4
           }}
         >
           <ModalClose />

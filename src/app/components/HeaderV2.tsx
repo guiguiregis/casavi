@@ -122,7 +122,7 @@ const Header = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={locale === "en" ? "Search" : "Buscar"}
+                placeholder={locale === "en" ? "Search a property" : "Buscar una propiedad"}
                 startDecorator={
                   <IconButton>
                     <IconComponent
@@ -136,7 +136,9 @@ const Header = () => {
                 endDecorator={
                   matches && (
                     <IconButton onClick={() => setOpenFilter(true)}>
-                      <TuneIcon />
+                      <TuneIcon sx={{
+                        color: "#A2A0B0",
+                      }} />
                     </IconButton>
                   )
                 }
