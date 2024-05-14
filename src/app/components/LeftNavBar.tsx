@@ -182,7 +182,7 @@ export default function LeftNavBar() {
   ) => {
     if (path === "") {
       setAnchorEl(event.currentTarget);
-      setSelectedIndex(index);
+      //setSelectedIndex(index);
       setOpenProfile(!openProfile);
     } else {
       router.push(`/${locale}${path}`);
@@ -211,7 +211,7 @@ export default function LeftNavBar() {
                 sx={{
                   padding: 0,
                   minWidth: 0,
-                  
+
                 }}
                 key={index}
                 icon={

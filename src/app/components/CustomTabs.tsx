@@ -37,15 +37,16 @@ const CustomTabs: FC<TabsProps> = ({data, setValue, value}) => {
           },
           ".MuiTab-root": {
             borderRadius: "25px",
-            margin: "0 5px",
+            margin: "0 6px",
             fontSize: "14px",
             minHeight: "32px", // Reduced height for the tab items
             padding: "6px 12px", // Adjust padding to reduce height further if necessary
             textTransform: 'none',
           },
           ".Mui-selected": {
-            backgroundColor: "#8771D1",
             color: '#ffffff',
+            backgroundColor: "#8771D1",
+            
           },
           minHeight: '40px', // Reduced height for the overall tabs container
         }}

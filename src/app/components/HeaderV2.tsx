@@ -44,7 +44,7 @@ const Header = () => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  const matches = useMediaQuery("(max-width:950px)");
+  const matches = useMediaQuery("(max-width:768px)");
 
   const profileMenu = [
     {
