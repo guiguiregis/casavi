@@ -177,7 +177,7 @@ const Header = () => {
               gap: "1px",
             }}
           >
-            {user ? (
+            {user && !matches ? (
               <>
                 <IconButton
                   aria-label="notifications"
