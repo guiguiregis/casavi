@@ -282,12 +282,19 @@ const Filters: FC<FilterProps> = (props) => {
                   <Skeleton
                     key={i}
                     variant="circular"
-                    width={50}
+                    width={40}
                     loading={loading}
                   >
                     {filter.icon}
                   </Skeleton>
-                  <Skeleton key={i} variant="text" width={60} loading={loading}>
+                  {/* <Skeleton key={i} variant="text" width={50} loading={loading}> */}
+                  <Skeleton
+                        key={i}
+                        variant="rectangular"
+                        width={50}
+                        sx={{ borderRadius: "8px" }}
+                        loading={loading}
+                  >
                     <Typography
                       sx={{
                         fontFamily: "Poppins",
@@ -319,7 +326,7 @@ const Filters: FC<FilterProps> = (props) => {
             <Button
               startDecorator={<TuneIcon />}
               sx={{
-                mx: 4,
+                mx: 3,
                 mb: 0.6,
                 height: 40,
                 backgroundColor: "#f8f5f5",

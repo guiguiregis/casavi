@@ -203,75 +203,58 @@ export default function LeftNavBar() {
       elevation={3}
     >
       <BottomNavigation value={selectedIndex}>
-        {menu.map((item, index) => {
-          if (item.text === "Messages" && !user) return null;
-          else
-            return (
-              <BottomNavigationAction
+        {menu.map((item, index) => (
+          <BottomNavigationAction
+            sx={{
+              padding: 0,
+              minWidth: 0,
+            }}
+            key={index}
+            icon={
+              <ListItem
+                button
+                key={item.text}
+                selected={selectedIndex === index}
+                onClick={(e) => handleNavigation(item.path, index, locale, e)}
                 sx={{
+                  width: "48px", // adjust the width to match your screenshot
+                  height: "48px", // adjust the height to match your screenshot
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
                   padding: 0,
-                  minWidth: 0,
-
+                  "&:hover": {
+                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                    borderRadius: "8px", // adjust the border radius to match your screenshot
+                    //width: "48px", // adjust the width to match your screenshot
+                    height: "48px", // adjust the height to match your screenshot
+                  },
+                  "&.Mui-selected": {
+                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                    borderRadius: "8px", // adjust the border radius to match your screenshot
+                    //width: "48px", // adjust the width to match your screenshot
+                    height: "48px", // adjust the height to match your screenshot
+                    "&:hover": {
+                      backgroundColor: "#8871d1", // adjust the color for hover on selected item
+                    },
+                  },
+                  "& .MuiListItemIcon-root": {
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    //minWidth: 0, // this is to prevent default MUI styles
+                  },
                 }}
-                key={index}
-                icon={
-                  <ListItem
-                    button
-                    key={item.text}
-                    selected={selectedIndex === index}
-                    onClick={(e) =>
-                      handleNavigation(item.path, index, locale, e)
-                    }
-                    sx={{
-                      width: "48px", // adjust the width to match your screenshot
-                      height: "48px", // adjust the height to match your screenshot
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      padding: 0,
-                      "&:hover": {
-                        backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                        borderRadius: "8px", // adjust the border radius to match your screenshot
-                        //width: "48px", // adjust the width to match your screenshot
-                        height: "48px", // adjust the height to match your screenshot
-                      },
-                      "&.Mui-selected": {
-                        backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                        borderRadius: "8px", // adjust the border radius to match your screenshot
-                        //width: "48px", // adjust the width to match your screenshot
-                        height: "48px", // adjust the height to match your screenshot
-                        "&:hover": {
-                          backgroundColor: "#8871d1", // adjust the color for hover on selected item
-                        },
-                      },
-                      "& .MuiListItemIcon-root": {
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        //minWidth: 0, // this is to prevent default MUI styles
-                      },
-                    }}
-                  >
-                    <ListItemIcon>
-                      {selectedIndex === index ? item.selectedIcon : item.icon}
-                    </ListItemIcon>
-                  </ListItem>
-                }
-              />
-            );
-        })}
+              >
+                <ListItemIcon>
+                  {selectedIndex === index ? item.selectedIcon : item.icon}
+                </ListItemIcon>
+              </ListItem>
+            }
+          />
+        ))}
       </BottomNavigation>
       <Dropdown>
-        {/* <Menu
-          open={openProfile}
-          anchorEl={anchorEl}
-          onClose={() => setOpenProfile(false)}
-          sx={{ mt: 1, mb: 2, zIndex: 5000 }}
-        >
-          <MenuItem onClick={() => setOpenProfile(false)}>Profile</MenuItem>
-          <MenuItem onClick={() => setOpenProfile(false)}>Settings</MenuItem>
-          <MenuItem onClick={() => setOpenProfile(false)}>Logout</MenuItem>
-        </Menu> */}
         <Menu
           open={openProfile}
           anchorEl={anchorEl}
@@ -370,63 +353,59 @@ export default function LeftNavBar() {
       >
         {menu
           .filter((itm) => itm.path !== "")
-          .map((item, index) => {
-            if (item.text === "Messages" && !user) return null;
-            else
-              return (
-                <Tooltip
-                  key={index}
-                  title={item.text}
-                  arrow
-                  placement="bottom"
-                  sx={
-                    {
-                      //backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                    }
-                  }
-                >
-                  <ListItem
-                    button
-                    key={item.text}
-                    selected={selectedIndex === index}
-                    onClick={() => handleNavigation(item.path, index, locale)}
-                    sx={{
-                      width: "48px", // adjust the width to match your screenshot
-                      height: "48px", // adjust the height to match your screenshot
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
+          .map((item, index) => (
+            <Tooltip
+              key={index}
+              title={item.text}
+              arrow
+              placement="bottom"
+              sx={
+                {
+                  //backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                }
+              }
+            >
+              <ListItem
+                button
+                key={item.text}
+                selected={selectedIndex === index}
+                onClick={() => handleNavigation(item.path, index, locale)}
+                sx={{
+                  width: "48px", // adjust the width to match your screenshot
+                  height: "48px", // adjust the height to match your screenshot
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
 
-                      "&:hover": {
-                        backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                        borderRadius: "8px", // adjust the border radius to match your screenshot
-                        width: "48px", // adjust the width to match your screenshot
-                        height: "48px", // adjust the height to match your screenshot
-                      },
-                      "&.Mui-selected": {
-                        backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                        borderRadius: "8px", // adjust the border radius to match your screenshot
-                        width: "48px", // adjust the width to match your screenshot
-                        height: "48px", // adjust the height to match your screenshot
-                        "&:hover": {
-                          backgroundColor: "#8871d1", // adjust the color for hover on selected item
-                        },
-                      },
-                      "& .MuiListItemIcon-root": {
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        minWidth: 0, // this is to prevent default MUI styles
-                      },
-                    }}
-                  >
-                    <ListItemIcon>
-                      {selectedIndex === index ? item.selectedIcon : item.icon}
-                    </ListItemIcon>
-                  </ListItem>
-                </Tooltip>
-              );
-          })}
+                  "&:hover": {
+                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                    borderRadius: "8px", // adjust the border radius to match your screenshot
+                    width: "48px", // adjust the width to match your screenshot
+                    height: "48px", // adjust the height to match your screenshot
+                  },
+                  "&.Mui-selected": {
+                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
+                    borderRadius: "8px", // adjust the border radius to match your screenshot
+                    width: "48px", // adjust the width to match your screenshot
+                    height: "48px", // adjust the height to match your screenshot
+                    "&:hover": {
+                      backgroundColor: "#8871d1", // adjust the color for hover on selected item
+                    },
+                  },
+                  "& .MuiListItemIcon-root": {
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    minWidth: 0, // this is to prevent default MUI styles
+                  },
+                }}
+              >
+                <ListItemIcon>
+                  {selectedIndex === index ? item.selectedIcon : item.icon}
+                </ListItemIcon>
+              </ListItem>
+            </Tooltip>
+          ))}
       </List>
       {/* Add more items or sections here */}
     </Drawer>
