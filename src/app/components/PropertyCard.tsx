@@ -38,7 +38,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
     );
   };
 
-  const handleDotClick = (index: string | number | bigint | ((prevState: number) => number) | null | undefined) => {
+  const handleDotClick = (index: any) => {
     setCurrentImageIndex(index);
   };
 
