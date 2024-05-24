@@ -47,6 +47,7 @@ import { CssVarsProvider } from "@mui/joy/styles";
 import Skeleton from "@mui/joy/Skeleton";
 import Slider, { sliderClasses } from "@mui/joy/Slider";
 import { useSearch } from "../contexts/SearchContext";
+import Badge from "@mui/joy/Badge";
 //import Select from "@mui/joy/Select";
 //import Option from "@mui/joy/Option";
 
@@ -99,21 +100,23 @@ const Filters: FC<FilterProps> = (props) => {
     setSelectedAmenities,
     customAmenity,
     setCustomAmenity,
+    filterCount,
+    setFilterCount,
   } = useSearch();
-  //const [open, setOpen] = React.useState(false);
-  // const [status, setStatus] = React.useState("For Sale");
-  // const [rentalOptions, setRentalOptions] =
-  //   React.useState("Rental Unfurnished");
-  // const [type, setType] = React.useState("house");
+  const [_status, set_Status] = React.useState("");
+  const [_rentalOptions, set_RentalOptions] = React.useState("");
+  const [_type, set_Type] = React.useState("");
   const [price, setPrice] = React.useState([0, 100]);
-  // const [priceRange, setPriceRange] = React.useState([100000, 500000]);
+  const [_priceRange, set_PriceRange] = React.useState([100000, 500000]);
   const [size, setSize] = React.useState([0, 100]);
-  // const [sizeRange, setSizeRange] = React.useState([100, 6900]);
-  // const [stat, setStat] = React.useState("New");
-  // const [bedrooms, setBedrooms] = React.useState("1" as unknown as number);
-  // const [bathrooms, setBathrooms] = React.useState("1" as unknown as number);
-  // const [selectedAmenities, setSelectedAmenities] = React.useState<string[]>([]);
-  // const [customAmenity, setCustomAmenity] = React.useState("");
+  const [_sizeRange, set_SizeRange] = React.useState([100, 6900]);
+  const [_stat, set_Stat] = React.useState("");
+  const [_bedrooms, set_Bedrooms] = React.useState("0" as unknown as number);
+  const [_bathrooms, set_Bathrooms] = React.useState("0" as unknown as number);
+  const [_selectedAmenities, set_SelectedAmenities] = React.useState<string[]>(
+    []
+  );
+  const [_customAmenity, set_CustomAmenity] = React.useState("");
   const [amenities, setAmenities] = React.useState([
     "Free Parking",
     "Home security",
@@ -127,7 +130,7 @@ const Filters: FC<FilterProps> = (props) => {
     const {
       target: { value },
     } = event;
-    setSelectedAmenities(
+    set_SelectedAmenities(
       // On autofill we get a stringified value.
       typeof value === "string" ? value.split(",") : value
     );
@@ -161,7 +164,7 @@ const Filters: FC<FilterProps> = (props) => {
 
   const handlePriceChange = (event: any, newValue: any) => {
     setPrice(newValue);
-    setPriceRange([
+    set_PriceRange([
       mapSliderValueToPrice(newValue[0]),
       mapSliderValueToPrice(newValue[1]),
     ]);
@@ -169,7 +172,7 @@ const Filters: FC<FilterProps> = (props) => {
 
   const handleSizeChange = (event: any, newValue: any) => {
     setSize(newValue);
-    setSizeRange([
+    set_SizeRange([
       mapSliderValueToSize(newValue[0]),
       mapSliderValueToSize(newValue[1]),
     ]);
@@ -191,10 +194,55 @@ const Filters: FC<FilterProps> = (props) => {
     return Math.round(100 + (sliderValue / 100) * 6800);
   };
 
-  const handleChange = (event:any, newValue:any) => {
+  const handleChange = (event: any, newValue: any) => {
     setIndex(newValue);
-    console.log('nval',newValue);
     setSearchLoading(true);
+    setPage(1);
+    scrollBack();
+  };
+
+  const applyFilters = () => {
+    let updatedFilterCount = 0;
+    if(_status !== ""){
+      updatedFilterCount++;
+    }
+    setStatus(_status);
+    if(_rentalOptions !== ""){
+      updatedFilterCount++;
+    }
+    setRentalOptions(_rentalOptions);
+    if(_type !== ""){
+      updatedFilterCount++;
+    }
+    setType(_type);
+    if(_priceRange[0] !== 100000 || _priceRange[1] !== 500000){
+      updatedFilterCount++;
+    }
+    setPriceRange(_priceRange);
+    if(_sizeRange[0] !== 100 || _sizeRange[1] !== 6900){
+      updatedFilterCount++;
+    }
+    setSizeRange(_sizeRange);
+    if(_stat !== ""){
+      updatedFilterCount++;
+    }
+    setStat(_stat);
+    if(_bedrooms > 0){
+      updatedFilterCount++;
+    }
+    setBedrooms(_bedrooms);
+    if(_bathrooms > 0){
+      updatedFilterCount++;
+    }
+    setBathrooms(_bathrooms);
+    if(_selectedAmenities.length > 0){
+      updatedFilterCount++;
+    }
+    setSelectedAmenities(_selectedAmenities);
+    setCustomAmenity(_customAmenity);
+    setFilterCount(updatedFilterCount);
+    setOpenFilter(false);
+    setLoading(true);
     setPage(1);
     scrollBack();
   };
@@ -289,11 +337,11 @@ const Filters: FC<FilterProps> = (props) => {
                   </Skeleton>
                   {/* <Skeleton key={i} variant="text" width={50} loading={loading}> */}
                   <Skeleton
-                        key={i}
-                        variant="rectangular"
-                        width={50}
-                        sx={{ borderRadius: "8px" }}
-                        loading={loading}
+                    key={i}
+                    variant="rectangular"
+                    width={50}
+                    sx={{ borderRadius: "8px" }}
+                    loading={loading}
                   >
                     <Typography
                       sx={{
@@ -323,15 +371,36 @@ const Filters: FC<FilterProps> = (props) => {
               mx: 4,
             }}
           >
+            {/* <Badge>
+              
+            </Badge> */}
             <Button
-              startDecorator={<TuneIcon />}
+              startDecorator={
+                <Badge size="md" badgeContent={filterCount} invisible={filterCount>0?false:true}
+                // anchorOrigin={{
+                //   vertical: 'top',
+                //   horizontal: 'left',
+                // }}
+                badgeInset="-20% -250%"
+                slotProps={{
+                  badge: {
+                    sx: {
+                      bgcolor: "#7b6cd8",
+                      color: "white",
+                    },
+                  },
+                }}
+                >
+                  <TuneIcon />
+                </Badge>
+            }
               sx={{
                 mx: 3,
                 mb: 0.6,
                 height: 40,
                 backgroundColor: "#f8f5f5",
-                border: matchesFilter ? "none" : "1px solid #A2A0B0",
-                color: "#A2A0B0",
+                border: filterCount > 0 ? "2px solid #7b6cd8" : "1px solid #A2A0B0",
+                color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
                 "&:hover": {
                   backgroundColor: "#7b6cd8",
                   border: matchesFilter ? "none" : "1px solid #7b6cd8",
@@ -349,6 +418,7 @@ const Filters: FC<FilterProps> = (props) => {
         open={openFilter}
         onClose={toggleDrawer(false)}
         anchor="right"
+        size={matches ? "lg" : "md"}
         sx={{
           zIndex: 10000,
         }}
@@ -361,22 +431,26 @@ const Filters: FC<FilterProps> = (props) => {
             gap: 2,
             height: "100%",
             overflow: "auto",
-            mt:4
+            mt: 4,
+            width: "100%",
           }}
         >
           <ModalClose />
           <DialogTitle>Filters</DialogTitle>
           <Divider inset="none" />
           <DialogContent sx={{ gap: 2 }}>
+
             <FormControl>
               <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
                 Property Selling Status
               </FormLabel>
               <RadioGroup
-                value={status || ""}
+                value={_status || ""}
                 onChange={(event) => {
-                  setStatus(event.target.value);
-                  setRentalOptions("");
+                  //event.target.value
+                  const selectedValue = event.target.value;
+                  set_Status(event.target.value);
+                  set_RentalOptions("");
                 }}
               >
                 <Box
@@ -400,7 +474,7 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
-                        ...(status === item.name && {
+                        ...(_status === item.name && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
                         }),
@@ -414,14 +488,14 @@ const Filters: FC<FilterProps> = (props) => {
                       <Radio
                         disableIcon
                         overlay
-                        checked={status === item.name}
+                        checked={_status === item.name}
                         variant="outlined"
                         value={item.name}
                         sx={{ mt: -2 }}
                         slotProps={{
                           action: {
                             sx: {
-                              ...(status === item.name && {
+                              ...(_status === item.name && {
                                 borderWidth: 2,
                                 borderColor: "#7b6cd8",
                               }),
@@ -436,7 +510,7 @@ const Filters: FC<FilterProps> = (props) => {
                   ))}
                 </Box>
               </RadioGroup>
-              {status === "For Rent" && (
+              {_status === "For Rent" && (
                 <>
                   <FormLabel
                     sx={{ typography: "title-sm", fontWeight: "bold" }}
@@ -444,9 +518,13 @@ const Filters: FC<FilterProps> = (props) => {
                     Rental Options
                   </FormLabel>
                   <RadioGroup
-                    value={rentalOptions || ""}
+                    value={_rentalOptions || ""}
                     onChange={(event) => {
-                      setRentalOptions(event.target.value);
+                      set_RentalOptions((prevStatus) =>
+                        prevStatus === event.target.value
+                          ? ""
+                          : event.target.value
+                      );
                     }}
                   >
                     <Box
@@ -474,7 +552,7 @@ const Filters: FC<FilterProps> = (props) => {
                         <Card
                           key={item.name}
                           sx={{
-                            ...(rentalOptions === item.name && {
+                            ...(_rentalOptions === item.name && {
                               color: "white",
                               backgroundColor: "#7b6cd8",
                             }),
@@ -488,7 +566,7 @@ const Filters: FC<FilterProps> = (props) => {
                           <Radio
                             disableIcon
                             overlay
-                            checked={rentalOptions === item.name}
+                            checked={_rentalOptions === item.name}
                             variant="outlined"
                             //color="neutral"
                             value={item.name}
@@ -496,7 +574,7 @@ const Filters: FC<FilterProps> = (props) => {
                             slotProps={{
                               action: {
                                 sx: {
-                                  ...(rentalOptions === item.name && {
+                                  ...(_rentalOptions === item.name && {
                                     borderWidth: 2,
                                     borderColor: "#7b6cd8",
                                   }),
@@ -520,9 +598,11 @@ const Filters: FC<FilterProps> = (props) => {
                 Property Type
               </FormLabel>
               <RadioGroup
-                value={type || ""}
+                value={_type || ""}
                 onChange={(event) => {
-                  setType(event.target.value);
+                  set_Type((prevStatus) =>
+                    prevStatus === event.target.value ? "" : event.target.value
+                  );
                 }}
               >
                 <Box
@@ -537,7 +617,7 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.id}
                       sx={{
-                        ...(type === item.id && {
+                        ...(_type === item.id && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
                         }),
@@ -554,7 +634,7 @@ const Filters: FC<FilterProps> = (props) => {
                       <Radio
                         disableIcon
                         overlay
-                        checked={type === item.id}
+                        checked={_type === item.id}
                         variant="outlined"
                         //color="neutral"
                         value={item.id}
@@ -562,7 +642,7 @@ const Filters: FC<FilterProps> = (props) => {
                         slotProps={{
                           action: {
                             sx: {
-                              ...(type === item.id && {
+                              ...(_type === item.id && {
                                 borderWidth: 2,
                                 borderColor: "#7b6cd8",
                               }),
@@ -658,9 +738,11 @@ const Filters: FC<FilterProps> = (props) => {
                 Status
               </FormLabel>
               <RadioGroup
-                value={stat || ""}
+                value={_stat || ""}
                 onChange={(event) => {
-                  setStat(event.target.value);
+                  set_Stat((prevStatus) =>
+                    prevStatus === event.target.value ? "" : event.target.value
+                  );
                 }}
               >
                 <Box
@@ -688,7 +770,7 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
-                        ...(stat === item.name && {
+                        ...(_stat === item.name && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
                         }),
@@ -702,7 +784,7 @@ const Filters: FC<FilterProps> = (props) => {
                       <Radio
                         disableIcon
                         overlay
-                        checked={stat === item.name}
+                        checked={_stat === item.name}
                         variant="outlined"
                         //color="neutral"
                         value={item.name}
@@ -710,7 +792,7 @@ const Filters: FC<FilterProps> = (props) => {
                         slotProps={{
                           action: {
                             sx: {
-                              ...(stat === item.name && {
+                              ...(_stat === item.name && {
                                 borderWidth: 2,
                                 borderColor: "#7b6cd8",
                               }),
@@ -806,9 +888,9 @@ const Filters: FC<FilterProps> = (props) => {
                 Bedrooms
               </FormLabel>
               <RadioGroup
-                value={bedrooms || 1}
+                value={_bedrooms || 1}
                 onChange={(event) => {
-                  setBedrooms(event.target.value as unknown as number);
+                  set_Bedrooms(event.target.value as unknown as number);
                 }}
               >
                 <Box
@@ -853,10 +935,10 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
-                        display:'flex',
-                        justifyContent:'center',
-                        alignItems:'center',
-                        ...(bedrooms === (item.qty as unknown as number) && {
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        ...(_bedrooms === (item.qty as unknown as number) && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
                         }),
@@ -870,7 +952,7 @@ const Filters: FC<FilterProps> = (props) => {
                       <Radio
                         disableIcon
                         overlay
-                        checked={bedrooms === (item.qty as unknown as number)}
+                        checked={_bedrooms === (item.qty as unknown as number)}
                         variant="outlined"
                         //color="neutral"
                         value={item.qty}
@@ -878,7 +960,7 @@ const Filters: FC<FilterProps> = (props) => {
                         slotProps={{
                           action: {
                             sx: {
-                              ...(bedrooms ===
+                              ...(_bedrooms ===
                                 (item.qty as unknown as number) && {
                                 borderWidth: 2,
                                 borderColor: "#7b6cd8",
@@ -903,9 +985,9 @@ const Filters: FC<FilterProps> = (props) => {
                 Bathrooms
               </FormLabel>
               <RadioGroup
-                value={bathrooms || 1}
+                value={_bathrooms || 1}
                 onChange={(event) => {
-                  setBathrooms(event.target.value as unknown as number);
+                  set_Bathrooms(event.target.value as unknown as number);
                 }}
               >
                 <Box
@@ -950,10 +1032,10 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={item.name}
                       sx={{
-                        display:'flex',
-                        justifyContent:'center',
-                        alignItems:'center',
-                        ...(bathrooms === (item.qty as unknown as number) && {
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        ...(_bathrooms === (item.qty as unknown as number) && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
                         }),
@@ -967,7 +1049,7 @@ const Filters: FC<FilterProps> = (props) => {
                       <Radio
                         disableIcon
                         overlay
-                        checked={bathrooms === (item.qty as unknown as number)}
+                        checked={_bathrooms === (item.qty as unknown as number)}
                         variant="outlined"
                         //color="neutral"
                         value={item.qty}
@@ -975,7 +1057,7 @@ const Filters: FC<FilterProps> = (props) => {
                         slotProps={{
                           action: {
                             sx: {
-                              ...(bathrooms ===
+                              ...(_bathrooms ===
                                 (item.qty as unknown as number) && {
                                 borderWidth: 2,
                                 borderColor: "#7b6cd8",
@@ -1001,7 +1083,7 @@ const Filters: FC<FilterProps> = (props) => {
               </FormLabel>
               <Select
                 multiple
-                value={selectedAmenities}
+                value={_selectedAmenities}
                 onChange={handleAmenityChange}
                 input={<OutlinedInput id="select-multiple-chip" />}
                 MenuProps={{
@@ -1041,7 +1123,7 @@ const Filters: FC<FilterProps> = (props) => {
                 ))}
                 <MenuItem value={"Custom"}>Custom</MenuItem>
               </Select>
-              {selectedAmenities.includes("Custom") && (
+              {_selectedAmenities.includes("Custom") && (
                 <TextField
                   label="Custom Amenity"
                   value={customAmenity}
@@ -1057,6 +1139,7 @@ const Filters: FC<FilterProps> = (props) => {
                 />
               )}
             </FormControl>
+            
           </DialogContent>
           <Divider sx={{ mt: "auto" }} />
           <Stack
@@ -1082,15 +1165,27 @@ const Filters: FC<FilterProps> = (props) => {
                   "24 Hour Security",
                   "Access Control",
                 ]);
-                setBedrooms(1);
-                setBathrooms(1);
+                setBedrooms(0);
+                set_Bedrooms(0);
+                set_Bathrooms(0);
+                setBathrooms(0);
                 setPrice([0, 100]);
                 setSize([0, 100]);
-                setStatus("For Sale");
-                setStat("New");
+                setPriceRange([100000, 500000]);
+                setSizeRange([100, 6900]);
+                set_PriceRange([100000, 500000]);
+                set_SizeRange([100, 6900]);
+                setStatus("");
+                set_Status("");
+                setStat("");
+                set_Stat("");
                 setRentalOptions("");
+                set_RentalOptions("");
+                setType("");
+                set_Type("");
                 setSelectedAmenities([]);
                 setCustomAmenity("");
+                setFilterCount(0);
                 setOpenFilter(false);
               }}
             >
@@ -1099,26 +1194,13 @@ const Filters: FC<FilterProps> = (props) => {
             <Button
               sx={{
                 width: "100%",
-                backgroundColor:'#7b6cd8'
+                backgroundColor: "#7b6cd8",
               }}
               onClick={() => {
-                setOpenFilter(false);
-                console.log("Filters:", {
-                  type,
-                  status,
-                  rentalOptions,
-                  priceRange,
-                  sizeRange,
-                  stat,
-                  bedrooms,
-                  bathrooms,
-                  selectedAmenities,
-                });
+                applyFilters();
               }}
             >
-              {locale === "en"
-                ? "Apply Filters"
-                : "Apply filters"}
+              {locale === "en" ? "Apply Filters" : "Apply filters"}
             </Button>
           </Stack>
         </Sheet>

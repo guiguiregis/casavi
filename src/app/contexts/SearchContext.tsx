@@ -6,17 +6,17 @@ const SearchContext = createContext({
   setSearchQuery: (_query: string) => {},
   openFilter: false,
   setOpenFilter: (_query: boolean) => {},
-  status: "For Sale",
+  status: "",
   setStatus: (_query: string) => {},
-  rentalOptions: "Rental Unfurnished",
+  rentalOptions: "",
   setRentalOptions: (_query: string) => {},
-  type: "house",
+  type: "",
   setType: (_type: string) => {},
   priceRange: [100000, 500000],
   setPriceRange: (_query: number[]) => {},
   sizeRange: [100, 6900],
   setSizeRange: (_query: number[]) => {},
-  stat: "New",
+  stat: "",
   setStat: (_query: string) => {},
   bedrooms: 1,
   setBedrooms: (_query: number) => {},
@@ -26,6 +26,8 @@ const SearchContext = createContext({
   setSelectedAmenities: (_query: string[]) => {},
   customAmenity: "",
   setCustomAmenity: (_query: string) => {},
+  filterCount: 0,
+  setFilterCount: (_query: number) => {},
 });
 
 export const useSearch = () => useContext(SearchContext);
@@ -33,19 +35,20 @@ export const useSearch = () => useContext(SearchContext);
 export const SearchProvider = ({ children }: { children: React.ReactNode }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [openFilter, setOpenFilter] = React.useState(false);
-  const [status, setStatus] = React.useState("For Sale");
+  const [status, setStatus] = React.useState("");
   const [rentalOptions, setRentalOptions] =
-    React.useState("Rental Unfurnished");
-  const [type, setType] = React.useState("house");
+    React.useState("");
+  const [type, setType] = React.useState("");
   const [priceRange, setPriceRange] = React.useState([100000, 500000]);
   const [sizeRange, setSizeRange] = React.useState([100, 6900]);
-  const [stat, setStat] = React.useState("New");
-  const [bedrooms, setBedrooms] = React.useState("1" as unknown as number);
-  const [bathrooms, setBathrooms] = React.useState("1" as unknown as number);
+  const [stat, setStat] = React.useState("");
+  const [bedrooms, setBedrooms] = React.useState("0" as unknown as number);
+  const [bathrooms, setBathrooms] = React.useState("0" as unknown as number);
   const [selectedAmenities, setSelectedAmenities] = React.useState<string[]>(
     []
   );
   const [customAmenity, setCustomAmenity] = React.useState("");
+  const [filterCount, setFilterCount] = React.useState(0);
 
   return (
     <SearchContext.Provider
@@ -74,6 +77,8 @@ export const SearchProvider = ({ children }: { children: React.ReactNode }) => {
         setSelectedAmenities,
         customAmenity,
         setCustomAmenity,
+        filterCount,
+        setFilterCount,
       }}
     >
       {children}

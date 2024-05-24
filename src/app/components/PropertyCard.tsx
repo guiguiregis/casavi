@@ -88,7 +88,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
           <CardCover
             sx={{
               background:
-                "linear-gradient(to top, rgba(0, 0, 0, 0.012), rgba(0,0,0,0) 00px), linear-gradient(to top, rgba(0, 0, 0, 0.741), rgba(0,0,0,0) 100px)",
+                "linear-gradient(to top, rgba(0, 0, 0, 0.736), rgba(0,0,0,0) 100px), linear-gradient(to top, rgba(0, 0, 0, 0.075), rgba(0,0,0,0) 200px)",
             }}
           />
         </AspectRatio>
@@ -120,7 +120,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             }}
           >
             <Link
-              href="#multiple-actions"
+              // href="#multiple-actions"
               overlay
               underline="none"
               sx={{
@@ -148,7 +148,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
               height={16}
             />
             <Link
-              href="#multiple-actions"
+              // href="#multiple-actions"
               sx={{
                 color: "#84878E",
               }}
@@ -158,7 +158,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
           </Typography>
           <Typography level="body-sm">
             <Link
-              href="#multiple-actions"
+              // href="#multiple-actions"
               sx={{
                 color: "#84878E",
               }}
@@ -168,7 +168,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
           </Typography>
           <Typography level="title-md">
             <Link
-              href="#multiple-actions"
+              // href="#multiple-actions"
               overlay
               underline="none"
               sx={{
@@ -176,7 +176,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
               }}
             >
               ${" "}
-              {property.price.length === 1
+              {property.price[0] === property.price[1]
                 ? property.price[0]
                 : property.price[0] +
                   " - " +

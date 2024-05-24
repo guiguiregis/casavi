@@ -23,6 +23,7 @@ import {
   Modal,
   ModalDialog,
   ModalClose,
+  Badge,
 } from "@mui/joy";
 import AuthModal, { handleLogout } from "./AuthModal";
 import { useState } from "react";
@@ -36,7 +37,13 @@ import { useSearch } from "../contexts/SearchContext";
 
 const Header = () => {
   const { user, profile }: any = useAuth();
-  const { searchQuery, setSearchQuery,openFilter,setOpenFilter } = useSearch();
+  const {
+    searchQuery,
+    setSearchQuery,
+    openFilter,
+    setOpenFilter,
+    filterCount,
+  } = useSearch();
   const locale = useRouter().locale;
   const [open, setOpen] = useState(false);
   const [logType, setLogType] = useState(true);
@@ -108,7 +115,7 @@ const Header = () => {
               },
 
               width: "100%",
-              mx: { xs: 0, sm:'55px', md: "55px", lg: "55px" },
+              mx: { xs: 0, sm: "55px", md: "55px", lg: "55px" },
               //ml: { xs: 1, md: 0 },
             }}
           >
@@ -122,7 +129,9 @@ const Header = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={locale === "en" ? "Search a property" : "Buscar una propiedad"}
+                placeholder={
+                  locale === "en" ? "Search a property" : "Buscar una propiedad"
+                }
                 startDecorator={
                   <IconButton>
                     <IconComponent
@@ -136,9 +145,24 @@ const Header = () => {
                 endDecorator={
                   matches && (
                     <IconButton onClick={() => setOpenFilter(true)}>
-                      <TuneIcon sx={{
-                        color: "#A2A0B0",
-                      }} />
+                      <Badge
+                        badgeContent={filterCount}
+                        invisible={filterCount > 0 ? false : true}
+                        slotProps={{
+                          badge: {
+                            sx: {
+                              bgcolor: "#7b6cd8",
+                              color: "white",
+                            },
+                          },
+                        }}
+                      >
+                        <TuneIcon
+                          sx={{
+                            color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
+                          }}
+                        />
+                      </Badge>
                     </IconButton>
                   )
                 }

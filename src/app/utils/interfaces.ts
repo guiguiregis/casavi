@@ -254,6 +254,8 @@ export interface Property {
   images: {link:string,featured:boolean}[]|undefined;
   draft: boolean;
   status: string|null;
+  rental_option: string|null;
+  state: string|null;
   address:{
     street: string;
     city: string;
@@ -263,7 +265,7 @@ export interface Property {
   };
   bedrooms: number;
   bathrooms: number;
-  size: string;
+  size: number;
   amenities: string[];
   parking: boolean;
 };
