@@ -218,51 +218,75 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     }
   }, [properties, loading, router.query]);
 
-  // useEffect(() => {
-  //   let newQuery: { [key: string]: any } = {};
-  //   newQuery["type"] = filters[index].id;
+  //http://localhost:3000/?status=For+Rent&rentalOptions=Rental+Furnished&type=farm&price=184000%2C368000&stat=Living&size=1868%2C5472&bedrooms=4&bathrooms=3&amenities=Free+Parking%2CHome+security%2CGym%2CPool%2C24+Hour+Security%2CAccess+Control
+  useEffect(() => {
+    let newQuery: { [key: string]: any } = {};
+    if (status && status !== "") newQuery["status"] = status;
+    if (rentalOptions && rentalOptions !== "") newQuery["rentalOptions"] = rentalOptions;
+    newQuery["type"] = filters[index].id;
+    newQuery["price"] = priceRange.join(",");
+    if (stat && stat !== "") newQuery["stat"] = stat;
+    if (sizeRange) newQuery["size"] = sizeRange.join(",");
+    if (bedrooms && bedrooms !== 0) newQuery["bedrooms"] = bedrooms;
+    if (bathrooms && bathrooms !== 0) newQuery["bathrooms"] = bathrooms;
+    if (selectedAmenities.length > 0) newQuery["amenities"] = selectedAmenities.join(",");
 
-  //   if (price && price !== "") newQuery["price"] = price;
-  //   if (size && size !== "") newQuery["size"] = size;
-  //   if (bedrooms && bedrooms !== 0) newQuery["bedrooms"] = bedrooms;
-  //   if (bathrooms && bathrooms !== 0) newQuery["bathrooms"] = bathrooms;
-  //   if (status && status !== "") newQuery["status"] = status;
-  //   if (rentalOptions && rentalOptions !== "") newQuery["rentalOptions"] = rentalOptions;
-  //   if (stat && stat !== "") newQuery["stat"] = stat;
-  //   if (selectedAmenities.length > 0) newQuery["amenities"] = selectedAmenities.join(",");
+    //const searchString = new URLSearchParams(newQuery).toString();
 
-  //   //const searchString = new URLSearchParams(newQuery).toString();
+    const searchString = new URLSearchParams(newQuery).toString();
+    router.push(`/?${searchString}`, undefined, { shallow: true });
 
-  //   const searchString = new URLSearchParams(newQuery).toString();
-  //   router.push(`/?${searchString}`, undefined, { shallow: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [amenities, index, price, size, status, page,bedrooms,bathrooms,type,selectedAmenities,priceRange,sizeRange,stat,rentalOptions]);
 
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [amenities, index, price, size, status, page,bedrooms,bathrooms,type,selectedAmenities,priceRange,sizeRange,stat,rentalOptions]);
+  useEffect(() => {
+    console.log("Router:", router.asPath);
 
-  // useEffect(() => {
-  //   if (query.type) {
-  //     const index = filters.findIndex((filter) => filter.id === query.type);
-  //     setIndex(index);
-  //   }
-  //   setPrice(query.price ? query.price.toString() : "");
-  //   setSize(query.size ? query.size.toString() : "");
-  //   setBedrooms(query.bedrooms ? query.bedrooms as unknown as number : 0);
-  //   setBathrooms(query.bathrooms ? query.bathrooms as unknown as number : 0);
-  //   setStatus(query.status ? query.status.toString() : "");
-  //   setRentalOptions(query.rentalOptions ? query.rentalOptions.toString() : "");
-  //   //setSelectedAmenities(query.amenities ? query.amenities.toString().split(",") : []);
-  //   setStat(query.stat ? query.stat.toString() : "");
-  //   if (query.amenities) {
-  //     const amenities = query.amenities as string | any;
-  //     const amenitiesArray = amenities.split(",");
-  //     console.log("Amenities:", amenitiesArray);
-  //     setSelectedAmenities(amenitiesArray);
-  //   }
-  //   console.log("Query:", query.amenities);
+    const query = new URLSearchParams(router.asPath.split('?')[1]);
 
-  //   setLoading(true);
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [router.isReady]);
+      const status = query.get('status');
+      const rentalOptions = query.get('rentalOptions');
+      const type = query.get('type');
+      const price = query.get('price');
+      const stat = query.get('stat');
+      const size = query.get('size');
+      const bedrooms = query.get('bedrooms');
+      const bathrooms = query.get('bathrooms');
+      const amenities = query.get('amenities');
+
+      setStatus(status || '');
+      setRentalOptions(rentalOptions || '');
+      setType(type || '');
+      setPriceRange(price ? price.split(',').map(Number) : []);
+      setStat(stat || '');
+      setSizeRange(size ? size.split(',').map(Number) : []);
+      setBedrooms(bedrooms ? parseInt(bedrooms) : 0);
+      setBathrooms(bathrooms ? parseInt(bathrooms) : 0);
+      setSelectedAmenities(amenities ? amenities.split(',') : []);
+    
+    // if (query.type) {
+    //   const index = filters.findIndex((filter) => filter.id === query.type);
+    //   setIndex(index);
+    // }
+    // setPrice(query.price ? query.price.toString() : "");
+    // setSize(query.size ? query.size.toString() : "");
+    // setBedrooms(query.bedrooms ? query.bedrooms as unknown as number : 0);
+    // setBathrooms(query.bathrooms ? query.bathrooms as unknown as number : 0);
+    // setStatus(query.status ? query.status.toString() : "");
+    // setRentalOptions(query.rentalOptions ? query.rentalOptions.toString() : "");
+    // //setSelectedAmenities(query.amenities ? query.amenities.toString().split(",") : []);
+    // setStat(query.stat ? query.stat.toString() : "");
+    // if (query.amenities) {
+    //   const amenities = query.amenities as string | any;
+    //   const amenitiesArray = amenities.split(",");
+    //   console.log("Amenities:", amenitiesArray);
+    //   setSelectedAmenities(amenitiesArray);
+    // }
+    // console.log("Query:", query.amenities);
+
+    // setLoading(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady]);
 
   const handlePageChange = (event: any, value: any) => {
     scrollToTop();
