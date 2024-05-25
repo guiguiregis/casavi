@@ -48,8 +48,6 @@ const useProperties = ({
       let queryProperty = supabase
         .from("Properties_duplicate")
         .select("*", { count: "exact" })
-        .or(`price->>0.gte.${priceRange[0]}`)
-        .or(`price->>1.lte.${priceRange[1]}`)
         .range((page - 1) * limit, page * limit - 1);
 
       // Dynamic filters
@@ -74,7 +72,7 @@ const useProperties = ({
       }
 
       if (bedrooms > 0) {
-        console.log(bedrooms);
+        console.log('bedrooms',bedrooms);
         if(bedrooms === 6)
           queryProperty = queryProperty.gte('bedrooms', bedrooms);
         else
@@ -82,24 +80,26 @@ const useProperties = ({
       }
 
       if (bathrooms > 0) {
-        console.log(bathrooms);
+        console.log('bathrooms',bathrooms);
         if(bathrooms === 6)
           queryProperty = queryProperty.gte('bathrooms', bathrooms);
         else
           queryProperty = queryProperty.eq('bathrooms', bathrooms);
       }
 
-      if (priceRange) {
-        console.log(priceRange);
+      if (priceRange.length > 0) {
+        console.log('priceRange',priceRange);
+        queryProperty = queryProperty.or(`price->>0.gte.${priceRange[0]}`)
+        queryProperty = queryProperty.or(`price->>1.lte.${priceRange[1]}`)
       }
 
-      if (sizeRange) {
-        console.log(sizeRange);
+      if (sizeRange.length > 0) {
+        console.log('sizeRange',sizeRange);
         queryProperty = queryProperty.gte('size', sizeRange[0]).lte('size', sizeRange[1]);
       }
 
       if (selectedAmenities && selectedAmenities.length > 0) {
-        console.log(selectedAmenities);
+        console.log('selectedAmenities',selectedAmenities);
         queryProperty = queryProperty.overlaps('amenities', selectedAmenities);
       }
 

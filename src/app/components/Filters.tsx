@@ -103,18 +103,18 @@ const Filters: FC<FilterProps> = (props) => {
     filterCount,
     setFilterCount,
   } = useSearch();
-  const [_status, set_Status] = React.useState("");
+  const [_status, set_Status] = React.useState(status);
   const [_rentalOptions, set_RentalOptions] = React.useState("");
-  const [_type, set_Type] = React.useState("");
+  const [_type, set_Type] = React.useState(type);
   const [price, setPrice] = React.useState([0, 100]);
-  const [_priceRange, set_PriceRange] = React.useState([100000, 500000]);
+  const [_priceRange, set_PriceRange] = React.useState(priceRange);
   const [size, setSize] = React.useState([0, 100]);
-  const [_sizeRange, set_SizeRange] = React.useState([100, 6900]);
-  const [_stat, set_Stat] = React.useState("");
-  const [_bedrooms, set_Bedrooms] = React.useState("0" as unknown as number);
-  const [_bathrooms, set_Bathrooms] = React.useState("0" as unknown as number);
+  const [_sizeRange, set_SizeRange] = React.useState(sizeRange);
+  const [_stat, set_Stat] = React.useState(stat);
+  const [_bedrooms, set_Bedrooms] = React.useState(bedrooms);
+  const [_bathrooms, set_Bathrooms] = React.useState(bathrooms);
   const [_selectedAmenities, set_SelectedAmenities] = React.useState<string[]>(
-    []
+    selectedAmenities
   );
   const [_customAmenity, set_CustomAmenity] = React.useState("");
   const [amenities, setAmenities] = React.useState([

@@ -149,8 +149,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [showMap, setShowMap] = useState(true);
-  const [price, setPrice] = useState("");
-  const [size, setSize] = useState("");
+  // const [price, setPrice] = useState("");
+  // const [size, setSize] = useState("");
   const [amenities, setAmenities] = useState([]);
   const [mapMarkers, setMapMarkers] = useState<any>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
@@ -188,27 +188,11 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     return () => clearTimeout(timer);
   }, [searchLoading]);
 
-  // useEffect(() => {
-  //   // This effect updates the index based on the URL's query.type
-  //   const newIndex = filters.findIndex(filter => filter.id === query.type);
-  //   if (newIndex !== -1) {
-  //     setIndex(newIndex);
-  //   } else {
-  //     setIndex(0);  // Default to 0 ('house') if query.type is invalid or not present
-  //   }
-  // }, [query.type, filters]);
-
-  // useEffect(() => {
-  //   if (isReady) {
-  //     //console.log("QUERY ready set", router);
-  //   }
-  // }, [query.type, filters, isReady, router]);
-
   useEffect(() => {
-    if(type){
-      setIndex(filters.findIndex(filter => filter.id === type));
+    if (type) {
+      setIndex(filters.findIndex((filter) => filter.id === type));
     }
-  },[filters, type]);
+  }, [filters, type]);
 
   useEffect(() => {
     if (properties && !loading) {
@@ -222,14 +206,16 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   useEffect(() => {
     let newQuery: { [key: string]: any } = {};
     if (status && status !== "") newQuery["status"] = status;
-    if (rentalOptions && rentalOptions !== "") newQuery["rentalOptions"] = rentalOptions;
+    if (rentalOptions && rentalOptions !== "")
+      newQuery["rentalOptions"] = rentalOptions;
     newQuery["type"] = filters[index].id;
-    newQuery["price"] = priceRange.join(",");
+    if (priceRange.length > 0) newQuery["price"] = priceRange.join(",");
     if (stat && stat !== "") newQuery["stat"] = stat;
-    if (sizeRange) newQuery["size"] = sizeRange.join(",");
-    if (bedrooms && bedrooms !== 0) newQuery["bedrooms"] = bedrooms;
-    if (bathrooms && bathrooms !== 0) newQuery["bathrooms"] = bathrooms;
-    if (selectedAmenities.length > 0) newQuery["amenities"] = selectedAmenities.join(",");
+    if (sizeRange.length > 0) newQuery["size"] = sizeRange.join(",");
+    if (bedrooms && bedrooms > 0) newQuery["bedrooms"] = bedrooms;
+    if (bathrooms && bathrooms > 0) newQuery["bathrooms"] = bathrooms;
+    if (selectedAmenities.length > 0)
+      newQuery["amenities"] = selectedAmenities.join(",");
 
     //const searchString = new URLSearchParams(newQuery).toString();
 
@@ -237,54 +223,61 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     router.push(`/?${searchString}`, undefined, { shallow: true });
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [amenities, index, price, size, status, page,bedrooms,bathrooms,type,selectedAmenities,priceRange,sizeRange,stat,rentalOptions]);
+  }, [
+    amenities,
+    index,
+    status,
+    page,
+    bedrooms,
+    bathrooms,
+    type,
+    selectedAmenities,
+    priceRange,
+    sizeRange,
+    stat,
+    rentalOptions,
+  ]);
 
   useEffect(() => {
-    console.log("Router:", router.asPath);
+    //console.log("loaded path: ", router.asPath);
 
-    const query = new URLSearchParams(router.asPath.split('?')[1]);
+    const query = new URLSearchParams(router.asPath.split("?")[1]);
 
-      const status = query.get('status');
-      const rentalOptions = query.get('rentalOptions');
-      const type = query.get('type');
-      const price = query.get('price');
-      const stat = query.get('stat');
-      const size = query.get('size');
-      const bedrooms = query.get('bedrooms');
-      const bathrooms = query.get('bathrooms');
-      const amenities = query.get('amenities');
+    const m_status = query.get("status");
+    const m_rentalOptions = query.get("rentalOptions");
+    const m_type = query.get("type");
+    const m_price = query.get("price");
+    const m_stat = query.get("stat");
+    const m_size = query.get("size");
+    const m_bedrooms = query.get("bedrooms");
+    const m_bathrooms = query.get("bathrooms");
+    const m_amenities = query.get("amenities");
 
-      setStatus(status || '');
-      setRentalOptions(rentalOptions || '');
-      setType(type || '');
-      setPriceRange(price ? price.split(',').map(Number) : []);
-      setStat(stat || '');
-      setSizeRange(size ? size.split(',').map(Number) : []);
-      setBedrooms(bedrooms ? parseInt(bedrooms) : 0);
-      setBathrooms(bathrooms ? parseInt(bathrooms) : 0);
-      setSelectedAmenities(amenities ? amenities.split(',') : []);
-    
-    // if (query.type) {
-    //   const index = filters.findIndex((filter) => filter.id === query.type);
-    //   setIndex(index);
-    // }
-    // setPrice(query.price ? query.price.toString() : "");
-    // setSize(query.size ? query.size.toString() : "");
-    // setBedrooms(query.bedrooms ? query.bedrooms as unknown as number : 0);
-    // setBathrooms(query.bathrooms ? query.bathrooms as unknown as number : 0);
-    // setStatus(query.status ? query.status.toString() : "");
-    // setRentalOptions(query.rentalOptions ? query.rentalOptions.toString() : "");
-    // //setSelectedAmenities(query.amenities ? query.amenities.toString().split(",") : []);
-    // setStat(query.stat ? query.stat.toString() : "");
-    // if (query.amenities) {
-    //   const amenities = query.amenities as string | any;
-    //   const amenitiesArray = amenities.split(",");
-    //   console.log("Amenities:", amenitiesArray);
-    //   setSelectedAmenities(amenitiesArray);
-    // }
-    // console.log("Query:", query.amenities);
+    setStatus(m_status || status);
+    setRentalOptions(m_rentalOptions || rentalOptions);
+    const _m_type = m_type || type || filters[0].id;
+    setType(_m_type);
+    setIndex(filters.findIndex((filter) => filter.id === _m_type));
+    setPriceRange(m_price ? m_price.split(",").map(Number) : priceRange);
+    setStat(m_stat || stat);
+    setSizeRange(m_size ? m_size.split(",").map(Number) : sizeRange);
+    setBedrooms(m_bedrooms ? parseInt(m_bedrooms) : bedrooms);
+    setBathrooms(m_bathrooms ? parseInt(m_bathrooms) : bathrooms);
+    setSelectedAmenities(
+      m_amenities ? m_amenities.split(",") : selectedAmenities
+    );
 
-    // setLoading(true);
+    // console.log("status: ", m_status);
+    // console.log("rentalOptions: ", m_rentalOptions);
+    // console.log("type: ", m_type);
+    // console.log("index: ", index);
+    // console.log("price: ", m_price);
+    // console.log("stat: ", m_stat);
+    // console.log("size: ", m_size);
+    // console.log("bedrooms: ", m_bedrooms);
+    // console.log("bathrooms: ", m_bathrooms);
+    // console.log("amenities: ", m_amenities);
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.isReady]);
 
@@ -460,13 +453,14 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 </Stack>
               </Box>
             ) : (
-              <Card sx={{
-                width: showMap
-                ? { xs: "100%", sm: "100%", md: "49vw", lg: "70%" }
-                : "98%",
-                height: "100%",
-              
-              }}>
+              <Card
+                sx={{
+                  width: showMap
+                    ? { xs: "100%", sm: "100%", md: "49vw", lg: "70%" }
+                    : "98%",
+                  height: "100%",
+                }}
+              >
                 <CardContent>
                   <Typography variant="h4">
                     {locale === "es" ? "Nada" : "No corresponding results"}
