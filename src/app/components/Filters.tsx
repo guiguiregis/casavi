@@ -381,7 +381,7 @@ const Filters: FC<FilterProps> = (props) => {
                 //   vertical: 'top',
                 //   horizontal: 'left',
                 // }}
-                badgeInset="-20% -250%"
+                badgeInset="-8% -220%"
                 slotProps={{
                   badge: {
                     sx: {
@@ -1189,7 +1189,7 @@ const Filters: FC<FilterProps> = (props) => {
                 setOpenFilter(false);
               }}
             >
-              Cancel
+              {locale === "en" ? "Clear" : "Limpiar Filtros"}
             </Button>
             <Button
               sx={{

@@ -46,44 +46,46 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
     !loadingUser && (
       <Card variant="solid" sx={{ width: "100%", backgroundColor: "white" }}>
         <AspectRatio ratio="1.1">
-        <Box
-          sx={{
-            position: "absolute",
-            //top: "0.5rem",
-            top: "45%",
-            left: "50%",
-            height: "5px",
-            transform: "translateX(-50%)",
-            display: "flex",
-            zIndex: 2,
-          }}
-        >
-          {property.images.map(
-            (_: any, index: React.Key | null | undefined) => (
-              <IconButton
-                key={index}
-                onClick={() => handleDotClick(index)}
-                sx={{
-                  borderRadius: "50%",
-                  minWidth: currentImageIndex === index ? "8px" : "6px",
-                  minHeight: currentImageIndex === index ? "8px" : "6px",
-                  paddingInline: 0,
-                  backgroundColor:
-                    currentImageIndex === index ? "white" : "#9797976c",
-                  "&:not(:last-of-type)": {
-                    marginRight: 1,
-                  },
-                }}
-              />
-            )
-          )}
-        </Box>
+          <Box
+            sx={{
+              position: "absolute",
+              //top: "0.5rem",
+              top: "45%",
+              left: "50%",
+              height: "5px",
+              transform: "translateX(-50%)",
+              display: "flex",
+              zIndex: 2,
+            }}
+          >
+            {property.images.map(
+              (_: any, index: React.Key | null | undefined) => (
+                <IconButton
+                  key={index}
+                  onClick={() => handleDotClick(index)}
+                  sx={{
+                    borderRadius: "50%",
+                    minWidth: currentImageIndex === index ? "8px" : "6px",
+                    minHeight: currentImageIndex === index ? "8px" : "6px",
+                    paddingInline: 0,
+                    backgroundColor:
+                      currentImageIndex === index ? "white" : "#9797976c",
+                    "&:not(:last-of-type)": {
+                      marginRight: 1,
+                    },
+                  }}
+                />
+              )
+            )}
+          </Box>
           <CardCover>
-            <img
-              src={property.images[currentImageIndex].link}
-              alt="property image"
-              loading="lazy"
-            />
+            <Link href={`/property/${property.id}`} overlay>
+              <img
+                src={property.images[currentImageIndex].link}
+                alt="property image"
+                loading="lazy"
+              />
+            </Link>
           </CardCover>
           <CardCover
             sx={{
@@ -120,7 +122,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             }}
           >
             <Link
-              // href="#multiple-actions"
+              href={`/property/${property.id}`}
               overlay
               underline="none"
               sx={{
@@ -148,7 +150,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
               height={16}
             />
             <Link
-              // href="#multiple-actions"
+              href={`/property/${property.id}`}
               sx={{
                 color: "#84878E",
               }}
@@ -158,7 +160,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
           </Typography>
           <Typography level="body-sm">
             <Link
-              // href="#multiple-actions"
+              href={`/property/${property.id}`}
               sx={{
                 color: "#84878E",
               }}
@@ -168,7 +170,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
           </Typography>
           <Typography level="title-md">
             <Link
-              // href="#multiple-actions"
+              href={`/property/${property.id}`}
               overlay
               underline="none"
               sx={{

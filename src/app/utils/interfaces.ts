@@ -251,7 +251,7 @@ export interface Property {
   description: string|null;
   price: number[];
   type: string[];
-  images: {link:string,featured:boolean}[]|undefined;
+  images: {link:string,featured:boolean}[];
   draft: boolean;
   status: string|null;
   rental_option: string|null;

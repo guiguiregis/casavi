@@ -51,6 +51,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     setBathrooms,
     selectedAmenities,
     setSelectedAmenities,
+    setFilterCount,
   } = useSearch();
   const { push, asPath, query, locale, isReady } = router;
 
@@ -140,17 +141,11 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
   ]);
-
-  const [index, setIndex] = useState(
-    query.type ? filters.findIndex((filter) => filter.id === query.type) : 0
-  );
-
+  const [index, setIndex] = useState(0);
   const [searchLoading, setSearchLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [showMap, setShowMap] = useState(true);
-  // const [price, setPrice] = useState("");
-  // const [size, setSize] = useState("");
   const [amenities, setAmenities] = useState([]);
   const [mapMarkers, setMapMarkers] = useState<any>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
@@ -188,11 +183,11 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     return () => clearTimeout(timer);
   }, [searchLoading]);
 
-  useEffect(() => {
-    if (type) {
-      setIndex(filters.findIndex((filter) => filter.id === type));
-    }
-  }, [filters, type]);
+  // useEffect(() => {
+  //   if (type) {
+  //     setIndex(filters.findIndex((filter) => filter.id === type));
+  //   }
+  // }, [filters, type]);
 
   useEffect(() => {
     if (properties && !loading) {
@@ -205,13 +200,15 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   //http://localhost:3000/?status=For+Rent&rentalOptions=Rental+Furnished&type=farm&price=184000%2C368000&stat=Living&size=1868%2C5472&bedrooms=4&bathrooms=3&amenities=Free+Parking%2CHome+security%2CGym%2CPool%2C24+Hour+Security%2CAccess+Control
   useEffect(() => {
     let newQuery: { [key: string]: any } = {};
+    if(index !== 0 && type === "") newQuery["fltr"] = filters[index].id;
     if (status && status !== "") newQuery["status"] = status;
     if (rentalOptions && rentalOptions !== "")
       newQuery["rentalOptions"] = rentalOptions;
-    newQuery["type"] = filters[index].id;
-    if (priceRange.length > 0) newQuery["price"] = priceRange.join(",");
+    if (type && type !== "")
+      newQuery["type"] = filters[index].id;
+    if (priceRange.length > 0 && priceRange[0] !== 100000 && priceRange[1] !== 500000) newQuery["price"] = priceRange.join(",");
     if (stat && stat !== "") newQuery["stat"] = stat;
-    if (sizeRange.length > 0) newQuery["size"] = sizeRange.join(",");
+    if (sizeRange.length > 0 && sizeRange[0] !== 100 && sizeRange[1] !== 6900) newQuery["size"] = sizeRange.join(",");
     if (bedrooms && bedrooms > 0) newQuery["bedrooms"] = bedrooms;
     if (bathrooms && bathrooms > 0) newQuery["bathrooms"] = bathrooms;
     if (selectedAmenities.length > 0)
@@ -242,7 +239,9 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     //console.log("loaded path: ", router.asPath);
 
     const query = new URLSearchParams(router.asPath.split("?")[1]);
+    let updatedFilterCount = 0;
 
+    const m_fl = query.get("fltr");
     const m_status = query.get("status");
     const m_rentalOptions = query.get("rentalOptions");
     const m_type = query.get("type");
@@ -253,11 +252,48 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     const m_bathrooms = query.get("bathrooms");
     const m_amenities = query.get("amenities");
 
+    if(m_status){
+      updatedFilterCount++;
+    }
+
+    if(m_rentalOptions){
+      updatedFilterCount++;
+    }
+
+    if(m_type){
+      updatedFilterCount++;
+    }
+
+    if(m_price){
+      updatedFilterCount++;
+    }
+
+    if(m_stat){
+      updatedFilterCount++;
+    }
+
+    if(m_size){
+      updatedFilterCount++;
+    }
+
+    if(m_bedrooms){
+      updatedFilterCount++;
+    }
+
+    if(m_bathrooms){
+      updatedFilterCount++;
+    }
+
+    if(m_amenities){
+      updatedFilterCount++;
+    }
+
     setStatus(m_status || status);
     setRentalOptions(m_rentalOptions || rentalOptions);
     const _m_type = m_type || type || filters[0].id;
     setType(_m_type);
-    setIndex(filters.findIndex((filter) => filter.id === _m_type));
+    const _index = m_fl ? filters.findIndex((filter) => filter.id === m_fl) : 0;
+    setIndex(_index);
     setPriceRange(m_price ? m_price.split(",").map(Number) : priceRange);
     setStat(m_stat || stat);
     setSizeRange(m_size ? m_size.split(",").map(Number) : sizeRange);
@@ -266,6 +302,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     setSelectedAmenities(
       m_amenities ? m_amenities.split(",") : selectedAmenities
     );
+    setFilterCount(updatedFilterCount);
 
     // console.log("status: ", m_status);
     // console.log("rentalOptions: ", m_rentalOptions);
@@ -506,7 +543,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 loading={searchLoading}
                 sx={{ opacity: loading ? 0.5 : 1 }} // Conditional opacity based on loading
               >
-                <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} />
+                <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} size="large" />
               </Skeleton>
             </Box>
           )}

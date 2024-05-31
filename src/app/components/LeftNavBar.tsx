@@ -197,6 +197,10 @@ export default function LeftNavBar() {
 
   const matches = useMediaQuery("(max-width:768px)");
 
+  if(router.asPath.includes('property')){
+    return <></>;
+  }
+
   return matches ? (
     <Paper
       sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 5000 }}

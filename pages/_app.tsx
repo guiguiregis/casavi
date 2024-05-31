@@ -11,6 +11,7 @@ import { SearchProvider } from "@/app/contexts/SearchContext";
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const matches = useMediaQuery("(max-width:950px)");
+  const router = useRouter();
 
   return (
     <AuthProvider>
@@ -21,7 +22,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         </Head>
         <LeftNavBar />
         <HeaderV2 />
-        <main style={{ marginLeft: matches ? 0 : 80 }}>
+        <main style={{ marginLeft: matches ? 0 : !router.asPath.includes('property') ? 80 : 0 }}>
           {" "}
           {/* Add padding equal to the drawer width */}
           <Component {...pageProps} />

@@ -45,6 +45,7 @@ const Header = () => {
     filterCount,
   } = useSearch();
   const locale = useRouter().locale;
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [logType, setLogType] = useState(true);
 
@@ -104,7 +105,8 @@ const Header = () => {
             </Link>
           </Box>
 
-          <Box
+          {!router.asPath.includes("property") && (
+            <Box
             sx={{
               display: "flex",
               justifyContent: {
@@ -191,6 +193,7 @@ const Header = () => {
               />
             </FormControl>
           </Box>
+          )}
 
           <Box
             sx={{
