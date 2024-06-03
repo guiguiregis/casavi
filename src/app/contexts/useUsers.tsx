@@ -4,7 +4,7 @@ import { Property, UserProfile } from '../utils/interfaces';
 
 // Define a type for the props
 interface UseUsersProps {
-  id: string;
+  id?: string;
 }
 
 const useUsers = ({ id }: UseUsersProps) => {
