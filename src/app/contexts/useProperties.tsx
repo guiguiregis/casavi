@@ -50,37 +50,31 @@ const useProperties = ({
         .from("Properties_duplicate")
         .select("*", { count: "exact" });
 
-      if (property !== undefined && property !== "") {
-        queryProperty = queryProperty.eq("id", property);
-      } else {
-
-        queryProperty = queryProperty.range(
+        if(property === undefined){
+          queryProperty = queryProperty.range(
             (page - 1) * limit,
             page * limit - 1
           );
+        }
 
         // Dynamic filters
-        if (filter !== "") {
+        if (filter !== "" && filter !== undefined) {
           console.log("filter", filter);
           queryProperty = queryProperty.contains("type", [filter]);
         }
 
         if (query !== undefined && query !== "") {
           console.log("query", query);
-          //queryProperty = queryProperty.or(`title.ilike.%${query}%`);
           queryProperty = queryProperty.or(`title.ilike.%${query}%,description.ilike.%${query}%,address->>street.ilike.%${query}%,address->>city.ilike.%${query}%,address->>state.ilike.%${query}%,address->>zip.ilike.%${query}%,address->>country.ilike.%${query}%`);
-          // queryProperty = queryProperty.or(`address.ilike.*${query}*`)
-          // queryProperty = queryProperty.or(`city.ilike.*${query}*`)
-          // queryProperty = queryProperty.or(`state.ilike.*${query}*`)
-          // queryProperty = queryProperty.or(`country.ilike.*${query}*`)
+          
         }
 
-        if (status !== "") {
+        if (status !== "" && status !== undefined) {
           console.log("status", status);
           queryProperty = queryProperty.ilike("status", status!);
         }
 
-        if (rentalOptions !== "") {
+        if (rentalOptions !== "" && rentalOptions !== undefined) {
           console.log("rentalOptions", rentalOptions);
           queryProperty = queryProperty.ilike("rental_option", rentalOptions!);
         }
@@ -124,7 +118,7 @@ const useProperties = ({
             selectedAmenities
           );
         }
-      }
+      //}
 
       const { data, error, count }: any = await queryProperty;
 
@@ -132,7 +126,7 @@ const useProperties = ({
         setError(error);
         setLoading(false);
       } else {
-        //console.log("data", Math.ceil(count / limit), data);
+        console.log("data", Math.ceil(count / limit), data);
 
         setProperties(data);
         if(!property && limit && page && setTotalPages)

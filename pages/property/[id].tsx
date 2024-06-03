@@ -33,7 +33,7 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { UserProfile } from "@/app/utils/interfaces";
+import { Property, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 
@@ -49,27 +49,20 @@ function srcset(image: string, size: number, rows = 1, cols = 1) {
 const PropertyPage = () => {
   const router = useRouter();
   const { id } = router.query;
-  const [propertyId, setPropertyId] = useState(id);
+  const [property, setProperty] = useState<Property>({});
   const { push, asPath, query, locale, isReady } = router;
   const [mapMarkers, setMapMarkers] = useState<any>([]);
-  const { properties, loading, setLoading, error } = useProperties({
-    property: propertyId,
-  });
+  const { properties, loading, setLoading, error } = useProperties({property: true});
   // const { user, loadingUser } = useUsers({});
   // console.log("User:", user);
 
   useEffect(() => {
-    if (isReady) {
-      setPropertyId(id as string);
-    }
-  }, [id, isReady]);
-
-  useEffect(() => {
     if (properties && !loading) {
+      setProperty(properties.filter((property) => property.id === id)[0]);
       //const markers = properties.filter((property) => property.geolocation); //property.type.includes(filters[index].id) &&
       setMapMarkers([properties[0]]);
     }
-  }, [properties, loading, router.query]);
+  }, [properties, loading, router.query, id]);
 
   if (loading) {
     return <CircularProgress />;
@@ -84,7 +77,7 @@ const PropertyPage = () => {
     );
   }
 
-  const property = properties[0];
+  //const property = properties[0];
   // const owners:UserProfile[] = user!;
   // const owner = owners.find((owner) => owner.user_id === property.owner_id);
 
@@ -648,13 +641,19 @@ const PropertyPage = () => {
           >
             {locale === "es" ? "Ubicación" : "Location"}
           </Typography>
-          <Box sx={{
-            width: "100%",
-            height: "330px",
-            borderRadius: "10px",
-            overflow: "hidden",
-          }}>
-            <CsGoogleMap markers={mapMarkers} setShowMap={true} size={'small'} />
+          <Box
+            sx={{
+              width: "100%",
+              height: "330px",
+              borderRadius: "10px",
+              overflow: "hidden",
+            }}
+          >
+            <CsGoogleMap
+              markers={mapMarkers}
+              setShowMap={true}
+              size={"small"}
+            />
           </Box>
         </Box>
 
@@ -683,9 +682,6 @@ const PropertyPage = () => {
               <Grid xs={2} sm={4} key={"ook"}>
                 <PropertyCard property={property} locale={locale} />
               </Grid>
-              {/* <Grid xs={12} sm={6} key={'jij'}>
-                <PropertyCard property={properties[3]} locale={locale} />
-              </Grid> */}
             </Grid>
           </>
         )}

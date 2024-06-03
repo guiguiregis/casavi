@@ -88,6 +88,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             </Link>
           </CardCover>
           <CardCover
+            
             sx={{
               background:
                 "linear-gradient(to top, rgba(0, 0, 0, 0.736), rgba(0,0,0,0) 100px), linear-gradient(to top, rgba(0, 0, 0, 0.075), rgba(0,0,0,0) 200px)",
