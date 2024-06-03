@@ -36,6 +36,7 @@ import useUsers from "@/app/contexts/useUsers";
 import { Property, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
+import WestRoundedIcon from '@mui/icons-material/WestRounded';
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -102,12 +103,17 @@ const PropertyPage = () => {
           }}
         >
           <Button
-            startDecorator={<ArrowBack />}
+            startDecorator={<WestRoundedIcon />}
             sx={{
               backgroundColor: "transparent",
-              color: "black",
+              color: "#8771D1",
               border: "none",
               textTransform: "none",
+              '&:hover': {
+                backgroundColor: "transparent",
+                color: "#8771D1",
+                border: "1px solid #8771D1",
+              }
             }}
             onClick={() => router.back()}
           >
@@ -132,9 +138,14 @@ const PropertyPage = () => {
               startDecorator={<Add />}
               sx={{
                 backgroundColor: "transparent",
-                color: "black",
-                border: "1px solid #E0DFE5",
+                color: "#8771D1",
+                border: "1px solid #8771D1",
                 textTransform: "none",
+                '&:hover': {
+                  backgroundColor: "#8771D1",
+                  color: "white",
+                  //border: "1px solid #8771D1",
+                }
               }}
             >
               <Typography
@@ -152,9 +163,14 @@ const PropertyPage = () => {
               endDecorator={<SendRounded />}
               sx={{
                 backgroundColor: "transparent",
-                color: "black",
-                border: "1px solid #E0DFE5",
+                color: "#8771D1",
+                border: "1px solid #8771D1",
                 textTransform: "none",
+                '&:hover': {
+                  backgroundColor: "#8771D1",
+                  color: "white",
+                  //border: "1px solid #8771D1",
+                }
               }}
             >
               <Typography
@@ -168,7 +184,10 @@ const PropertyPage = () => {
               </Typography>
             </Button>
             <IconButton>
-              <OpenInNewRounded />
+              <OpenInNewRounded fontSize="large" sx={{
+                color: "#8771D1",
+              
+              }} />
             </IconButton>
           </Box>
         </Box>
@@ -255,11 +274,37 @@ const PropertyPage = () => {
           {property.address.state}
           {/* {property.address.country} */}
         </Typography>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "24px",
+            //mt: 2,
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+          }}
+        >
+          {`from $${property.price[0]}`}
+          <Chip
+            variant="soft"
+            color="success"
+            sx={{
+              fontFamily: "Poppins",
+            }}
+          >
+            {property.status}
+          </Chip>
+        </Typography>
         <Stack
           direction="row"
           spacing={2}
           sx={{
             my: 2,
+            // p: 2,
+            // borderRadius: 10,
+            // border: "1px solid #8771D1",
+            // width: "fit-content",
           }}
         >
           <Box
@@ -270,8 +315,8 @@ const PropertyPage = () => {
               flexDirection: "column",
               justifyContent: "center",
               alignItems: "center",
-              height: 100,
-              width: 100,
+              height: '90px',
+              width: '90px',
               overflow: "hidden",
             }}
           >
@@ -279,7 +324,8 @@ const PropertyPage = () => {
               src={user?.avatar}
               alt=""
               style={{
-                width: "100%",
+                width: "100px",
+                height: "100px",
                 objectFit: "cover",
               }}
             />
@@ -327,54 +373,38 @@ const PropertyPage = () => {
               }}
             >
               <IconButton>
+                <Link href={user?.socials.facebook} target="_blank">
                 <IconComponent
                   src="/images/facebookblue.png"
                   alt="Facebook"
                   width={20}
                   height={20}
                 />
+                </Link>
               </IconButton>
               <IconButton>
+                <Link href={user?.socials.instagram} target="_blank">
                 <IconComponent
                   src="/images/instagramblue.png"
                   alt="Instagram"
                   width={20}
                   height={20}
                 />
+                </Link>
               </IconButton>
               <IconButton>
+                <Link href={user?.socials.twitter} target="_blank">
                 <IconComponent
                   src="/images/linkedinblue.png"
                   alt="Twitter"
                   width={20}
                   height={20}
                 />
+                </Link>
               </IconButton>
             </Box>
           </Box>
         </Stack>
-        <Typography
-          sx={{
-            fontFamily: "Poppins",
-            fontWeight: "medium",
-            fontSize: "24px",
-            //mt: 2,
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-          }}
-        >
-          {`from $${property.price[0]}`}
-          <Chip
-            variant="soft"
-            color="success"
-            sx={{
-              fontFamily: "Poppins",
-            }}
-          >
-            {property.status}
-          </Chip>
-        </Typography>
         <Typography
           sx={{
             fontFamily: "Poppins",
