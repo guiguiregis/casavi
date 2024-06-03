@@ -44,8 +44,8 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
 
   return (
     !loadingUser && (
-      <Card variant="solid" sx={{ width: "100%", backgroundColor: "white" }}>
-        <AspectRatio ratio="1.1">
+      <Card variant="solid" sx={{ width: "auto", backgroundColor: "white" }}>
+        <AspectRatio ratio="1">
           <Box
             sx={{
               position: "absolute",

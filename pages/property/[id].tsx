@@ -674,14 +674,15 @@ const PropertyPage = () => {
               container
               spacing={2}
               mt={2}
-              columns={{ xs: 1, sm: 2, md: 3, lg: 12 }}
+              columns={{ xs: 12, sm: 2, md: 3, lg: 12 }}
             >
-              <Grid xs={2} sm={4} key={"okok"}>
-                <PropertyCard property={property} locale={locale} />
-              </Grid>
-              <Grid xs={2} sm={4} key={"ook"}>
-                <PropertyCard property={property} locale={locale} />
-              </Grid>
+              {properties.slice(0, 3)
+                .filter((prop) => prop.state !== property.state || prop.type === property.type || prop.status === property.status)
+                .map((prop, index) => (
+                  <Grid xs={6} sm={6} md={4} lg={4} key={index}>
+                    <PropertyCard property={prop} locale={locale} />
+                  </Grid>
+                ))}
             </Grid>
           </>
         )}
