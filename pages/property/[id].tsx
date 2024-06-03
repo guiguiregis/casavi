@@ -52,14 +52,16 @@ const PropertyPage = () => {
   const [property, setProperty] = useState<Property>();
   const { push, asPath, query, locale, isReady } = router;
   const [mapMarkers, setMapMarkers] = useState<any>([]);
-  const { properties, loading, setLoading, error } = useProperties({property: true});
-  // const { user, loadingUser } = useUsers({});
-  // console.log("User:", user);
+  const { properties, loading, setLoading, error } = useProperties({
+    property: true,
+  });
+
+  const { user, loadingUser } = useUsers({ id: property?.owner_id });
 
   useEffect(() => {
     if (properties && !loading) {
       setProperty(properties.filter((property) => property.id === id)[0]);
-      //const markers = properties.filter((property) => property.geolocation); //property.type.includes(filters[index].id) &&
+
       setMapMarkers([properties[0]]);
     }
   }, [properties, loading, router.query, id]);
@@ -77,17 +79,9 @@ const PropertyPage = () => {
     );
   }
 
-  //const property = properties[0];
-  // const owners:UserProfile[] = user!;
-  // const owner = owners.find((owner) => owner.user_id === property.owner_id);
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-
   if (!property || !property.images) {
     return <Typography variant="body1">No properties found.</Typography>;
   }
-
-  console.log("Property:", property);
 
   return (
     <Stack
@@ -261,16 +255,104 @@ const PropertyPage = () => {
           {property.address.state}
           {/* {property.address.country} */}
         </Typography>
-        <Typography variant="body1" sx={{ fontFamily: "Poppins" }}>
-          <Link
-            href={`/user/}`}
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            my: 2,
+          }}
+        >
+          <Box
             sx={{
-              color: "#84878E",
+              backgroundColor: "#a99fff",
+              borderRadius: "100%",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              height: 100,
+              width: 100,
+              overflow: "hidden",
             }}
           >
-            {locale === "es" ? "Por" : "By"}
-          </Link>
-        </Typography>
+            <img
+              src={user?.avatar}
+              alt=""
+              style={{
+                width: "100%",
+                objectFit: "cover",
+              }}
+            />
+          </Box>
+          <Box
+            sx={{
+              flexGrow: 1,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "flex-start",
+              gap: 1,
+              fontFamily: "Poppins",
+              fontWeight: "medium",
+              fontSize: "16px",
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: "Poppins",
+                fontWeight: "medium",
+                fontSize: "14px",
+                color: "#000000",
+              }}
+            >
+              {user?.first_name} {user?.last_name}
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: "Poppins",
+                fontWeight: "medium",
+                fontSize: "14px",
+                color: "#84878E",
+              }}
+            >
+              {locale === "es" ? "Empresa" : "Company"}:
+              <span style={{ color: "#000000" }}> {user?.company}</span>
+            </Typography>
+            {/* socials*/}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                ml: -1,
+              }}
+            >
+              <IconButton>
+                <IconComponent
+                  src="/images/facebookblue.png"
+                  alt="Facebook"
+                  width={20}
+                  height={20}
+                />
+              </IconButton>
+              <IconButton>
+                <IconComponent
+                  src="/images/instagramblue.png"
+                  alt="Instagram"
+                  width={20}
+                  height={20}
+                />
+              </IconButton>
+              <IconButton>
+                <IconComponent
+                  src="/images/linkedinblue.png"
+                  alt="Twitter"
+                  width={20}
+                  height={20}
+                />
+              </IconButton>
+            </Box>
+          </Box>
+        </Stack>
         <Typography
           sx={{
             fontFamily: "Poppins",
@@ -319,7 +401,7 @@ const PropertyPage = () => {
             sx={{
               width: "auto",
               height: 64,
-              backgroundColor: "#F5F5F5",
+              backgroundColor: "#8871d117",
               borderRadius: 8,
               display: "flex",
               flexDirection: "column",
@@ -349,7 +431,7 @@ const PropertyPage = () => {
             sx={{
               width: "auto",
               height: 64,
-              backgroundColor: "#F5F5F5",
+              backgroundColor: "#8871d117",
               borderRadius: 8,
               display: "flex",
               flexDirection: "column",
@@ -378,7 +460,7 @@ const PropertyPage = () => {
             sx={{
               width: "auto",
               height: 64,
-              backgroundColor: "#F5F5F5",
+              backgroundColor: "#8871d117",
               borderRadius: 8,
               display: "flex",
               flexDirection: "column",
@@ -408,7 +490,7 @@ const PropertyPage = () => {
             sx={{
               width: "auto",
               height: 64,
-              backgroundColor: "#F5F5F5",
+              backgroundColor: "#8871d117",
               borderRadius: 8,
               display: "flex",
               flexDirection: "column",
@@ -438,7 +520,7 @@ const PropertyPage = () => {
             sx={{
               width: "auto",
               height: 64,
-              backgroundColor: "#F5F5F5",
+              backgroundColor: "#8871d117",
               borderRadius: 8,
               display: "flex",
               flexDirection: "column",
@@ -676,8 +758,14 @@ const PropertyPage = () => {
               mt={2}
               columns={{ xs: 12, sm: 2, md: 3, lg: 12 }}
             >
-              {properties.slice(0, 3)
-                .filter((prop) => prop.state !== property.state || prop.type === property.type || prop.status === property.status)
+              {properties
+                .slice(0, 3)
+                .filter(
+                  (prop) =>
+                    prop.state !== property.state ||
+                    prop.type === property.type ||
+                    prop.status === property.status
+                )
                 .map((prop, index) => (
                   <Grid xs={6} sm={6} md={4} lg={4} key={index}>
                     <PropertyCard property={prop} locale={locale} />

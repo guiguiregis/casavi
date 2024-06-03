@@ -223,6 +223,7 @@ export interface UserProfile {
   last_name: string;
   email: string;
   role: string;
+  company: string;
   contact_information: {
     phone_number: string;
     address: string;
