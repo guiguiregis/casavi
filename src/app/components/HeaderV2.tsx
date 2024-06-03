@@ -89,7 +89,7 @@ const Header = () => {
         >
           <Box
             sx={{
-              display: { xs: "none", sm: "flex", md: "flex", lg: "flex" },
+              display: { xs: router.asPath.includes('/property') ? 'flex' : "none", sm: "flex", md: "flex", lg: "flex" },
               alignContent: "center",
               justifyContent: "center",
               alignItems: "center",
@@ -204,7 +204,7 @@ const Header = () => {
               gap: "1px",
             }}
           >
-            {user && !matches ? (
+            {user && (!matches || router.asPath.includes('/property')) ? (
               <>
                 <IconButton
                   aria-label="notifications"
@@ -295,7 +295,7 @@ const Header = () => {
                 </Dropdown>
               </>
             ) : (
-              !matches && (
+              (!matches || router.asPath.includes('/property')) && (
                 <Box
                   sx={{
                     display: "flex",

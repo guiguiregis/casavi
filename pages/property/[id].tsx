@@ -36,7 +36,7 @@ import useUsers from "@/app/contexts/useUsers";
 import { Property, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
-import WestRoundedIcon from '@mui/icons-material/WestRounded';
+import WestRoundedIcon from "@mui/icons-material/WestRounded";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -109,11 +109,11 @@ const PropertyPage = () => {
               color: "#8771D1",
               border: "none",
               textTransform: "none",
-              '&:hover': {
+              "&:hover": {
                 backgroundColor: "transparent",
                 color: "#8771D1",
                 border: "1px solid #8771D1",
-              }
+              },
             }}
             onClick={() => router.back()}
           >
@@ -141,11 +141,11 @@ const PropertyPage = () => {
                 color: "#8771D1",
                 border: "1px solid #8771D1",
                 textTransform: "none",
-                '&:hover': {
+                "&:hover": {
                   backgroundColor: "#8771D1",
                   color: "white",
                   //border: "1px solid #8771D1",
-                }
+                },
               }}
             >
               <Typography
@@ -166,11 +166,11 @@ const PropertyPage = () => {
                 color: "#8771D1",
                 border: "1px solid #8771D1",
                 textTransform: "none",
-                '&:hover': {
+                "&:hover": {
                   backgroundColor: "#8771D1",
                   color: "white",
                   //border: "1px solid #8771D1",
-                }
+                },
               }}
             >
               <Typography
@@ -184,10 +184,12 @@ const PropertyPage = () => {
               </Typography>
             </Button>
             <IconButton>
-              <OpenInNewRounded fontSize="large" sx={{
-                color: "#8771D1",
-              
-              }} />
+              <OpenInNewRounded
+                fontSize="large"
+                sx={{
+                  color: "#8771D1",
+                }}
+              />
             </IconButton>
           </Box>
         </Box>
@@ -243,6 +245,7 @@ const PropertyPage = () => {
       {/*  */}
       <Box sx={{ pt: 6, width: { xs: "100%", sm: "50%" } }}>
         {/* Property Details */}
+        {/* Title */}
         <Typography
           sx={{
             fontFamily: "Poppins",
@@ -252,6 +255,7 @@ const PropertyPage = () => {
         >
           {property.title}
         </Typography>
+        {/* Address */}
         <Typography
           variant="body1"
           sx={{
@@ -264,16 +268,19 @@ const PropertyPage = () => {
             fontWeight: "regular",
           }}
         >
-          <IconComponent
-            src="/images/location.png"
-            alt="Location"
-            width={20}
-            height={20}
-          />
-          {property.address.street}, {property.address.city},{" "}
-          {property.address.state}
-          {/* {property.address.country} */}
+          <Link href="#map" underline="none" sx={{ color: "inherit" }}>
+            <IconComponent
+              src="/images/location.png"
+              alt="Location"
+              width={20}
+              height={20}
+            />
+            {property.address.street}, {property.address.city}{" "}
+            {property.address.state}
+            {/* {property.address.country} */}
+          </Link>
         </Typography>
+        {/* Price */}
         <Typography
           sx={{
             fontFamily: "Poppins",
@@ -288,14 +295,16 @@ const PropertyPage = () => {
           {`from $${property.price[0]}`}
           <Chip
             variant="soft"
-            color="success"
             sx={{
               fontFamily: "Poppins",
+              fontWeight: "medium",
+              backgroundColor: "#8871d148",
             }}
           >
             {property.status}
           </Chip>
         </Typography>
+        {/* Owner */}
         <Stack
           direction="row"
           spacing={2}
@@ -315,96 +324,102 @@ const PropertyPage = () => {
               flexDirection: "column",
               justifyContent: "center",
               alignItems: "center",
-              height: '90px',
-              width: '90px',
+              height: "90px",
+              width: "90px",
               overflow: "hidden",
             }}
           >
-            <img
-              src={user?.avatar}
-              alt=""
-              style={{
-                width: "100px",
-                height: "100px",
-                objectFit: "cover",
-              }}
-            />
+            <Link href={`/profile/${user?.user_id}`}>
+              <img
+                src={user?.avatar}
+                alt=""
+                style={{
+                  width: "100px",
+                  height: "100px",
+                  objectFit: "cover",
+                }}
+              />
+            </Link>
           </Box>
-          <Box
-            sx={{
-              flexGrow: 1,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "flex-start",
-              gap: 1,
-              fontFamily: "Poppins",
-              fontWeight: "medium",
-              fontSize: "16px",
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: "Poppins",
-                fontWeight: "medium",
-                fontSize: "14px",
-                color: "#000000",
-              }}
-            >
-              {user?.first_name} {user?.last_name}
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: "Poppins",
-                fontWeight: "medium",
-                fontSize: "14px",
-                color: "#84878E",
-              }}
-            >
-              {locale === "es" ? "Empresa" : "Company"}:
-              <span style={{ color: "#000000" }}> {user?.company}</span>
-            </Typography>
-            {/* socials*/}
+          <Link href={`/profile/${user?.user_id}`} underline="none">
             <Box
               sx={{
+                flexGrow: 1,
                 display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
                 alignItems: "flex-start",
-                ml: -1,
+                gap: 1,
+                fontFamily: "Poppins",
+                fontWeight: "medium",
+                fontSize: "16px",
               }}
             >
-              <IconButton>
-                <Link href={user?.socials.facebook} target="_blank">
-                <IconComponent
-                  src="/images/facebookblue.png"
-                  alt="Facebook"
-                  width={20}
-                  height={20}
-                />
-                </Link>
-              </IconButton>
-              <IconButton>
-                <Link href={user?.socials.instagram} target="_blank">
-                <IconComponent
-                  src="/images/instagramblue.png"
-                  alt="Instagram"
-                  width={20}
-                  height={20}
-                />
-                </Link>
-              </IconButton>
-              <IconButton>
-                <Link href={user?.socials.twitter} target="_blank">
-                <IconComponent
-                  src="/images/linkedinblue.png"
-                  alt="Twitter"
-                  width={20}
-                  height={20}
-                />
-                </Link>
-              </IconButton>
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "14px",
+                  color: "#000000",
+                }}
+              >
+                {user?.first_name} {user?.last_name}
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "14px",
+                  color: "#84878E",
+                }}
+              >
+                {locale === "es" ? "Empresa" : "Company"}:
+                <span style={{ color: "#000000" }}> {user?.company}</span>
+              </Typography>
+              {/* socials*/}
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  ml: -1,
+                }}
+              >
+                <IconButton>
+                  <Link href={user?.socials.facebook} target="_blank">
+                    <IconComponent
+                      src="/images/facebookblue.png"
+                      alt="Facebook"
+                      width={20}
+                      height={20}
+                    />
+                  </Link>
+                </IconButton>
+                <IconButton>
+                  <Link href={user?.socials.instagram} target="_blank">
+                    <IconComponent
+                      src="/images/instagramblue.png"
+                      alt="Instagram"
+                      width={20}
+                      height={20}
+                    />
+                  </Link>
+                </IconButton>
+                <IconButton>
+                  <Link href={user?.socials.twitter} target="_blank">
+                    <IconComponent
+                      src="/images/linkedinblue.png"
+                      alt="Twitter"
+                      width={20}
+                      height={20}
+                    />
+                  </Link>
+                </IconButton>
+              </Box>
             </Box>
-          </Box>
+          </Link>
         </Stack>
+        {/* Contact */}
+
         <Typography
           sx={{
             fontFamily: "Poppins",
@@ -416,7 +431,6 @@ const PropertyPage = () => {
         >
           Keypoints
         </Typography>
-
         <Stack
           direction="row"
           spacing={1}
@@ -611,7 +625,7 @@ const PropertyPage = () => {
                 <CheckCircleOutline
                   fontSize="medium"
                   sx={{
-                    color: "#00C48C",
+                    color: "#8771D1",
                     //mb: 0.5,
                   }}
                 />
@@ -629,6 +643,7 @@ const PropertyPage = () => {
             </Grid>
           ))}
         </Grid>
+
         {property.state === "Pre-construction" && (
           <>
             <Typography
@@ -741,8 +756,10 @@ const PropertyPage = () => {
             </Box>
           </>
         )}
+
         <Box>
           <Typography
+            id="map"
             sx={{
               fontFamily: "Poppins",
               fontWeight: "medium",
@@ -765,6 +782,7 @@ const PropertyPage = () => {
               markers={mapMarkers}
               setShowMap={true}
               size={"small"}
+              zoom={false}
             />
           </Box>
         </Box>
