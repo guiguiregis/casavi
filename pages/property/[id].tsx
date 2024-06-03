@@ -49,7 +49,7 @@ function srcset(image: string, size: number, rows = 1, cols = 1) {
 const PropertyPage = () => {
   const router = useRouter();
   const { id } = router.query;
-  const [property, setProperty] = useState<Property>({});
+  const [property, setProperty] = useState<Property>();
   const { push, asPath, query, locale, isReady } = router;
   const [mapMarkers, setMapMarkers] = useState<any>([]);
   const { properties, loading, setLoading, error } = useProperties({property: true});
