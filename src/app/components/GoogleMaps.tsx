@@ -58,7 +58,7 @@ function getCenter(markers: any[]) {
   };
 }
 
-function CsGoogleMap({ markers,setShowMap,size='large',zoom=true }: { markers: Property[], setShowMap: any, size: string,zoom: boolean}) {
+function CsGoogleMap({ markers,setShowMap,size='large',zoom=true }: { markers: Property[], setShowMap: any, size: string,zoom?: boolean}) {
   const key = process.env.GOOGLE_API_KEY;
   const [selectedMarker, setSelectedMarker] = useState<Property>();
   const center =
