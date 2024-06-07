@@ -657,6 +657,7 @@ const PropertyPage = () => {
               sx={{
                 display: "flex",
                 flexDirection: "column",
+                justifyContent: "center",
                 gap: 2,
                 width: { xs: "100%", sm: "auto" },
               }}
@@ -691,8 +692,7 @@ const PropertyPage = () => {
                       Send Message
                     </Typography>
                   </Button>
-                  <Button
-                    //startDecorator={<SendRounded />}
+                  {/* <Button
                     sx={{
                       height: "100%",
                       backgroundColor: "transparent",
@@ -721,8 +721,72 @@ const PropertyPage = () => {
                     >
                       Book a Call
                     </Typography>
-                  </Button>
+                  </Button> */}
                 </>
+              )}
+              {!profile && (
+                <Button
+                  sx={{
+                    //height: "100%",
+                    backgroundColor: "transparent",
+                    border: "1px solid #8871d1",
+                    textTransform: "none",
+                    "&:hover": {
+                      backgroundColor: "#8871d1",
+                      color: "white",
+                      border: "1px solid #8871d1",
+                    },
+                  }}
+                  onClick={() => {
+                    setShowBookCallForm(!showBookCallForm);
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "16px",
+                      color: "#8871d1",
+                      "&:hover": {
+                        color: "white",
+                      },
+                    }}
+                  >
+                    Book a Call
+                  </Typography>
+                </Button>
+              )}
+              {profile && profile?.role === 'individual' && (
+                <Button
+                  sx={{
+                    //height: "100%",
+                    backgroundColor: "transparent",
+                    border: "1px solid #8871d1",
+                    textTransform: "none",
+                    "&:hover": {
+                      backgroundColor: "#8871d1",
+                      color: "white",
+                      border: "1px solid #8871d1",
+                    },
+                  }}
+                  onClick={() => {
+                    setShowBookCallForm(!showBookCallForm);
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "16px",
+                      color: "#8871d1",
+                      "&:hover": {
+                        color: "white",
+                      },
+                    }}
+                  >
+                    Book a Call
+                  </Typography>
+                </Button>
               )}
             </Box>
           </Stack>
@@ -1217,7 +1281,7 @@ const PropertyPage = () => {
               </Typography>
               <Grid
                 container
-                spacing={2}
+                spacing={.3}
                 mt={2}
                 columns={{ xs: 12, sm: 2, md: 3, lg: 12 }}
               >
