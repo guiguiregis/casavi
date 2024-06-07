@@ -257,9 +257,7 @@ const Header = () => {
                     }}
                   >
                     {userProfile && (profile?.first_name || profile?.last_name) // Checks if user is logged in and either name field has content
-                      ? `${profile?.first_name || ""} ${
-                          profile?.last_name || ""
-                        }`.trim() // Trims any extra whitespace if one of the names is missing
+                      ? `${profile?.first_name || ""}`.trim() // Trims any extra whitespace if one of the names is missing
                       : "Sign Up/Log In"}
                   </Typography>
                 </Box>

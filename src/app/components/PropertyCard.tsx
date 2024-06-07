@@ -63,6 +63,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
       setLoadingProfile(true);
     }
     const newUser: UserProfile = {
+      ...user,
       user_id: profile?.user_id,
       favorite_properties: favorites,
       first_name: profile?.first_name || "",
@@ -71,12 +72,6 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
       role: profile?.role || "",
       company: profile?.company || "",
       avatar: profile?.avatar || "",
-      socials: {
-        facebook: profile?.socials.facebook || "",
-        instagram: profile?.socials.instagram || "",
-        linkedin: profile?.socials.linkedin || "",
-        twitter: profile?.socials.twitter || "",
-      },
       contact_information: {
         phone_number: profile?.contact_information.phone_number || "",
         address: profile?.contact_information.address || "",
@@ -105,6 +100,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
       setIsFavorite(true);
     }
     const newUser: UserProfile = {
+      ...user,
       user_id: profile?.user_id,
       favorite_properties: favorites,
       first_name: profile?.first_name || "",
@@ -113,12 +109,6 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
       role: profile?.role || "",
       company: profile?.company || "",
       avatar: profile?.avatar || "",
-      socials: {
-        facebook: profile?.socials.facebook || "",
-        instagram: profile?.socials.instagram || "",
-        linkedin: profile?.socials.linkedin || "",
-        twitter: profile?.socials.twitter || "",
-      },
       contact_information: {
         phone_number: profile?.contact_information.phone_number || "",
         address: profile?.contact_information.address || "",

@@ -15,12 +15,16 @@ import {
   Link,
   CardCover,
   Alert,
+  Modal,
+  ModalDialog,
+  DialogContent,
 } from "@mui/joy";
 import { useRouter } from "next/router";
 import {
   IconButton,
   ImageList,
   ImageListItem,
+  OutlinedInput,
   Typography,
   useMediaQuery,
 } from "@mui/material";
@@ -43,6 +47,8 @@ import WestRoundedIcon from "@mui/icons-material/WestRounded";
 import FilterRoundedIcon from "@mui/icons-material/FilterRounded";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
+import ChatBubbleRoundedIcon from "@mui/icons-material/ChatBubbleRounded";
+import AuthModal from "@/app/components/AuthModal";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -63,12 +69,25 @@ const PropertyPage = () => {
   const { properties, loading, setLoading, error } = useProperties({
     property: true,
   });
-  const { user, loadingUser,setLoadingUser } = useUsers({
+  const { user, loadingUser, setLoadingUser } = useUsers({
     id: property?.owner_id,
   });
-  const { userProfile, profile,updateUser,setLoadingProfile }: any = useAuth();
+  const { userProfile, profile, updateUser, setLoadingProfile }: any =
+    useAuth();
 
   const [isFavorite, setIsFavorite] = useState(false);
+  const [showBookCallForm, setShowBookCallForm] = useState(false);
+  const [name, setName] = useState(profile?.first_name || "");
+  const [lastName, setLastName] = useState(profile?.last_name || "");
+  const [email, setEmail] = useState(profile?.email || "");
+  const [phone, setPhone] = useState(
+    profile?.contact_information.phone_number || ""
+  );
+  const [open, setOpen] = useState(false);
+  const [logType, setLogType] = useState(true);
+
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
   useEffect(() => {
     if (properties && !loading) {
@@ -81,7 +100,12 @@ const PropertyPage = () => {
   useEffect(() => {
     if (profile) {
       const favorites = profile.favorite_properties;
-      if(favorites)
+      setName(profile.first_name);
+      setLastName(profile.last_name);
+      setEmail(profile.email);
+      setPhone(profile.contact_information.phone_number);
+
+      if (favorites)
         setIsFavorite(profile.favorite_properties.includes(id as string));
     }
   }, [profile, id]);
@@ -113,6 +137,7 @@ const PropertyPage = () => {
       setLoadingProfile(true);
     }
     const newUser: UserProfile = {
+      ...user,
       user_id: profile?.user_id,
       favorite_properties: favorites,
       first_name: profile?.first_name || "",
@@ -121,12 +146,6 @@ const PropertyPage = () => {
       role: profile?.role || "",
       company: profile?.company || "",
       avatar: profile?.avatar || "",
-      socials: {
-        facebook: profile?.socials.facebook || "",
-        instagram: profile?.socials.instagram || "",
-        linkedin: profile?.socials.linkedin || "",
-        twitter: profile?.socials.twitter || "",
-      },
       contact_information: {
         phone_number: profile?.contact_information.phone_number || "",
         address: profile?.contact_information.address || "",
@@ -144,17 +163,18 @@ const PropertyPage = () => {
   function RemoveFavorite(id: string) {
     // throw new Error("Function not implemented.");
     console.log("Remove Favorite");
-    
+
     let favorites = profile?.favorite_properties || [];
     if (favorites.includes(id)) {
-      favorites = favorites.filter((fav:any) => fav !== id);
-      console.log(favorites)
+      favorites = favorites.filter((fav: any) => fav !== id);
+      console.log(favorites);
       setIsFavorite(false);
       setLoadingProfile(true);
     } else {
       setIsFavorite(true);
     }
     const newUser: UserProfile = {
+      ...user,
       user_id: profile?.user_id,
       favorite_properties: favorites,
       first_name: profile?.first_name || "",
@@ -163,12 +183,6 @@ const PropertyPage = () => {
       role: profile?.role || "",
       company: profile?.company || "",
       avatar: profile?.avatar || "",
-      socials: {
-        facebook: profile?.socials.facebook || "",
-        instagram: profile?.socials.instagram || "",
-        linkedin: profile?.socials.linkedin || "",
-        twitter: profile?.socials.twitter || "",
-      },
       contact_information: {
         phone_number: profile?.contact_information.phone_number || "",
         address: profile?.contact_information.address || "",
@@ -180,6 +194,20 @@ const PropertyPage = () => {
       updated_at: new Date().toISOString(),
     };
     updateUser(newUser);
+  }
+
+  function BookCall() {
+    // throw new Error("Function not implemented.");
+    console.log("Book Call");
+    window.open(
+      `https://calendly.com/guiguiregis13/60-min-meeting?&name=${
+        name + " " + lastName
+      }&email=${email}&phone_number=${phone}`,
+      "_ blank"
+    );
+    //https://calendly.com/event_types/172023239/edit?isNew=true
+    //https://calendly.com/guiguiregis13/60-min-meeting
+    //`https://calendly.com/support-cozey/telephone-en?first_name=${values.firstName}&last_name=${values.lastName}&email=${values.email}&phone_number=1${updatedNumber}&location=1${updatedNumber}`,
   }
 
   return (
@@ -254,9 +282,13 @@ const PropertyPage = () => {
                   },
                 }}
                 onClick={() => {
-                  if (!isFavorite) AddFavorite(property.id);
-                  else {
-                    RemoveFavorite(property.id);
+                  if (profile) {
+                    if (!isFavorite) AddFavorite(property.id);
+                    else {
+                      RemoveFavorite(property.id);
+                    }
+                  }else{
+                    handleOpen();
                   }
                 }}
               >
@@ -495,118 +527,299 @@ const PropertyPage = () => {
           <Stack
             direction="row"
             spacing={2}
+            flexWrap="wrap"
             sx={{
               my: 2,
               // p: 2,
               // borderRadius: 10,
               // border: "1px solid #8771D1",
               // width: "fit-content",
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 2,
             }}
           >
             <Box
               sx={{
-                backgroundColor: "#a99fff",
-                borderRadius: "100%",
                 display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
+                flexDirection: "row",
+                gap: 2,
                 alignItems: "center",
-                height: "90px",
-                width: "90px",
-                overflow: "hidden",
+                justifyContent: "center",
               }}
             >
-              <Link href={`/profile/${user?.user_id}`}>
-                <img
-                  src={user?.avatar}
-                  alt=""
-                  style={{
-                    width: "100px",
-                    height: "100px",
-                    objectFit: "cover",
-                  }}
-                />
-              </Link>
-            </Box>
-            <Link href={`/profile/${user?.user_id}`} underline="none">
               <Box
                 sx={{
-                  flexGrow: 1,
+                  backgroundColor: "#a99fff",
+                  borderRadius: "100%",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "center",
-                  alignItems: "flex-start",
-                  gap: 1,
+                  alignItems: "center",
+                  height: "90px",
+                  width: "90px",
+                  overflow: "hidden",
+                }}
+              >
+                <Link href={`/profile/${user?.user_id}`}>
+                  <img
+                    src={user?.avatar}
+                    alt=""
+                    style={{
+                      width: "100px",
+                      height: "100px",
+                      objectFit: "cover",
+                    }}
+                  />
+                </Link>
+              </Box>
+              <Link href={`/profile/${user?.user_id}`} underline="none">
+                <Box
+                  sx={{
+                    flexGrow: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                    gap: 1,
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "16px",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "14px",
+                      color: "#000000",
+                    }}
+                  >
+                    {user?.first_name} {user?.last_name}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "14px",
+                      color: "#84878E",
+                    }}
+                  >
+                    {locale === "es" ? "Empresa" : "Company"}:
+                    <span style={{ color: "#000000" }}> {user?.company}</span>
+                  </Typography>
+                  {/* socials*/}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      ml: -1,
+                    }}
+                  >
+                    <IconButton>
+                      <Link href={user?.socials.facebook} target="_blank">
+                        <IconComponent
+                          src="/images/facebookblue.png"
+                          alt="Facebook"
+                          width={20}
+                          height={20}
+                        />
+                      </Link>
+                    </IconButton>
+                    <IconButton>
+                      <Link href={user?.socials.instagram} target="_blank">
+                        <IconComponent
+                          src="/images/instagramblue.png"
+                          alt="Instagram"
+                          width={20}
+                          height={20}
+                        />
+                      </Link>
+                    </IconButton>
+                    <IconButton>
+                      <Link href={user?.socials.twitter} target="_blank">
+                        <IconComponent
+                          src="/images/linkedinblue.png"
+                          alt="Twitter"
+                          width={20}
+                          height={20}
+                        />
+                      </Link>
+                    </IconButton>
+                  </Box>
+                </Box>
+              </Link>
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                width: { xs: "100%", sm: "auto" },
+              }}
+            >
+              {profile?.role === "individual" && (
+                <>
+                  <Button
+                    startDecorator={<ChatBubbleRoundedIcon />}
+                    sx={{
+                      height: "100%",
+                      backgroundColor: "transparent",
+                      textTransform: "none",
+                      border: "1px solid #8871d1",
+                      "&:hover": {
+                        backgroundColor: "#8871d1",
+                        color: "white",
+                        border: "1px solid #8871d1",
+                      },
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        fontWeight: "medium",
+                        fontSize: "16px",
+                        color: "#8871d1",
+                        "&:hover": {
+                          color: "white",
+                        },
+                      }}
+                    >
+                      Send Message
+                    </Typography>
+                  </Button>
+                  <Button
+                    //startDecorator={<SendRounded />}
+                    sx={{
+                      height: "100%",
+                      backgroundColor: "transparent",
+                      border: "1px solid #8871d1",
+                      textTransform: "none",
+                      "&:hover": {
+                        backgroundColor: "#8871d1",
+                        color: "white",
+                        border: "1px solid #8871d1",
+                      },
+                    }}
+                    onClick={() => {
+                      setShowBookCallForm(!showBookCallForm);
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        fontWeight: "medium",
+                        fontSize: "16px",
+                        color: "#8871d1",
+                        "&:hover": {
+                          color: "white",
+                        },
+                      }}
+                    >
+                      Book a Call
+                    </Typography>
+                  </Button>
+                </>
+              )}
+            </Box>
+          </Stack>
+          {/* Contact */}
+          {showBookCallForm && (
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+              }}
+            >
+              <Typography
+                sx={{
                   fontFamily: "Poppins",
-                  fontWeight: "medium",
-                  fontSize: "16px",
+                  textAlign: "left",
+                  width: "100%",
+                }}
+              >
+                {locale === "es"
+                  ? "Información de Contacto"
+                  : "Your Contact Information"}
+              </Typography>
+              <Box
+                sx={{
+                  width: "100%",
+                  display: "flex",
+                  flexDirection: "row",
+                  gap: ".4rem",
+                  textAlign: "center",
+                }}
+              >
+                <OutlinedInput
+                  //label="First Name"
+                  placeholder="First Name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  fullWidth
+                  sx={{
+                    borderRadius: "12px",
+                  }}
+                />
+                <OutlinedInput
+                  //label="Last Name"
+                  placeholder="Last Name"
+                  type="text"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  fullWidth
+                  sx={{
+                    borderRadius: "12px",
+                  }}
+                />
+              </Box>
+              <OutlinedInput
+                //label="Email"
+                placeholder="Phone Number"
+                type="phone"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                fullWidth
+                sx={{
+                  borderRadius: "12px",
+                }}
+              />
+              <OutlinedInput
+                //label="Email"
+                placeholder="Email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                fullWidth
+                sx={{
+                  borderRadius: "12px",
+                }}
+              />
+              <Button
+                sx={{
+                  height: "100%",
+                  backgroundColor: "#8871d11e",
+                }}
+                onClick={() => {
+                  BookCall();
                 }}
               >
                 <Typography
                   sx={{
                     fontFamily: "Poppins",
                     fontWeight: "medium",
-                    fontSize: "14px",
-                    color: "#000000",
+                    fontSize: "16px",
+                    color: "#8871d1",
                   }}
                 >
-                  {user?.first_name} {user?.last_name}
+                  {locale === "es" ? "Enviar" : "Send"}
                 </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "14px",
-                    color: "#84878E",
-                  }}
-                >
-                  {locale === "es" ? "Empresa" : "Company"}:
-                  <span style={{ color: "#000000" }}> {user?.company}</span>
-                </Typography>
-                {/* socials*/}
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    ml: -1,
-                  }}
-                >
-                  <IconButton>
-                    <Link href={user?.socials.facebook} target="_blank">
-                      <IconComponent
-                        src="/images/facebookblue.png"
-                        alt="Facebook"
-                        width={20}
-                        height={20}
-                      />
-                    </Link>
-                  </IconButton>
-                  <IconButton>
-                    <Link href={user?.socials.instagram} target="_blank">
-                      <IconComponent
-                        src="/images/instagramblue.png"
-                        alt="Instagram"
-                        width={20}
-                        height={20}
-                      />
-                    </Link>
-                  </IconButton>
-                  <IconButton>
-                    <Link href={user?.socials.twitter} target="_blank">
-                      <IconComponent
-                        src="/images/linkedinblue.png"
-                        alt="Twitter"
-                        width={20}
-                        height={20}
-                      />
-                    </Link>
-                  </IconButton>
-                </Box>
-              </Box>
-            </Link>
-          </Stack>
-          {/* Contact */}
-
+              </Button>
+            </Box>
+          )}
           <Typography
             sx={{
               fontFamily: "Poppins",
@@ -1024,6 +1237,21 @@ const PropertyPage = () => {
           )}
         </Box>
       </Stack>
+      <Modal
+        open={open}
+        sx={{ zIndex: 11000, overflow: "scroll" }}
+        onClose={handleClose}
+      >
+        <ModalDialog
+          sx={{
+            width: "450px",
+          }}
+        >
+          <DialogContent>
+            <AuthModal closeDialog={handleClose} logType={logType} />
+          </DialogContent>
+        </ModalDialog>
+      </Modal>
       {/* <Alert icon={<FavoriteBorderRoundedIcon fontSize="large" />} severity="success">
         This success Alert has a custom icon.
       </Alert> */}

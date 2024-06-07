@@ -224,11 +224,11 @@ export interface UserProfile {
   email: string;
   role: string;
   company: string;
-  socials: {
-    facebook: string;
-    instagram: string;
-    linkedin: string;
-    twitter: string;
+  socials?: {
+    facebook?: string;
+    instagram?: string;
+    linkedin?: string;
+    twitter?: string;
   }
   contact_information: {
     phone_number: string;
