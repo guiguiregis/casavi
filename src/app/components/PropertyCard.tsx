@@ -197,7 +197,7 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             }
           }
         >
-          {isFavorite ? (
+          {isFavorite && profile ? (
             <Favorite sx={{
               color: "#8771D1",
             }} />
