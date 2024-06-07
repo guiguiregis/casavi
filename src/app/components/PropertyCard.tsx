@@ -10,13 +10,14 @@ import IconButton from "@mui/joy/IconButton";
 import Link from "@mui/joy/Link";
 import Favorite from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import { Property } from "../utils/interfaces";
+import { Property, UserProfile } from "../utils/interfaces";
 import useUsers from "@/app/contexts/useUsers";
 import useFindById from "../contexts/useFindById";
 import IconComponent from "./IconComponent";
 import { Box } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardCover } from "@mui/joy";
+import { useAuth } from "../contexts/AuthContext";
 
 interface PropertyCardProps {
   property: Property | any;
@@ -24,8 +25,10 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property, locale }: PropertyCardProps) {
-  const { user, loadingUser, error } = useUsers({ id: property.owner_id });
+  const { user, loadingUser,setLoadingUser, error } = useUsers({ id: property.owner_id });
+  const { userProfile, profile,updateUser,setLoadingProfile,loadingProfile }: any = useAuth();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isFavorite, setIsFavorite] = useState(false);
 
   const nextImage = () => {
     setCurrentImageIndex((current) => (current + 1) % property.images.length);
@@ -41,6 +44,93 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
   const handleDotClick = (index: any) => {
     setCurrentImageIndex(index);
   };
+
+  useEffect(() => {
+    if (profile) {
+      const favorites = profile.favorite_properties;
+      if(favorites)
+        setIsFavorite(profile.favorite_properties.includes(property.id as string));
+    }
+  }, [profile, property]);
+
+  function AddFavorite(id: string) {
+    let favorites = profile?.favorite_properties || [];
+    if (favorites.includes(id)) {
+      setIsFavorite(false);
+    } else {
+      favorites.push(id);
+      setIsFavorite(true);
+      setLoadingProfile(true);
+    }
+    const newUser: UserProfile = {
+      user_id: profile?.user_id,
+      favorite_properties: favorites,
+      first_name: profile?.first_name || "",
+      last_name: profile?.last_name || "",
+      email: profile?.email || "",
+      role: profile?.role || "",
+      company: profile?.company || "",
+      avatar: profile?.avatar || "",
+      socials: {
+        facebook: profile?.socials.facebook || "",
+        instagram: profile?.socials.instagram || "",
+        linkedin: profile?.socials.linkedin || "",
+        twitter: profile?.socials.twitter || "",
+      },
+      contact_information: {
+        phone_number: profile?.contact_information.phone_number || "",
+        address: profile?.contact_information.address || "",
+        city: profile?.contact_information.city || "",
+        state: profile?.contact_information.state || "",
+        zip_code: profile?.contact_information.zip_code || "",
+      },
+      created_at: property?.created_at || "",
+      updated_at: new Date().toISOString(),
+    };
+
+    updateUser(newUser);
+  }
+
+  function RemoveFavorite(id: string) {
+    // throw new Error("Function not implemented.");
+    console.log("Remove Favorite");
+    
+    let favorites = profile?.favorite_properties || [];
+    if (favorites.includes(id)) {
+      favorites = favorites.filter((fav:any) => fav !== id);
+      console.log(favorites)
+      setIsFavorite(false);
+      setLoadingProfile(true);
+    } else {
+      setIsFavorite(true);
+    }
+    const newUser: UserProfile = {
+      user_id: profile?.user_id,
+      favorite_properties: favorites,
+      first_name: profile?.first_name || "",
+      last_name: profile?.last_name || "",
+      email: profile?.email || "",
+      role: profile?.role || "",
+      company: profile?.company || "",
+      avatar: profile?.avatar || "",
+      socials: {
+        facebook: profile?.socials.facebook || "",
+        instagram: profile?.socials.instagram || "",
+        linkedin: profile?.socials.linkedin || "",
+        twitter: profile?.socials.twitter || "",
+      },
+      contact_information: {
+        phone_number: profile?.contact_information.phone_number || "",
+        address: profile?.contact_information.address || "",
+        city: profile?.contact_information.city || "",
+        state: profile?.contact_information.state || "",
+        zip_code: profile?.contact_information.zip_code || "",
+      },
+      created_at: property?.created_at || "",
+      updated_at: new Date().toISOString(),
+    };
+    updateUser(newUser);
+  }
 
   return (
     !loadingUser && (
@@ -96,9 +186,8 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
           />
         </AspectRatio>
         <IconButton
-          aria-label="Like minimal photography"
+          aria-label="Like"
           size="md"
-          variant="solid"
           sx={{
             backgroundColor: "white",
             position: "absolute",
@@ -109,8 +198,22 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             transform: "translateY(50%)",
             color: "black",
           }}
+          onClick={() => 
+            {
+              if (!isFavorite) AddFavorite(property.id);
+                  else {
+                    RemoveFavorite(property.id);
+                  }
+            }
+          }
         >
-          <FavoriteBorderIcon />
+          {isFavorite ? (
+            <Favorite sx={{
+              color: "#8771D1",
+            }} />
+          ) : (
+            <FavoriteBorderIcon />
+          )}
         </IconButton>
         <CardContent>
           <Typography

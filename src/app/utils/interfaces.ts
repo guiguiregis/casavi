@@ -240,12 +240,15 @@ export interface UserProfile {
   created_at: any;
   updated_at: any;
   avatar: string;
+  favorite_properties: string[];
 }
 
 export interface AuthContextType {
-  user: any | null;
+  userProfile: any | null;
   profile: UserProfile | null;
   updateUser: (userData: any) => void;
+  loadingProfile: boolean;
+  setLoadingProfile: (loading: boolean) => void;
 }
 
 export interface Property {

@@ -27,7 +27,7 @@ import {
 } from "@mui/joy";
 import AuthModal, { handleLogout } from "./AuthModal";
 import { useState } from "react";
-import { Dialog, Divider, useMediaQuery } from "@mui/material";
+import { Container, Dialog, Divider, useMediaQuery } from "@mui/material";
 import { useRouter } from "next/router";
 import IconComponent from "./IconComponent";
 import { AuthContextType } from "../utils/interfaces";
@@ -36,7 +36,7 @@ import Input from "@mui/joy/Input";
 import { useSearch } from "../contexts/SearchContext";
 
 const Header = () => {
-  const { user, profile }: any = useAuth();
+  const { userProfile, profile,loadingProfile }: any = useAuth();
   const {
     searchQuery,
     setSearchQuery,
@@ -69,6 +69,289 @@ const Header = () => {
     },
   ];
 
+  const HeaderContent = (
+    <Toolbar
+      sx={{
+        justifyContent: "space-between",
+        alignItems: "center",
+        height: "80px",
+      }}
+    >
+      <Box
+        sx={{
+          display: {
+            xs: router.asPath.includes("/property") ? "flex" : "none",
+            sm: "flex",
+            md: "flex",
+            lg: "flex",
+          },
+          alignContent: "center",
+          justifyContent: "center",
+          alignItems: "center",
+          //gap: { xs: "20px", sm: "55px", lg: "55px" },
+        }}
+      >
+        <Link href="/">
+          <img
+            src="/images/CasaviLogoSmall.png"
+            alt="logo"
+            style={{ width: "30px" }}
+          />
+        </Link>
+      </Box>
+
+      {!router.asPath.includes("property") && (
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: {
+              xs: "center",
+              sm: "center",
+              md: "flex-start",
+              lg: "flex-start",
+            },
+
+            width: "100%",
+            mx: { xs: 0, sm: "55px", md: "55px", lg: "55px" },
+            //ml: { xs: 1, md: 0 },
+          }}
+        >
+          <FormControl
+            sx={{
+              width: "100%",
+            }}
+          >
+            <Input
+              fullWidth
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                locale === "en" ? "Search a property" : "Buscar una propiedad"
+              }
+              startDecorator={
+                <IconButton>
+                  <IconComponent
+                    src="/images/search.png"
+                    alt="search"
+                    width={24}
+                    height={24}
+                  />
+                </IconButton>
+              }
+              endDecorator={
+                matches && (
+                  <IconButton onClick={() => setOpenFilter(true)}>
+                    <Badge
+                      badgeContent={filterCount}
+                      invisible={filterCount > 0 ? false : true}
+                      slotProps={{
+                        badge: {
+                          sx: {
+                            bgcolor: "#7b6cd8",
+                            color: "white",
+                          },
+                        },
+                      }}
+                    >
+                      <TuneIcon
+                        sx={{
+                          color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
+                        }}
+                      />
+                    </Badge>
+                  </IconButton>
+                )
+              }
+              sx={{
+                width: { xs: "auto", sm: "auto", md: "440px", lg: "440px" },
+
+                height: "44px",
+                borderRadius: "8px",
+                boxShadow: "none",
+                "::placeholder": {
+                  // Targeting the placeholder pseudo-element
+                  color: "#e4d8d8f", // Customize color as needed
+
+                  //opacity: 1, // Ensures the color is consistently rendered
+                  fontFamily: "Poppins",
+                  fontWeight: 500,
+                  fontSize: "16px",
+                },
+                input: {
+                  // This ensures the text input aligns well with your placeholder styles
+                  "&::placeholder": {
+                    color: "gray", // Ensures consistency for browsers that might need this specificity
+                    fontStyle: "italic",
+                  },
+                },
+              }}
+            />
+          </FormControl>
+        </Box>
+      )}
+
+      <Box
+        sx={{
+          display: "flex",
+          alignContent: "center",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "1px",
+        }}
+      >
+        {userProfile && (!matches || router.asPath.includes("/property")) ? (
+          <>
+            <IconButton
+              aria-label="notifications"
+              sx={{
+                color: "#A2A0B0",
+                display: { md: "flex", lg: "flex" },
+              }}
+            >
+              <IconComponent
+                src="/images/notification.png"
+                alt="Notifications"
+                width={24}
+                height={24}
+              />
+            </IconButton>
+            <Dropdown>
+              <MenuButton
+                sx={{
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: { xs: "0px", lg: "10px" },
+                  "&:hover": {
+                    padding: "10px",
+                    borderRadius: "25px",
+                  },
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignContent: "center",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "10px",
+                  }}
+                >
+                  <AccountCircle
+                    fontSize="large"
+                    sx={{
+                      color: "#A2A0B0",
+                    }}
+                  />
+                  <Typography
+                    sx={{
+                      display: { xs: "none", sm: "flex", lg: "flex" },
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      maxWidth: "100px",
+                      textOverflow: "ellipsis",
+                      fontFamily: "Poppins",
+                      fontWeight: 500,
+                      fontSize: "16px",
+                      color: "#535861",
+                    }}
+                  >
+                    {userProfile && (profile?.first_name || profile?.last_name) // Checks if user is logged in and either name field has content
+                      ? `${profile?.first_name || ""} ${
+                          profile?.last_name || ""
+                        }`.trim() // Trims any extra whitespace if one of the names is missing
+                      : "Sign Up/Log In"}
+                  </Typography>
+                </Box>
+              </MenuButton>
+              <Menu
+                sx={{
+                  zIndex: 10000,
+                  width: "200px",
+                  borderRadius: "12px",
+                  boxShadow: "none",
+                  px: 1,
+                }}
+              >
+                {profileMenu.map((item, index) => (
+                  <MenuItem
+                    key={index}
+                    onClick={item.onClick}
+                    sx={{
+                      "&:hover": {
+                        backgroundColor: "#f5f5f5",
+                        borderRadius: "8px",
+                      },
+                    }}
+                  >
+                    {item.text}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </Dropdown>
+          </>
+        ) : (
+          (!matches || router.asPath.includes("/property")) && (
+            <Box
+              sx={{
+                display: "flex",
+                alignContent: "center",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "10px",
+              }}
+            >
+              <Button
+                aria-label="account"
+                onClick={() => {
+                  setLogType(true);
+                  handleOpen();
+                }}
+                sx={{
+                  width: "fit-content",
+                  minWidth: "90px",
+                  whiteSpace: "nowrap",
+                  color: "#7b6cd8",
+                  backgroundColor: "white",
+                  border: "1px solid #7b6cd8",
+                  gap: "10px",
+                  padding: "10px",
+                  "&:hover": {
+                    padding: "10px",
+                    color: "white",
+                  },
+                }}
+              >
+                {locale === "en" ? "Login" : "Iniciar sesión"}
+              </Button>
+              <Button
+                aria-label="account"
+                onClick={() => {
+                  setLogType(false);
+                  handleOpen();
+                }}
+                sx={{
+                  width: "fit-content",
+                  minWidth: "90px",
+                  whiteSpace: "nowrap",
+                  color: "white",
+                  backgroundColor: "#7b6cd8",
+                  gap: "10px",
+                  padding: "10px",
+                  "&:hover": {
+                    padding: "10px",
+                  },
+                }}
+              >
+                {locale === "en" ? "Sign Up" : "Registrarse"}
+              </Button>
+            </Box>
+          )
+        )}
+      </Box>
+    </Toolbar>
+  );
+
   return (
     <>
       <AppBar
@@ -80,280 +363,11 @@ const Header = () => {
           borderBottom: "1px solid #dddddd", // Conditionally hide bottom border
         }}
       >
-        <Toolbar
-          sx={{
-            justifyContent: "space-between",
-            alignItems: "center",
-            height: "80px",
-          }}
-        >
-          <Box
-            sx={{
-              display: { xs: router.asPath.includes('/property') ? 'flex' : "none", sm: "flex", md: "flex", lg: "flex" },
-              alignContent: "center",
-              justifyContent: "center",
-              alignItems: "center",
-              //gap: { xs: "20px", sm: "55px", lg: "55px" },
-            }}
-          >
-            <Link href="/">
-              <img
-                src="/images/CasaviLogoSmall.png"
-                alt="logo"
-                style={{ width: "30px" }}
-              />
-            </Link>
-          </Box>
-
-          {!router.asPath.includes("property") && (
-            <Box
-            sx={{
-              display: "flex",
-              justifyContent: {
-                xs: "center",
-                sm: "center",
-                md: "flex-start",
-                lg: "flex-start",
-              },
-
-              width: "100%",
-              mx: { xs: 0, sm: "55px", md: "55px", lg: "55px" },
-              //ml: { xs: 1, md: 0 },
-            }}
-          >
-            <FormControl
-              sx={{
-                width: "100%",
-              }}
-            >
-              <Input
-                fullWidth
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={
-                  locale === "en" ? "Search a property" : "Buscar una propiedad"
-                }
-                startDecorator={
-                  <IconButton>
-                    <IconComponent
-                      src="/images/search.png"
-                      alt="search"
-                      width={24}
-                      height={24}
-                    />
-                  </IconButton>
-                }
-                endDecorator={
-                  matches && (
-                    <IconButton onClick={() => setOpenFilter(true)}>
-                      <Badge
-                        badgeContent={filterCount}
-                        invisible={filterCount > 0 ? false : true}
-                        slotProps={{
-                          badge: {
-                            sx: {
-                              bgcolor: "#7b6cd8",
-                              color: "white",
-                            },
-                          },
-                        }}
-                      >
-                        <TuneIcon
-                          sx={{
-                            color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
-                          }}
-                        />
-                      </Badge>
-                    </IconButton>
-                  )
-                }
-                sx={{
-                  width: { xs: "auto", sm: "auto", md: "440px", lg: "440px" },
-
-                  height: "44px",
-                  borderRadius: "8px",
-                  boxShadow: "none",
-                  "::placeholder": {
-                    // Targeting the placeholder pseudo-element
-                    color: "#e4d8d8f", // Customize color as needed
-                    //opacity: 1, // Ensures the color is consistently rendered
-                    fontFamily: "Poppins",
-                    fontWeight: 500,
-                    fontSize: "16px",
-                  },
-                  input: {
-                    // This ensures the text input aligns well with your placeholder styles
-                    "&::placeholder": {
-                      color: "gray", // Ensures consistency for browsers that might need this specificity
-                      fontStyle: "italic",
-                    },
-                  },
-                }}
-              />
-            </FormControl>
-          </Box>
-          )}
-
-          <Box
-            sx={{
-              display: "flex",
-              alignContent: "center",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "1px",
-            }}
-          >
-            {user && (!matches || router.asPath.includes('/property')) ? (
-              <>
-                <IconButton
-                  aria-label="notifications"
-                  sx={{
-                    color: "#A2A0B0",
-                    display: { md: "flex", lg: "flex" },
-                  }}
-                >
-                  <IconComponent
-                    src="/images/notification.png"
-                    alt="Notifications"
-                    width={24}
-                    height={24}
-                  />
-                </IconButton>
-                <Dropdown>
-                  <MenuButton
-                    sx={{
-                      border: "none",
-                      borderRadius: "8px",
-                      padding: { xs: "0px", lg: "10px" },
-                      "&:hover": {
-                        padding: "10px",
-                        borderRadius: "25px",
-                      },
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignContent: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        gap: "10px",
-                      }}
-                    >
-                      <AccountCircle
-                        fontSize="large"
-                        sx={{
-                          color: "#A2A0B0",
-                        }}
-                      />
-                      <Typography
-                        sx={{
-                          display: { xs: "none", sm: "flex", lg: "flex" },
-                          whiteSpace: "nowrap",
-                          overflow: "hidden",
-                          maxWidth: "100px",
-                          textOverflow: "ellipsis",
-                          fontFamily: "Poppins",
-                          fontWeight: 500,
-                          fontSize: "16px",
-                          color: "#535861",
-                        }}
-                      >
-                        {user && (profile?.first_name || profile?.last_name) // Checks if user is logged in and either name field has content
-                          ? `${profile?.first_name || ""} ${
-                              profile?.last_name || ""
-                            }`.trim() // Trims any extra whitespace if one of the names is missing
-                          : "Sign Up/Log In"}
-                      </Typography>
-                    </Box>
-                  </MenuButton>
-                  <Menu
-                    sx={{
-                      zIndex: 10000,
-                      width: "200px",
-                      borderRadius: "12px",
-                      boxShadow: "none",
-                      px: 1,
-                    }}
-                  >
-                    {profileMenu.map((item, index) => (
-                      <MenuItem
-                        key={index}
-                        onClick={item.onClick}
-                        sx={{
-                          "&:hover": {
-                            backgroundColor: "#f5f5f5",
-                            borderRadius: "8px",
-                          },
-                        }}
-                      >
-                        {item.text}
-                      </MenuItem>
-                    ))}
-                  </Menu>
-                </Dropdown>
-              </>
-            ) : (
-              (!matches || router.asPath.includes('/property')) && (
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignContent: "center",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: "10px",
-                  }}
-                >
-                  <Button
-                    aria-label="account"
-                    onClick={() => {
-                      setLogType(true);
-                      handleOpen();
-                    }}
-                    sx={{
-                      width: "fit-content",
-                      minWidth: "90px",
-                      whiteSpace: "nowrap",
-                      color: "#7b6cd8",
-                      backgroundColor: "white",
-                      border: "1px solid #7b6cd8",
-                      gap: "10px",
-                      padding: "10px",
-                      "&:hover": {
-                        padding: "10px",
-                        color: "white",
-                      },
-                    }}
-                  >
-                    {locale === "en" ? "Login" : "Iniciar sesión"}
-                  </Button>
-                  <Button
-                    aria-label="account"
-                    onClick={() => {
-                      setLogType(false);
-                      handleOpen();
-                    }}
-                    sx={{
-                      width: "fit-content",
-                      minWidth: "90px",
-                      whiteSpace: "nowrap",
-                      color: "white",
-                      backgroundColor: "#7b6cd8",
-                      gap: "10px",
-                      padding: "10px",
-                      "&:hover": {
-                        padding: "10px",
-                      },
-                    }}
-                  >
-                    {locale === "en" ? "Sign Up" : "Registrarse"}
-                  </Button>
-                </Box>
-              )
-            )}
-          </Box>
-        </Toolbar>
+        {router.asPath.includes("/property") ? (
+          <Container>{HeaderContent}</Container>
+        ) : (
+          HeaderContent
+        )}
       </AppBar>
       <Modal
         open={open}
