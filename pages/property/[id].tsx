@@ -287,7 +287,7 @@ const PropertyPage = () => {
                     else {
                       RemoveFavorite(property.id);
                     }
-                  }else{
+                  } else {
                     handleOpen();
                   }
                 }}
@@ -609,44 +609,46 @@ const PropertyPage = () => {
                     <span style={{ color: "#000000" }}> {user?.company}</span>
                   </Typography>
                   {/* socials*/}
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "flex-start",
-                      ml: -1,
-                    }}
-                  >
-                    <IconButton>
-                      <Link href={user?.socials.facebook} target="_blank">
-                        <IconComponent
-                          src="/images/facebookblue.png"
-                          alt="Facebook"
-                          width={20}
-                          height={20}
-                        />
-                      </Link>
-                    </IconButton>
-                    <IconButton>
-                      <Link href={user?.socials.instagram} target="_blank">
-                        <IconComponent
-                          src="/images/instagramblue.png"
-                          alt="Instagram"
-                          width={20}
-                          height={20}
-                        />
-                      </Link>
-                    </IconButton>
-                    <IconButton>
-                      <Link href={user?.socials.twitter} target="_blank">
-                        <IconComponent
-                          src="/images/linkedinblue.png"
-                          alt="Twitter"
-                          width={20}
-                          height={20}
-                        />
-                      </Link>
-                    </IconButton>
-                  </Box>
+                  {user?.socials && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "flex-start",
+                        ml: -1,
+                      }}
+                    >
+                      <IconButton>
+                        <Link href={user?.socials.facebook} target="_blank">
+                          <IconComponent
+                            src="/images/facebookblue.png"
+                            alt="Facebook"
+                            width={20}
+                            height={20}
+                          />
+                        </Link>
+                      </IconButton>
+                      <IconButton>
+                        <Link href={user?.socials.instagram} target="_blank">
+                          <IconComponent
+                            src="/images/instagramblue.png"
+                            alt="Instagram"
+                            width={20}
+                            height={20}
+                          />
+                        </Link>
+                      </IconButton>
+                      <IconButton>
+                        <Link href={user?.socials.twitter} target="_blank">
+                          <IconComponent
+                            src="/images/linkedinblue.png"
+                            alt="Twitter"
+                            width={20}
+                            height={20}
+                          />
+                        </Link>
+                      </IconButton>
+                    </Box>
+                  )}
                 </Box>
               </Link>
             </Box>
