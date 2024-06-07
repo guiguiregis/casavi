@@ -174,6 +174,12 @@ export default function LeftNavBar() {
   const [openProfile, setOpenProfile] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
 
+  const [open, setOpen] = useState(false);
+  const [logType, setLogType] = useState(true);
+
+  const handleOpen = () => setOpen(true);
+  const handleLogClose = () => setOpen(false);
+
   const handleNavigation = (
     path: string,
     index: any,
@@ -182,11 +188,18 @@ export default function LeftNavBar() {
   ) => {
     if (path === "") {
       setAnchorEl(event.currentTarget);
-      //setSelectedIndex(index);
-      setOpenProfile(!openProfile);
-    } else {
-      router.push(`/${locale}${path}`);
       setSelectedIndex(index);
+      setOpenProfile(!openProfile);
+      console.log("Profile");
+      
+    } else {
+      if ((path === "/messages" || path === '/favorites' || path === '/team') && !profile) {
+        handleOpen();
+        //setSelectedIndex(index);
+      } else {
+        router.push(`/${locale}${path}`);
+        setSelectedIndex(index);
+      }
     }
     localStorage.setItem("selectedIndex", JSON.stringify(index));
   };
@@ -197,221 +210,251 @@ export default function LeftNavBar() {
 
   const matches = useMediaQuery("(max-width:768px)");
 
-  if(router.asPath.includes('property')){
+  if (router.asPath.includes("property")) {
     return <></>;
   }
 
   return matches ? (
-    <Paper
-      sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 5000 }}
-      elevation={3}
-    >
-      <BottomNavigation value={selectedIndex}>
-        {menu.map((item, index) => (
-          <BottomNavigationAction
-            sx={{
-              padding: 0,
-              minWidth: 0,
-            }}
-            key={index}
-            icon={
-              <ListItem
-                button
-                key={item.text}
-                selected={selectedIndex === index}
-                onClick={(e) => handleNavigation(item.path, index, locale, e)}
+    <>
+      <Paper
+        sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 5000 }}
+        elevation={3}
+      >
+        <BottomNavigation value={selectedIndex}>
+          {menu.map((item, index) =>
+            item.path === "/messages" && !user ? 
+              null
+             : (
+              <BottomNavigationAction
                 sx={{
-                  width: "48px", // adjust the width to match your screenshot
-                  height: "48px", // adjust the height to match your screenshot
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
                   padding: 0,
-                  "&:hover": {
-                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                    borderRadius: "8px", // adjust the border radius to match your screenshot
-                    //width: "48px", // adjust the width to match your screenshot
-                    height: "48px", // adjust the height to match your screenshot
-                  },
-                  "&.Mui-selected": {
-                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                    borderRadius: "8px", // adjust the border radius to match your screenshot
-                    //width: "48px", // adjust the width to match your screenshot
-                    height: "48px", // adjust the height to match your screenshot
-                    "&:hover": {
-                      backgroundColor: "#8871d1", // adjust the color for hover on selected item
-                    },
-                  },
-                  "& .MuiListItemIcon-root": {
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    //minWidth: 0, // this is to prevent default MUI styles
-                  },
+                  minWidth: 0,
                 }}
-              >
-                <ListItemIcon>
-                  {selectedIndex === index ? item.selectedIcon : item.icon}
-                </ListItemIcon>
-              </ListItem>
-            }
-          />
-        ))}
-      </BottomNavigation>
-      <Dropdown>
-        <Menu
-          open={openProfile}
-          anchorEl={anchorEl}
-          onClose={() => setOpenProfile(false)}
-          sx={{
-            zIndex: 10000,
-            width: "200px",
-            borderRadius: "12px",
-            boxShadow: "none",
-            px: 1,
-            mx: 1,
-          }}
-        >
-          {profileMenu.map((item, index) => (
-            <MenuItem
-              key={index}
-              onClick={item.onClick}
-              sx={{
-                "&:hover": {
-                  backgroundColor: "#f5f5f5",
-                  borderRadius: "8px",
-                },
-              }}
-            >
-              {item.text}
-            </MenuItem>
-          ))}
-        </Menu>
-      </Dropdown>
-      {!user && (
-        <Modal
-          open={openProfile}
-          sx={{ zIndex: 11000, overflow: "scroll" }}
-          onClose={() => setOpenProfile(false)}
-        >
-          <ModalDialog
+                key={index}
+                icon={
+                  <ListItem
+                    button
+                    key={item.text}
+                    selected={selectedIndex === index}
+                    onClick={(e) =>
+                      handleNavigation(item.path, index, locale, e)
+                    }
+                    sx={{
+                      width: "48px",
+                      height: "48px",
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      padding: 0,
+                      "&:hover": {
+                        backgroundColor: "#8771D1",
+                        borderRadius: "8px",
+                        height: "48px",
+                      },
+                      "&.Mui-selected": {
+                        backgroundColor: "#8771D1",
+                        borderRadius: "8px",
+                        height: "48px",
+                        "&:hover": {
+                          backgroundColor: "#8871d1",
+                        },
+                      },
+                      "& .MuiListItemIcon-root": {
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      },
+                    }}
+                  >
+                    <ListItemIcon>
+                      {selectedIndex === index ? item.selectedIcon : item.icon}
+                    </ListItemIcon>
+                  </ListItem>
+                }
+              />
+            )
+          )}
+        </BottomNavigation>
+        <Dropdown>
+          <Menu
+            open={openProfile}
+            anchorEl={anchorEl}
+            onClose={() => setOpenProfile(false)}
             sx={{
-              width: "450px",
+              zIndex: 10000,
+              width: "200px",
+              borderRadius: "12px",
+              boxShadow: "none",
+              px: 1,
+              mx: 1,
             }}
           >
-            <DialogContent>
-              <AuthModal
-                closeDialog={() => setOpenProfile(false)}
-                logType={false}
-              />
-            </DialogContent>
-          </ModalDialog>
-        </Modal>
-      )}
-    </Paper>
-  ) : (
-    <Drawer
-      sx={{
-        //width: "80px",
-        // position: "relative",
-        // zIndex: 9000,
-        flexShrink: 0,
-        "& .MuiDrawer-paper": {
-          width: "80px",
-          //boxSizing: "border-box",
-          display: { lg: "flex" },
-          flexDirection: "column",
-          justifyContent: "flex-start",
-          alignItems: "center",
-          border: "none",
-        },
-      }}
-      variant="permanent"
-      anchor="left"
-    >
-      <DrawerHeader
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          height: "80px",
-          borderBottom: "1px solid #dddddd",
-        }}
-      >
-        <Link href="/">
-          <img
-            src="/images/CasaviLogoSmall.png"
-            alt="logo"
-            style={{ width: "30px" }}
-          />
-        </Link>
-      </DrawerHeader>
-      <List
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: "20px",
-        }}
-      >
-        {menu
-          .filter((itm) => itm.path !== "")
-          .map((item, index) => (
-            <Tooltip
-              key={index}
-              title={item.text}
-              arrow
-              placement="bottom"
-              sx={
-                {
-                  //backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                }
-              }
-            >
-              <ListItem
-                button
-                key={item.text}
-                selected={selectedIndex === index}
-                onClick={() => handleNavigation(item.path, index, locale)}
+            {profileMenu.map((item, index) => (
+              <MenuItem
+                key={index}
+                onClick={item.onClick}
                 sx={{
-                  width: "48px", // adjust the width to match your screenshot
-                  height: "48px", // adjust the height to match your screenshot
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-
                   "&:hover": {
-                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                    borderRadius: "8px", // adjust the border radius to match your screenshot
-                    width: "48px", // adjust the width to match your screenshot
-                    height: "48px", // adjust the height to match your screenshot
-                  },
-                  "&.Mui-selected": {
-                    backgroundColor: "#8771D1", // adjust the color to match your screenshot
-                    borderRadius: "8px", // adjust the border radius to match your screenshot
-                    width: "48px", // adjust the width to match your screenshot
-                    height: "48px", // adjust the height to match your screenshot
-                    "&:hover": {
-                      backgroundColor: "#8871d1", // adjust the color for hover on selected item
-                    },
-                  },
-                  "& .MuiListItemIcon-root": {
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    minWidth: 0, // this is to prevent default MUI styles
+                    backgroundColor: "#f5f5f5",
+                    borderRadius: "8px",
                   },
                 }}
               >
-                <ListItemIcon>
-                  {selectedIndex === index ? item.selectedIcon : item.icon}
-                </ListItemIcon>
-              </ListItem>
-            </Tooltip>
-          ))}
-      </List>
-      {/* Add more items or sections here */}
-    </Drawer>
+                {item.text}
+              </MenuItem>
+            ))}
+          </Menu>
+        </Dropdown>
+        {!profile && (
+          <Modal
+            open={openProfile}
+            sx={{ zIndex: 11000, overflow: "scroll" }}
+            onClose={() => setOpenProfile(false)}
+          >
+            <ModalDialog
+              sx={{
+                width: "450px",
+              }}
+            >
+              <DialogContent>
+                <AuthModal
+                  closeDialog={() => setOpenProfile(false)}
+                  logType={false}
+                />
+              </DialogContent>
+            </ModalDialog>
+          </Modal>
+        )}
+      </Paper>
+      {/* <Modal
+        open={open}
+        sx={{ zIndex: 11000, overflow: "scroll" }}
+        onClose={handleLogClose}
+      >
+        <ModalDialog
+          sx={{
+            width: "450px",
+          }}
+        >
+          <DialogContent>
+            <AuthModal closeDialog={handleLogClose} logType={logType} />
+          </DialogContent>
+        </ModalDialog>
+      </Modal> */}
+    </>
+  ) : (
+    <>
+      <Drawer
+        sx={{
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: "80px",
+            display: { lg: "flex" },
+            flexDirection: "column",
+            justifyContent: "flex-start",
+            alignItems: "center",
+            border: "none",
+          },
+        }}
+        variant="permanent"
+        anchor="left"
+      >
+        <DrawerHeader
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            height: "80px",
+            borderBottom: "1px solid #dddddd",
+          }}
+        >
+          <Link href="/">
+            <img
+              src="/images/CasaviLogoSmall.png"
+              alt="logo"
+              style={{ width: "30px" }}
+            />
+          </Link>
+        </DrawerHeader>
+        <List
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "20px",
+          }}
+        >
+          {menu
+            .filter((itm) => itm.path !== "")
+            .map((item, index) =>
+              item.path === "/messages" && !profile ? 
+                  null : (
+                <Tooltip
+                  key={index}
+                  title={item.text}
+                  arrow
+                  placement="bottom"
+                  sx={{}}
+                >
+                  <ListItem
+                    button
+                    key={item.text}
+                    selected={selectedIndex === index}
+                    onClick={() => handleNavigation(item.path, index, locale)}
+                    sx={{
+                      width: "48px",
+                      height: "48px",
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      "&:hover": {
+                        backgroundColor: "#8771D1",
+                        borderRadius: "8px",
+                        width: "48px",
+                        height: "48px",
+                      },
+                      "&.Mui-selected": {
+                        backgroundColor: "#8771D1",
+                        borderRadius: "8px",
+                        width: "48px",
+                        height: "48px",
+                        "&:hover": {
+                          backgroundColor: "#8871d1",
+                        },
+                      },
+                      "& .MuiListItemIcon-root": {
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        minWidth: 0,
+                      },
+                    }}
+                  >
+                    <ListItemIcon>
+                      {selectedIndex === index ? item.selectedIcon : item.icon}
+                    </ListItemIcon>
+                  </ListItem>
+                </Tooltip>
+              )
+            )}
+        </List>
+      </Drawer>
+      {/* <Modal
+        open={open}
+        sx={{ zIndex: 11000, overflow: "scroll" }}
+        onClose={handleLogClose}
+      >
+        <ModalDialog
+          sx={{
+            width: "450px",
+          }}
+        >
+          <DialogContent>
+            <AuthModal closeDialog={handleLogClose} logType={logType} />
+          </DialogContent>
+        </ModalDialog>
+      </Modal> */}
+    </>
   );
 }

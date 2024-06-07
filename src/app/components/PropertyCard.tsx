@@ -322,12 +322,8 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
                 color: "black",
               }}
             >
-              ${" "}
-              {property.price[0] === property.price[1]
-                ? property.price[0]
-                : property.price[0] +
-                  " - " +
-                  property.price[property.price.length - 1]}
+              $
+              {property.price[0]}
             </Link>
           </Typography>
         </CardContent>

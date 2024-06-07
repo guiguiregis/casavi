@@ -31,23 +31,25 @@ const CustomTabs: FC<TabsProps> = ({data, setValue, value}) => {
           py: 0.5,
           height: "20px",
           borderRadius: "29px",
-          
+          //color: "#ffffff",
           ".MuiTabs-flexContainer": {
             justifyContent: "space-around",
           },
           ".MuiTab-root": {
+            color: '#4a4a4a',
             borderRadius: "25px",
             margin: "0 6px",
             fontSize: "14px",
             minHeight: "32px", // Reduced height for the tab items
             padding: "6px 12px", // Adjust padding to reduce height further if necessary
             textTransform: 'none',
+            "&.Mui-selected": {
+              backgroundColor: "#8771D1",
+              color: '#ffffff',
+              
+            },
           },
-          ".Mui-selected": {
-            color: '#ffffff',
-            backgroundColor: "#8771D1",
-            
-          },
+          
           minHeight: '40px', // Reduced height for the overall tabs container
         }}
       >

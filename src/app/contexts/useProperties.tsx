@@ -101,7 +101,7 @@ const useProperties = ({
         if ((priceRange ?? []).length > 0) {
           console.log("priceRange", priceRange);
           queryProperty = queryProperty.or(`price->>0.gte.${priceRange![0]}`);
-          queryProperty = queryProperty.or(`price->>1.lte.${priceRange![1]}`);
+          queryProperty = queryProperty.or(`price->>0.lte.${priceRange![1]}`);
         }
 
         if ((sizeRange ?? []).length > 0) {
@@ -118,7 +118,6 @@ const useProperties = ({
             selectedAmenities
           );
         }
-      //}
 
       const { data, error, count }: any = await queryProperty;
 

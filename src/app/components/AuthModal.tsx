@@ -19,6 +19,7 @@ import CustomTabs from "./CustomTabs";
 import { useRouter } from "next/router";
 
 export const handleLogout = async ({ closeDialog }: any) => {
+  //const router = useRouter();
   const { error } = await supabase.auth.signOut();
   if (!error) {
     //setUser(null);  // Clear user context on successful logout

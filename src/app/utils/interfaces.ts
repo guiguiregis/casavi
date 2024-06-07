@@ -241,6 +241,12 @@ export interface UserProfile {
   updated_at: any;
   avatar: string;
   favorite_properties: string[];
+  subscription?: {
+    plan: string;
+    status: string;
+    start_date: any;
+    end_date: any;
+  };
 }
 
 export interface AuthContextType {

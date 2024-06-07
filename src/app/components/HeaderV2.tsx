@@ -65,7 +65,10 @@ const Header = () => {
     },
     {
       text: locale === "en" ? "Logout" : "Cerrar sesión",
-      onClick: () => handleLogout({ closeDialog: handleClose }),
+      onClick: () => {
+        handleLogout({ closeDialog: handleClose });
+        router.push("/");
+      },
     },
   ];
 
@@ -100,7 +103,7 @@ const Header = () => {
         </Link>
       </Box>
 
-      {!router.asPath.includes("property") && (
+      {!router.asPath.includes("property") && !router.asPath.includes("/favorites") && (
         <Box
           sx={{
             display: "flex",
