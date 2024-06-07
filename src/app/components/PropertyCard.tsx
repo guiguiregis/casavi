@@ -25,8 +25,16 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property, locale }: PropertyCardProps) {
-  const { user, loadingUser,setLoadingUser, error } = useUsers({ id: property.owner_id });
-  const { userProfile, profile,updateUser,setLoadingProfile,loadingProfile }: any = useAuth();
+  const { user, loadingUser, setLoadingUser, error } = useUsers({
+    id: property.owner_id,
+  });
+  const {
+    userProfile,
+    profile,
+    updateUser,
+    setLoadingProfile,
+    loadingProfile,
+  }: any = useAuth();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
 
@@ -48,8 +56,10 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
   useEffect(() => {
     if (profile) {
       const favorites = profile.favorite_properties;
-      if(favorites)
-        setIsFavorite(profile.favorite_properties.includes(property.id as string));
+      if (favorites)
+        setIsFavorite(
+          profile.favorite_properties.includes(property.id as string)
+        );
     }
   }, [profile, property]);
 
@@ -89,11 +99,11 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
   function RemoveFavorite(id: string) {
     // throw new Error("Function not implemented.");
     console.log("Remove Favorite");
-    
+
     let favorites = profile?.favorite_properties || [];
     if (favorites.includes(id)) {
-      favorites = favorites.filter((fav:any) => fav !== id);
-      console.log(favorites)
+      favorites = favorites.filter((fav: any) => fav !== id);
+      console.log(favorites);
       setIsFavorite(false);
       setLoadingProfile(true);
     } else {
@@ -168,7 +178,6 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             </Link>
           </CardCover>
           <CardCover
-            
             sx={{
               background:
                 "linear-gradient(to top, rgba(0, 0, 0, 0.736), rgba(0,0,0,0) 100px), linear-gradient(to top, rgba(0, 0, 0, 0.075), rgba(0,0,0,0) 200px)",
@@ -188,23 +197,65 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             transform: "translateY(50%)",
             color: "black",
           }}
-          onClick={() => 
-            {
-              if (!isFavorite) AddFavorite(property.id);
-                  else {
-                    RemoveFavorite(property.id);
-                  }
+          onClick={() => {
+            if (!isFavorite) AddFavorite(property.id);
+            else {
+              RemoveFavorite(property.id);
             }
-          }
+          }}
         >
           {isFavorite && profile ? (
-            <Favorite sx={{
-              color: "#8771D1",
-            }} />
+            <Favorite
+              sx={{
+                color: "#8771D1",
+              }}
+            />
           ) : (
             <FavoriteBorderIcon />
           )}
         </IconButton>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "10px",
+            color: "#8771D1",
+            gap: 1,
+            backgroundColor: "#ffffff",
+            borderRadius: "12px",
+            boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+            py: 0.5,
+            px: 1,
+            position: "absolute",
+            zIndex: 2,
+            left: "1.7rem",
+            top: "1.0rem",
+            transform: "translateY(50%)",
+          }}
+        >
+          {property.status}
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "10px",
+            color: "#8771D1",
+            gap: 1,
+            backgroundColor: "#ffffff",
+            borderRadius: "12px",
+            boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+            py: 0.5,
+            px: 1,
+            position: "absolute",
+            zIndex: 2,
+            left: "1.7rem",
+            top: "2.9rem",
+            transform: "translateY(50%)",
+          }}
+        >
+          {property.state}
+        </Typography>
         <CardContent>
           <Typography
             level="title-md"
