@@ -32,23 +32,23 @@ const useUsers = ({ id }: UseUsersProps) => {
     fetchUser();
   }, [id,loadingUser]);
 
-  const updateUser = async (userData: UserProfile) => {
-    const { data, error } = await supabase
-      .from("Users")
-      .update(userData)
-      .eq("user_id", user?.user_id);
+  // const updateUser = async (userData: UserProfile) => {
+  //   const { data, error } = await supabase
+  //     .from("Users")
+  //     .update(userData)
+  //     .eq("user_id", user?.user_id);
 
-    if (error) {
-      setError(error);
-      console.log("Error updating user");
-    } else {
-      setUser(data);
-      console.log("User updated successfully");
+  //   if (error) {
+  //     setError(error);
+  //     console.log("Error updating user");
+  //   } else {
+  //     setUser(data);
+  //     console.log("User updated successfully");
       
-    }
-  }
+  //   }
+  // }
 
-  return { user, loadingUser,setLoadingUser,updateUser, error };
+  return { user, loadingUser,setLoadingUser, error };
 };
 
 export default useUsers;
