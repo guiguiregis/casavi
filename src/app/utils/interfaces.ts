@@ -249,6 +249,22 @@ export interface UserProfile {
   };
 }
 
+export interface Company {
+  id: string;
+  name: string;
+  created_at: any;
+  updated_at: any;
+  team_id: string;
+  owner_id: string;
+  contact_information: {
+    phone_number: string;
+    address: string;
+    city: string;
+    state: string;
+    zip_code: string;
+  };
+}
+
 export interface AuthContextType {
   userProfile: any | null;
   profile: UserProfile | null;

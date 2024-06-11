@@ -3,7 +3,7 @@ import { NextApiRequest } from 'next';
 
 export default async function handler(req: NextApiRequest, res: { status: (arg0: number) => { (): any; new(): any; json: { (arg0: { success: boolean; data?: any; error?: any; }): void; new(): any; }; end: { (arg0: string): void; new(): any; }; }; setHeader: (arg0: string, arg1: string[]) => void; }) {
     if (req.method === 'POST') {
-    const { name, email, message } = req.body;
+    const { name, email, message,subject } = req.body;
     
     // Create a transporter
     let transporter = nodemailer.createTransport({
@@ -18,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: { status: (arg0:
     let mailOptions = {
       from: `"Casavi" <${email}>`, // sender address
       to: process.env.EMAIL, // list of receivers
-      subject: 'Casavi Custom Pricing Inquiry', // Subject line
+      subject: subject, // Subject line
       text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`, // plain text body
       html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong> ${message}</p>`, // html body
     };

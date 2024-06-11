@@ -49,6 +49,7 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const [logType, setLogType] = useState(true);
 
+
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 

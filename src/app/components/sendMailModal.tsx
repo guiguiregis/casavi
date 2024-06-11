@@ -43,6 +43,7 @@ const SendMailModal: React.FC<HomeProps> = ({
             name: data.name,
             email: data.email,
             message: data.message,
+            subject: "Casavi Custom Pricing Inquiry",
         });
         if (response.data.success) {
             setConfirmationDialogOpen(true);

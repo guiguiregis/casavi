@@ -194,7 +194,7 @@ export default function LeftNavBar() {
       
     } else {
       if ((path === "/messages" || path === '/favorites' || path === '/team') && !profile) {
-        handleOpen();
+        setOpenProfile(true)
         //setSelectedIndex(index);
       } else {
         router.push(`/${locale}${path}`);
@@ -326,21 +326,6 @@ export default function LeftNavBar() {
           </Modal>
         )}
       </Paper>
-      {/* <Modal
-        open={open}
-        sx={{ zIndex: 11000, overflow: "scroll" }}
-        onClose={handleLogClose}
-      >
-        <ModalDialog
-          sx={{
-            width: "450px",
-          }}
-        >
-          <DialogContent>
-            <AuthModal closeDialog={handleLogClose} logType={logType} />
-          </DialogContent>
-        </ModalDialog>
-      </Modal> */}
     </>
   ) : (
     <>
@@ -440,7 +425,7 @@ export default function LeftNavBar() {
             )}
         </List>
       </Drawer>
-      {/* <Modal
+      <Modal
         open={open}
         sx={{ zIndex: 11000, overflow: "scroll" }}
         onClose={handleLogClose}
@@ -454,7 +439,7 @@ export default function LeftNavBar() {
             <AuthModal closeDialog={handleLogClose} logType={logType} />
           </DialogContent>
         </ModalDialog>
-      </Modal> */}
+      </Modal>
     </>
   );
 }
