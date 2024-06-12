@@ -23,20 +23,15 @@ import CloseIcon from "@mui/icons-material/Close";
 import axios from "axios";
 
 export const handleLogout = async ({ closeDialog }: any) => {
-  //const router = useRouter();
   const { error } = await supabase.auth.signOut();
   if (!error) {
-    //setUser(null);  // Clear user context on successful logout
     closeDialog();
   } else {
     alert("Logout failed: " + error.message);
   }
 };
 
-function AuthModal({
-  closeDialog,
-  logType,
-}: any) {
+function AuthModal({ closeDialog, logType }: any) {
   //const { user }: any = useAuth();
   const { companies, loadingCompanies, error } = useCompany();
   const [email, setEmail] = useState("");
@@ -162,46 +157,26 @@ function AuthModal({
     }
   };
 
-  const generateMailToLink = (adminEmail:any) => {
-    if (
-      email !== "" &&
-      firstName !== "" &&
-      lastName !== "" &&
-      companyName !== ""
-    ) {
-      const subject =
-        locale === "es"
-          ? encodeURIComponent(`Invitación a Casavi-${companyName}`)
-          : encodeURIComponent(`Invitation to Casavi-${companyName}`);
+  const handleRequestInvite = async () => {
+   
+    const { data: insertData, error: insertError } = await supabase
+      .from("invites")
+      .insert([
+        {
+          email: email,
+          admin: adminEmail,
+          status: "pending",
+          updated_at: new Date(),
+        },
+      ]);
 
-      const body =
-        locale === "es"
-          ? encodeURIComponent(`Hola, me gustaría unirme a tu empresa '${companyName}' en Casavi, con ${email}.\n\nBest regards,\n${firstName} ${lastName},\n`)
-          : encodeURIComponent(`Hello, I would like to join your company '${companyName}' on Casavi with this adress ${email}.\n\nBest regards,\n${firstName} ${lastName},\n`);
-
-     
-      return `mailto:${adminEmail}?subject=${subject}&body=${body}`;
-    } else {
-      
-      setErrorMessage(
-        locale === "es"
-          ? "Por favor, rellene todos los campos"
-          : "Please fill in all fields correctly"
-      );
-
-      return "";
+    if (insertError) {
+      console.error("Error sending invites:", insertError.message);
+      setErrorMessage("Failed to send an invite! try again later.");
     }
-  };
-
-  const handleRequestInvite = () => {
-    const mailtoLink = generateMailToLink(adminEmail);
-    if(mailtoLink !== ""){
-      closeDialog();
-      setCompanyExists(false);
-      setCompanyName("");
-      window.location.href = mailtoLink;
-    }
-      
+    closeDialog();
+    setCompanyExists(false);
+    setCompanyName("");
   };
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -220,7 +195,9 @@ function AuthModal({
 
   useEffect(() => {
     if (companyExists) {
-      const matchingCompany = companies.find((c) => c.name.toLowerCase() === companyName.toLowerCase());
+      const matchingCompany = companies.find(
+        (c) => c.name.toLowerCase() === companyName.toLowerCase()
+      );
       if (matchingCompany) {
         const id = matchingCompany.owner_id;
         if (id) {
@@ -230,7 +207,7 @@ function AuthModal({
         }
       }
     } else {
-      setAdminEmail('');
+      setAdminEmail("");
     }
   }, [companies, companyExists, companyName, getOwner, setAdminEmail]);
 
@@ -253,8 +230,6 @@ function AuthModal({
           : "Please fill in all fields correctly"
       );
     } else {
-      //let { data, error } = await supabase.auth.resetPasswordForEmail(email);
-
       const { data, error } = await supabase.auth.updateUser({
         email: email,
         password: password,
@@ -517,7 +492,7 @@ function AuthModal({
               backgroundColor: "#8771D1",
               color: "white",
             }}
-            onClick={() =>handleRequestInvite()}
+            onClick={handleRequestInvite}
           >
             {locale === "es" ? "Solicitar invitación" : "Request Invite"}
           </Button>
@@ -537,21 +512,6 @@ function AuthModal({
         </Button>
       )}
 
-      {/* <Link
-          sx={{
-            display: companyExists ? "flex" : "none",
-            justifyContent: "center",
-            alignItems: "center",
-            borderRadius: "12px",
-            height: "48px",
-            width: "100%",
-            backgroundColor: "#8771D1",
-            color: "white",
-          }}
-          href={generateMailToLink(adminEmail)}
-        >
-          {locale === "es" ? "Solicitar invitación" : "Request Invite"}
-        </Link> */}
       <Divider
         sx={{
           width: "100%",
