@@ -42,7 +42,7 @@ const DrawerHeader = styled("div")(({ theme }) => ({
 
 export default function LeftNavBar() {
   const router = useRouter();
-  const { user, profile }: any = useAuth();
+  const { user, profile,userProfile }: any = useAuth();
   const { locale } = router;
 
   const menu = [
@@ -193,8 +193,9 @@ export default function LeftNavBar() {
       console.log("Profile");
       
     } else {
-      if ((path === "/messages" || path === '/favorites' || path === '/team') && !profile) {
+      if ((path === "/messages" || path === '/favorites' || path === '/team') && !userProfile) {
         setOpenProfile(true)
+        setOpen(true)
         //setSelectedIndex(index);
       } else {
         router.push(`/${locale}${path}`);

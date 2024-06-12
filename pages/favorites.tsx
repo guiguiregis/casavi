@@ -314,13 +314,12 @@ const DefaultPage: React.FC = () => {
                     .filter(
                       (prop) =>
                         (prop.state !== properties[randomIndex].state ||
-                        prop.type === properties[randomIndex].type ||
                         prop.status === properties[randomIndex].status) &&
-                        !profile.favorite_properties.includes(prop.id)
+                        profile && profile.favorite_properties && !profile.favorite_properties.includes(prop.id)
                     )
                     .map((prop, index) => (
                       <Grid xs={5} sm={2} md={2} lg={2} key={index}>
-                        <PropertyCard property={prop} locale={locale} />
+                        <PropertyCard property={prop} locale={locale}  />
                       </Grid>
                     ))}
                 </Grid>

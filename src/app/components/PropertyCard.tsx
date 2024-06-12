@@ -22,9 +22,10 @@ import { useAuth } from "../contexts/AuthContext";
 interface PropertyCardProps {
   property: Property | any;
   locale: any;
+  setOpen?: any;
 }
 
-export default function PropertyCard({ property, locale }: PropertyCardProps) {
+export default function PropertyCard({ property, locale,setOpen }: PropertyCardProps) {
   const { user, loadingUser, setLoadingUser, error } = useUsers({
     id: property.owner_id,
   });
@@ -198,6 +199,10 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             color: "black",
           }}
           onClick={() => {
+            if (!profile){
+              setOpen(true);
+              return;
+            };
             if (!isFavorite) AddFavorite(property.id);
             else {
               RemoveFavorite(property.id);
@@ -327,14 +332,6 @@ export default function PropertyCard({ property, locale }: PropertyCardProps) {
             </Link>
           </Typography>
         </CardContent>
-        {/* <CardOverflow variant="soft">
-        <Divider inset="context" />
-        <CardContent orientation="horizontal">
-          <Typography level="body-xs">6.3k views</Typography>
-          <Divider orientation="vertical" />
-          <Typography level="body-xs">1 hour ago</Typography>
-        </CardContent>
-      </CardOverflow> */}
       </Card>
     )
   );

@@ -11,10 +11,13 @@ import Pagination from "@mui/material/Pagination";
 import {
   AspectRatio,
   CardOverflow,
+  DialogContent,
   Divider,
   Grid,
   IconButton,
   Link,
+  Modal,
+  ModalDialog,
   Stack,
 } from "@mui/joy";
 import { Card, CardContent, Box, Container } from "@mui/joy";
@@ -28,6 +31,7 @@ import MapIcon from "@mui/icons-material/Map";
 import CssBaseline from "@mui/joy/CssBaseline";
 import { TypographySystemOptions } from "@mui/joy/styles/types";
 import { useSearch } from "@/app/contexts/SearchContext";
+import AuthModal from "@/app/components/AuthModal";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
@@ -149,6 +153,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const [amenities, setAmenities] = useState([]);
   const [mapMarkers, setMapMarkers] = useState<any>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
+  const [open, setOpen] = useState(false);
   const limit = showMap ? 9 : 12;
   const { properties, loading, setLoading, error } = useProperties({
     page,
@@ -324,6 +329,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     setPage(value);
   };
 
+  const handleClose = () => setOpen(false);
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -472,7 +479,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                         lg={showMap ? 1.5 : 2}
                         key={index}
                       >
-                        <PropertyCard property={property} locale={locale} />
+                        <PropertyCard property={property} locale={locale} setOpen={setOpen} />
                       </Grid>
                     ))}
                   </Grid>
@@ -580,7 +587,23 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             </Fab>
           )}
         </Box>
+
       </Stack>
+      <Modal
+        open={open}
+        sx={{ zIndex: 11000, overflow: "scroll" }}
+        onClose={handleClose}
+      >
+        <ModalDialog
+          sx={{
+            width: "450px",
+          }}
+        >
+          <DialogContent>
+            <AuthModal closeDialog={handleClose} logType={true} />
+          </DialogContent>
+        </ModalDialog>
+      </Modal>
     </Box>
   );
 };

@@ -142,6 +142,8 @@ function AuthModal({ closeDialog, logType }: any) {
         {
           name: companyName,
           owner_id: id,
+          team: [id],
+          tokens: 0,
           contact_information: {
             phone_number: "",
             address: "",

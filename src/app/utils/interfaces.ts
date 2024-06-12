@@ -254,8 +254,9 @@ export interface Company {
   name: string;
   created_at: any;
   updated_at: any;
-  team_id: string;
+  team: string[];
   owner_id: string;
+  tokens: number;
   contact_information: {
     phone_number: string;
     address: string;
