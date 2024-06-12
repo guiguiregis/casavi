@@ -247,6 +247,7 @@ export interface UserProfile {
     start_date: any;
     end_date: any;
   };
+  is_admin?: boolean;
 }
 
 export interface NotificationTag{

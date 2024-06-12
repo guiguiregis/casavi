@@ -121,6 +121,7 @@ function AuthModal({ closeDialog, logType }: any) {
             },
             company: companyName,
             role: agent === 0 ? "individual" : "realtor",
+            is_admin: agent === 0 ? false : true,
           },
         ]);
 
