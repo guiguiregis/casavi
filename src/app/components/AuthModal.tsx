@@ -175,6 +175,34 @@ function AuthModal({ closeDialog, logType }: any) {
     if (insertError) {
       console.error("Error sending invites:", insertError.message);
       setErrorMessage("Failed to send an invite! try again later.");
+    }else{
+      console.log("companyName:", companyName);
+      
+      const matchingCompany = companies.find(
+        (c) => c.name.toLowerCase() === companyName.toLowerCase()
+      );
+      if (matchingCompany) {
+        console.log("matchingCompany:", matchingCompany);
+        
+        const id = matchingCompany.owner_id;
+        if (id) {
+          console.log("id:", id);
+          const { error: notificationError } = await supabase
+          .from('notifications')
+          .insert([
+            {
+              user_id: id,
+              title: 'Invite Request',
+              message: {
+                tag: 'invite',
+                message: `You have received a new invite request from ${email}.`
+              },
+              is_read: false
+            }
+          ]);
+        }
+      }
+    
     }
     closeDialog();
     setCompanyExists(false);

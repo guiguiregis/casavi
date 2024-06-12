@@ -249,6 +249,15 @@ export interface UserProfile {
   };
 }
 
+export interface NotificationTag{
+  id: string;
+  created_at: any;
+  user_id: string;
+  message: {};
+  is_read: boolean;
+
+}
+
 export interface Company {
   id: string;
   name: string;

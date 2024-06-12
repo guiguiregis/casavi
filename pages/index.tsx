@@ -32,6 +32,7 @@ import CssBaseline from "@mui/joy/CssBaseline";
 import { TypographySystemOptions } from "@mui/joy/styles/types";
 import { useSearch } from "@/app/contexts/SearchContext";
 import AuthModal from "@/app/components/AuthModal";
+import { Metadata } from "next";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();

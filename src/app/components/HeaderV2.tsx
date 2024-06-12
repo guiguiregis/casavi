@@ -34,9 +34,10 @@ import { AuthContextType } from "../utils/interfaces";
 import FormControl from "@mui/joy/FormControl";
 import Input from "@mui/joy/Input";
 import { useSearch } from "../contexts/SearchContext";
+import NotificationCenter from "./NotificationCenter";
 
 const Header = () => {
-  const { userProfile, profile,loadingProfile }: any = useAuth();
+  const { userProfile, profile, loadingProfile }: any = useAuth();
   const {
     searchQuery,
     setSearchQuery,
@@ -48,7 +49,6 @@ const Header = () => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [logType, setLogType] = useState(true);
-
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -84,7 +84,12 @@ const Header = () => {
       <Box
         sx={{
           display: {
-            xs: router.asPath.includes("/property") || router.asPath.includes('/profile') || router.asPath.includes('account-settings') ? "flex" : "none",
+            xs:
+              router.asPath.includes("/property") ||
+              router.asPath.includes("/profile") ||
+              router.asPath.includes("account-settings")
+                ? "flex"
+                : "none",
             sm: "flex",
             md: "flex",
             lg: "flex",
@@ -104,101 +109,101 @@ const Header = () => {
         </Link>
       </Box>
 
-      {!router.asPath.includes("property") && 
-      !router.asPath.includes("/favorites") &&
-      !router.asPath.includes("/messages") &&
-      !router.asPath.includes("/team") &&
-       !router.asPath.includes("/account-settings") && 
-       !router.asPath.includes('/profile') && (
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: {
-              xs: "center",
-              sm: "center",
-              md: "flex-start",
-              lg: "flex-start",
-            },
-
-            width: "100%",
-            mx: { xs: 0, sm: "55px", md: "55px", lg: "55px" },
-            //ml: { xs: 1, md: 0 },
-          }}
-        >
-          <FormControl
+      {!router.asPath.includes("property") &&
+        !router.asPath.includes("/favorites") &&
+        !router.asPath.includes("/messages") &&
+        !router.asPath.includes("/team") &&
+        !router.asPath.includes("/account-settings") &&
+        !router.asPath.includes("/profile") && (
+          <Box
             sx={{
+              display: "flex",
+              justifyContent: {
+                xs: "center",
+                sm: "center",
+                md: "flex-start",
+                lg: "flex-start",
+              },
+
               width: "100%",
+              mx: { xs: 0, sm: "55px", md: "55px", lg: "55px" },
+              //ml: { xs: 1, md: 0 },
             }}
           >
-            <Input
-              fullWidth
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={
-                locale === "en" ? "Search a property" : "Buscar una propiedad"
-              }
-              startDecorator={
-                <IconButton>
-                  <IconComponent
-                    src="/images/search.png"
-                    alt="search"
-                    width={24}
-                    height={24}
-                  />
-                </IconButton>
-              }
-              endDecorator={
-                matches && (
-                  <IconButton onClick={() => setOpenFilter(true)}>
-                    <Badge
-                      badgeContent={filterCount}
-                      invisible={filterCount > 0 ? false : true}
-                      slotProps={{
-                        badge: {
-                          sx: {
-                            bgcolor: "#7b6cd8",
-                            color: "white",
-                          },
-                        },
-                      }}
-                    >
-                      <TuneIcon
-                        sx={{
-                          color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
-                        }}
-                      />
-                    </Badge>
-                  </IconButton>
-                )
-              }
+            <FormControl
               sx={{
-                width: { xs: "auto", sm: "auto", md: "440px", lg: "440px" },
-
-                height: "44px",
-                borderRadius: "8px",
-                boxShadow: "none",
-                "::placeholder": {
-                  // Targeting the placeholder pseudo-element
-                  color: "#e4d8d8f", // Customize color as needed
-
-                  //opacity: 1, // Ensures the color is consistently rendered
-                  fontFamily: "Poppins",
-                  fontWeight: 500,
-                  fontSize: "16px",
-                },
-                input: {
-                  // This ensures the text input aligns well with your placeholder styles
-                  "&::placeholder": {
-                    color: "gray", // Ensures consistency for browsers that might need this specificity
-                    fontStyle: "italic",
-                  },
-                },
+                width: "100%",
               }}
-            />
-          </FormControl>
-        </Box>
-      )}
+            >
+              <Input
+                fullWidth
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  locale === "en" ? "Search a property" : "Buscar una propiedad"
+                }
+                startDecorator={
+                  <IconButton>
+                    <IconComponent
+                      src="/images/search.png"
+                      alt="search"
+                      width={24}
+                      height={24}
+                    />
+                  </IconButton>
+                }
+                endDecorator={
+                  matches && (
+                    <IconButton onClick={() => setOpenFilter(true)}>
+                      <Badge
+                        badgeContent={filterCount}
+                        invisible={filterCount > 0 ? false : true}
+                        slotProps={{
+                          badge: {
+                            sx: {
+                              bgcolor: "#7b6cd8",
+                              color: "white",
+                            },
+                          },
+                        }}
+                      >
+                        <TuneIcon
+                          sx={{
+                            color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
+                          }}
+                        />
+                      </Badge>
+                    </IconButton>
+                  )
+                }
+                sx={{
+                  width: { xs: "auto", sm: "auto", md: "440px", lg: "440px" },
+
+                  height: "44px",
+                  borderRadius: "8px",
+                  boxShadow: "none",
+                  "::placeholder": {
+                    // Targeting the placeholder pseudo-element
+                    color: "#e4d8d8f", // Customize color as needed
+
+                    //opacity: 1, // Ensures the color is consistently rendered
+                    fontFamily: "Poppins",
+                    fontWeight: 500,
+                    fontSize: "16px",
+                  },
+                  input: {
+                    // This ensures the text input aligns well with your placeholder styles
+                    "&::placeholder": {
+                      color: "gray", // Ensures consistency for browsers that might need this specificity
+                      fontStyle: "italic",
+                    },
+                  },
+                }}
+              />
+            </FormControl>
+          </Box>
+        )}
 
       <Box
         sx={{
@@ -209,25 +214,13 @@ const Header = () => {
           gap: "1px",
         }}
       >
-        {userProfile && (!matches ||
-         router.asPath.includes("/profile") ||
-         router.asPath.includes("/account-settings") ||
-         router.asPath.includes("/property")) ? (
+        {userProfile &&
+        (!matches ||
+          router.asPath.includes("/profile") ||
+          router.asPath.includes("/account-settings") ||
+          router.asPath.includes("/property")) ? (
           <>
-            <IconButton
-              aria-label="notifications"
-              sx={{
-                color: "#A2A0B0",
-                display: { md: "flex", lg: "flex" },
-              }}
-            >
-              <IconComponent
-                src="/images/notification.png"
-                alt="Notifications"
-                width={24}
-                height={24}
-              />
-            </IconButton>
+            <NotificationCenter userId={profile?.user_id}/>
             <Dropdown>
               <MenuButton
                 sx={{
@@ -301,9 +294,7 @@ const Header = () => {
             </Dropdown>
           </>
         ) : (
-          (!matches || 
-            router.asPath.includes("/property")) &&
-             (
+          (!matches || router.asPath.includes("/property")) && (
             <Box
               sx={{
                 display: "flex",
@@ -377,8 +368,8 @@ const Header = () => {
       >
         {router.asPath.includes("/property") ||
         router.asPath.includes("/account-settings") ||
-         router.asPath.includes('/profile') ? (
-          <Container maxWidth='xl'>{HeaderContent}</Container>
+        router.asPath.includes("/profile") ? (
+          <Container maxWidth="xl">{HeaderContent}</Container>
         ) : (
           HeaderContent
         )}

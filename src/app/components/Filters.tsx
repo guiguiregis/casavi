@@ -371,9 +371,6 @@ const Filters: FC<FilterProps> = (props) => {
               mx: 4,
             }}
           >
-            {/* <Badge>
-              
-            </Badge> */}
             <Button
               startDecorator={
                 <Badge size="md" badgeContent={filterCount} invisible={filterCount>0?false:true}
