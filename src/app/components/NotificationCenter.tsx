@@ -121,7 +121,7 @@ export default function NotificationCenter({ userId }: { userId: string }) {
           minWidth: "300px",
           borderRadius: "12px",
           boxShadow: "none",
-          //px: 1,
+          display: notifications.length === 0 ? "none" : "block",
         }}
       >
         {notifications
