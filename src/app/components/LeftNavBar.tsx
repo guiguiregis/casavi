@@ -210,8 +210,14 @@ export default function LeftNavBar() {
   };
 
   const matches = useMediaQuery("(max-width:768px)");
+  
+  // useEffect(() => {
+  //   if(router.asPath.includes("property") || router.asPath.includes("team") || router.asPath.includes("favorites") || router.asPath.includes("messages")){
+  //     setSelectedIndex(0);
+  //   }
+  // }, [router.asPath, router.isReady]);
 
-  if (router.asPath.includes("property")) {
+  if (router.asPath.includes("property") || router.asPath.includes("profile") || router.asPath.includes("account-settings")){
     return <></>;
   }
 

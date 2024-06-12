@@ -58,11 +58,11 @@ const Header = () => {
   const profileMenu = [
     {
       text: locale === "en" ? "Settings" : "Ajustes",
-      onClick: () => console.log("Profile"),
+      onClick: () => router.push("/account-settings"),
     },
     {
       text: locale === "en" ? "Profile" : "Perfil",
-      onClick: () => console.log("Profile"),
+      onClick: () => router.push("/profile"),
     },
     {
       text: locale === "en" ? "Logout" : "Cerrar sesión",
@@ -84,7 +84,7 @@ const Header = () => {
       <Box
         sx={{
           display: {
-            xs: router.asPath.includes("/property") ? "flex" : "none",
+            xs: router.asPath.includes("/property") || router.asPath.includes('/profile') || router.asPath.includes('account-settings') ? "flex" : "none",
             sm: "flex",
             md: "flex",
             lg: "flex",
@@ -104,7 +104,12 @@ const Header = () => {
         </Link>
       </Box>
 
-      {!router.asPath.includes("property") && !router.asPath.includes("/favorites") && (
+      {!router.asPath.includes("property") && 
+      !router.asPath.includes("/favorites") &&
+      !router.asPath.includes("/messages") &&
+      !router.asPath.includes("/team") &&
+       !router.asPath.includes("/account-settings") && 
+       !router.asPath.includes('/profile') && (
         <Box
           sx={{
             display: "flex",
@@ -204,7 +209,10 @@ const Header = () => {
           gap: "1px",
         }}
       >
-        {userProfile && (!matches || router.asPath.includes("/property")) ? (
+        {userProfile && (!matches ||
+         router.asPath.includes("/profile") ||
+         router.asPath.includes("/account-settings") ||
+         router.asPath.includes("/property")) ? (
           <>
             <IconButton
               aria-label="notifications"
@@ -293,7 +301,9 @@ const Header = () => {
             </Dropdown>
           </>
         ) : (
-          (!matches || router.asPath.includes("/property")) && (
+          (!matches || 
+            router.asPath.includes("/property")) &&
+             (
             <Box
               sx={{
                 display: "flex",
@@ -365,8 +375,10 @@ const Header = () => {
           borderBottom: "1px solid #dddddd", // Conditionally hide bottom border
         }}
       >
-        {router.asPath.includes("/property") ? (
-          <Container>{HeaderContent}</Container>
+        {router.asPath.includes("/property") ||
+        router.asPath.includes("/account-settings") ||
+         router.asPath.includes('/profile') ? (
+          <Container maxWidth='xl'>{HeaderContent}</Container>
         ) : (
           HeaderContent
         )}

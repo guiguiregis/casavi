@@ -211,7 +211,7 @@ const PropertyPage = () => {
   }
 
   return (
-    <Container>
+    <Container maxWidth='xl'>
       <Stack
         mx={2}
         mt={12}
