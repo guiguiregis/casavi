@@ -101,7 +101,9 @@ const TeamPage: React.FC = () => {
   ) => {
     const [isAdmin, setIsAdmin] = React.useState(false);
     return (
-      <TableRow key={invite.id}>
+      <TableRow key={invite.id} sx={{
+        backgroundColor: "#ffffff",
+      }}>
         <TableCell
           sx={{
             display: matches ? "flex" : "",
@@ -137,7 +139,7 @@ const TeamPage: React.FC = () => {
                   fontSize: "14px",
                   //padding: "0px",
                   "&:hover": {
-                    backgroundColor: "transparent",
+                    backgroundColor: "#a72121",
                   },
                 }}
               >
@@ -214,7 +216,7 @@ const TeamPage: React.FC = () => {
                 fontSize: "14px",
                 //padding: "0px",
                 "&:hover": {
-                  backgroundColor: "transparent",
+                    backgroundColor: "#a72121",
                 },
               }}
             >
@@ -296,6 +298,7 @@ const TeamPage: React.FC = () => {
           Add new User
         </Button>
       </Box>
+
       {matches ? (
         <TableContainer
           sx={{
@@ -334,6 +337,7 @@ const TeamPage: React.FC = () => {
                   key={member}
                   sx={{
                     color: "#6C7077",
+                    backgroundColor: "#ffffff",
                   }}
                 >
                   <TableCell
@@ -473,28 +477,32 @@ const TeamPage: React.FC = () => {
                 </TableCell>
                 <TableCell
                   sx={{
-                    color: "#7D879B",
+                    color: "#ffffff",
+                    backgroundColor: "#8771D1",
                   }}
                 >
                   Access
                 </TableCell>
                 <TableCell
                   sx={{
-                    color: "#7D879B",
+                    color: "#ffffff",
+                    backgroundColor: "#8771D1",
                   }}
                 >
                   Email
                 </TableCell>
                 <TableCell
                   sx={{
-                    color: "#7D879B",
+                    color: "#ffffff",
+                    backgroundColor: "#8771D1",
                   }}
                 >
                   Phone
                 </TableCell>
                 <TableCell
                   sx={{
-                    color: "#7D879B",
+                    color: "#ffffff",
+                    backgroundColor: "#8771D1",
                   }}
                 >
                   Action
@@ -507,6 +515,7 @@ const TeamPage: React.FC = () => {
                   key={member}
                   sx={{
                     color: "#6C7077",
+                    backgroundColor: "#ffffff",
                   }}
                 >
                   <TableCell

@@ -24,7 +24,6 @@ export default function NotificationCenter({ userId }: { userId: string }) {
         .from("notifications")
         .select("*")
         .eq("user_id", userId)
-        .order("created_at", { ascending: false });
 
       if (error) {
         console.error(error);
