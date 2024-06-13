@@ -380,7 +380,7 @@ export default function LeftNavBar() {
           {menu
             .filter((itm) => itm.path !== "")
             .map((item, index) =>
-              item.path === "/messages" && !profile ? 
+              (item.path === "/messages" && !profile) || (item.path === '/team' && profile?.role === 'individual') ? 
                   null : (
                 <Tooltip
                   key={index}
