@@ -10,10 +10,12 @@ import {
   TableRow,
   Paper,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
 import {
   Box,
   Button,
+  Divider,
   Dropdown,
   Link,
   Menu,
@@ -27,6 +29,8 @@ import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import { Add } from "@mui/icons-material";
 import useInvites from "@/app/contexts/useInvites";
+import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
+import { TreeItem } from "@mui/x-tree-view/TreeItem";
 
 const TeamPage: React.FC = () => {
   const { companies, loadingCompanies, error } = useCompany();
@@ -38,8 +42,7 @@ const TeamPage: React.FC = () => {
   const [userProfileData, setUserProfileData] = React.useState<any[]>([]);
   const [userInvites, setUserInvites] = React.useState<any[]>([]);
 
-  console.log("companies", companies);
-  console.log("profile", profile);
+  const matches = useMediaQuery("(max-width:768px)");
 
   const handleRemoveMember = async (userId: string) => {
     // Implement the logic to remove a member from the team
@@ -99,7 +102,50 @@ const TeamPage: React.FC = () => {
     const [isAdmin, setIsAdmin] = React.useState(false);
     return (
       <TableRow key={invite.id}>
-        <TableCell>{invite.email}</TableCell>
+        <TableCell
+          sx={{
+            display: matches ? "flex" : "",
+            flexDirection: "column",
+          }}
+        >
+          {invite.email}
+          {matches && (
+            <>
+              <Button
+                onClick={() => handleRemoveMember(invite.id)}
+                sx={{
+                    width: "fit-content",
+                  backgroundColor: "transparent",
+                  color: "#8771D1",
+                  textTransform: "none",
+                  fontSize: "14px",
+                  //padding: "0px",
+                  "&:hover": {
+                    backgroundColor: "transparent",
+                  },
+                }}
+              >
+                Send Invite
+              </Button>
+              <Button
+                onClick={() => handleRemoveMember(invite.id)}
+                sx={{
+                    width: "fit-content",
+                  backgroundColor: "#F04242",
+                  //color: "#F04242",
+                  textTransform: "none",
+                  fontSize: "14px",
+                  //padding: "0px",
+                  "&:hover": {
+                    backgroundColor: "transparent",
+                  },
+                }}
+              >
+                Deny request
+              </Button>
+            </>
+          )}
+        </TableCell>
         <TableCell>
           <Dropdown>
             <MenuButton
@@ -136,56 +182,55 @@ const TeamPage: React.FC = () => {
             </Menu>
           </Dropdown>
         </TableCell>
-        <TableCell
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            gap: "10px",
-          }}
-        >
-          <Button
-            onClick={() => handleRemoveMember(invite.id)}
+        {!matches && (
+          <TableCell
             sx={{
-              backgroundColor: "transparent",
-              color: "#8771D1",
-              textTransform: "none",
-              fontSize: "14px",
-              //padding: "0px",
-              "&:hover": {
-                backgroundColor: "transparent",
-              },
+              display: "flex",
+              flexDirection: "row",
+              gap: "10px",
             }}
           >
-            Send Invite
-          </Button>
-          <Button
-            onClick={() => handleRemoveMember(invite.id)}
-            sx={{
-              backgroundColor: "#F04242",
-              //color: "#F04242",
-              textTransform: "none",
-              fontSize: "14px",
-              //padding: "0px",
-              "&:hover": {
+            <Button
+              onClick={() => handleRemoveMember(invite.id)}
+              sx={{
                 backgroundColor: "transparent",
-              },
-            }}
-          >
-            Deny request
-          </Button>
-        </TableCell>
+                color: "#8771D1",
+                textTransform: "none",
+                fontSize: "14px",
+                //padding: "0px",
+                "&:hover": {
+                  backgroundColor: "transparent",
+                },
+              }}
+            >
+              Send Invite
+            </Button>
+            <Button
+              onClick={() => handleRemoveMember(invite.id)}
+              sx={{
+                backgroundColor: "#F04242",
+                //color: "#F04242",
+                textTransform: "none",
+                fontSize: "14px",
+                //padding: "0px",
+                "&:hover": {
+                  backgroundColor: "transparent",
+                },
+              }}
+            >
+              Deny request
+            </Button>
+          </TableCell>
+        )}
       </TableRow>
     );
   };
-  // if (error) {
-  //     return <div>Error: {error.message}</div>;
-  // }
 
   return (
-    <Box sx={{ marginTop: "90px", marginX: "20px" }}>
+    <Box sx={{ marginTop: "90px", marginX: "20px",paddingBottom:'90px' }}>
       <Box>
         <Box
-        pt={4}
+          pt={4}
           sx={{
             display: "flex",
             flexDirection: "row",
@@ -194,6 +239,8 @@ const TeamPage: React.FC = () => {
             gap: "10px",
             marginBottom: "20px",
             marginRight: "20px",
+            borderBottom: "1px solid #E0E0E0",
+            paddingBottom: "10px",
           }}
         >
           <Typography
@@ -201,52 +248,11 @@ const TeamPage: React.FC = () => {
             sx={{
               color: "#000000",
               fontFamily: "Poppins",
-              
             }}
           >
             {userCompany?.name}
           </Typography>
         </Box>
-        {/* <Typography
-            variant="body1"
-            sx={{
-                color: "#6C7077",
-                fontFamily: "Poppins",
-                marginBottom: "10px",
-            }}
-        >
-            Contact Information
-        </Typography> */}
-        {/* <Typography
-            variant="body2"
-            sx={{
-                color: "#6C7077",
-                fontFamily: "Poppins",
-                marginBottom: "10px",
-            }}
-        >
-            Email: {company?.contactInfo.email}
-        </Typography> */}
-        {/* <Typography
-            variant="body2"
-            sx={{
-                color: "#6C7077",
-                fontFamily: "Poppins",
-                marginBottom: "10px",
-            }}
-        >
-            Phone: {company?.contactInfo.phone}
-        </Typography> */}
-        {/* <Typography
-            variant="body2"
-            sx={{
-                color: "#6C7077",
-                fontFamily: "Poppins",
-                marginBottom: "10px",
-            }}
-        >
-            Address: {company?.contactInfo.address}
-        </Typography> */}
       </Box>
 
       <Box
@@ -290,237 +296,449 @@ const TeamPage: React.FC = () => {
           Add new User
         </Button>
       </Box>
-
-      <TableContainer
-        sx={{
-          borderRadius: "10px",
-          border: "1px solid #E0E0E0",
-        }}
-      >
-        <Table>
-          <TableHead
-            sx={{
-              backgroundColor: "#F5F5F5",
-            }}
-          >
-            <TableRow>
-              <TableCell
-                sx={{
-                  backgroundColor: "#8771D1",
-                  color: "white",
-                }}
-              >
-                User
-              </TableCell>
-              <TableCell
-                sx={{
-                  color: "#7D879B",
-                }}
-              >
-                Access
-              </TableCell>
-              <TableCell
-                sx={{
-                  color: "#7D879B",
-                }}
-              >
-                Email
-              </TableCell>
-              <TableCell
-                sx={{
-                  color: "#7D879B",
-                }}
-              >
-                Phone
-              </TableCell>
-              <TableCell
-                sx={{
-                  color: "#7D879B",
-                }}
-              >
-                Action
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {team?.map((member) => (
-              <TableRow
-                key={member}
-                sx={{
-                  color: "#6C7077",
-                }}
-              >
+      {matches ? (
+        <TableContainer
+          sx={{
+            borderRadius: "10px",
+            border: "1px solid #E0E0E0",
+          }}
+        >
+          <Table>
+            <TableHead
+              sx={{
+                backgroundColor: "#F5F5F5",
+              }}
+            >
+              <TableRow>
                 <TableCell
+                  sx={{
+                    backgroundColor: "#8771D1",
+                    color: "white",
+                  }}
+                >
+                  User
+                </TableCell>
+                <TableCell
+                  sx={{
+                    backgroundColor: "#8771D1",
+                    color: "white",
+                  }}
+                >
+                  Access
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {team?.map((member) => (
+                <TableRow
+                  key={member}
                   sx={{
                     color: "#6C7077",
                   }}
                 >
-                  <Box
+                  <TableCell
                     sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: "10px",
+                      color: "#6C7077",
                     }}
                   >
                     <Box
                       sx={{
-                        backgroundColor: "#a99fff",
-                        borderRadius: "100%",
                         display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
+                        flexDirection: "row",
                         alignItems: "center",
-                        height: "40px",
-                        width: "40px",
-                        overflow: "hidden",
+                        gap: "10px",
                       }}
                     >
-                      <Link href={`/profile/${member?.user_id}`}>
-                        <img
-                          src={member?.avatar}
-                          alt=""
-                          style={{
-                            width: "50px",
-                            height: "50px",
-                            objectFit: "cover",
-                          }}
-                        />
-                      </Link>
+                      <Box
+                        sx={{
+                          backgroundColor: "#a99fff",
+                          borderRadius: "100%",
+                          display: "flex",
+                          flexDirection: "column",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          height: "40px",
+                          width: "40px",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <Link href={`/profile/${member?.user_id}`}>
+                          <img
+                            src={member?.avatar}
+                            alt=""
+                            style={{
+                              width: "50px",
+                              height: "50px",
+                              objectFit: "cover",
+                            }}
+                          />
+                        </Link>
+                      </Box>
+                      {/* {member.first_name} {member.last_name} */}
+                      <SimpleTreeView>
+                        <TreeItem
+                          itemId="grid-community"
+                          label={`${member.first_name} ${member.last_name}`}
+                        >
+                          <TreeItem
+                            itemId="grid-mail"
+                            label={member.email}
+                            sx={{
+                              backgroundColor: "transparent",
+                            }}
+                          />
+                          <TreeItem
+                            itemId="grid-contact"
+                            label={member.contact_information.phone_number}
+                          />
+                          <TreeItem itemId="grid-action" label="Action">
+                            <Button
+                              onClick={() => handleRemoveMember(member.id)}
+                              startDecorator={<DeleteOutlinedIcon />}
+                              sx={{
+                                backgroundColor: "transparent",
+                                color: "#F04242",
+                                textTransform: "none",
+                                fontSize: "14px",
+                                padding: "0px",
+                                "&:hover": {
+                                  backgroundColor: "transparent",
+                                },
+                              }}
+                            >
+                              Remove
+                            </Button>
+                          </TreeItem>
+                        </TreeItem>
+                      </SimpleTreeView>
                     </Box>
-                    {member.first_name} {member.last_name}
-                  </Box>
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      color: "#6C7077",
+                    }}
+                  >
+                    <Dropdown>
+                      <MenuButton
+                        sx={{
+                          backgroundColor: "transparent",
+                          textTransform: "none",
+                          fontSize: "14px",
+                          padding: "0px",
+                          border: "none",
+                          "&:hover": {
+                            backgroundColor: "transparent",
+                          },
+                          color: "#6C7077",
+                        }}
+                        endDecorator={<KeyboardArrowDownRoundedIcon />}
+                      >
+                        {member.is_admin ? "Admin" : "member"}
+                      </MenuButton>
+                      <Menu>
+                        <MenuItem
+                          onClick={() => handleUpgradeToAdmin(member.id)}
+                        >
+                          {member.is_admin ? "Remove as Admin" : "Make Admin"}
+                        </MenuItem>
+                      </Menu>
+                    </Dropdown>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      ) : (
+        <TableContainer
+          sx={{
+            borderRadius: "10px",
+            border: "1px solid #E0E0E0",
+          }}
+        >
+          <Table>
+            <TableHead
+              sx={{
+                backgroundColor: "#F5F5F5",
+              }}
+            >
+              <TableRow>
+                <TableCell
+                  sx={{
+                    backgroundColor: "#8771D1",
+                    color: "white",
+                  }}
+                >
+                  User
                 </TableCell>
                 <TableCell
+                  sx={{
+                    color: "#7D879B",
+                  }}
+                >
+                  Access
+                </TableCell>
+                <TableCell
+                  sx={{
+                    color: "#7D879B",
+                  }}
+                >
+                  Email
+                </TableCell>
+                <TableCell
+                  sx={{
+                    color: "#7D879B",
+                  }}
+                >
+                  Phone
+                </TableCell>
+                <TableCell
+                  sx={{
+                    color: "#7D879B",
+                  }}
+                >
+                  Action
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {team?.map((member) => (
+                <TableRow
+                  key={member}
                   sx={{
                     color: "#6C7077",
                   }}
                 >
-                  <Dropdown>
-                    <MenuButton
+                  <TableCell
+                    sx={{
+                      color: "#6C7077",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: "10px",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          backgroundColor: "#a99fff",
+                          borderRadius: "100%",
+                          display: "flex",
+                          flexDirection: "column",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          height: "40px",
+                          width: "40px",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <Link href={`/profile/${member?.user_id}`}>
+                          <img
+                            src={member?.avatar}
+                            alt=""
+                            style={{
+                              width: "50px",
+                              height: "50px",
+                              objectFit: "cover",
+                            }}
+                          />
+                        </Link>
+                      </Box>
+                      {member.first_name} {member.last_name}
+                    </Box>
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      color: "#6C7077",
+                    }}
+                  >
+                    <Dropdown>
+                      <MenuButton
+                        sx={{
+                          backgroundColor: "transparent",
+                          textTransform: "none",
+                          fontSize: "14px",
+                          padding: "0px",
+                          border: "none",
+                          "&:hover": {
+                            backgroundColor: "transparent",
+                          },
+                          color: "#6C7077",
+                        }}
+                        endDecorator={<KeyboardArrowDownRoundedIcon />}
+                      >
+                        {member.is_admin ? "Admin" : "member"}
+                      </MenuButton>
+                      <Menu>
+                        <MenuItem
+                          onClick={() => handleUpgradeToAdmin(member.id)}
+                        >
+                          {member.is_admin ? "Remove as Admin" : "Make Admin"}
+                        </MenuItem>
+                      </Menu>
+                    </Dropdown>
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      color: "#6C7077",
+                    }}
+                  >
+                    {member.email}
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      color: "#6C7077",
+                    }}
+                  >
+                    {member.contact_information.phone_number}
+                  </TableCell>
+                  <TableCell>
+                    <Button
+                      onClick={() => handleRemoveMember(member.id)}
+                      startDecorator={<DeleteOutlinedIcon />}
                       sx={{
                         backgroundColor: "transparent",
+                        color: "#F04242",
                         textTransform: "none",
                         fontSize: "14px",
                         padding: "0px",
-                        border: "none",
                         "&:hover": {
                           backgroundColor: "transparent",
                         },
-                        color: "#6C7077",
                       }}
-                      endDecorator={<KeyboardArrowDownRoundedIcon />}
                     >
-                      {member.is_admin ? "Admin" : "member"}
-                    </MenuButton>
-                    <Menu>
-                      <MenuItem onClick={() => handleUpgradeToAdmin(member.id)}>
-                        {member.is_admin ? "Remove as Admin" : "Make Admin"}
-                      </MenuItem>
-                    </Menu>
-                  </Dropdown>
-                </TableCell>
-                <TableCell
-                  sx={{
-                    color: "#6C7077",
-                  }}
-                >
-                  {member.email}
-                </TableCell>
-                <TableCell
-                  sx={{
-                    color: "#6C7077",
-                  }}
-                >
-                  {member.contact_information.phone_number}
-                </TableCell>
-                <TableCell>
-                  <Button
-                    onClick={() => handleRemoveMember(member.id)}
-                    startDecorator={<DeleteOutlinedIcon />}
-                    sx={{
-                      backgroundColor: "transparent",
-                      color: "#F04242",
-                      textTransform: "none",
-                      fontSize: "14px",
-                      padding: "0px",
-                      "&:hover": {
-                        backgroundColor: "transparent",
-                      },
-                    }}
-                  >
-                    Remove
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-
-      {profile?.is_admin && invites.length > 0 && (
-        <Box
-          sx={{
-            marginTop: "40px",
-          }}
-        >
-          <Typography
-            variant="h5"
-            mb={2}
-            sx={{
-              color: "#6C7077",
-              fontFamily: "Poppins",
-            }}
-          >
-            Pending invitations
-          </Typography>
-          {/* Add code here to display the pending invitations */}
-          <TableContainer
-            sx={{
-              borderRadius: "10px",
-              border: "1px solid #E0E0E0",
-            }}
-          >
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell
-                    sx={{
-                      backgroundColor: "#8771D1",
-                      color: "white",
-                    }}
-                  >
-                    Email
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      backgroundColor: "#8771D1",
-                      color: "white",
-                    }}
-                  >
-                    Role
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      backgroundColor: "#8771D1",
-                      color: "white",
-                    }}
-                  >
-                    Action
+                      Remove
+                    </Button>
                   </TableCell>
                 </TableRow>
-              </TableHead>
-              <TableBody>
-                {invites
-                  ?.filter((invite) => invite.admin === profile?.email)
-                  .map((invite) => (
-                    <InvitationRow key={invite.id} invite={invite} />
-                  ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Box>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       )}
+
+      {profile?.is_admin &&
+        invites.length > 0 &&
+        (matches ? (
+          <Box
+            sx={{
+              marginTop: "40px",
+            }}
+          >
+            <Typography
+              variant="h5"
+              mb={2}
+              sx={{
+                color: "#6C7077",
+                fontFamily: "Poppins",
+              }}
+            >
+              Pending invitations
+            </Typography>
+            {/* Add code here to display the pending invitations */}
+            <TableContainer
+              sx={{
+                borderRadius: "10px",
+                border: "1px solid #E0E0E0",
+              }}
+            >
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell
+                      sx={{
+                        backgroundColor: "#8771D1",
+                        color: "white",
+                      }}
+                    >
+                      Email
+                    </TableCell>
+                    <TableCell
+                      sx={{
+                        backgroundColor: "#8771D1",
+                        color: "white",
+                      }}
+                    >
+                      Role
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {invites
+                    ?.filter((invite) => invite.admin === profile?.email)
+                    .map((invite) => (
+                      <InvitationRow key={invite.id} invite={invite} />
+                    ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Box>
+        ) : (
+          <Box
+            sx={{
+              marginTop: "40px",
+            }}
+          >
+            <Typography
+              variant="h5"
+              mb={2}
+              sx={{
+                color: "#6C7077",
+                fontFamily: "Poppins",
+              }}
+            >
+              Pending invitations
+            </Typography>
+            {/* Add code here to display the pending invitations */}
+            <TableContainer
+              sx={{
+                borderRadius: "10px",
+                border: "1px solid #E0E0E0",
+              }}
+            >
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell
+                      sx={{
+                        backgroundColor: "#8771D1",
+                        color: "white",
+                      }}
+                    >
+                      Email
+                    </TableCell>
+                    <TableCell
+                      sx={{
+                        backgroundColor: "#8771D1",
+                        color: "white",
+                      }}
+                    >
+                      Role
+                    </TableCell>
+                    <TableCell
+                      sx={{
+                        backgroundColor: "#8771D1",
+                        color: "white",
+                      }}
+                    >
+                      Action
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {invites
+                    ?.filter((invite) => invite.admin === profile?.email)
+                    .map((invite) => (
+                      <InvitationRow key={invite.id} invite={invite} />
+                    ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Box>
+        ))}
     </Box>
   );
 };
