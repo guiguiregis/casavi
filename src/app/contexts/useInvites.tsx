@@ -2,9 +2,9 @@ import supabase from "../../../lib/supabaseClient";
 import { use, useEffect, useState } from 'react';
 
 const useInvites = () => {
-  const [invites, setInvites] = useState([]);
+  const [invites, setInvites] = useState<any[]>([]);
   const [loadingInvites, setLoading] = useState(true);
-  const [errorInvites, setError] = useState(null);
+  const [errorInvites, setError] = useState<unknown>(null);
 
   useEffect(() => {
     const fetchInvites = async () => {
