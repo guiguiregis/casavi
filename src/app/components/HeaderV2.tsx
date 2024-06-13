@@ -87,6 +87,9 @@ const Header = () => {
             xs:
               router.asPath.includes("/property") ||
               router.asPath.includes("/profile") ||
+              router.asPath.includes("/favorites") ||
+              router.asPath.includes("/messages") ||
+              router.asPath.includes("/team") ||
               router.asPath.includes("account-settings")
                 ? "flex"
                 : "none",
@@ -214,13 +217,14 @@ const Header = () => {
           gap: "1px",
         }}
       >
+        {userProfile && <NotificationCenter userId={profile?.user_id} />}
         {userProfile &&
         (!matches ||
           router.asPath.includes("/profile") ||
           router.asPath.includes("/account-settings") ||
           router.asPath.includes("/property")) ? (
           <>
-            <NotificationCenter userId={profile?.user_id}/>
+            {/* <NotificationCenter userId={profile?.user_id} /> */}
             <Dropdown>
               <MenuButton
                 sx={{
