@@ -282,7 +282,7 @@ export interface AuthContextType {
   profile: UserProfile | null;
   updateUser: (userData: any) => void;
   loadingProfile: boolean;
-  setLoadingProfile: (loading: boolean) => void;p
+  setLoadingProfile: (loading: boolean) => void;
 }
 
 export interface Property {
