@@ -145,7 +145,7 @@ export default function NotificationCenter({ userId }: { userId: string }) {
       >
         {notifications
           .filter((c) => c.is_read === false)
-          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at)) // Sorting notifications by created_at in descending order
+          .sort((a, b) => b.created_at - a.created_at)
           .map((notification, index) => (
             <>
               <MenuItem
