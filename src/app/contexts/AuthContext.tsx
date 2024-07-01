@@ -22,6 +22,8 @@ export function AuthProvider({ children }: { children: any }) {
         fetchUserProfile(user.id);
       } else {
         setUser(null);
+        setProfile(null);
+        setLoadingProfile(false);
       }
 
       supabase.auth.onAuthStateChange((_event, session) => {
@@ -31,6 +33,7 @@ export function AuthProvider({ children }: { children: any }) {
           fetchUserProfile(currentUser.id);
         } else {
           setProfile(null);
+          setLoadingProfile(false);
         }
       });
     };
@@ -72,8 +75,10 @@ export function AuthProvider({ children }: { children: any }) {
 
     if (error) {
       console.error("Error fetching profile:", error.message);
+      setLoadingProfile(false);
     } else {
       setProfile(data);
+      setLoadingProfile(false);
     }
   };
 

@@ -17,6 +17,8 @@
     "@mui/joy": "^5.0.0-beta.32",
     "@mui/lab": "^5.0.0-alpha.169",
     "@mui/material": "^5.15.14",
+    "@mui/styled-engine-sc": "^6.0.0-alpha.18",
+    "@mui/x-charts": "^7.8.0",
     "@mui/x-tree-view": "^7.6.2",
     "@react-google-maps/api": "^2.19.3",
     "@sanity/client": "^6.15.13",
@@ -35,7 +37,8 @@
     "nodemailer": "^6.9.13",
     "react": "^18",
     "react-dom": "^18",
-    "react-swipeable-views": "^0.14.0"
+    "react-swipeable-views": "^0.14.0",
+    "styled-components": "^6.1.11"
   },
   "devDependencies": {
     "@types/geoip-lite": "^1.4.4",

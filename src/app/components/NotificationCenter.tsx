@@ -14,16 +14,19 @@ import IconComponent from "./IconComponent";
 import { NotificationTag } from "../utils/interfaces";
 import { Typography } from "@mui/material";
 import router from "next/router";
+import useInvites from "../contexts/useInvites";
 
 export default function NotificationCenter({ userId }: { userId: string }) {
   const [notifications, setNotifications] = useState<any[]>([]);
+  const { setLoadingInvites } =
+    useInvites();
 
   useEffect(() => {
     const fetchNotifications = async () => {
       const { data, error } = await supabase
         .from("notifications")
         .select("*")
-        .eq("user_id", userId)
+        .eq("user_id", userId);
 
       if (error) {
         console.error(error);
@@ -45,6 +48,23 @@ export default function NotificationCenter({ userId }: { userId: string }) {
             payload.new,
             ...prevNotifications,
           ]);
+          setLoadingInvites(true);
+        }
+      )
+      .subscribe();
+
+    const channels = supabase
+      .channel("custom-delete-channel")
+      .on(
+        "postgres_changes",
+        { event: "DELETE", schema: "public", table: "notifications" },
+        (payload) => {
+          console.log("delete received!", payload);
+          setNotifications((prevNotifications) =>
+            prevNotifications.filter(
+              (notification) => notification.id !== payload.old.id
+            )
+          );
         }
       )
       .subscribe();
@@ -117,7 +137,7 @@ export default function NotificationCenter({ userId }: { userId: string }) {
       <Menu
         sx={{
           zIndex: 10000,
-          minWidth: "300px",
+          minWidth: "200px",
           borderRadius: "12px",
           boxShadow: "none",
           display: notifications.length === 0 ? "none" : "block",
@@ -125,10 +145,11 @@ export default function NotificationCenter({ userId }: { userId: string }) {
       >
         {notifications
           .filter((c) => c.is_read === false)
-          .map((notification) => (
+          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at)) // Sorting notifications by created_at in descending order
+          .map((notification, index) => (
             <>
               <MenuItem
-                key={notification.id}
+                key={index}
                 onClick={async () => {
                   const { data, error } = await supabase
                     .from("notifications")
@@ -136,16 +157,13 @@ export default function NotificationCenter({ userId }: { userId: string }) {
                     .eq("id", notification.id)
                     .select();
 
+                  if (notification.message.tag === "invite") {
+                    router.push(`/team`);
+                  }
+
                   if (error) {
                     console.log(error);
                   }
-
-                  console.log("DATA NOTFI", notification.id);
-
-                  // if (notification.message.tag === 'message') {
-
-                  //     router.push(`/messages`);
-                  // }
                 }}
               >
                 <Box>
@@ -188,7 +206,7 @@ export default function NotificationCenter({ userId }: { userId: string }) {
                   </Typography>
                 </Box>
               </MenuItem>
-              <ListDivider />
+              {index === notifications.length - 1 ? null : <ListDivider />}
             </>
           ))}
       </Menu>

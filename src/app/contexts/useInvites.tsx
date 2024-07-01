@@ -1,34 +1,79 @@
 import supabase from "../../../lib/supabaseClient";
-import { use, useEffect, useState } from 'react';
+import { use, useEffect, useState } from "react";
 
 const useInvites = () => {
   const [invites, setInvites] = useState<any[]>([]);
-  const [loadingInvites, setLoading] = useState(true);
+  const [loadingInvites, setLoadingInvites] = useState(true);
   const [errorInvites, setError] = useState<unknown>(null);
 
   useEffect(() => {
     const fetchInvites = async () => {
       try {
-        const { data, error } = await supabase
-          .from('invites')
-          .select('*');
+        const { data, error } = await supabase.from("invites").select("*");
 
         if (error) {
           throw error;
         }
 
         setInvites(data);
-        setLoading(false);
+        setLoadingInvites(false);
       } catch (error) {
         setError(error);
-        setLoading(false);
+        setLoadingInvites(false);
       }
     };
 
     fetchInvites();
-  }, []);
+    const channels = supabase
+      .channel("invites-all-channel")
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "invites" },
+        (payload) => {
+          console.log("Change received!", payload);
+          setInvites((prevInvites) => [payload.new, ...prevInvites]);
+        }
+      )
+      .subscribe();
 
-  return { invites, loadingInvites, errorInvites };
+    const del_channels = supabase
+      .channel("invite-delete-channel")
+      .on(
+        "postgres_changes",
+        { event: "DELETE", schema: "public", table: "invites" },
+        (payload) => {
+          console.log("Change received!", payload);
+          setInvites((prevInvites) =>
+            prevInvites.filter((invite) => invite.id !== payload.old.id)
+          );
+        }
+      )
+      .subscribe();
+
+    if (loadingInvites) {
+      const update_channels = supabase
+        .channel("invite-update-channel")
+        .on(
+          "postgres_changes",
+          { event: "UPDATE", schema: "public", table: "invites" },
+          (payload) => {
+            console.log("Change received!", payload);
+            setInvites((prevInvites) =>
+              prevInvites.map((invite) =>
+                invite.id === payload.new.id ? payload.new : invite
+              )
+            );
+          }
+        )
+        .subscribe();
+    }
+
+    return () => {
+      supabase.removeAllChannels();
+    };
+  }, [loadingInvites]);
+
+  return { invites, loadingInvites, errorInvites, setLoadingInvites };
 };
 
 export default useInvites;

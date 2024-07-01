@@ -161,13 +161,14 @@ function AuthModal({ closeDialog, logType }: any) {
   };
 
   const handleRequestInvite = async () => {
-   
     const { data: insertData, error: insertError } = await supabase
       .from("invites")
       .insert([
         {
           email: email,
           admin: adminEmail,
+          first_name: firstName,
+          last_name: lastName,
           status: "pending",
           updated_at: new Date(),
         },
@@ -176,34 +177,34 @@ function AuthModal({ closeDialog, logType }: any) {
     if (insertError) {
       console.error("Error sending invites:", insertError.message);
       setErrorMessage("Failed to send an invite! try again later.");
-    }else{
-      console.log("companyName:", companyName);
-      
+    } else {
       const matchingCompany = companies.find(
         (c) => c.name.toLowerCase() === companyName.toLowerCase()
       );
       if (matchingCompany) {
         console.log("matchingCompany:", matchingCompany);
-        
+
         const id = matchingCompany.owner_id;
         if (id) {
           console.log("id:", id);
           const { error: notificationError } = await supabase
-          .from('notifications')
-          .insert([
-            {
-              user_id: id,
-              title: 'Invite Request',
-              message: {
-                tag: 'invite',
-                message: `You have received a new invite request from ${email}.`
+            .from("notifications")
+            .insert([
+              {
+                user_id: id,
+                title: "Invitation Request",
+                message: {
+                  tag: "invite",
+                  first_name: firstName,
+                  last_name: lastName,
+                  email: email,
+                  message: `You have received a new invite request from ${email}.`,
+                },
+                is_read: false,
               },
-              is_read: false
-            }
-          ]);
+            ]);
         }
       }
-    
     }
     closeDialog();
     setCompanyExists(false);
@@ -399,26 +400,29 @@ function AuthModal({ closeDialog, logType }: any) {
           borderRadius: "12px",
         }}
       />
-      <OutlinedInput
-        placeholder="Password"
-        type={showPassword ? "text" : "password"}
-        endAdornment={
-          <InputAdornment position="end">
-            <IconButton
-              aria-label="toggle password visibility"
-              onClick={handleClickShowPassword}
-              onMouseDown={handleMouseDownPassword}
-              edge="end"
-            >
-              {showPassword ? <VisibilityOff /> : <Visibility />}
-            </IconButton>
-          </InputAdornment>
-        }
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        fullWidth
-        sx={{ borderRadius: "12px", display: passwordReset ? "none" : "" }}
-      />
+      {!companyExists && (
+        <OutlinedInput
+          placeholder="Password"
+          type={showPassword ? "text" : "password"}
+          endAdornment={
+            <InputAdornment position="end">
+              <IconButton
+                aria-label="toggle password visibility"
+                onClick={handleClickShowPassword}
+                onMouseDown={handleMouseDownPassword}
+                edge="end"
+              >
+                {showPassword ? <VisibilityOff /> : <Visibility />}
+              </IconButton>
+            </InputAdornment>
+          }
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          fullWidth
+          sx={{ borderRadius: "12px", display: passwordReset ? "none" : "" }}
+        />
+      )}
+
       <Box
         sx={{
           display: isLogin ? "" : "none",

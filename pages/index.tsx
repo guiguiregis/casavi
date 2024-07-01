@@ -59,6 +59,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     setFilterCount,
   } = useSearch();
   const { push, asPath, query, locale, isReady } = router;
+  const { token } = router.query;
 
   const [filters, setFilters] = useState<any[]>([
     {
@@ -178,6 +179,14 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     bathrooms,
     selectedAmenities,
   });
+
+  useEffect(() => {
+    if (token) {
+      // Verify the token and get the user's email
+      console.log("Token: ", token);
+      
+    }
+  }, [token]);
 
   useEffect(() => {
     // Set a timeout to switch loading to false after 3 seconds

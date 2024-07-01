@@ -274,6 +274,7 @@ export interface Company {
     state: string;
     zip_code: string;
   };
+  sold: string[];
 }
 
 export interface AuthContextType {

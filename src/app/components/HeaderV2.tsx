@@ -90,6 +90,7 @@ const Header = () => {
               router.asPath.includes("/favorites") ||
               router.asPath.includes("/messages") ||
               router.asPath.includes("/team") ||
+              router.asPath.includes("/invite-login") ||
               router.asPath.includes("account-settings")
                 ? "flex"
                 : "none",
@@ -117,6 +118,7 @@ const Header = () => {
         !router.asPath.includes("/messages") &&
         !router.asPath.includes("/team") &&
         !router.asPath.includes("/account-settings") &&
+        !router.asPath.includes("/invite-login") &&
         !router.asPath.includes("/profile") && (
           <Box
             sx={{
@@ -222,9 +224,9 @@ const Header = () => {
         (!matches ||
           router.asPath.includes("/profile") ||
           router.asPath.includes("/account-settings") ||
+          router.asPath.includes("/invite-login") ||
           router.asPath.includes("/property")) ? (
           <>
-            {/* <NotificationCenter userId={profile?.user_id} /> */}
             <Dropdown>
               <MenuButton
                 sx={{
@@ -278,6 +280,7 @@ const Header = () => {
                   borderRadius: "12px",
                   boxShadow: "none",
                   px: 1,
+                  right: 10,
                 }}
               >
                 {profileMenu.map((item, index) => (
@@ -372,6 +375,7 @@ const Header = () => {
       >
         {router.asPath.includes("/property") ||
         router.asPath.includes("/account-settings") ||
+        router.asPath.includes("/invite-login") ||
         router.asPath.includes("/profile") ? (
           <Container maxWidth="xl">{HeaderContent}</Container>
         ) : (
