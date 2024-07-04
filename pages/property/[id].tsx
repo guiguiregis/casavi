@@ -18,6 +18,10 @@ import {
   Modal,
   ModalDialog,
   DialogContent,
+  Dropdown,
+  MenuButton,
+  Menu,
+  MenuItem,
 } from "@mui/joy";
 import { useRouter } from "next/router";
 import {
@@ -49,6 +53,8 @@ import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 import ChatBubbleRoundedIcon from "@mui/icons-material/ChatBubbleRounded";
 import AuthModal from "@/app/components/AuthModal";
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -85,6 +91,21 @@ const PropertyPage = () => {
   );
   const [open, setOpen] = useState(false);
   const [logType, setLogType] = useState(true);
+
+  const listingOptions = [
+    {
+      text: "Edit Listing",
+      onClick: () => {
+        //push(`/profile/${user?.user_id}`);
+      },
+    },
+    {
+      text: "Mark as Sold",
+      onClick: () => {
+        //push(`/property/${property?.id}`);
+      },
+    },
+  ];
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -211,7 +232,7 @@ const PropertyPage = () => {
   }
 
   return (
-    <Container maxWidth='xl'>
+    <Container maxWidth="xl">
       <Stack
         mx={2}
         mt={12}
@@ -327,6 +348,54 @@ const PropertyPage = () => {
                   Share listing
                 </Typography>
               </Button>
+
+              {profile && profile?.role === "realtor" && (
+                <Dropdown>
+                <MenuButton
+                  sx={{
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: { xs: "0px", lg: "10px" },
+                    "&:hover": {
+                      padding: "10px",
+                      borderRadius: "25px",
+                    },
+                  }}
+                >
+                  <MoreHorizIcon fontSize='large' sx={{
+                    color: "#8771D1",
+                    border: "1px solid #8771D1",
+                    borderRadius: "8px",
+                    px: 1,
+                  }} />
+                </MenuButton>
+                <Menu
+                  sx={{
+                    zIndex: 10000,
+                    width: "200px",
+                    borderRadius: "12px",
+                    boxShadow: "none",
+                    px: 1,
+                    right: 10,
+                  }}
+                >
+                  {listingOptions.map((item, index) => (
+                    <MenuItem
+                      key={index}
+                      onClick={item.onClick}
+                      sx={{
+                        "&:hover": {
+                          backgroundColor: "#f5f5f5",
+                          borderRadius: "8px",
+                        },
+                      }}
+                    >
+                      {item.text}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </Dropdown>
+              )}
             </Box>
           </Box>
           <Card
@@ -756,7 +825,7 @@ const PropertyPage = () => {
                   </Typography>
                 </Button>
               )}
-              {profile && profile?.role === 'individual' && (
+              {profile && profile?.role === "individual" && (
                 <Button
                   sx={{
                     //height: "100%",
@@ -1281,7 +1350,7 @@ const PropertyPage = () => {
               </Typography>
               <Grid
                 container
-                spacing={.3}
+                spacing={0.3}
                 mt={2}
                 columns={{ xs: 12, sm: 2, md: 3, lg: 12 }}
               >

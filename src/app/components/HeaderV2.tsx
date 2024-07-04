@@ -65,6 +65,10 @@ const Header = () => {
       onClick: () => router.push("/profile"),
     },
     {
+      text: locale === "en" ? "My listings" : "Mis propiedades",
+      onClick: () => router.push(`/account-listings/${profile?.user_id}`),
+    },
+    {
       text: locale === "en" ? "Logout" : "Cerrar sesión",
       onClick: () => {
         handleLogout({ closeDialog: handleClose });
@@ -91,6 +95,7 @@ const Header = () => {
               router.asPath.includes("/messages") ||
               router.asPath.includes("/team") ||
               router.asPath.includes("/invite-login") ||
+              router.asPath.includes("/account-listings") ||
               router.asPath.includes("account-settings")
                 ? "flex"
                 : "none",
@@ -117,6 +122,7 @@ const Header = () => {
         !router.asPath.includes("/favorites") &&
         !router.asPath.includes("/messages") &&
         !router.asPath.includes("/team") &&
+        !router.asPath.includes("/account-listings") &&
         !router.asPath.includes("/account-settings") &&
         !router.asPath.includes("/invite-login") &&
         !router.asPath.includes("/profile") && (
@@ -223,6 +229,7 @@ const Header = () => {
         {userProfile &&
         (!matches ||
           router.asPath.includes("/profile") ||
+          router.asPath.includes("/account-listings") ||
           router.asPath.includes("/account-settings") ||
           router.asPath.includes("/invite-login") ||
           router.asPath.includes("/property")) ? (
@@ -284,7 +291,8 @@ const Header = () => {
                 }}
               >
                 {profileMenu.map((item, index) => (
-                  <MenuItem
+                  profile?.role !== "realtor" && index === 2 ? null : (
+                    <MenuItem
                     key={index}
                     onClick={item.onClick}
                     sx={{
@@ -296,6 +304,7 @@ const Header = () => {
                   >
                     {item.text}
                   </MenuItem>
+                  )
                 ))}
               </Menu>
             </Dropdown>
@@ -374,6 +383,7 @@ const Header = () => {
         }}
       >
         {router.asPath.includes("/property") ||
+        router.asPath.includes("/account-listings") ||
         router.asPath.includes("/account-settings") ||
         router.asPath.includes("/invite-login") ||
         router.asPath.includes("/profile") ? (
