@@ -59,60 +59,60 @@ const useProperties = ({
 
         // Dynamic filters
         if (filter !== "" && filter !== undefined) {
-          console.log("filter", filter);
+          //console.log("filter", filter);
           queryProperty = queryProperty.contains("type", [filter]);
         }
 
         if (query !== undefined && query !== "") {
-          console.log("query", query);
+          //console.log("query", query);
           queryProperty = queryProperty.or(`title.ilike.%${query}%,description.ilike.%${query}%,address->>street.ilike.%${query}%,address->>city.ilike.%${query}%,address->>state.ilike.%${query}%,address->>zip.ilike.%${query}%,address->>country.ilike.%${query}%`);
           
         }
 
         if (status !== "" && status !== undefined) {
-          console.log("status", status);
+          //console.log("status", status);
           queryProperty = queryProperty.ilike("status", status!);
         }
 
         if (rentalOptions !== "" && rentalOptions !== undefined) {
-          console.log("rentalOptions", rentalOptions);
+          //console.log("rentalOptions", rentalOptions);
           queryProperty = queryProperty.ilike("rental_option", rentalOptions!);
         }
 
         if (stat) {
-          console.log("stat", stat);
+          //console.log("stat", stat);
           queryProperty = queryProperty.ilike("state", stat);
         }
 
         if (bedrooms! > 0) {
-          console.log("bedrooms", bedrooms);
+          //console.log("bedrooms", bedrooms);
           if (bedrooms === 6)
             queryProperty = queryProperty.gte("bedrooms", bedrooms);
           else queryProperty = queryProperty.eq("bedrooms", bedrooms);
         }
 
         if (bathrooms! > 0) {
-          console.log("bathrooms", bathrooms);
+          //console.log("bathrooms", bathrooms);
           if (bathrooms === 6)
             queryProperty = queryProperty.gte("bathrooms", bathrooms);
           else queryProperty = queryProperty.eq("bathrooms", bathrooms);
         }
 
         if ((priceRange ?? []).length > 0) {
-          console.log("priceRange", priceRange);
+          //console.log("priceRange", priceRange);
           queryProperty = queryProperty.or(`price->>0.gte.${priceRange![0]}`);
           queryProperty = queryProperty.or(`price->>0.lte.${priceRange![1]}`);
         }
 
         if ((sizeRange ?? []).length > 0) {
-          console.log("sizeRange", sizeRange);
+          //console.log("sizeRange", sizeRange);
           queryProperty = queryProperty
             .gte("size", sizeRange![0])
             .lte("size", sizeRange![1]);
         }
 
         if (selectedAmenities && selectedAmenities.length > 0) {
-          console.log("selectedAmenities", selectedAmenities);
+          //console.log("selectedAmenities", selectedAmenities);
           queryProperty = queryProperty.overlaps(
             "amenities",
             selectedAmenities
@@ -125,7 +125,7 @@ const useProperties = ({
         setError(error);
         setLoading(false);
       } else {
-        console.log("data", Math.ceil(count / limit), data);
+        //console.log("data", Math.ceil(count / limit), data);
 
         setProperties(data);
         if(!property && limit && page && setTotalPages)

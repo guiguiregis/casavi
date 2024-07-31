@@ -55,6 +55,7 @@ import ChatBubbleRoundedIcon from "@mui/icons-material/ChatBubbleRounded";
 import AuthModal from "@/app/components/AuthModal";
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import supabase from "lib/supabaseClient";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -91,6 +92,7 @@ const PropertyPage = () => {
   );
   const [open, setOpen] = useState(false);
   const [logType, setLogType] = useState(true);
+  const [alert, setAlert] = useState("");
 
   const listingOptions = [
     {
@@ -100,11 +102,31 @@ const PropertyPage = () => {
       },
     },
     {
-      text: "Mark as Sold",
-      onClick: () => {
-        //push(`/property/${property?.id}`);
+      text: property?.sold ? "Mark as Available" : "Mark as Sold",
+      onClick: async () => {
+        if(!property?.sold){
+          const { data, error } = await supabase
+          .from("Properties_duplicate")
+          .update({updated_at: new Date().toISOString(), sold: true})
+          .eq("id", id);
+          if (error) {
+            console.error("Error updating property:", error);
+            setAlert('Failed to update property. Please try again later.');
+          }
+        }else{
+          const { data, error } = await supabase
+          .from("Properties")
+          .update({updated_at: new Date().toISOString(), sold: false})
+          .eq("id", id);
+          if (error) {
+            console.error("Error updating property:", error);
+            setAlert('Failed to update property. Please try again later.');
+          }
+        }
+        
       },
     },
+
   ];
 
   const handleOpen = () => setOpen(true);
@@ -435,7 +457,7 @@ const PropertyPage = () => {
                       px: 2,
                     }}
                   >
-                    {property.status}
+                    {property.sold ? "Sold" : property.status}
                   </Typography>
                   <Typography
                     sx={{
@@ -672,6 +694,9 @@ const PropertyPage = () => {
                       fontWeight: "medium",
                       fontSize: "14px",
                       color: "#84878E",
+                    }}
+                    onClick={() => {
+                      push(`/team`);
                     }}
                   >
                     {locale === "es" ? "Empresa" : "Company"}:
@@ -1225,7 +1250,7 @@ const PropertyPage = () => {
                         fontSize: "16px",
                       }}
                     >
-                      {property.status}
+                      {property.sold ? "Sold" : property.status}
                     </Typography>
                   </Grid>
 

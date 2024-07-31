@@ -18,19 +18,18 @@ import useInvites from "../contexts/useInvites";
 
 export default function NotificationCenter({ userId }: { userId: string }) {
   const [notifications, setNotifications] = useState<any[]>([]);
-  const { setLoadingInvites } =
-    useInvites();
+  const { setLoadingInvites } = useInvites();
 
   useEffect(() => {
+    if (!userId) return;
+
     const fetchNotifications = async () => {
       const { data, error } = await supabase
         .from("notifications")
         .select("*")
         .eq("user_id", userId);
 
-      if (error) {
-        console.error(error);
-      } else {
+      if (!error) {
         setNotifications(data);
       }
     };
@@ -53,7 +52,7 @@ export default function NotificationCenter({ userId }: { userId: string }) {
       )
       .subscribe();
 
-    const channels = supabase
+    const deleteChannel = supabase
       .channel("custom-delete-channel")
       .on(
         "postgres_changes",
@@ -69,16 +68,11 @@ export default function NotificationCenter({ userId }: { userId: string }) {
       )
       .subscribe();
 
-    //   const notificationSubscriptionUpdate = supabase
-    //   .from("notifications")
-    //   .update({ other_column: "otherValue" })
-    //   .eq("some_column", "someValue")
-    //   .select();
-
     return () => {
-      supabase.removeAllChannels();
+      notificationSubscription.unsubscribe();
+      deleteChannel.unsubscribe();
     };
-  }, [userId, notifications]);
+  }, [setLoadingInvites, userId]);
 
   function getTimeDifference(created_at: any): import("react").ReactNode {
     const currentTime = new Date();
@@ -118,7 +112,7 @@ export default function NotificationCenter({ userId }: { userId: string }) {
             },
           }}
         >
-          <IconButton
+          {/* <IconButton
             aria-label="notifications"
             sx={{
               color: "#A2A0B0",
@@ -131,7 +125,13 @@ export default function NotificationCenter({ userId }: { userId: string }) {
               width={24}
               height={24}
             />
-          </IconButton>
+          </IconButton> */}
+          <IconComponent
+              src="/images/notification.png"
+              alt="Notifications"
+              width={24}
+              height={24}
+            />
         </Badge>
       </MenuButton>
       <Menu
@@ -147,9 +147,8 @@ export default function NotificationCenter({ userId }: { userId: string }) {
           .filter((c) => c.is_read === false)
           .sort((a, b) => b.created_at - a.created_at)
           .map((notification, index) => (
-            <>
+            <div key={index}>
               <MenuItem
-                key={index}
                 onClick={async () => {
                   const { data, error } = await supabase
                     .from("notifications")
@@ -159,10 +158,6 @@ export default function NotificationCenter({ userId }: { userId: string }) {
 
                   if (notification.message.tag === "invite") {
                     router.push(`/team`);
-                  }
-
-                  if (error) {
-                    console.log(error);
                   }
                 }}
               >
@@ -206,8 +201,8 @@ export default function NotificationCenter({ userId }: { userId: string }) {
                   </Typography>
                 </Box>
               </MenuItem>
-              {index === notifications.length - 1 ? null : <ListDivider />}
-            </>
+              {index === notifications.length - 1 ? null : <ListDivider key={index} />}
+            </div>
           ))}
       </Menu>
     </Dropdown>

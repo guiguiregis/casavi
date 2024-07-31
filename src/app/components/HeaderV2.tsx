@@ -77,6 +77,8 @@ const Header = () => {
     },
   ];
 
+  const shouldShowSearch = !["/property", "/favorites", "/messages", "/team", "/account-listings", "/account-settings", "/invite-login", "/profile"].some(path => router.asPath.includes(path));
+
   const HeaderContent = (
     <Toolbar
       sx={{
@@ -396,11 +398,13 @@ const Header = () => {
         open={open}
         sx={{ zIndex: 11000, overflow: "scroll" }}
         onClose={handleClose}
+        
       >
         <ModalDialog
-          sx={{
-            width: "450px",
-          }}
+          // sx={{
+          //   width: "450px",
+          // }}
+          size="lg"
         >
           <DialogContent>
             <AuthModal closeDialog={handleClose} logType={logType} />

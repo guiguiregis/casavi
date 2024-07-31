@@ -51,6 +51,7 @@ import router from "next/router";
 import { UserProfile } from "@/app/utils/interfaces";
 import CustomTabs from "@/app/components/CustomTabs";
 import DateRangeRoundedIcon from "@mui/icons-material/DateRangeRounded";
+import useProperties from "@/app/contexts/useProperties";
 
 const TeamPage: React.FC = () => {
   const { companies, loadingCompanies } = useCompany();
@@ -63,6 +64,9 @@ const TeamPage: React.FC = () => {
   }: any = useAuth();
   const { invites, loadingInvites, errorInvites, setLoadingInvites } =
     useInvites();
+  const { properties, loading, setLoading, error } = useProperties({
+    property: true,
+  });
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
   const [userCompany, setUserCompany] = useState<any>();
   const [team, setTeam] = useState<any[]>([]);
@@ -74,6 +78,7 @@ const TeamPage: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState(0);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [selectedMember, setSelectedMember] = useState("All");
   const matches = useMediaQuery("(max-width:768px)");
 
   const showErrorAlert = (message: string) => {
@@ -879,11 +884,19 @@ const TeamPage: React.FC = () => {
     );
   };
 
+  const handleMemberSelection = (
+    event: React.SyntheticEvent | null,
+    newValue: string | null,
+  ) => {
+    ///alert(`You chose "${newValue}"`);
+    setSelectedMember(newValue || "All");
+  };
+
   return (
     <Box sx={{ marginTop: "90px", marginX: "20px", paddingBottom: "90px" }}>
       <TitleSection />
 
-      <Container maxWidth='md'>
+      <Container maxWidth="md">
         <CustomTabs
           data={["Teams", "Analytics"]}
           value={selectedTab}
@@ -898,6 +911,16 @@ const TeamPage: React.FC = () => {
         </>
       ) : (
         <>
+          <Typography
+            variant="h4"
+            sx={{
+              color: "#6C7077",
+              fontFamily: "Poppins",
+            }}
+          >
+            Overview
+          </Typography>
+          
           <Box
             my={2}
             pt={2}
@@ -910,15 +933,64 @@ const TeamPage: React.FC = () => {
               height: "auto",
             }}
           >
-            <Typography
-              variant="h4"
+            <Box
               sx={{
-                color: "#6C7077",
-                fontFamily: "Poppins",
+                //marginTop: "40px",
+                borderRadius: "10px",
+                backgroundColor: "white",
+                padding: "14px",
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "10px",
               }}
             >
-              Dashboard
-            </Typography>
+              <Typography>Filter by members</Typography>
+
+              <Select
+                defaultValue="All"
+                sx={{
+                  borderRadius: "12px",
+                  backgroundColor: "white",
+                  //border: "1px solid #8771D1",
+                  width: "250px",
+                }}
+                onChange={handleMemberSelection}
+              >
+                <Option value="All">All</Option>
+                {team.map((member) => (
+                  // eslint-disable-next-line react/jsx-key
+                  <Option value={member.user_id}>
+                    <Box
+                      sx={{
+                        backgroundColor: "#a99fff",
+                        borderRadius: "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        height: "20px",
+                        width: "20px",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <img
+                        src={member?.avatar}
+                        alt=""
+                        style={{
+                          width: "30px",
+                          height: "30px",
+                          objectFit: "cover",
+                        }}
+                      />
+                    </Box>
+                    {member.first_name} {member.last_name}
+                  </Option>
+                ))}
+              </Select>
+            </Box>
+
             <Button
               endIcon={<DateRangeRoundedIcon />}
               sx={{
@@ -941,69 +1013,27 @@ const TeamPage: React.FC = () => {
 
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
-              <DashboardBox title={"Total Active Listing"} data={10} />
+              <DashboardBox
+                title={"Total Active Listing"}
+                data={properties.filter((c) => c.sold === false).length}
+              />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <DashboardBox title={"Total Sold"} data={200} />
+              <DashboardBox
+                title={"Total Sold"}
+                data={
+                  properties.filter(
+                    (c) =>
+                      c.sold === true &&
+                      c.draft === false &&
+                      teamMembers.includes(c.owner_id)
+                  ).length
+                }
+              />
             </Grid>
           </Grid>
 
-          <Box
-            sx={{
-              marginTop: "40px",
-              borderRadius: "10px",
-              backgroundColor: "white",
-              paddingY: "14px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              gap: "10px",
-              maxWidth: "300px",
-            }}
-          >
-            {team?.map((member) => (
-                // eslint-disable-next-line react/jsx-key
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: "10px",
-                    padding: "10px",
-                    borderBottom: "1px solid #f5f5f5",
-                  }}>
-                  <Box
-                    sx={{
-                      backgroundColor: "#a99fff",
-                      borderRadius: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      height: "40px",
-                      width: "40px",
-                      overflow: "hidden",
-                    }}>
-                    <img
-                      src={member?.avatar}
-                      alt=""
-                      style={{
-                        width: "50px",
-                        height: "50px",
-                        objectFit: "cover",
-                      }}
-                    />
-                  </Box>
-                  <Typography
-                    component="span" // Ensures it renders as a span, not a block element
-                    style={{ textDecoration: "none" }} // Remove underline using inline style
-                    onClick={() => router.push(`/profile/${member?.user_id}`)}
-                  >
-                    {member.first_name} {member.last_name}
-                  </Typography>
-                </Box>
-            ))}
-          </Box>
+         
         </>
       )}
 

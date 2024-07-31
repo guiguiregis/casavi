@@ -10,20 +10,19 @@ const useInvites = () => {
     const fetchInvites = async () => {
       try {
         const { data, error } = await supabase.from("invites").select("*");
+        if(!error)
+          setInvites(data);
 
-        if (error) {
-          throw error;
-        }
-
-        setInvites(data);
         setLoadingInvites(false);
       } catch (error) {
+        console.log("Error fetching invites", error);
         setError(error);
         setLoadingInvites(false);
       }
     };
 
     fetchInvites();
+
     const channels = supabase
       .channel("invites-all-channel")
       .on(
@@ -50,7 +49,7 @@ const useInvites = () => {
       )
       .subscribe();
 
-    if (loadingInvites) {
+    //if (loadingInvites) {
       const update_channels = supabase
         .channel("invite-update-channel")
         .on(
@@ -66,10 +65,13 @@ const useInvites = () => {
           }
         )
         .subscribe();
-    }
+    //}
 
     return () => {
-      supabase.removeAllChannels();
+      //supabase.removeAllChannels();
+      channels.unsubscribe();
+      del_channels.unsubscribe();
+      update_channels.unsubscribe();
     };
   }, [loadingInvites]);
 

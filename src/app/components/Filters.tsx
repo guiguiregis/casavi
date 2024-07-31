@@ -328,7 +328,7 @@ const Filters: FC<FilterProps> = (props) => {
                   }}
                 >
                   <Skeleton
-                    key={i}
+                    
                     variant="circular"
                     width={40}
                     loading={loading}
@@ -337,7 +337,7 @@ const Filters: FC<FilterProps> = (props) => {
                   </Skeleton>
                   {/* <Skeleton key={i} variant="text" width={50} loading={loading}> */}
                   <Skeleton
-                    key={i}
+                    
                     variant="rectangular"
                     width={50}
                     sx={{ borderRadius: "8px" }}
@@ -467,9 +467,9 @@ const Filters: FC<FilterProps> = (props) => {
                       name: "For Rent",
                       icon: <ApartmentRoundedIcon />,
                     },
-                  ].map((item) => (
+                  ].map((item,index) => (
                     <Card
-                      key={item.name}
+                      key={index}
                       sx={{
                         ...(_status === item.name && {
                           color: "white",
@@ -545,9 +545,9 @@ const Filters: FC<FilterProps> = (props) => {
                           name: "Temporary Vacation Rental",
                           icon: <MeetingRoomRoundedIcon />,
                         },
-                      ].map((item) => (
+                      ].map((item,index) => (
                         <Card
-                          key={item.name}
+                          key={index}
                           sx={{
                             ...(_rentalOptions === item.name && {
                               color: "white",
@@ -610,9 +610,9 @@ const Filters: FC<FilterProps> = (props) => {
                     gap: 1.5,
                   }}
                 >
-                  {filters.map((item) => (
+                  {filters.map((item,index) => (
                     <Card
-                      key={item.id}
+                      key={index}
                       sx={{
                         ...(_type === item.id && {
                           color: "white",
@@ -763,9 +763,9 @@ const Filters: FC<FilterProps> = (props) => {
                       name: "Living",
                       icon: <MeetingRoomRoundedIcon />,
                     },
-                  ].map((item) => (
+                  ].map((item,index) => (
                     <Card
-                      key={item.name}
+                      key={index}
                       sx={{
                         ...(_stat === item.name && {
                           color: "white",
@@ -928,9 +928,9 @@ const Filters: FC<FilterProps> = (props) => {
                       qty: "6",
                       icon: <HotelRoundedIcon />,
                     },
-                  ].map((item) => (
+                  ].map((item,index) => (
                     <Card
-                      key={item.name}
+                      key={index}
                       sx={{
                         display: "flex",
                         justifyContent: "center",
@@ -1025,9 +1025,9 @@ const Filters: FC<FilterProps> = (props) => {
                       qty: "6",
                       icon: <HotelRoundedIcon />,
                     },
-                  ].map((item) => (
+                  ].map((item,index) => (
                     <Card
-                      key={item.name}
+                      key={index}
                       sx={{
                         display: "flex",
                         justifyContent: "center",
@@ -1099,9 +1099,9 @@ const Filters: FC<FilterProps> = (props) => {
                 }}
                 renderValue={(selected) => (
                   <Box sx={{ display: "flex", flexWrap: "wrap" }}>
-                    {(selected as unknown as string[]).map((amenity) => (
+                    {(selected as unknown as string[]).map((amenity,index) => (
                       <Chip
-                        key={amenity}
+                        key={index}
                         size="sm"
                         variant="soft"
                         color="primary"
@@ -1113,8 +1113,8 @@ const Filters: FC<FilterProps> = (props) => {
                   </Box>
                 )}
               >
-                {amenities.map((amenity) => (
-                  <MenuItem key={amenity} value={amenity}>
+                {amenities.map((amenity,index) => (
+                  <MenuItem key={index} value={amenity}>
                     {amenity}
                   </MenuItem>
                 ))}

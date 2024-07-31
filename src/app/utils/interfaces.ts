@@ -248,6 +248,7 @@ export interface UserProfile {
     end_date: any;
   };
   is_admin?: boolean;
+  properties?: string[];
 }
 
 export interface NotificationTag{
@@ -275,6 +276,7 @@ export interface Company {
     zip_code: string;
   };
   sold: string[];
+
 }
 
 export interface AuthContextType {
@@ -312,4 +314,6 @@ export interface Property {
   size: number;
   amenities: string[];
   parking: boolean;
+  sold: boolean;
+  date_sold: string|null;
 };

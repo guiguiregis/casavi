@@ -33,6 +33,9 @@ import { TypographySystemOptions } from "@mui/joy/styles/types";
 import { useSearch } from "@/app/contexts/SearchContext";
 import AuthModal from "@/app/components/AuthModal";
 import { Metadata } from "next";
+import { useAuth } from "@/app/contexts/AuthContext";
+import AddPropertyModal from "@/app/components/AddPropertyModal";
+import AutocompleteInput from "@/app/components/AutoCompleteInput";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
@@ -59,6 +62,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     setFilterCount,
   } = useSearch();
   const { push, asPath, query, locale, isReady } = router;
+  const { userProfile, profile, loadingProfile }: any = useAuth();
   const { token } = router.query;
 
   const [filters, setFilters] = useState<any[]>([
@@ -155,6 +159,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const [amenities, setAmenities] = useState([]);
   const [mapMarkers, setMapMarkers] = useState<any>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
+  const [AddProperty, setAddPropertyModal] = useState(false);
   const [open, setOpen] = useState(false);
   const limit = showMap ? 9 : 12;
   const { properties, loading, setLoading, error } = useProperties({
@@ -528,7 +533,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               </Card>
             )}
           </Box>
-          {showMap && (
+          
+          {/* {showMap && !AddProperty && (
             <Box
               sx={{
                 minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "35%" },
@@ -563,7 +569,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} size="large" />
               </Skeleton>
             </Box>
-          )}
+          )} */}
           {!loading && (
             <Fab
               variant="extended"
@@ -596,8 +602,34 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               <MapIcon sx={{ ml: 1 }} />
             </Fab>
           )}
+          {profile?.role === "realtor" && (
+            <Fab
+            variant="extended"
+            onClick={() => {
+              setAddPropertyModal(!AddProperty);
+            }}
+            sx={{
+              position: "fixed",
+              bottom: matches ? 70 : 20,
+              left: matches ? 20 :95,
+              backgroundColor: '#7b6cd8',
+            }}
+          >
+            {/* <MapIcon sx={{ ml: 1 }} /> */}
+            <Typography
+              sx={{
+                color: "white",
+                textTransform: "none",
+                fontFamily: "poppins",
+              }}
+            >
+              {locale === "es"
+                ? "Agregar propiedad"
+                : "Add property"}
+            </Typography>
+          </Fab>
+          )}
         </Box>
-
       </Stack>
       <Modal
         open={open}
@@ -614,6 +646,11 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           </DialogContent>
         </ModalDialog>
       </Modal>
+      <AddPropertyModal
+        open={AddProperty}
+        filters={filters}
+        onClose={() => setAddPropertyModal(false)}
+      />
     </Box>
   );
 };

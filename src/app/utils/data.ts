@@ -153,11 +153,11 @@ export const featuresTitles = [
 
 export const pricing = [
   {
-    title: { en: "Basic Plan", es: "Plan Básico" },
-    price: "$25",
+    title: { en: "Max Plan", es: "Plan Máximo" },
+    price: "$195",
     priceFrequency: { en: "/mo", es: "/mes" },
-    priceDetails: { en: "$12.50 USD per listing", es: "USD $12.50 por listado" },
-    description: { en: "List up to 2 properties for 30 days", es: "Listar hasta 2 propiedades por 30 días" },
+    priceDetails: { en: "$3.90 USD per listing", es: "USD $3.90 por listado" },
+    description: { en: "List up to 50 properties for 30 days", es: "Enumere hasta 50 propiedades durante 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
       { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
@@ -165,22 +165,8 @@ export const pricing = [
       { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
     ],
     cta: { en: "Select Plan", es: "Seleccionar Plan" },
-    type: "normal",
-  },
-  {
-    title: { en: "Plus Plan", es: "Plan Plus" },
-    price: "$49",
-    priceFrequency: { en: "/mo", es: "/mes" },
-    priceDetails: { en: "$9.80 USD per listing", es: "USD $9.80 por listado" },
-    description: { en: "List up to 5 properties for 30 days", es: "Listar hasta 5 propiedades por 30 días" },
-    features: [
-      { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
-      { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
-      { en: "Ability to manage your team", es: "Capacidad para gestionar tu equipo" },
-      { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
-    ],
-    cta: { en: "Select Plan", es: "Seleccionar Plan" },
-    type: "blue,popular",
+    type: "normal,max",
+    stripe:'prod_QFbHMyshMRZawQ'
   },
   {
     title: { en: "Premium Plan", es: "Plan Premium" },
@@ -196,13 +182,14 @@ export const pricing = [
     ],
     cta: { en: "Select Plan", es: "Seleccionar Plan" },
     type: "normal",
+    stripe:'prod_QFbGxSLs7bSJU4'
   },
   {
-    title: { en: "Max Plan", es: "Plan Máximo" },
-    price: "$195",
+    title: { en: "Plus Plan", es: "Plan Plus" },
+    price: "$49",
     priceFrequency: { en: "/mo", es: "/mes" },
-    priceDetails: { en: "$3.90 USD per listing", es: "USD $3.90 por listado" },
-    description: { en: "List up to 50 properties for 30 days", es: "Enumere hasta 50 propiedades durante 30 días" },
+    priceDetails: { en: "$9.80 USD per listing", es: "USD $9.80 por listado" },
+    description: { en: "List up to 5 properties for 30 days", es: "Listar hasta 5 propiedades por 30 días" },
     features: [
       { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
       { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
@@ -210,7 +197,24 @@ export const pricing = [
       { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
     ],
     cta: { en: "Select Plan", es: "Seleccionar Plan" },
-    type: "normal,max",
+    type: "blue,popular",
+    stripe:'prod_QFbF6jylpOiKO2'
+  },
+  {
+    title: { en: "Basic Plan", es: "Plan Básico" },
+    price: "$25",
+    priceFrequency: { en: "/mo", es: "/mes" },
+    priceDetails: { en: "$12.50 USD per listing", es: "USD $12.50 por listado" },
+    description: { en: "List up to 2 properties for 30 days", es: "Listar hasta 2 propiedades por 30 días" },
+    features: [
+      { en: "Up to 10 photos & 1 video", es: "Hasta 10 fotos y 1 video" },
+      { en: "Unlimited edits to listings", es: "Ediciones ilimitadas a los listados" },
+      { en: "Ability to manage your team", es: "Capacidad para gestionar tu equipo" },
+      { en: "Ability to message with clients", es: "Capacidad para enviar mensajes a los clientes" },
+    ],
+    cta: { en: "Select Plan", es: "Seleccionar Plan" },
+    type: "normal",
+    stripe:'prod_QFbEbikjv9ltat'
   },
 ];
 

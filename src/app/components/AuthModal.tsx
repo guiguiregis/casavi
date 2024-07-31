@@ -1,26 +1,24 @@
 /* eslint-disable @next/next/no-img-element */
-import { use, useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import supabase from "../../../lib/supabaseClient";
 import Button from "@mui/joy/Button";
 import {
   Divider,
+  Grid,
   IconButton,
   InputAdornment,
   OutlinedInput,
-  TextField,
   Typography,
 } from "@mui/material";
-import { useAuth, useUpdateUser } from "../contexts/AuthContext";
 import Box from "@mui/joy/Box";
-import { Link, Stack } from "@mui/joy";
-import { VisibilityOff, Visibility, Close } from "@mui/icons-material";
+import { Stack } from "@mui/joy";
+import { VisibilityOff, Visibility } from "@mui/icons-material";
 import CustomTabs from "./CustomTabs";
 import { useRouter } from "next/router";
 import useCompany from "../contexts/useCompany";
-import { UserProfile } from "../utils/interfaces";
 import CloseIcon from "@mui/icons-material/Close";
-import axios from "axios";
+import { pricing } from "../utils/data";
+import { loadStripe } from "@stripe/stripe-js";
 
 export const handleLogout = async ({ closeDialog }: any) => {
   const { error } = await supabase.auth.signOut();
@@ -46,6 +44,7 @@ function AuthModal({ closeDialog, logType }: any) {
   const [companyExists, setCompanyExists] = useState(false);
   const [adminEmail, setAdminEmail] = useState("");
   const [passwordReset, setPasswordReset] = useState(false);
+  const [signStep, setSignStep] = useState(0);
   const router = useRouter();
 
   const { locale } = router;
@@ -72,7 +71,8 @@ function AuthModal({ closeDialog, logType }: any) {
     } else if (data.user && !isLogin) {
       console.log(" before User data:", data.user);
       await addUserToDatabase(data.user);
-      closeDialog(); // Close the dialog on successful authentication
+      setSignStep(1);
+      //closeDialog(); // Close the dialog on successful authentication
     } else {
       console.log("end User data:", data.user);
       closeDialog(); // Close the dialog on successful login
@@ -225,6 +225,106 @@ function AuthModal({ closeDialog, logType }: any) {
     return data?.email;
   };
 
+  const stripePromise = loadStripe(
+    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
+  );
+
+  const handleSubscribe = async (plan:any) => {
+    console.log("plan:", plan,email);
+    
+    const res = await fetch("/api/create-checkout-session", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email: email, plan: plan}),
+    });
+
+    const { sessionId } = await res.json();
+    const stripe = await stripePromise;
+    await stripe?.redirectToCheckout({ sessionId });
+  };
+
+  const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDetails, description,type,index }: any) => {
+    return (
+      <Box
+        sx={{
+          border: type.includes('popular') ?"1px solid #F2CC8F" : "1px solid #e4e4e4",
+          borderRadius: "12px",
+          padding: "1rem",
+          display: "flex",
+          flexDirection: "column",
+          gap: "1rem",
+          justifyContent: "left",
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            textAlign: "left",
+          }}
+          variant="h6"
+        >
+          {title.en}
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            textAlign: "left",
+          }}
+          variant="h5"
+        >
+          {price}{priceFrequency.en}
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            textAlign: "left",
+          }}
+          variant="body1"
+        >
+          {priceDetails.en}
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            textAlign: "left",
+          }}
+          variant="body1"
+        >
+          {description.en}
+        </Typography>
+       
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.5rem",
+          }}
+        >
+          {features.map((feature: any, index: any) => (
+            <Typography key={index}>{feature.en}</Typography>
+          ))}
+        </Box>
+        <Button
+          sx={{
+            borderRadius: "12px",
+            height: "48px",
+            width: "100%",
+            backgroundColor: "#8771D1",
+            color: "white",
+          }}
+          onClick={() => {
+            handleSubscribe(index);
+          }}
+        >
+          Select Plan
+        </Button>
+      </Box>
+    );
+  
+  }
+
   useEffect(() => {
     if (companyExists) {
       const matchingCompany = companies.find(
@@ -287,297 +387,399 @@ function AuthModal({ closeDialog, logType }: any) {
       spacing={3}
     >
       <img src="/images/CasaviLogoPurple.png" alt="logo" width="100" />
-      <Typography
-        sx={{
-          fontFamily: "Poppins",
-        }}
-        variant="h5"
-      >
-        {isLogin ? "Log In" : "Sign Up"}
-      </Typography>
-
-      <Divider
-        sx={{
-          width: "100%",
-        }}
-      />
-
-      <Box
-        sx={{
-          display: isLogin ? "none" : "flex",
-          gap: "1.4rem",
-          flexDirection: "column",
-        }}
-      >
-        <Box
-          sx={{
-            width: "100%",
-            display: "flex",
-            flexDirection: "column",
-            gap: ".4rem",
-            textAlign: "center",
-          }}
-        >
+      {signStep === 0 && (
+        <>
           <Typography
             sx={{
               fontFamily: "Poppins",
-              textAlign: "left",
+            }}
+            variant="h5"
+          >
+            {isLogin ? "Log In" : "Sign Up"}
+          </Typography>
+          <Divider
+            sx={{
               width: "100%",
-              pl: "1rem",
+            }}
+          />
+          <Box
+            sx={{
+              display: isLogin ? "none" : "flex",
+              gap: "1.4rem",
+              flexDirection: "column",
             }}
           >
-            {locale === "es"
-              ? "Selecciona tu tipo de cuenta"
-              : "Select your account type"}
-          </Typography>
-          <CustomTabs data={agents} value={agent} setValue={setAgent} />
-        </Box>
-
-        <Box
-          sx={{
-            width: "100%",
-            display: "flex",
-            flexDirection: "row",
-            gap: ".4rem",
-            textAlign: "center",
-          }}
-        >
-          <OutlinedInput
-            //label="First Name"
-            placeholder="First Name"
-            type="text"
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            fullWidth
-            sx={{
-              borderRadius: "12px",
-            }}
-          />
-          <OutlinedInput
-            //label="Last Name"
-            placeholder="Last Name"
-            type="text"
-            value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
-            fullWidth
-            sx={{
-              borderRadius: "12px",
-            }}
-          />
-        </Box>
-
-        <Box
-          sx={{
-            width: "100%",
-            display: agent === 1 ? "flex" : "none",
-            flexDirection: "column",
-            gap: ".4rem",
-            textAlign: "center",
-          }}
-        >
-          <OutlinedInput
-            placeholder="Company Name"
-            type="text"
-            value={companyName}
-            onChange={(e) => {
-              setCompanyName(e.target.value);
-            }}
-            fullWidth
-            sx={{
-              borderRadius: "12px",
-            }}
-          />
-        </Box>
-      </Box>
-
-      <OutlinedInput
-        placeholder="Email"
-        type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        fullWidth
-        sx={{
-          borderRadius: "12px",
-        }}
-      />
-      {!companyExists && (
-        <OutlinedInput
-          placeholder="Password"
-          type={showPassword ? "text" : "password"}
-          endAdornment={
-            <InputAdornment position="end">
-              <IconButton
-                aria-label="toggle password visibility"
-                onClick={handleClickShowPassword}
-                onMouseDown={handleMouseDownPassword}
-                edge="end"
+            <Box
+              sx={{
+                width: "100%",
+                display: "flex",
+                flexDirection: "column",
+                gap: ".4rem",
+                textAlign: "center",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  textAlign: "left",
+                  width: "100%",
+                  pl: "1rem",
+                }}
               >
-                {showPassword ? <VisibilityOff /> : <Visibility />}
-              </IconButton>
-            </InputAdornment>
-          }
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          fullWidth
-          sx={{ borderRadius: "12px", display: passwordReset ? "none" : "" }}
-        />
-      )}
+                {locale === "es"
+                  ? "Selecciona tu tipo de cuenta"
+                  : "Select your account type"}
+              </Typography>
+              <CustomTabs data={agents} value={agent} setValue={setAgent} />
+            </Box>
 
-      <Box
-        sx={{
-          display: isLogin ? "" : "none",
-        }}
-      >
-        <Box
-          sx={{
-            width: "100%",
-            display: "flex",
-            justifyContent: "flex-start",
-            alignItems: "center",
-            gap: "0.5rem",
-            mt: "0.5rem",
-          }}
-        >
-          <Typography
-            mt={-1}
-            ml={1}
-            sx={{
-              cursor: "pointer",
-              textAlign: "left",
-            }}
-            onClick={() => setPasswordReset(true)}
-          >
-            Forgot your password?
-          </Typography>
-          <IconButton
-            sx={{ ml: "auto", mt: -1, display: passwordReset ? "" : "none" }}
-            aria-label="reset password"
-            onClick={() => setPasswordReset(false)}
-          >
-            <CloseIcon />
-          </IconButton>
-        </Box>
+            <Box
+              sx={{
+                width: "100%",
+                display: "flex",
+                flexDirection: "row",
+                gap: ".4rem",
+                textAlign: "center",
+              }}
+            >
+              <OutlinedInput
+                //label="First Name"
+                placeholder="First Name"
+                type="text"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                fullWidth
+                sx={{
+                  borderRadius: "12px",
+                }}
+              />
+              <OutlinedInput
+                //label="Last Name"
+                placeholder="Last Name"
+                type="text"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                fullWidth
+                sx={{
+                  borderRadius: "12px",
+                }}
+              />
+            </Box>
 
-        <Box
-          sx={{
-            width: "100%",
-            display: passwordReset ? "flex" : "none",
-            flexDirection: "column",
-            gap: ".4rem",
-            textAlign: "center",
-            border: "1px solid #8771D1",
-            padding: ".5rem",
-            borderRadius: "12px",
-          }}
-        >
+            <Box
+              sx={{
+                width: "100%",
+                display: agent === 1 ? "flex" : "none",
+                flexDirection: "column",
+                gap: ".4rem",
+                textAlign: "center",
+              }}
+            >
+              <OutlinedInput
+                placeholder="Company Name"
+                type="text"
+                value={companyName}
+                onChange={(e) => {
+                  setCompanyName(e.target.value);
+                }}
+                fullWidth
+                sx={{
+                  borderRadius: "12px",
+                }}
+              />
+            </Box>
+          </Box>
           <OutlinedInput
-            //label="Password"
-            placeholder="New Password"
-            type={showPassword ? "text" : "password"}
-            endAdornment={
-              <InputAdornment position="end">
-                <IconButton
-                  aria-label="toggle password visibility"
-                  onClick={handleClickShowPassword}
-                  onMouseDown={handleMouseDownPassword}
-                  edge="end"
-                >
-                  {showPassword ? <VisibilityOff /> : <Visibility />}
-                </IconButton>
-              </InputAdornment>
-            }
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             fullWidth
-            sx={{ borderRadius: "12px" }}
+            sx={{
+              borderRadius: "12px",
+            }}
           />
-          <Button
-            sx={{
-              borderRadius: "12px",
-              height: "48px",
-              width: "100%",
-              backgroundColor: "#8771D1",
-              color: "white",
-            }}
-            onClick={sendResetPasswordEmail}
-          >
-            Reset Password
-          </Button>
-        </Box>
-      </Box>
+          {!companyExists && (
+            <OutlinedInput
+              placeholder="Password"
+              type={showPassword ? "text" : "password"}
+              endAdornment={
+                <InputAdornment position="end">
+                  <IconButton
+                    aria-label="toggle password visibility"
+                    onClick={handleClickShowPassword}
+                    onMouseDown={handleMouseDownPassword}
+                    edge="end"
+                  >
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              }
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              fullWidth
+              sx={{
+                borderRadius: "12px",
+                display: passwordReset ? "none" : "",
+              }}
+            />
+          )}
 
-      {errorMessage !== "" && (
-        <Typography color="error" textAlign="center">
-          {errorMessage}
-        </Typography>
-      )}
-
-      {companyExists ? (
-        <>
-          <Typography textAlign="center">
-            {locale === "es"
-              ? "La empresa ya existe, por favor, solicita una invitación al administrador."
-              : "Company already exists, please request an invitation to the admin."}
-          </Typography>
-          <Button
+          <Box
             sx={{
-              borderRadius: "12px",
-              height: "48px",
-              width: "100%",
-              backgroundColor: "#8771D1",
-              color: "white",
+              display: isLogin ? "" : "none",
             }}
-            onClick={handleRequestInvite}
           >
-            {locale === "es" ? "Solicitar invitación" : "Request Invite"}
-          </Button>
+            <Box
+              sx={{
+                width: "100%",
+                display: "flex",
+                justifyContent: "flex-start",
+                alignItems: "center",
+                gap: "0.5rem",
+                mt: "0.5rem",
+              }}
+            >
+              <Typography
+                mt={-1}
+                ml={1}
+                sx={{
+                  cursor: "pointer",
+                  textAlign: "left",
+                }}
+                onClick={() => setPasswordReset(true)}
+              >
+                Forgot your password?
+              </Typography>
+              <IconButton
+                sx={{
+                  ml: "auto",
+                  mt: -1,
+                  display: passwordReset ? "" : "none",
+                }}
+                aria-label="reset password"
+                onClick={() => setPasswordReset(false)}
+              >
+                <CloseIcon />
+              </IconButton>
+            </Box>
+
+            <Box
+              sx={{
+                width: "100%",
+                display: passwordReset ? "flex" : "none",
+                flexDirection: "column",
+                gap: ".4rem",
+                textAlign: "center",
+                border: "1px solid #8771D1",
+                padding: ".5rem",
+                borderRadius: "12px",
+              }}
+            >
+              <OutlinedInput
+                //label="Password"
+                placeholder="New Password"
+                type={showPassword ? "text" : "password"}
+                endAdornment={
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label="toggle password visibility"
+                      onClick={handleClickShowPassword}
+                      onMouseDown={handleMouseDownPassword}
+                      edge="end"
+                    >
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                }
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                fullWidth
+                sx={{ borderRadius: "12px" }}
+              />
+              <Button
+                sx={{
+                  borderRadius: "12px",
+                  height: "48px",
+                  width: "100%",
+                  backgroundColor: "#8771D1",
+                  color: "white",
+                }}
+                onClick={sendResetPasswordEmail}
+              >
+                Reset Password
+              </Button>
+            </Box>
+          </Box>
+
+          {errorMessage !== "" && (
+            <Typography color="error" textAlign="center">
+              {errorMessage}
+            </Typography>
+          )}
+
+          {companyExists ? (
+            <>
+              <Typography textAlign="center">
+                {locale === "es"
+                  ? "La empresa ya existe, por favor, solicita una invitación al administrador."
+                  : "Company already exists, please request an invitation to the admin."}
+              </Typography>
+              <Button
+                sx={{
+                  borderRadius: "12px",
+                  height: "48px",
+                  width: "100%",
+                  backgroundColor: "#8771D1",
+                  color: "white",
+                }}
+                onClick={handleRequestInvite}
+              >
+                {locale === "es" ? "Solicitar invitación" : "Request Invite"}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                sx={{
+                  borderRadius: "12px",
+                  height: "48px",
+                  width: "100%",
+                  backgroundColor: "#8771D1",
+                  color: "white",
+                }}
+                onClick={handleAuth}
+              >
+                {isLogin ? "Log In" : "Sign Up"}
+              </Button>
+              {!isLogin && agent === 1 && (
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    gap: "0.5rem",
+                    width: "100%",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      height: "5px",
+                      width: "100%",
+                      backgroundColor: "#8871d1a9",
+                      borderRadius: "12px",
+                    }}
+                  />
+                  <Box
+                    sx={{
+                      height: "5px",
+                      width: "100%",
+                      backgroundColor: "#e4e4e4",
+                      borderRadius: "12px",
+                    }}
+                  />
+                </Box>
+              )}
+            </>
+          )}
+
+          <Divider
+            sx={{
+              width: "100%",
+            }}
+          />
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              gap: "0.5rem",
+            }}
+          >
+            <Typography variant="body2">
+              {isLogin ? "Need an account? " : "Already have an account? "}
+            </Typography>
+            <Typography
+              sx={{
+                color: "#8771D1",
+                cursor: "pointer",
+                fontWeight: "bold",
+              }}
+              variant="body2"
+              onClick={() => {
+                setIsLogin(!isLogin);
+                setErrorMessage("");
+              }}
+            >
+              {isLogin ? " Sign Up" : " Log In"}
+            </Typography>
+          </Box>
         </>
-      ) : (
-        <Button
-          sx={{
-            borderRadius: "12px",
-            height: "48px",
-            width: "100%",
-            backgroundColor: "#8771D1",
-            color: "white",
-          }}
-          onClick={handleAuth}
-        >
-          {isLogin ? "Log In" : "Sign Up"}
-        </Button>
       )}
-
-      <Divider
-        sx={{
-          width: "100%",
-        }}
-      />
-      <Box
-        sx={{
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-          gap: "0.5rem",
-        }}
-      >
-        <Typography variant="body2">
-          {isLogin ? "Need an account? " : "Already have an account? "}
-        </Typography>
-        <Typography
-          sx={{
-            color: "#8771D1",
-            cursor: "pointer",
-            fontWeight: "bold",
-          }}
-          variant="body2"
-          onClick={() => {
-            setIsLogin(!isLogin);
-            setErrorMessage("");
-          }}
-        >
-          {isLogin ? " Sign Up" : " Log In"}
-        </Typography>
-      </Box>
+      {signStep === 1 && (
+        <>
+        <Box>
+          <Box>
+            <Typography
+              sx={{
+                fontFamily: "Poppins",
+                textAlign: "center",
+                mt: "2rem",
+                mb: "1rem",
+              }}
+              variant="h5"
+            >
+              Subscription Plans
+            </Typography>
+            
+            <Grid container spacing={3}>
+              {pricing.map((plan,index:number) => (
+                <Grid item xs={12} sm={6} md={6} key={index}>
+                  <SubscriptionPlanBox
+                    description={plan.description}
+                    priceFrequency={plan.priceFrequency}
+                    priceDetails={plan.priceDetails}
+                    title={plan.title}
+                    price={plan.price}
+                    features={plan.features}
+                    type={plan.type}
+                    index={index}
+                  />
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
+        </Box>
+        {!isLogin && agent === 1 && (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: "0.5rem",
+              width: "100%",
+              justifyContent: "center",
+            }}
+          >
+            <Box
+              sx={{
+                height: "5px",
+                width: "100%",
+                backgroundColor: "#e4e4e4",
+                borderRadius: "12px",
+              }}
+            />
+            <Box
+              sx={{
+                height: "5px",
+                width: "100%",
+                backgroundColor: "#8871d1a9",
+                borderRadius: "12px",
+              }}
+            />
+          </Box>
+        )}
+      </>
+      )}
     </Stack>
   );
 }
