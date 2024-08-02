@@ -73,6 +73,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
 }) => {
   const [propertyData, setPropertyData] = useState({});
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const submitRef = useRef<HTMLButtonElement | null>(null);
   const [type, setType] = useState("");
   const [value, setValue] = useState("");
   const [state, setState] = useState("");
@@ -524,7 +525,6 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
           borderRadius: "1rem",
         }}
         onClose={() => {
-          onClose();
           setPropertyData({});
           setImages([]);
           setVideos([]);
@@ -563,6 +563,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
           setCurrency("USD");
           setRealtor("");
           setState("");
+          setGeolocation({
+            lat: 18.483402,
+            lng: -69.929611,
+          });
+          onClose();
         }}
       >
         {user.subscription.status === "active" ? (
@@ -1724,7 +1729,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                               fontWeight: "regular",
                             }}
                           >
-                            PNG, JPG, MP4, WEBM, OGG
+                            PNG, JPG, MP4, WEBM, OGG, 50MB max
                           </Typography>
                         </Button>
                       </Box>
@@ -1917,59 +1922,159 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         ))}
                       </Select>
                     </Box>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        gap: "1rem",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      <Button
-                        sx={{
-                          display: "flex",
-                          backgroundColor: "#e6eaec",
-                          color: "black",
-                          fontFamily: "Poppins",
-                          fontWeight: "medium",
-                          textTransform: "none",
-                          borderRadius: "8px",
-                          padding: ".5rem",
-                          paddingInline: "2rem",
-                          "&:hover": {
-                            backgroundColor: "#abacac",
-                          },
-                        }}
-                        disabled={isLoading}
-                        onClick={handleReview}
-                      >
-                        Preview
-                      </Button>
-                      <Button
-                        type="submit"
-                        disabled={isLoading}
-                        sx={{
-                          //width: "100%",
-                          backgroundColor: "#7b6cd8",
-                          color: "white",
-                          fontFamily: "Poppins",
-                          //fontSize: "20px",
-                          fontWeight: "medium",
-                          textTransform: "none",
-                          borderRadius: "8px",
-                          padding: ".5rem",
-                          paddingInline: "2rem",
-                          "&:hover": {
-                            backgroundColor: "#554a9f",
-                          },
-                        }}
-                      >
-                        {isLoading ? <CircularProgress /> : "Publish"}
-                      </Button>
-                    </Box>
+                    <Button
+                          type="submit"
+                          disabled={isLoading}
+                          ref={submitRef}
+                          sx={{
+                            //width: "100%",
+                            display: "none",
+                            backgroundColor: "#7b6cd8",
+                            color: "white",
+                            fontFamily: "Poppins",
+                            //fontSize: "20px",
+                            fontWeight: "medium",
+                            textTransform: "none",
+                            borderRadius: "8px",
+                            padding: ".5rem",
+                            paddingInline: "2rem",
+                            "&:hover": {
+                              backgroundColor: "#554a9f",
+                            },
+                          }}
+                        >
+                          {isLoading ? <CircularProgress /> : "Publish"}
+                        </Button>
                   </FormControl>
                 </form>
               </DialogContent>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  gap: "1rem",
+                  justifyContent: "space-between",
+                  width: "100%",
+                  maxWidth: "900px",
+                  paddingInline: "1rem",
+                }}
+              >
+                <Button
+                  sx={{
+                    display: "flex",
+                    backgroundColor: "#e6eaec",
+                    color: "black",
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    textTransform: "none",
+                    borderRadius: "8px",
+                    padding: ".5rem",
+                    paddingInline: "2rem",
+                    "&:hover": {
+                      backgroundColor: "#abacac",
+                    },
+                  }}
+                  disabled={isLoading}
+                  onClick={() => {
+                    setPropertyData({});
+                    setImages([]);
+                    setVideos([]);
+                    setMediaFiles([]);
+                    setSelectedMedia(null);
+                    setSelectedMediaIndex(null);
+                    setError(null);
+                    setErrorVid(null);
+                    setType("");
+                    setValue("");
+                    setSize(0);
+                    setPrice(0);
+                    setTitle("");
+                    setDescription("");
+                    setAddress({
+                      street: "",
+                      city: "",
+                      state: "",
+                      zip: "",
+                      country: "",
+                    });
+                    setBedrooms(0);
+                    setBathrooms(0);
+                    setStatus("");
+                    setRentalOptions("");
+                    setSelectedAmenities([]);
+                    setAmenities([
+                      "Free Parking",
+                      "Home security",
+                      "Gym",
+                      "Pool",
+                      "24 Hour Security",
+                      "Access Control",
+                    ]);
+                    setCustomAmenity("");
+                    setCurrency("USD");
+                    setRealtor("");
+                    setState("");
+                    setGeolocation({
+                      lat: 18.483402,
+                      lng: -69.929611,
+                    });
+                  }}
+                >
+                  Clear
+                </Button>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    gap: "1rem",
+                    justifyContent: "right",
+                    width: "100%",
+                  }}
+                >
+                  <Button
+                    sx={{
+                      display: "flex",
+                      backgroundColor: "#e6eaec",
+                      color: "black",
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      textTransform: "none",
+                      borderRadius: "8px",
+                      padding: ".5rem",
+                      paddingInline: "2rem",
+                      "&:hover": {
+                        backgroundColor: "#abacac",
+                      },
+                    }}
+                    disabled={isLoading}
+                    onClick={handleReview}
+                  >
+                    Preview
+                  </Button>
+                  <Button
+                    //type="submit"
+                    onClick={() => submitRef.current?.click()}
+                    disabled={isLoading}
+                    sx={{
+                      //width: "100%",
+                      backgroundColor: "#7b6cd8",
+                      color: "white",
+                      fontFamily: "Poppins",
+                      //fontSize: "20px",
+                      fontWeight: "medium",
+                      textTransform: "none",
+                      borderRadius: "8px",
+                      padding: ".5rem",
+                      paddingInline: "2rem",
+                      "&:hover": {
+                        backgroundColor: "#554a9f",
+                      },
+                    }}
+                  >
+                    {isLoading ? <CircularProgress /> : "Publish"}
+                  </Button>
+                </Box>
+              </Box>
             </ModalDialog>
           ) : (
             <ModalDialog>

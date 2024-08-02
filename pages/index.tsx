@@ -544,7 +544,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             )}
           </Box>
 
-          {/* {showMap && !AddProperty && (
+          {showMap && !AddProperty && (
             <Box
               sx={{
                 minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "35%" },
@@ -579,7 +579,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} size="large" />
               </Skeleton>
             </Box>
-          )} */}
+          )}
           {!loading && (
             <Fab
               variant="extended"

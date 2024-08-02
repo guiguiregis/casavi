@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useRef, useEffect, use } from "react";
 import { Box, TextField } from "@mui/material";
 import { useJsApiLoader } from "@react-google-maps/api";
 import { Library } from "@googlemaps/js-api-loader";
@@ -154,7 +155,7 @@ const CustomAutocomplete = ({
   const [marker, setMarker] = useState<google.maps.Marker | null>(null);
 
   const geocoder = useRef<google.maps.Geocoder | null>(null);
-
+  const defaultGeolocation = { lat: 18.483402, lng: -69.929611 };
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
     libraries,
@@ -213,7 +214,7 @@ const CustomAutocomplete = ({
         });
       }
     }
-  }, [geolocation, isLoaded, setAddress, setGeolocation]);
+  }, [isLoaded]);
 
   const extractAddressComponents = (
     components: google.maps.GeocoderAddressComponent[]
@@ -295,6 +296,19 @@ const CustomAutocomplete = ({
       }
     }
   }, [street, city, state, zip, map, marker, setGeolocation, setAddress]);
+
+  useEffect(() => {
+    if (
+      (geolocation.lat === defaultGeolocation.lat &&
+        geolocation.lng === defaultGeolocation.lng) 
+    ) {
+      setStreet("");
+      setCity("");
+      setState("");
+      setZip("");
+      setFullAddress("");
+    }
+  }, [geolocation]);
 
   if (loadError) return <div>Error loading maps</div>;
   if (!isLoaded) return <div>Loading...</div>;
