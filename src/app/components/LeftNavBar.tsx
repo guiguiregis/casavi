@@ -217,7 +217,7 @@ export default function LeftNavBar() {
   //   }
   // }, [router.asPath, router.isReady]);
 
-  if (router.asPath.includes("/invite-login") || router.asPath.includes("property") || router.asPath.includes("profile") || router.asPath.includes("/account-listings") || router.asPath.includes("account-settings")){
+  if (router.asPath.includes("/invite-login") || router.asPath.includes("property") || router.asPath.includes("review") || router.asPath.includes("profile") || router.asPath.includes("/account-listings") || router.asPath.includes("account-settings")){
     return <></>;
   }
 

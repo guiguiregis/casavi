@@ -270,3 +270,16 @@ export const faqs = [
   },
 ];
 
+//names of all the supabse tables in a object format
+export const tables = {
+  users: "Users",
+  companies: "Companies",
+  properties: 'properties',
+  invites: "Invites",
+  notifications: "notifications",
+  plan: "plan",
+  messages: "Messages",
+
+};
+
+

@@ -36,6 +36,7 @@ import { Metadata } from "next";
 import { useAuth } from "@/app/contexts/AuthContext";
 import AddPropertyModal from "@/app/components/AddPropertyModal";
 import AutocompleteInput from "@/app/components/AutoCompleteInput";
+import useCompany from "@/app/contexts/useCompany";
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
@@ -63,6 +64,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   } = useSearch();
   const { push, asPath, query, locale, isReady } = router;
   const { userProfile, profile, loadingProfile }: any = useAuth();
+  const { companies, loadingCompanies } = useCompany();
   const { token } = router.query;
 
   const [filters, setFilters] = useState<any[]>([
@@ -189,7 +191,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     if (token) {
       // Verify the token and get the user's email
       console.log("Token: ", token);
-      
     }
   }, [token]);
 
@@ -220,15 +221,20 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   //http://localhost:3000/?status=For+Rent&rentalOptions=Rental+Furnished&type=farm&price=184000%2C368000&stat=Living&size=1868%2C5472&bedrooms=4&bathrooms=3&amenities=Free+Parking%2CHome+security%2CGym%2CPool%2C24+Hour+Security%2CAccess+Control
   useEffect(() => {
     let newQuery: { [key: string]: any } = {};
-    if(index !== 0 && type === "") newQuery["fltr"] = filters[index].id;
+    if (index !== 0 && type === "") newQuery["fltr"] = filters[index].id;
     if (status && status !== "") newQuery["status"] = status;
     if (rentalOptions && rentalOptions !== "")
       newQuery["rentalOptions"] = rentalOptions;
-    if (type && type !== "")
-      newQuery["type"] = filters[index].id;
-    if (priceRange.length > 0 && priceRange[0] !== 100000 && priceRange[1] !== 500000) newQuery["price"] = priceRange.join(",");
+    if (type && type !== "") newQuery["type"] = filters[index].id;
+    if (
+      priceRange.length > 0 &&
+      priceRange[0] !== 100000 &&
+      priceRange[1] !== 500000
+    )
+      newQuery["price"] = priceRange.join(",");
     if (stat && stat !== "") newQuery["stat"] = stat;
-    if (sizeRange.length > 0 && sizeRange[0] !== 100 && sizeRange[1] !== 6900) newQuery["size"] = sizeRange.join(",");
+    if (sizeRange.length > 0 && sizeRange[0] !== 100 && sizeRange[1] !== 6900)
+      newQuery["size"] = sizeRange.join(",");
     if (bedrooms && bedrooms > 0) newQuery["bedrooms"] = bedrooms;
     if (bathrooms && bathrooms > 0) newQuery["bathrooms"] = bathrooms;
     if (selectedAmenities.length > 0)
@@ -272,39 +278,39 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     const m_bathrooms = query.get("bathrooms");
     const m_amenities = query.get("amenities");
 
-    if(m_status){
+    if (m_status) {
       updatedFilterCount++;
     }
 
-    if(m_rentalOptions){
+    if (m_rentalOptions) {
       updatedFilterCount++;
     }
 
-    if(m_type){
+    if (m_type) {
       updatedFilterCount++;
     }
 
-    if(m_price){
+    if (m_price) {
       updatedFilterCount++;
     }
 
-    if(m_stat){
+    if (m_stat) {
       updatedFilterCount++;
     }
 
-    if(m_size){
+    if (m_size) {
       updatedFilterCount++;
     }
 
-    if(m_bedrooms){
+    if (m_bedrooms) {
       updatedFilterCount++;
     }
 
-    if(m_bathrooms){
+    if (m_bathrooms) {
       updatedFilterCount++;
     }
 
-    if(m_amenities){
+    if (m_amenities) {
       updatedFilterCount++;
     }
 
@@ -494,7 +500,11 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                         lg={showMap ? 1.5 : 2}
                         key={index}
                       >
-                        <PropertyCard property={property} locale={locale} setOpen={setOpen} />
+                        <PropertyCard
+                          property={property}
+                          locale={locale}
+                          setOpen={setOpen}
+                        />
                       </Grid>
                     ))}
                   </Grid>
@@ -533,7 +543,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               </Card>
             )}
           </Box>
-          
+
           {/* {showMap && !AddProperty && (
             <Box
               sx={{
@@ -604,30 +614,28 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           )}
           {profile?.role === "realtor" && (
             <Fab
-            variant="extended"
-            onClick={() => {
-              setAddPropertyModal(!AddProperty);
-            }}
-            sx={{
-              position: "fixed",
-              bottom: matches ? 70 : 20,
-              left: matches ? 20 :95,
-              backgroundColor: '#7b6cd8',
-            }}
-          >
-            {/* <MapIcon sx={{ ml: 1 }} /> */}
-            <Typography
+              variant="extended"
+              onClick={() => {
+                setAddPropertyModal(!AddProperty);
+              }}
               sx={{
-                color: "white",
-                textTransform: "none",
-                fontFamily: "poppins",
+                position: "fixed",
+                bottom: matches ? 70 : 20,
+                left: matches ? 20 : 95,
+                backgroundColor: "#7b6cd8",
               }}
             >
-              {locale === "es"
-                ? "Agregar propiedad"
-                : "Add property"}
-            </Typography>
-          </Fab>
+              {/* <MapIcon sx={{ ml: 1 }} /> */}
+              <Typography
+                sx={{
+                  color: "white",
+                  textTransform: "none",
+                  fontFamily: "poppins",
+                }}
+              >
+                {locale === "es" ? "Agregar propiedad" : "Add property"}
+              </Typography>
+            </Fab>
           )}
         </Box>
       </Stack>
@@ -646,11 +654,15 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           </DialogContent>
         </ModalDialog>
       </Modal>
-      <AddPropertyModal
-        open={AddProperty}
-        filters={filters}
-        onClose={() => setAddPropertyModal(false)}
-      />
+      {!loadingCompanies && profile && (
+        <AddPropertyModal
+          open={AddProperty}
+          filters={filters}
+          onClose={() => setAddPropertyModal(false)}
+          companies={companies}
+          user={profile}
+        />
+      )}
     </Box>
   );
 };

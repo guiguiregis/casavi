@@ -122,6 +122,7 @@ const Header = () => {
 
       {!router.asPath.includes("property") &&
         !router.asPath.includes("/favorites") &&
+        !router.asPath.includes("/review") &&
         !router.asPath.includes("/messages") &&
         !router.asPath.includes("/team") &&
         !router.asPath.includes("/account-listings") &&
@@ -234,6 +235,7 @@ const Header = () => {
           router.asPath.includes("/account-listings") ||
           router.asPath.includes("/account-settings") ||
           router.asPath.includes("/invite-login") ||
+          router.asPath.includes("/review") ||
           router.asPath.includes("/property")) ? (
           <>
             <Dropdown>
@@ -385,6 +387,7 @@ const Header = () => {
         }}
       >
         {router.asPath.includes("/property") ||
+        router.asPath.includes("/review") ||
         router.asPath.includes("/account-listings") ||
         router.asPath.includes("/account-settings") ||
         router.asPath.includes("/invite-login") ||

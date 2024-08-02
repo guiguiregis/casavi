@@ -17,8 +17,7 @@ import CustomTabs from "./CustomTabs";
 import { useRouter } from "next/router";
 import useCompany from "../contexts/useCompany";
 import CloseIcon from "@mui/icons-material/Close";
-import { pricing } from "../utils/data";
-import { loadStripe } from "@stripe/stripe-js";
+import StripeSubscriptionView from "./StripeSubscriptionView";
 
 export const handleLogout = async ({ closeDialog }: any) => {
   const { error } = await supabase.auth.signOut();
@@ -224,106 +223,6 @@ function AuthModal({ closeDialog, logType }: any) {
     }
     return data?.email;
   };
-
-  const stripePromise = loadStripe(
-    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
-  );
-
-  const handleSubscribe = async (plan:any) => {
-    console.log("plan:", plan,email);
-    
-    const res = await fetch("/api/create-checkout-session", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email: email, plan: plan}),
-    });
-
-    const { sessionId } = await res.json();
-    const stripe = await stripePromise;
-    await stripe?.redirectToCheckout({ sessionId });
-  };
-
-  const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDetails, description,type,index }: any) => {
-    return (
-      <Box
-        sx={{
-          border: type.includes('popular') ?"1px solid #F2CC8F" : "1px solid #e4e4e4",
-          borderRadius: "12px",
-          padding: "1rem",
-          display: "flex",
-          flexDirection: "column",
-          gap: "1rem",
-          justifyContent: "left",
-        }}
-      >
-        <Typography
-          sx={{
-            fontFamily: "Poppins",
-            textAlign: "left",
-          }}
-          variant="h6"
-        >
-          {title.en}
-        </Typography>
-        <Typography
-          sx={{
-            fontFamily: "Poppins",
-            textAlign: "left",
-          }}
-          variant="h5"
-        >
-          {price}{priceFrequency.en}
-        </Typography>
-        <Typography
-          sx={{
-            fontFamily: "Poppins",
-            textAlign: "left",
-          }}
-          variant="body1"
-        >
-          {priceDetails.en}
-        </Typography>
-        <Typography
-          sx={{
-            fontFamily: "Poppins",
-            textAlign: "left",
-          }}
-          variant="body1"
-        >
-          {description.en}
-        </Typography>
-       
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.5rem",
-          }}
-        >
-          {features.map((feature: any, index: any) => (
-            <Typography key={index}>{feature.en}</Typography>
-          ))}
-        </Box>
-        <Button
-          sx={{
-            borderRadius: "12px",
-            height: "48px",
-            width: "100%",
-            backgroundColor: "#8771D1",
-            color: "white",
-          }}
-          onClick={() => {
-            handleSubscribe(index);
-          }}
-        >
-          Select Plan
-        </Button>
-      </Box>
-    );
-  
-  }
 
   useEffect(() => {
     if (companyExists) {
@@ -718,38 +617,7 @@ function AuthModal({ closeDialog, logType }: any) {
       )}
       {signStep === 1 && (
         <>
-        <Box>
-          <Box>
-            <Typography
-              sx={{
-                fontFamily: "Poppins",
-                textAlign: "center",
-                mt: "2rem",
-                mb: "1rem",
-              }}
-              variant="h5"
-            >
-              Subscription Plans
-            </Typography>
-            
-            <Grid container spacing={3}>
-              {pricing.map((plan,index:number) => (
-                <Grid item xs={12} sm={6} md={6} key={index}>
-                  <SubscriptionPlanBox
-                    description={plan.description}
-                    priceFrequency={plan.priceFrequency}
-                    priceDetails={plan.priceDetails}
-                    title={plan.title}
-                    price={plan.price}
-                    features={plan.features}
-                    type={plan.type}
-                    index={index}
-                  />
-                </Grid>
-              ))}
-            </Grid>
-          </Box>
-        </Box>
+        <StripeSubscriptionView email={email} setEmail={setEmail} />
         {!isLogin && agent === 1 && (
           <Box
             sx={{

@@ -16,8 +16,11 @@ const useCompany = () => {
                 .select('*')
             if (error) {
                 console.log('Error fetching company', error);
+                setError(error.message as any);
+                setLoadingCompanies(false);
             } else {
                 setCompanies(data);
+                setLoadingCompanies(false);
                 //console.log('Company data:', data);
                 
             }

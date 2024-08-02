@@ -52,6 +52,7 @@ import { UserProfile } from "@/app/utils/interfaces";
 import CustomTabs from "@/app/components/CustomTabs";
 import DateRangeRoundedIcon from "@mui/icons-material/DateRangeRounded";
 import useProperties from "@/app/contexts/useProperties";
+import { tables } from "@/app/utils/data";
 
 const TeamPage: React.FC = () => {
   const { companies, loadingCompanies } = useCompany();
@@ -135,7 +136,7 @@ const TeamPage: React.FC = () => {
   const handleRemoveMember = async (userId: string, email: string) => {
     try {
       await supabase
-        .from("Properties_duplicate")
+        .from(`${tables.properties}`)
         .update({ owner_id: userCompany?.owner_id })
         .eq("owner_id", userId);
 

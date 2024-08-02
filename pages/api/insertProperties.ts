@@ -1,4 +1,7 @@
 //const supabase = require('../../lib/supabaseClient');
+
+import { tables } from "@/app/utils/data";
+
 //import { createClient } from '@supabase/supabase-js';
 const { createClient } = require("@supabase/supabase-js");
 const { v4: uuidv4 } = require("uuid");
@@ -172,7 +175,7 @@ async function generateProperties() {
   }
 
   const { data, error } = await supabase
-    .from("Properties_duplicate")
+    .from(`${tables.properties}`)
     .insert(properties);
 
   if (error) {

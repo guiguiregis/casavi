@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import supabase from "../../../lib/supabaseClient";
 import { Property } from "../utils/interfaces";
 import router from "next/router";
+import { tables } from "../utils/data";
 
 interface Props {
   page?: any;
@@ -47,7 +48,7 @@ const useProperties = ({
   useEffect(() => {
     const fetchProperties = async () => {
       let queryProperty = supabase
-        .from("Properties_duplicate")
+        .from(`${tables.properties}`)
         .select("*", { count: "exact" });
 
         if(property === undefined){

@@ -56,6 +56,7 @@ import AuthModal from "@/app/components/AuthModal";
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import supabase from "lib/supabaseClient";
+import { tables } from "@/app/utils/data";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -106,7 +107,7 @@ const PropertyPage = () => {
       onClick: async () => {
         if(!property?.sold){
           const { data, error } = await supabase
-          .from("Properties_duplicate")
+          .from(`${tables.properties}`)
           .update({updated_at: new Date().toISOString(), sold: true})
           .eq("id", id);
           if (error) {

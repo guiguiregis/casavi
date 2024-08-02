@@ -7,6 +7,7 @@ import { Box, Container } from "@mui/material";
 import PropertyCard from "@/app/components/PropertyCard";
 import { Grid, Stack } from "@mui/joy";
 import { useState } from "react";
+import { tables } from "@/app/utils/data";
 
 interface AccountListingsProps {
   properties: Property[];
@@ -62,7 +63,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const { id } = context.params as { id: string };
 
   const { data: properties, error } = await supabase
-    .from("Properties_duplicate")
+    .from(`${tables.properties}`)
     .select("*")
     .eq("owner_id", id);
 

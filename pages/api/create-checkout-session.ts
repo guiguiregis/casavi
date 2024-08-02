@@ -27,7 +27,7 @@ export default async function handler(req: { body: { email: any; plan: any; }; h
     ],
     mode: 'subscription',
     success_url: `${req.headers.origin}/success?plan=${plan}`,
-    cancel_url: `${req.headers.origin}/success?plan=${plan}`,
+    cancel_url: `${req.headers.origin}`,
   });
 
   res.status(200).json({ sessionId: session.id });

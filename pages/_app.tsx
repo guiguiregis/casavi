@@ -22,7 +22,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         </Head>
         <LeftNavBar />
         <HeaderV2 />
-        <main style={{ marginLeft: matches ? 0 : !router.asPath.includes('property') && !router.asPath.includes('/profile') && !router.asPath.includes('/account-settings') ? 80 : 0 }}>
+        <main style={{ marginLeft: matches ? 0 : !router.asPath.includes('property') && !router.asPath.includes('review') && !router.asPath.includes('/profile') && !router.asPath.includes('/account-settings') ? 80 : 0 }}>
           {" "}
           {/* Add padding equal to the drawer width */}
           <Component {...pageProps} />
