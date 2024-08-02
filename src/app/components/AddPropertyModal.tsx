@@ -33,6 +33,7 @@ import { v4 as uuidv4 } from "uuid"; // If you're using the uuid library
 import supabase from "../../../lib/supabaseClient";
 import React, { useEffect, useRef, useState } from "react";
 import { Company, Property, UserProfile } from "../utils/interfaces";
+import ClearIcon from "@mui/icons-material/Clear";
 import AutoCompleteInput from "./AutoCompleteInput";
 import { useRouter } from "next/router";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
@@ -524,7 +525,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
         }}
         onClose={() => {
           onClose();
-          setPropertyData(undefined);
+          setPropertyData({});
           setImages([]);
           setVideos([]);
           setMediaFiles([]);
@@ -560,6 +561,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
           ]);
           setCustomAmenity("");
           setCurrency("USD");
+          setRealtor("");
+          setState("");
         }}
       >
         {user.subscription.status === "active" ? (
@@ -673,16 +676,36 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Property Name
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Property Name
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setTitle("")}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-title"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
+
                       <TextField
                         fullWidth
                         //label="Property Name"
@@ -699,16 +722,48 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Location
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Location
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => {
+                            setAddress({
+                              street: "",
+                              city: "",
+                              state: "",
+                              zip: "",
+                              country: "",
+                            });
+                            setGeolocation({
+                              lat: 18.483402,
+                              lng: -69.929611,
+                            });
+                          }}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-price"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
+
                       <AutoCompleteInput
                         setAddress={setAddress}
                         geolocation={geolocation}
@@ -722,16 +777,36 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Description
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Description
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setDescription("")}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-description"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
+
                       <TextareaAutosize
                         //label="Description"
                         name="description"
@@ -759,16 +834,35 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Property Type
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Property Type
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setValue("")}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-type"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
                       <RadioGroup
                         row
                         name="type"
@@ -834,16 +928,35 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Property Selling Status
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Property Selling Status
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setStatus("")}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-price"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
                       <RadioGroup
                         name="status"
                         value={status}
@@ -904,16 +1017,36 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       </RadioGroup>
                       {status === "For Rent" && (
                         <>
-                          <FormLabel
-                            required
+                          <Box
                             sx={{
-                              fontFamily: "Poppins",
-                              fontSize: "24px",
-                              fontWeight: "medium",
+                              display: "flex",
+                              flexDirection: "row",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              gap: "1rem",
+                              width: "100%",
                             }}
                           >
-                            Rental Status
-                          </FormLabel>
+                            <FormLabel
+                              required
+                              sx={{
+                                fontFamily: "Poppins",
+                                fontSize: "24px",
+                                fontWeight: "medium",
+                              }}
+                            >
+                              Rental Status
+                            </FormLabel>
+                            <IconButton
+                              onClick={() => setRentalOptions("")}
+                              sx={{ color: "gray" }}
+                              aria-label="clear-bedrooms"
+                              size="small"
+                            >
+                              <ClearIcon />
+                            </IconButton>
+                          </Box>
+
                           <RadioGroup
                             name="rentalOptions"
                             value={rentalOptions}
@@ -979,16 +1112,35 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       )}
                     </Box>
                     <Box>
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        State
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          State
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setState("")}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-state"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
                       <RadioGroup
                         row
                         name="state"
@@ -1069,22 +1221,41 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           width: "100%",
                         }}
                       >
-                        <FormLabel
-                          required
+                        <Box
                           sx={{
-                            fontFamily: "Poppins",
-                            fontSize: "24px",
-                            fontWeight: "medium",
+                            display: "flex",
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: "1rem",
+                            width: "100%",
                           }}
                         >
-                          Size (m²)
-                        </FormLabel>
+                          <FormLabel
+                            required
+                            sx={{
+                              fontFamily: "Poppins",
+                              fontSize: "24px",
+                              fontWeight: "medium",
+                            }}
+                          >
+                            Size (m²)
+                          </FormLabel>
+                          <IconButton
+                            onClick={() => setSize(0)}
+                            sx={{ color: "gray" }}
+                            aria-label="clear-size"
+                            size="small"
+                          >
+                            <ClearIcon />
+                          </IconButton>
+                        </Box>
                         <TextField
                           fullWidth
                           //label="Size"
                           type="number"
                           name="size"
-                          //value={propertyData.size}
+                          value={size}
                           onChange={handleInputChange}
                           required
                         />
@@ -1097,16 +1268,35 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           width: "100%",
                         }}
                       >
-                        <FormLabel
-                          required
+                        <Box
                           sx={{
-                            fontFamily: "Poppins",
-                            fontSize: "24px",
-                            fontWeight: "medium",
+                            display: "flex",
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: "1rem",
+                            width: "100%",
                           }}
                         >
-                          Price
-                        </FormLabel>
+                          <FormLabel
+                            required
+                            sx={{
+                              fontFamily: "Poppins",
+                              fontSize: "24px",
+                              fontWeight: "medium",
+                            }}
+                          >
+                            Price
+                          </FormLabel>
+                          <IconButton
+                            onClick={() => setPrice(0)}
+                            sx={{ color: "gray" }}
+                            aria-label="clear-price"
+                            size="small"
+                          >
+                            <ClearIcon />
+                          </IconButton>
+                        </Box>
                         {/* Add a dropdown for 3 currency USD,CAD and the dominican republic currency */}
                         <Box
                           sx={{
@@ -1120,7 +1310,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             //label="Price"
                             type="number"
                             name="price"
-                            //value={propertyData.price}
+                            value={price}
                             onChange={handleInputChange}
                             required
                           />
@@ -1158,16 +1348,36 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Bedrooms
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Bedrooms
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setBedrooms(0)}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-media"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
+
                       <RadioGroup
                         row
                         name="bedrooms"
@@ -1233,16 +1443,35 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Bathrooms
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Bathrooms
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setBathrooms(0)}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-media"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
                       <RadioGroup
                         row
                         name="bathrooms"
@@ -1308,16 +1537,46 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Amenities
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Amenities
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => {
+                            setAmenities([
+                              "Free Parking",
+                              "Home security",
+                              "Gym",
+                              "Pool",
+                              "24 Hour Security",
+                              "Access Control",
+                            ]);
+                            setSelectedAmenities([]);
+                            setCustomAmenity("");
+                          }}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-realtor"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
 
                       <Select
                         multiple
@@ -1387,16 +1646,40 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         gap: "1rem",
                       }}
                     >
-                      <FormLabel
-                        required
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Add Photos/Videos
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Add Photos/Videos
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => {
+                            setMediaFiles([]);
+                            setError(null);
+                            setErrorVid(null);
+                          }}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-media"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
+
                       <Box
                         sx={{
                           display: "flex",
@@ -1518,15 +1801,36 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       </Box>
                     </Box>
                     <Box>
-                      <FormLabel
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "24px",
-                          fontWeight: "medium",
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
                         }}
                       >
-                        Contact
-                      </FormLabel>
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "24px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          Contact
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setRealtor("")}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-realtor"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
+
                       <Select
                         fullWidth
                         //label="Realtor"
