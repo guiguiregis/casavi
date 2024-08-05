@@ -411,11 +411,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
       setError(null); // Clear previous error message
 
       const newFiles = Array.from(e.target.files).filter((file) => {
-        const isValid = isValidFileName(file.name);
-        if (!isValid) {
-          setError(`Invalid file name: ${file.name}`);
-          return false;
-        }
+        // const isValid = isValidFileName(file.name);
+        // if (!isValid) {
+        //   setError(`Invalid file name: ${file.name}`);
+        //   return false;
+        // }
         return true;
       });
 
@@ -521,8 +521,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
         sx={{
           zIndex: 11000,
           overflow: "scroll",
-          margin: "1rem",
-          borderRadius: "1rem",
+          // margin: "1rem",
+          // borderRadius: "1rem",
         }}
         onClose={() => {
           setPropertyData({});
@@ -575,20 +575,12 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
             <ModalDialog
               size="lg"
               title="Add Property"
-              sx={{
-                width: "100%",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
             >
               <DialogContent
                 sx={{
-                  padding: "1rem",
                   display: "flex",
                   flexDirection: "column",
                   gap: "1rem",
-                  width: "100%",
-                  maxWidth: "900px",
                 }}
               >
                 <Box
@@ -602,15 +594,17 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   }}
                 >
                   <Box
+                  onClick={onClose}
                     sx={{
                       display: "flex",
                       flexDirection: "row",
-                      gap: "1rem",
+                      gap: ".5rem",
                       alignItems: "center",
+                      pointer: "cursor",
                     }}
                   >
                     <IconButton
-                      onClick={onClose}
+                      
                       sx={{
                         ":hover": {
                           backgroundColor: "transparent",
@@ -623,14 +617,15 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       sx={{
                         fontFamily: "Poppins",
                         textAlign: "left",
-                        fontSize: "25px",
+                        fontSize: "16px",
                         fontWeight: "medium",
                       }}
                       variant="h5"
                     >
-                      Add a New property
+                      Back
                     </Typography>
                   </Box>
+
                   <Typography
                     sx={{
                       fontFamily: "Poppins",
@@ -641,12 +636,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       textAlign: "left",
                       fontSize: "10px",
                       fontWeight: "regular",
-                      //color: "#777575",
-                      //backgroundColor: "#afb1e1",
                       padding: 0,
                       margin: 0,
-                      //paddingInline: "1rem",
-                      //borderRadius: "0.5rem",
                     }}
                   >
                     <Typography
@@ -655,8 +646,6 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         fontSize: "34px",
                         fontWeight: "medium",
                         color: "#a8f31e",
-                        //paddingLeft: "0.5rem",
-                        //borderRadius: "0.5rem",
                       }}
                     >
                       {company?.tokens}
@@ -664,6 +653,18 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                     tokens
                   </Typography>
                 </Box>
+
+                <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        textAlign: "left",
+                        fontSize: "25px",
+                        fontWeight: "medium",
+                      }}
+                      variant="h5"
+                    >
+                      Add a New property
+                    </Typography>
 
                 <form onSubmit={handleSubmit}>
                   <FormControl
@@ -1948,14 +1949,15 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   </FormControl>
                 </form>
               </DialogContent>
+              
               <Box
                 sx={{
                   display: "flex",
                   flexDirection: "row",
                   gap: "1rem",
                   justifyContent: "space-between",
-                  width: "100%",
-                  maxWidth: "900px",
+                  //width: "100%",
+                  //maxWidth: "900px",
                   paddingInline: "1rem",
                 }}
               >
