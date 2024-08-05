@@ -67,6 +67,11 @@ function srcset(image: string, size: number, rows = 1, cols = 1) {
   };
 }
 
+function capitalizeFirstLetter(string: string) {
+  if (!string) return '';
+  return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
 const PropertyPage = () => {
   const router = useRouter();
   const { id } = router.query;
@@ -368,7 +373,7 @@ const PropertyPage = () => {
                     fontFamily: "Poppins",
                   }}
                 >
-                  Share listing
+                  Share Listing
                 </Typography>
               </Button>
 
@@ -1030,7 +1035,7 @@ const PropertyPage = () => {
               >
                 {locale === "es" ? "Tipo" : "Type"}
               </Typography>
-              {property.type}
+              {capitalizeFirstLetter(property.type[0])}
             </Box>
             <Box
               sx={{

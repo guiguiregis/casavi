@@ -240,7 +240,7 @@ const ReviewPage = () => {
                     fontFamily: "Poppins",
                   }}
                 >
-                  Share listing
+                  Share Listing
                 </Typography>
               </Button>
 

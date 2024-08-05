@@ -59,7 +59,7 @@ interface AddPropertyModalProps {
 
 const propertyTypes = [
   { label: "House", value: "house" },
-  { label: "Apartment", value: "apartment" },
+  { label: "Apartment", value: "Apartement" },
   { label: "Commercial", value: "commercial" },
   { label: "Land", value: "land" },
 ];

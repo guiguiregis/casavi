@@ -52,7 +52,7 @@ const DefaultPage: React.FC = () => {
       ),
     },
     {
-      id: "apartment",
+      id: "Apartement",
       text: { es: "Apartamentos", en: "Apartments" },
       icon: (
         <IconComponent

@@ -65,11 +65,11 @@ const Header = () => {
       onClick: () => router.push("/profile"),
     },
     {
-      text: locale === "en" ? "My listings" : "Mis propiedades",
+      text: locale === "en" ? "My Listings" : "Mis Propiedades",
       onClick: () => router.push(`/account-listings/${profile?.user_id}`),
     },
     {
-      text: locale === "en" ? "Logout" : "Cerrar sesión",
+      text: locale === "en" ? "Logout" : "Cerrar Sesión",
       onClick: () => {
         handleLogout({ closeDialog: handleClose });
         router.push("/");
@@ -155,7 +155,7 @@ const Header = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
-                  locale === "en" ? "Search a property" : "Buscar una propiedad"
+                  locale === "en" ? "Search a Property" : "Buscar Una Propiedad"
                 }
                 startDecorator={
                   <IconButton>

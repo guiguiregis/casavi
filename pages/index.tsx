@@ -81,7 +81,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      id: "apartment",
+      id: "Apartement",
       text: { es: "Apartamentos", en: "Apartments" },
       icon: (
         <IconComponent
@@ -603,8 +603,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               >
                 {showMap
                   ? locale === "es"
-                    ? "Ocultar mapa"
-                    : "Hide map"
+                    ? "Ocultar Mapa"
+                    : "Hide Map"
                   : locale === "es"
                   ? "Mostrar mapa"
                   : "Show map"}
@@ -633,7 +633,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   fontFamily: "poppins",
                 }}
               >
-                {locale === "es" ? "Agregar propiedad" : "Add property"}
+                {locale === "es" ? "Agregar Propiedad" : "Add Property"}
               </Typography>
             </Fab>
           )}

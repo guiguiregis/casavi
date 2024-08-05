@@ -103,7 +103,7 @@ async function generateProperties() {
 
   const propertyTypes = [
     "house",
-    "apartment",
+    "Apartement",
     "villa",
     "building",
     "business",
