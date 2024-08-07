@@ -37,6 +37,20 @@ import { useAuth } from "@/app/contexts/AuthContext";
 import AddPropertyModal from "@/app/components/AddPropertyModal";
 import AutocompleteInput from "@/app/components/AutoCompleteInput";
 import useCompany from "@/app/contexts/useCompany";
+import GoogleMap from "@/app/components/GoogleMap";
+
+interface MarkerData {
+  lat: number;
+  lng: number;
+}
+
+interface GoogleMapProps {
+  markers: MarkerData[];
+  mapHeight: string;
+  mapWidth: string;
+  center?: { lat: number; lng: number };
+  zoom?: number;
+}
 
 const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const router = useRouter();
@@ -344,6 +358,15 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     });
   };
 
+  const markerList = filteredProperties.map((property) => {
+    return {
+      lat: property.geolocation?.lat,
+      lng: property.geolocation?.lng,
+    };
+  }
+  );
+
+
   const matches = useMediaQuery("(max-width:768px)");
 
   return (
@@ -561,7 +584,19 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 loading={searchLoading}
                 sx={{ opacity: loading ? 0.5 : 1 }} // Conditional opacity based on loading
               >
-                <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} size="large" />
+                {/* <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} size="large" /> */}
+                <GoogleMap
+                  markers={
+                    properties.map((mark:any) => {
+                      return {
+                        lat: mark.geolocation?.lat,
+                        lng: mark.geolocation?.lng,
+                      };
+                    })
+                  }
+                  mapHeight={matches ? '100%' : "calc(100vh - 150px)"}
+                  mapWidth={"100%"}
+                />
               </Skeleton>
             </Box>
           )}

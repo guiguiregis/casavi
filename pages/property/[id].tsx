@@ -59,6 +59,7 @@ import supabase from "lib/supabaseClient";
 import { tables } from "@/app/utils/data";
 import ShareModal from "@/app/components/ShareModal";
 import Head from "next/head";
+import GoogleMap from "@/app/components/GoogleMap";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -1389,11 +1390,15 @@ const PropertyPage = () => {
                   overflow: "hidden",
                 }}
               >
-                <CsGoogleMap
-                  markers={mapMarkers}
-                  setShowMap={true}
-                  size={"small"}
-                  zoom={false}
+                <GoogleMap
+                  markers={[
+                    {
+                      lat: property.geolocation.lat,
+                      lng: property.geolocation.lng,
+                    },
+                  ]}
+                  mapHeight={"400px"}
+                  mapWidth={"100%"}
                 />
               </Box>
             </Box>
@@ -1451,13 +1456,13 @@ const PropertyPage = () => {
           </ModalDialog>
         </Modal>
         <ShareModal
-        open={openShareModal}
-        onClose={handleCloseShareModal}
-        shareUrl={shareUrl}
-        title={title}
-        description={description}
-        imageUrl={imageUrl}
-      />
+          open={openShareModal}
+          onClose={handleCloseShareModal}
+          shareUrl={shareUrl}
+          title={title}
+          description={description}
+          imageUrl={imageUrl}
+        />
         {/* <Alert icon={<FavoriteBorderRoundedIcon fontSize="large" />} severity="success">
       This success Alert has a custom icon.
     </Alert> */}
