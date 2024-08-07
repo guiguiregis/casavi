@@ -20,18 +20,46 @@ interface ShareModalProps {
   open: boolean;
   onClose: () => void;
   shareUrl: string;
+  title: string;
+  description: string;
+  imageUrl: string;
 }
 
-const ShareModal: React.FC<ShareModalProps> = ({ open, onClose, shareUrl }) => {
+const ShareModal: React.FC<ShareModalProps> = ({
+  open,
+  onClose,
+  shareUrl,
+  title,
+  description,
+  imageUrl,
+}) => {
+
   const copyToClipboard = () => {
     navigator.clipboard.writeText(shareUrl);
     alert("Lien copié dans le presse-papiers!");
   };
 
+  // Generate URLs for sharing with rich media content
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedTitle = encodeURIComponent(title);
+  const encodedDescription = encodeURIComponent(description);
+  const encodedImageUrl = encodeURIComponent(imageUrl);
+
+  const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedDescription}`;
+  const twitterShareUrl = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}&via=yourusername&hashtags=example`;
+  const whatsappShareUrl = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
+  const emailShareUrl = `mailto:?subject=${encodedTitle}&body=${encodedDescription}%20${encodedUrl}`;
+
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth sx={{
-        zIndex: 9999
-    }}>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="sm"
+      fullWidth
+      sx={{
+        zIndex: 9999,
+      }}
+    >
       <DialogTitle
         sx={{
           m: 0,
@@ -61,40 +89,40 @@ const ShareModal: React.FC<ShareModalProps> = ({ open, onClose, shareUrl }) => {
         </Typography> */}
         <Box sx={{ display: "flex", justifyContent: "space-around", mb: 2 }}>
           <IconButton
-            sx={{ 
-                color: "#8771D1",
-             }}
-            href={`https://wa.me/?text=${shareUrl}`}
+            sx={{
+              color: "#8771D1",
+            }}
+            href={whatsappShareUrl}
             target="_blank"
           >
             <WhatsAppIcon fontSize="large" />
           </IconButton>
           <IconButton
-            sx={{ 
-                color: "#8771D1",
-             }}
-            href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+            sx={{
+              color: "#8771D1",
+            }}
+            href={facebookShareUrl}
             target="_blank"
           >
             <FacebookIcon fontSize="large" />
           </IconButton>
           <IconButton
-            sx={{ 
-                color: "#8771D1",
-             }}
-            href={`mailto:?subject=Check this out&body=${shareUrl}`}
+            sx={{
+              color: "#8771D1",
+            }}
+            href={emailShareUrl}
             target="_blank"
           >
             <EmailIcon fontSize="large" />
           </IconButton>
           <IconButton
-            sx={{ 
-                color: "#8771D1",
-                ':hover': {
-                    backgroundColor: "transparent"
-                }
-             }}
-            href={`https://twitter.com/intent/tweet?url=${shareUrl}`}
+            sx={{
+              color: "#8771D1",
+              ":hover": {
+                backgroundColor: "transparent",
+              },
+            }}
+            href={twitterShareUrl}
             target="_blank"
           >
             {/* <LinkIcon fontSize="large" /> */}
