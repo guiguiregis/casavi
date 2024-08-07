@@ -12,6 +12,8 @@ import CloseIcon from "@mui/icons-material/Close";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import EmailIcon from "@mui/icons-material/Email";
+import TwitterIcon from "@mui/icons-material/Twitter";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import LinkIcon from "@mui/icons-material/Link";
 import IconComponent from "./IconComponent";
@@ -49,6 +51,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
   const twitterShareUrl = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}&via=yourusername&hashtags=example`;
   const whatsappShareUrl = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
   const emailShareUrl = `mailto:?subject=${encodedTitle}&body=${encodedDescription}%20${encodedUrl}`;
+  const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
   return (
     <Dialog
@@ -133,6 +136,15 @@ const ShareModal: React.FC<ShareModalProps> = ({
               height={24}
             />
           </IconButton>
+            <IconButton
+                sx={{
+                color: "#8771D1",
+                }}
+                href={linkedinShareUrl}
+                target="_blank"
+            >
+                <LinkedInIcon fontSize="large" />
+            </IconButton>
         </Box>
         <Box
           sx={{
