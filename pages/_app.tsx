@@ -16,10 +16,10 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   return (
     <AuthProvider>
       <SearchProvider>
-        <Head>
+        {/* <Head>
           <title>Casavi test</title>
           <meta name="viewport" content="initial-scale=1, width=device-width" />
-        </Head>
+        </Head> */}
         <LeftNavBar />
         <HeaderV2 />
         <main style={{ marginLeft: matches ? 0 : !router.asPath.includes('property') && !router.asPath.includes('review') && !router.asPath.includes('/profile') && !router.asPath.includes('/account-settings') ? 80 : 0 }}>
