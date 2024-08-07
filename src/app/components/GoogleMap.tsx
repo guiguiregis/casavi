@@ -5,7 +5,6 @@ import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
 interface MarkerData {
   lat: number;
   lng: number;
-  id: string;
 }
 
 interface GoogleMapProps {
