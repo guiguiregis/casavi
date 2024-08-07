@@ -98,7 +98,7 @@ const CustomAutocomplete = ({
 
       if (countryAutocompleteRef.current) {
         countryAutocompleteRef.current = new window.google.maps.places.Autocomplete(
-          document.getElementById("country-autocomplete"),
+          document.getElementById("country-autocomplete") as HTMLInputElement,
           {
             types: ["(regions)"],
             componentRestrictions: { country: [] },

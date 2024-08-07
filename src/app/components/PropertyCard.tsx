@@ -234,7 +234,7 @@ export default function PropertyCard({
             <Typography level="body-sm">
               <Link
                 href={`/property/${property.id}`}
-                sx={{ color: "#84878E" }}
+                
               >
                 {locale === "es" ? "Por" : "By"} {user!.first_name}
               </Link>
