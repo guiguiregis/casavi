@@ -17,7 +17,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
     <AuthProvider>
       <SearchProvider>
         <Head>
-          <title>Casavi</title>
+          <title>Casavi test</title>
           <meta name="viewport" content="initial-scale=1, width=device-width" />
         </Head>
         <LeftNavBar />

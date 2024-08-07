@@ -187,6 +187,10 @@ const PropertyPage = () => {
     return <Typography variant="body1">No properties found.</Typography>;
   }
 
+  const title = property.title;
+  const description = property.description || "";
+  const imageUrl = property.images[0]?.link || "";
+
   function AddFavorite(id: string) {
     let favorites = profile?.favorite_properties || [];
     if (favorites.includes(id)) {
@@ -274,15 +278,15 @@ const PropertyPage = () => {
     <>
       <Head>
         <title>{property.title}</title>
-        <meta property="og:title" content={property.title} />
-        <meta property="og:description" content={property.description ?? ""} />
-        <meta property="og:image" content={property.images[0].link} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={imageUrl} />
         <meta property="og:url" content={shareUrl} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={property.title} />
-        <meta name="twitter:description" content={property.description ?? ""} />
-        <meta name="twitter:image" content={property.images[0].link} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageUrl} />
       </Head>
       <Container maxWidth="xl">
         <Stack
@@ -1450,9 +1454,9 @@ const PropertyPage = () => {
         open={openShareModal}
         onClose={handleCloseShareModal}
         shareUrl={shareUrl}
-        title={property.title}
-        description={property.description ?? ""}
-        imageUrl={property.images[0].link}
+        title={title}
+        description={description}
+        imageUrl={imageUrl}
       />
         {/* <Alert icon={<FavoriteBorderRoundedIcon fontSize="large" />} severity="success">
       This success Alert has a custom icon.

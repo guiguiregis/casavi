@@ -7,7 +7,7 @@ import Script from "next/script";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Casavi",
+  title: "Casavi test 2",
   description: "Manage your realty firm under one roof",
 };
 
