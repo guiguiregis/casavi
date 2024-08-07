@@ -87,8 +87,8 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
           gestureHandling: 'none',
         }}
       >
-        {markers.map((marker) => (
-          <Marker key={marker.id} position={{ lat: marker.lat, lng: marker.lng }} />
+        {markers.map((marker,index) => (
+          <Marker key={index} position={{ lat: marker.lat, lng: marker.lng }} />
         ))}
       </GoogleMap>
     </LoadScript>
