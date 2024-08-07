@@ -28,7 +28,10 @@ import {
   MenuItem,
   InputAdornment,
   CircularProgress,
+  Switch,
+  SwitchProps,
 } from "@mui/material";
+import { styled } from "@mui/material/styles";
 import { v4 as uuidv4 } from "uuid"; // If you're using the uuid library
 import supabase from "../../../lib/supabaseClient";
 import React, { useEffect, useRef, useState } from "react";
@@ -121,6 +124,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [errorVid, setErrorVid] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isDraft, setIsDraft] = useState(false);
   let { locale } = useRouter();
 
   const handleInputChange = (
@@ -171,14 +175,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
     e.preventDefault();
     if (validateForm()) {
       setIsLoading(true);
-      //   const media: { link: string; featured: boolean }[] = mediaFiles.map(
-      //     (file, index) => {
-      //       return {
-      //         link: URL.createObjectURL(file),
-      //         featured: index === 0,
-      //       };
-      //     }
-      //   );
+      
       let media: { link: string; featured: boolean }[] = [];
 
       try {
@@ -238,7 +235,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
           sold: false,
           date_sold: null,
           state,
-          draft: true,
+          draft: isDraft,
           created_at: new Date(),
           updated_at: new Date(),
           parking: false,
@@ -491,6 +488,65 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
     setCurrency(event.target.value as string);
   };
 
+  const handleDraftChange = (event: any) => {
+    setIsDraft(event.target.checked);
+  }
+
+  const IOSSwitch = styled((props: SwitchProps) => (
+    <Switch
+      focusVisibleClassName=".Mui-focusVisible"
+      disableRipple
+      {...props}
+    />
+  ))(({ theme }) => ({
+    width: 42,
+    height: 26,
+    padding: 0,
+    "& .MuiSwitch-switchBase": {
+      padding: 0,
+      margin: 2,
+      transitionDuration: "300ms",
+      "&.Mui-checked": {
+        transform: "translateX(16px)",
+        color: "#fff",
+        "& + .MuiSwitch-track": {
+          backgroundColor: "#7b6cd8",
+          opacity: 1,
+          border: 0,
+        },
+        "&.Mui-disabled + .MuiSwitch-track": {
+          opacity: 0.5,
+        },
+      },
+      "&.Mui-focusVisible .MuiSwitch-thumb": {
+        color: "#33cf4d",
+        border: "6px solid #fff",
+      },
+      "&.Mui-disabled .MuiSwitch-thumb": {
+        color:
+          theme.palette.mode === "light"
+            ? theme.palette.grey[100]
+            : theme.palette.grey[600],
+      },
+      "&.Mui-disabled + .MuiSwitch-track": {
+        opacity: theme.palette.mode === "light" ? 0.7 : 0.3,
+      },
+    },
+    "& .MuiSwitch-thumb": {
+      boxSizing: "border-box",
+      width: 22,
+      height: 22,
+    },
+    "& .MuiSwitch-track": {
+      borderRadius: 26 / 2,
+      backgroundColor: theme.palette.mode === "light" ? "#E9E9EA" : "#39393D",
+      opacity: 1,
+      transition: theme.transitions.create(["background-color"], {
+        duration: 500,
+      }),
+    },
+  }));
+
   useEffect(() => {
     const fetchRealtors = async () => {
       const companyRealtors = companies.filter((company) =>
@@ -572,15 +628,13 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
       >
         {user.subscription.status === "active" ? (
           company! && company.tokens > 0 ? (
-            <ModalDialog
-              size="lg"
-              title="Add Property"
-            >
+            <ModalDialog size="lg" title="Add Property">
               <DialogContent
                 sx={{
                   display: "flex",
                   flexDirection: "column",
                   gap: "1rem",
+                  paddingRight: ".5rem",
                 }}
               >
                 <Box
@@ -594,7 +648,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   }}
                 >
                   <Box
-                  onClick={onClose}
+                    onClick={onClose}
                     sx={{
                       display: "flex",
                       flexDirection: "row",
@@ -604,7 +658,6 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                     }}
                   >
                     <IconButton
-                      
                       sx={{
                         ":hover": {
                           backgroundColor: "transparent",
@@ -655,16 +708,16 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                 </Box>
 
                 <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        textAlign: "left",
-                        fontSize: "25px",
-                        fontWeight: "medium",
-                      }}
-                      variant="h5"
-                    >
-                      Add a New property
-                    </Typography>
+                  sx={{
+                    fontFamily: "Poppins",
+                    textAlign: "left",
+                    fontSize: "25px",
+                    fontWeight: "medium",
+                  }}
+                  variant="h5"
+                >
+                  Add a New property
+                </Typography>
 
                 <form onSubmit={handleSubmit}>
                   <FormControl
@@ -1924,32 +1977,32 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       </Select>
                     </Box>
                     <Button
-                          type="submit"
-                          disabled={isLoading}
-                          ref={submitRef}
-                          sx={{
-                            //width: "100%",
-                            display: "none",
-                            backgroundColor: "#7b6cd8",
-                            color: "white",
-                            fontFamily: "Poppins",
-                            //fontSize: "20px",
-                            fontWeight: "medium",
-                            textTransform: "none",
-                            borderRadius: "8px",
-                            padding: ".5rem",
-                            paddingInline: "2rem",
-                            "&:hover": {
-                              backgroundColor: "#554a9f",
-                            },
-                          }}
-                        >
-                          {isLoading ? <CircularProgress /> : "Publish"}
-                        </Button>
+                      type="submit"
+                      disabled={isLoading}
+                      ref={submitRef}
+                      sx={{
+                        //width: "100%",
+                        display: "none",
+                        backgroundColor: "#7b6cd8",
+                        color: "white",
+                        fontFamily: "Poppins",
+                        //fontSize: "20px",
+                        fontWeight: "medium",
+                        textTransform: "none",
+                        borderRadius: "8px",
+                        padding: ".5rem",
+                        paddingInline: "2rem",
+                        "&:hover": {
+                          backgroundColor: "#554a9f",
+                        },
+                      }}
+                    >
+                      {isLoading ? <CircularProgress /> : "Publish"}
+                    </Button>
                   </FormControl>
                 </form>
               </DialogContent>
-              
+
               <Box
                 sx={{
                   display: "flex",
@@ -1958,7 +2011,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   justifyContent: "space-between",
                   //width: "100%",
                   //maxWidth: "900px",
-                  paddingInline: "1rem",
+                  paddingRight: ".5rem",
                 }}
               >
                 <Button
@@ -2053,8 +2106,14 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   >
                     Preview
                   </Button>
+
+                  <FormControlLabel
+                    control={<IOSSwitch sx={{ m: 1 }} defaultChecked />}
+                    label="Set As Draft"
+                    value={isDraft}
+                    onChange={handleDraftChange}
+                  />
                   <Button
-                    //type="submit"
                     onClick={() => submitRef.current?.click()}
                     disabled={isLoading}
                     sx={{
@@ -2073,7 +2132,16 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       },
                     }}
                   >
-                    {isLoading ? <CircularProgress /> : "Publish"}
+                    {isLoading ? (
+                      <CircularProgress
+                        sx={{
+                          color: "white",
+                        }}
+                        size={12}
+                      />
+                    ) : (
+                      "Publish"
+                    )}
                   </Button>
                 </Box>
               </Box>

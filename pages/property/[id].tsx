@@ -57,6 +57,7 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import supabase from "lib/supabaseClient";
 import { tables } from "@/app/utils/data";
+import ShareModal from "@/app/components/ShareModal";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -99,6 +100,18 @@ const PropertyPage = () => {
   const [open, setOpen] = useState(false);
   const [logType, setLogType] = useState(true);
   const [alert, setAlert] = useState("");
+  const [openShareModal, setOpenShareModal] = useState(false);
+  
+
+  const handleShareClick = () => {
+    setOpenShareModal(true);
+  };
+
+  const handleCloseShareModal = () => {
+    setOpenShareModal(false);
+  };
+
+  const shareUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/property/${property?.id}`;
 
   const listingOptions = [
     {
@@ -354,6 +367,7 @@ const PropertyPage = () => {
 
               <Button
                 endDecorator={<SendRounded />}
+                onClick={handleShareClick}
                 sx={{
                   backgroundColor: "transparent",
                   color: "#8771D1",
@@ -1418,6 +1432,7 @@ const PropertyPage = () => {
           </DialogContent>
         </ModalDialog>
       </Modal>
+      <ShareModal open={openShareModal} onClose={handleCloseShareModal} shareUrl={shareUrl} />
       {/* <Alert icon={<FavoriteBorderRoundedIcon fontSize="large" />} severity="success">
         This success Alert has a custom icon.
       </Alert> */}

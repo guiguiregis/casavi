@@ -12,9 +12,9 @@ const SearchContext = createContext({
   setRentalOptions: (_query: string) => {},
   type: "",
   setType: (_type: string) => {},
-  priceRange: [100000, 500000],
+  priceRange: [0],
   setPriceRange: (_query: number[]) => {},
-  sizeRange: [100, 6900],
+  sizeRange: [0],
   setSizeRange: (_query: number[]) => {},
   stat: "",
   setStat: (_query: string) => {},
@@ -39,8 +39,8 @@ export const SearchProvider = ({ children }: { children: React.ReactNode }) => {
   const [rentalOptions, setRentalOptions] =
     React.useState("");
   const [type, setType] = React.useState("");
-  const [priceRange, setPriceRange] = React.useState([100000, 500000]);
-  const [sizeRange, setSizeRange] = React.useState([100, 6900]);
+  const [priceRange, setPriceRange] = React.useState([0]);
+  const [sizeRange, setSizeRange] = React.useState([0]);
   const [stat, setStat] = React.useState("");
   const [bedrooms, setBedrooms] = React.useState("0" as unknown as number);
   const [bathrooms, setBathrooms] = React.useState("0" as unknown as number);

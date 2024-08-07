@@ -1,23 +1,19 @@
 /* eslint-disable @next/next/no-img-element */
 import * as React from "react";
+import { useEffect, useState } from "react";
 import AspectRatio from "@mui/joy/AspectRatio";
 import Card from "@mui/joy/Card";
 import CardContent from "@mui/joy/CardContent";
-import CardOverflow from "@mui/joy/CardOverflow";
-import Divider from "@mui/joy/Divider";
 import Typography from "@mui/joy/Typography";
 import IconButton from "@mui/joy/IconButton";
-import Link from "@mui/joy/Link";
+import Link from "next/link";
 import Favorite from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import { Property, UserProfile } from "../utils/interfaces";
 import useUsers from "@/app/contexts/useUsers";
-import useFindById from "../contexts/useFindById";
-import IconComponent from "./IconComponent";
-import { Box } from "@mui/material";
-import { useEffect, useState } from "react";
-import { CardCover } from "@mui/joy";
 import { useAuth } from "../contexts/AuthContext";
+import { Box } from "@mui/material";
+import { CardCover } from "@mui/joy";
 
 interface PropertyCardProps {
   property: Property | any;
@@ -25,32 +21,24 @@ interface PropertyCardProps {
   setOpen?: any;
 }
 
-export default function PropertyCard({ property, locale,setOpen }: PropertyCardProps) {
-  const { user, loadingUser, setLoadingUser, error } = useUsers({
+export default function PropertyCard({
+  property,
+  locale,
+  setOpen,
+}: PropertyCardProps) {
+  const { user, loadingUser } = useUsers({
     id: property.owner_id,
   });
   const {
-    userProfile,
     profile,
     updateUser,
     setLoadingProfile,
-    loadingProfile,
   }: any = useAuth();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
 
-  const nextImage = () => {
-    setCurrentImageIndex((current) => (current + 1) % property.images.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex(
-      (current) =>
-        (current - 1 + property.images.length) % property.images.length
-    );
-  };
-
-  const handleDotClick = (index: any) => {
+  const handleDotClick = (index: number, event: React.MouseEvent) => {
+    event.stopPropagation();
     setCurrentImageIndex(index);
   };
 
@@ -66,94 +54,59 @@ export default function PropertyCard({ property, locale,setOpen }: PropertyCardP
 
   function AddFavorite(id: string) {
     let favorites = profile?.favorite_properties || [];
-    if (favorites.includes(id)) {
-      setIsFavorite(false);
-    } else {
+    if (!favorites.includes(id)) {
       favorites.push(id);
       setIsFavorite(true);
       setLoadingProfile(true);
     }
+
     const newUser: UserProfile = {
-      ...user,
-      user_id: profile?.user_id,
+      ...profile,
       favorite_properties: favorites,
-      first_name: profile?.first_name || "",
-      last_name: profile?.last_name || "",
-      email: profile?.email || "",
-      role: profile?.role || "",
-      company: profile?.company || "",
-      avatar: profile?.avatar || "",
-      contact_information: {
-        phone_number: profile?.contact_information.phone_number || "",
-        address: profile?.contact_information.address || "",
-        city: profile?.contact_information.city || "",
-        state: profile?.contact_information.state || "",
-        zip_code: profile?.contact_information.zip_code || "",
-      },
-      created_at: property?.created_at || "",
-      updated_at: new Date().toISOString(),
     };
 
     updateUser(newUser);
   }
 
   function RemoveFavorite(id: string) {
-    // throw new Error("Function not implemented.");
-    console.log("Remove Favorite");
-
     let favorites = profile?.favorite_properties || [];
     if (favorites.includes(id)) {
-      favorites = favorites.filter((fav: any) => fav !== id);
-      console.log(favorites);
+      favorites = favorites.filter((fav: string) => fav !== id);
       setIsFavorite(false);
       setLoadingProfile(true);
-    } else {
-      setIsFavorite(true);
     }
+
     const newUser: UserProfile = {
-      ...user,
-      user_id: profile?.user_id,
+      ...profile,
       favorite_properties: favorites,
-      first_name: profile?.first_name || "",
-      last_name: profile?.last_name || "",
-      email: profile?.email || "",
-      role: profile?.role || "",
-      company: profile?.company || "",
-      avatar: profile?.avatar || "",
-      contact_information: {
-        phone_number: profile?.contact_information.phone_number || "",
-        address: profile?.contact_information.address || "",
-        city: profile?.contact_information.city || "",
-        state: profile?.contact_information.state || "",
-        zip_code: profile?.contact_information.zip_code || "",
-      },
-      created_at: property?.created_at || "",
-      updated_at: new Date().toISOString(),
     };
+
     updateUser(newUser);
   }
 
   return (
     !loadingUser && (
-      <Card variant="solid" sx={{ width: "auto", backgroundColor: "white" }}>
-        <AspectRatio ratio="1">
-          <Box
-            sx={{
-              position: "absolute",
-              //top: "0.5rem",
-              top: "45%",
-              left: "50%",
-              height: "5px",
-              transform: "translateX(-50%)",
-              display: "flex",
-              zIndex: 2,
-            }}
-          >
-            {property.images.map(
-              (_: any, index: React.Key | null | undefined) => (
+      <Link href={`/property/${property.id}`} passHref>
+        <Card
+          variant="solid"
+          sx={{ width: "auto", backgroundColor: "white", textDecoration: "none" }}
+          component="a"
+        >
+          <AspectRatio ratio="1">
+            <Box
+              sx={{
+                position: "absolute",
+                top: "45%",
+                left: "50%",
+                transform: "translateX(-50%)",
+                display: "flex",
+                zIndex: 2,
+              }}
+            >
+              {property.images.map((_: any, index: number) => (
                 <IconButton
                   key={index}
-                  onClick={() => handleDotClick(index)}
+                  onClick={(event) => handleDotClick(index, event)}
                   sx={{
                     borderRadius: "50%",
                     minWidth: currentImageIndex === index ? "8px" : "6px",
@@ -166,173 +119,130 @@ export default function PropertyCard({ property, locale,setOpen }: PropertyCardP
                     },
                   }}
                 />
-              )
-            )}
-          </Box>
-          <CardCover>
-            <Link href={`/property/${property.id}`} overlay>
+              ))}
+            </Box>
+            <CardCover>
               <img
                 src={property.images[currentImageIndex].link}
                 alt="property image"
                 loading="lazy"
               />
-            </Link>
-          </CardCover>
-          <CardCover
-            sx={{
-              background:
-                "linear-gradient(to top, rgba(0, 0, 0, 0.736), rgba(0,0,0,0) 100px), linear-gradient(to top, rgba(0, 0, 0, 0.075), rgba(0,0,0,0) 200px)",
-            }}
-          />
-        </AspectRatio>
-        <IconButton
-          aria-label="Like"
-          size="md"
-          sx={{
-            backgroundColor: "white",
-            position: "absolute",
-            zIndex: 2,
-            borderRadius: "50%",
-            right: "1.7rem",
-            top: ".7rem",
-            transform: "translateY(50%)",
-            color: "black",
-          }}
-          onClick={() => {
-            if (!profile){
-              setOpen(true);
-              return;
-            };
-            if (!isFavorite) AddFavorite(property.id);
-            else {
-              RemoveFavorite(property.id);
-            }
-          }}
-        >
-          {isFavorite && profile ? (
-            <Favorite
+            </CardCover>
+            <CardCover
               sx={{
-                color: "#8771D1",
+                background:
+                  "linear-gradient(to top, rgba(0, 0, 0, 0.736), rgba(0,0,0,0) 100px), linear-gradient(to top, rgba(0, 0, 0, 0.075), rgba(0,0,0,0) 200px)",
               }}
             />
-          ) : (
-            <FavoriteBorderIcon />
-          )}
-        </IconButton>
-        <Typography
-          sx={{
-            fontFamily: "Poppins",
-            fontWeight: "medium",
-            fontSize: "10px",
-            color: "#8771D1",
-            gap: 1,
-            backgroundColor: "#ffffff",
-            borderRadius: "12px",
-            boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
-            py: 0.5,
-            px: 1,
-            position: "absolute",
-            zIndex: 2,
-            left: "1.7rem",
-            top: "1.0rem",
-            transform: "translateY(50%)",
-          }}
-        >
-          {property.status}
-        </Typography>
-        <Typography
-          sx={{
-            fontFamily: "Poppins",
-            fontWeight: "medium",
-            fontSize: "10px",
-            color: "#8771D1",
-            gap: 1,
-            backgroundColor: "#ffffff",
-            borderRadius: "12px",
-            boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
-            py: 0.5,
-            px: 1,
-            position: "absolute",
-            zIndex: 2,
-            left: "1.7rem",
-            top: "2.9rem",
-            transform: "translateY(50%)",
-          }}
-        >
-          {property.state}
-        </Typography>
-        <CardContent>
-          <Typography
-            level="title-md"
+          </AspectRatio>
+          <IconButton
+            aria-label="Like"
+            size="md"
             sx={{
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              maxWidth: "90%",
-              textOverflow: "ellipsis",
+              backgroundColor: "white",
+              position: "absolute",
+              zIndex: 2,
+              borderRadius: "50%",
+              right: "1.7rem",
+              top: ".7rem",
+              transform: "translateY(50%)",
+              color: "black",
+            }}
+            onClick={(event) => {
+              event.stopPropagation();
+              if (!profile) {
+                setOpen(true);
+                return;
+              }
+              if (!isFavorite) AddFavorite(property.id);
+              else RemoveFavorite(property.id);
             }}
           >
-            <Link
-              href={`/property/${property.id}`}
-              overlay
-              underline="none"
+            {isFavorite ? (
+              <Favorite sx={{ color: "#8771D1" }} />
+            ) : (
+              <FavoriteBorderIcon />
+            )}
+          </IconButton>
+          <Typography
+            sx={{
+              fontFamily: "Poppins",
+              fontWeight: "medium",
+              fontSize: "10px",
+              color: "#8771D1",
+              gap: 1,
+              backgroundColor: "#ffffff",
+              borderRadius: "12px",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+              py: 0.5,
+              px: 1,
+              position: "absolute",
+              zIndex: 2,
+              left: "1.7rem",
+              top: "1.0rem",
+              transform: "translateY(50%)",
+            }}
+          >
+            {property.status}
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: "Poppins",
+              fontWeight: "medium",
+              fontSize: "10px",
+              color: "#8771D1",
+              gap: 1,
+              backgroundColor: "#ffffff",
+              borderRadius: "12px",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+              py: 0.5,
+              px: 1,
+              position: "absolute",
+              zIndex: 2,
+              left: "1.7rem",
+              top: "2.9rem",
+              transform: "translateY(50%)",
+            }}
+          >
+            {property.state}
+          </Typography>
+          <CardContent>
+            <Typography
+              level="title-md"
               sx={{
-                color: "black",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                maxWidth: "90%",
+                textOverflow: "ellipsis",
               }}
             >
               {property.title}
-            </Link>
-          </Typography>
-          <Typography
-            level="body-sm"
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              maxWidth: "90%",
-              textOverflow: "ellipsis",
-            }}
-          >
-            <IconComponent
-              src="/images/location.png"
-              alt="Location"
-              width={16}
-              height={16}
-            />
-            <Link
-              href={`/property/${property.id}`}
+            </Typography>
+            <Typography
+              level="body-sm"
               sx={{
-                color: "#84878E",
+                display: "flex",
+                alignItems: "center",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                maxWidth: "90%",
+                textOverflow: "ellipsis",
               }}
             >
               {property?.address.street}
-            </Link>
-          </Typography>
-          <Typography level="body-sm">
-            <Link
-              href={`/property/${property.id}`}
-              sx={{
-                color: "#84878E",
-              }}
-            >
-              {locale === "es" ? "Por" : "By"} {user!.first_name}
-            </Link>
-          </Typography>
-          <Typography level="title-md">
-            <Link
-              href={`/property/${property.id}`}
-              overlay
-              underline="none"
-              sx={{
-                color: "black",
-              }}
-            >
-              $
-              {property.price[0]}
-            </Link>
-          </Typography>
-        </CardContent>
-      </Card>
+            </Typography>
+            <Typography level="body-sm">
+              <Link
+                href={`/property/${property.id}`}
+                sx={{ color: "#84878E" }}
+              >
+                {locale === "es" ? "Por" : "By"} {user!.first_name}
+              </Link>
+            </Typography>
+            <Typography level="title-md">${property.price[0]}</Typography>
+          </CardContent>
+        </Card>
+      </Link>
     )
   );
 }

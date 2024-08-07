@@ -226,14 +226,10 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     if (rentalOptions && rentalOptions !== "")
       newQuery["rentalOptions"] = rentalOptions;
     if (type && type !== "") newQuery["type"] = filters[index].id;
-    if (
-      priceRange.length > 0 &&
-      priceRange[0] !== 100000 &&
-      priceRange[1] !== 500000
-    )
+    if (priceRange.length > 0 && priceRange[0] > 0)
       newQuery["price"] = priceRange.join(",");
     if (stat && stat !== "") newQuery["stat"] = stat;
-    if (sizeRange.length > 0 && sizeRange[0] !== 100 && sizeRange[1] !== 6900)
+    if (sizeRange.length > 0 && sizeRange[0] > 0)
       newQuery["size"] = sizeRange.join(",");
     if (bedrooms && bedrooms > 0) newQuery["bedrooms"] = bedrooms;
     if (bathrooms && bathrooms > 0) newQuery["bathrooms"] = bathrooms;
@@ -329,17 +325,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       m_amenities ? m_amenities.split(",") : selectedAmenities
     );
     setFilterCount(updatedFilterCount);
-
-    // console.log("status: ", m_status);
-    // console.log("rentalOptions: ", m_rentalOptions);
-    // console.log("type: ", m_type);
-    // console.log("index: ", index);
-    // console.log("price: ", m_price);
-    // console.log("stat: ", m_stat);
-    // console.log("size: ", m_size);
-    // console.log("bedrooms: ", m_bedrooms);
-    // console.log("bathrooms: ", m_bathrooms);
-    // console.log("amenities: ", m_amenities);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.isReady]);

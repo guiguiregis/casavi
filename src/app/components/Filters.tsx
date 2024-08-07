@@ -106,16 +106,15 @@ const Filters: FC<FilterProps> = (props) => {
   const [_status, set_Status] = React.useState(status);
   const [_rentalOptions, set_RentalOptions] = React.useState("");
   const [_type, set_Type] = React.useState(type);
-  const [price, setPrice] = React.useState([0, 100]);
+  const [price, setPrice] = React.useState([0]);
   const [_priceRange, set_PriceRange] = React.useState(priceRange);
-  const [size, setSize] = React.useState([0, 100]);
+  const [size, setSize] = React.useState([0]);
   const [_sizeRange, set_SizeRange] = React.useState(sizeRange);
   const [_stat, set_Stat] = React.useState(stat);
   const [_bedrooms, set_Bedrooms] = React.useState(bedrooms);
   const [_bathrooms, set_Bathrooms] = React.useState(bathrooms);
-  const [_selectedAmenities, set_SelectedAmenities] = React.useState<string[]>(
-    selectedAmenities
-  );
+  const [_selectedAmenities, set_SelectedAmenities] =
+    React.useState<string[]>(selectedAmenities);
   const [_customAmenity, set_CustomAmenity] = React.useState("");
   const [amenities, setAmenities] = React.useState([
     "Free Parking",
@@ -162,19 +161,21 @@ const Filters: FC<FilterProps> = (props) => {
       setOpenFilter(inOpen);
     };
 
-  const handlePriceChange = (event: any, newValue: any) => {
-    setPrice(newValue);
+  const handlePriceChange = (event: any) => {
+    const value = event.target.value;
+    setPrice(value);
     set_PriceRange([
-      mapSliderValueToPrice(newValue[0]),
-      mapSliderValueToPrice(newValue[1]),
+      0,
+      value,
     ]);
   };
 
-  const handleSizeChange = (event: any, newValue: any) => {
-    setSize(newValue);
+  const handleSizeChange = (event: any) => {
+    const value = event.target.value;
+    setSize(value);
     set_SizeRange([
-      mapSliderValueToSize(newValue[0]),
-      mapSliderValueToSize(newValue[1]),
+      0,
+      value
     ]);
   };
 
@@ -203,39 +204,39 @@ const Filters: FC<FilterProps> = (props) => {
 
   const applyFilters = () => {
     let updatedFilterCount = 0;
-    if(_status !== ""){
+    if (_status !== "") {
       updatedFilterCount++;
     }
     setStatus(_status);
-    if(_rentalOptions !== ""){
+    if (_rentalOptions !== "") {
       updatedFilterCount++;
     }
     setRentalOptions(_rentalOptions);
-    if(_type !== ""){
+    if (_type !== "") {
       updatedFilterCount++;
     }
     setType(_type);
-    if(_priceRange[0] !== 100000 || _priceRange[1] !== 500000){
+    if (_priceRange[0] > 0) {
       updatedFilterCount++;
     }
     setPriceRange(_priceRange);
-    if(_sizeRange[0] !== 100 || _sizeRange[1] !== 6900){
+    if (_sizeRange[0] > 1) {
       updatedFilterCount++;
     }
     setSizeRange(_sizeRange);
-    if(_stat !== ""){
+    if (_stat !== "") {
       updatedFilterCount++;
     }
     setStat(_stat);
-    if(_bedrooms > 0){
+    if (_bedrooms > 0) {
       updatedFilterCount++;
     }
     setBedrooms(_bedrooms);
-    if(_bathrooms > 0){
+    if (_bathrooms > 0) {
       updatedFilterCount++;
     }
     setBathrooms(_bathrooms);
-    if(_selectedAmenities.length > 0){
+    if (_selectedAmenities.length > 0) {
       updatedFilterCount++;
     }
     setSelectedAmenities(_selectedAmenities);
@@ -258,7 +259,6 @@ const Filters: FC<FilterProps> = (props) => {
         sx={{
           flexGrow: 1,
           mt: "80px",
-          //overflowX: "hidden",
           boxShadow: "none",
           backgroundColor: "#f8f5f5",
           width: "100%",
@@ -327,17 +327,11 @@ const Filters: FC<FilterProps> = (props) => {
                     scrollSnapAlign: "start",
                   }}
                 >
-                  <Skeleton
-                    
-                    variant="circular"
-                    width={40}
-                    loading={loading}
-                  >
+                  <Skeleton variant="circular" width={40} loading={loading}>
                     {filter.icon}
                   </Skeleton>
                   {/* <Skeleton key={i} variant="text" width={50} loading={loading}> */}
                   <Skeleton
-                    
                     variant="rectangular"
                     width={50}
                     sx={{ borderRadius: "8px" }}
@@ -373,30 +367,34 @@ const Filters: FC<FilterProps> = (props) => {
           >
             <Button
               startDecorator={
-                <Badge size="md" badgeContent={filterCount} invisible={filterCount>0?false:true}
-                // anchorOrigin={{
-                //   vertical: 'top',
-                //   horizontal: 'left',
-                // }}
-                badgeInset="-8% -220%"
-                slotProps={{
-                  badge: {
-                    sx: {
-                      bgcolor: "#7b6cd8",
-                      color: "white",
+                <Badge
+                  size="md"
+                  badgeContent={filterCount}
+                  invisible={filterCount > 0 ? false : true}
+                  // anchorOrigin={{
+                  //   vertical: 'top',
+                  //   horizontal: 'left',
+                  // }}
+                  badgeInset="-8% -220%"
+                  slotProps={{
+                    badge: {
+                      sx: {
+                        bgcolor: "#7b6cd8",
+                        color: "white",
+                      },
                     },
-                  },
-                }}
+                  }}
                 >
                   <TuneIcon />
                 </Badge>
-            }
+              }
               sx={{
                 mx: 3,
                 mb: 0.6,
                 height: 40,
                 backgroundColor: "#f8f5f5",
-                border: filterCount > 0 ? "2px solid #7b6cd8" : "1px solid #A2A0B0",
+                border:
+                  filterCount > 0 ? "2px solid #7b6cd8" : "1px solid #A2A0B0",
                 color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
                 "&:hover": {
                   backgroundColor: "#7b6cd8",
@@ -436,7 +434,6 @@ const Filters: FC<FilterProps> = (props) => {
           <DialogTitle>Filters</DialogTitle>
           <Divider inset="none" />
           <DialogContent sx={{ gap: 2 }}>
-
             <FormControl>
               <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
                 Property Selling Status
@@ -467,7 +464,7 @@ const Filters: FC<FilterProps> = (props) => {
                       name: "For Rent",
                       icon: <ApartmentRoundedIcon />,
                     },
-                  ].map((item,index) => (
+                  ].map((item, index) => (
                     <Card
                       key={index}
                       sx={{
@@ -545,7 +542,7 @@ const Filters: FC<FilterProps> = (props) => {
                           name: "Temporary Vacation Rental",
                           icon: <MeetingRoomRoundedIcon />,
                         },
-                      ].map((item,index) => (
+                      ].map((item, index) => (
                         <Card
                           key={index}
                           sx={{
@@ -610,7 +607,7 @@ const Filters: FC<FilterProps> = (props) => {
                     gap: 1.5,
                   }}
                 >
-                  {filters.map((item,index) => (
+                  {filters.map((item, index) => (
                     <Card
                       key={index}
                       sx={{
@@ -657,78 +654,6 @@ const Filters: FC<FilterProps> = (props) => {
             </FormControl>
 
             <FormControl>
-              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
-                Price
-              </FormLabel>
-              <Box
-                sx={{
-                  display: "flex",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
-
-                  alignItems: "flex-start",
-                  justifyContent: "center",
-                  flexDirection: "column",
-                  mx: 3,
-                }}
-              >
-                <Typography>
-                  {`Price range: ${mapSliderValueToPrice(
-                    price[0]
-                  )} USD - ${mapSliderValueToPrice(price[1])} USD`}
-                </Typography>
-                <Slider
-                  getAriaLabel={() => "Price range"}
-                  defaultValue={[10, 20]}
-                  value={price}
-                  marks={[
-                    {
-                      value: 0,
-                      label: "USD 100 000",
-                    },
-                    {
-                      value: 100,
-                      label: "USD 500 000",
-                    },
-                  ]}
-                  onChange={handlePriceChange}
-                  getAriaValueText={valueText}
-                  sx={{
-                    color: "#7b6cd8",
-                    [`& [style*="left:0%"], & [style*="left: 0%"]`]: {
-                      [`&.${sliderClasses.markLabel}`]: {
-                        transform: "none",
-                      },
-                      [`& .${sliderClasses.valueLabel}`]: {
-                        left: "calc(var(--Slider-thumbSize) / 2)",
-                        borderBottomLeftRadius: 0,
-                        "&::before": {
-                          left: 0,
-                          transform: "translateY(100%)",
-                          borderLeftColor: "currentColor",
-                        },
-                      },
-                    },
-                    [`& [style*="left:100%"], & [style*="left: 100%"]`]: {
-                      [`&.${sliderClasses.markLabel}`]: {
-                        transform: "translateX(-100%)",
-                      },
-                      [`& .${sliderClasses.valueLabel}`]: {
-                        right: "calc(var(--Slider-thumbSize) / 2)",
-                        borderBottomRightRadius: 0,
-                        "&::before": {
-                          left: "initial",
-                          right: 0,
-                          transform: "translateY(100%)",
-                          borderRightColor: "currentColor",
-                        },
-                      },
-                    },
-                  }}
-                />
-              </Box>
-            </FormControl>
-
-            <FormControl>
               <FormLabel
                 sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
               >
@@ -763,7 +688,7 @@ const Filters: FC<FilterProps> = (props) => {
                       name: "Living",
                       icon: <MeetingRoomRoundedIcon />,
                     },
-                  ].map((item,index) => (
+                  ].map((item, index) => (
                     <Card
                       key={index}
                       sx={{
@@ -806,6 +731,41 @@ const Filters: FC<FilterProps> = (props) => {
               </RadioGroup>
             </FormControl>
 
+            <Box sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 2,
+              justifyContent: "space-between",
+            }}>
+            <FormControl>
+              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+                Price
+              </FormLabel>
+              <Box
+                sx={{
+                  display: "flex",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
+                  width: "100%", 
+                  alignItems: "flex-start",
+                  justifyContent: "center",
+                  flexDirection: "column",
+                  //mx: 3,
+                }}
+              >
+                <TextField
+                  value={price}
+                  onChange={handlePriceChange}
+                  placeholder="Enter maximum price"
+                  type="number"
+                  InputProps={{
+                    //startAdornment: <span>$</span>,
+                    inputProps: { min: 0 },
+                  }}
+                  sx={{ width: "100%" }}
+                />
+              </Box>
+            </FormControl>
+
             <FormControl>
               <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
                 Size
@@ -814,69 +774,27 @@ const Filters: FC<FilterProps> = (props) => {
                 sx={{
                   display: "flex",
                   gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
-
+                  width: "100%",
                   alignItems: "flex-start",
                   justifyContent: "center",
                   flexDirection: "column",
-                  mx: 3,
+                  //mx: 3,
                 }}
               >
-                <Typography>
-                  {`Size range: ${mapSliderValueToSize(
-                    size[0]
-                  )}m2 - ${mapSliderValueToSize(size[1])}m2`}
-                </Typography>
-                <Slider
-                  getAriaLabel={() => "Size range"}
-                  defaultValue={[0, 100]}
+                <TextField
                   value={size}
-                  marks={[
-                    {
-                      value: 0,
-                      label: "100m2",
-                    },
-                    {
-                      value: 100,
-                      label: "6900m2",
-                    },
-                  ]}
                   onChange={handleSizeChange}
-                  getAriaValueText={valueText}
-                  sx={{
-                    color: "#7b6cd8",
-                    [`& [style*="left:0%"], & [style*="left: 0%"]`]: {
-                      [`&.${sliderClasses.markLabel}`]: {
-                        transform: "none",
-                      },
-                      [`& .${sliderClasses.valueLabel}`]: {
-                        left: "calc(var(--Slider-thumbSize) / 2)",
-                        borderBottomLeftRadius: 0,
-                        "&::before": {
-                          left: 0,
-                          transform: "translateY(100%)",
-                          borderLeftColor: "currentColor",
-                        },
-                      },
-                    },
-                    [`& [style*="left:100%"], & [style*="left: 100%"]`]: {
-                      [`&.${sliderClasses.markLabel}`]: {
-                        transform: "translateX(-100%)",
-                      },
-                      [`& .${sliderClasses.valueLabel}`]: {
-                        right: "calc(var(--Slider-thumbSize) / 2)",
-                        borderBottomRightRadius: 0,
-                        "&::before": {
-                          left: "initial",
-                          right: 0,
-                          transform: "translateY(100%)",
-                          borderRightColor: "currentColor",
-                        },
-                      },
-                    },
+                  placeholder="Enter Size"
+                  type="number"
+                  InputProps={{
+          
+                    inputProps: { min: 0 },
                   }}
+                  sx={{ width: "100%" }}
                 />
               </Box>
             </FormControl>
+            </Box>
 
             <FormControl>
               <FormLabel
@@ -928,7 +846,7 @@ const Filters: FC<FilterProps> = (props) => {
                       qty: "6",
                       icon: <HotelRoundedIcon />,
                     },
-                  ].map((item,index) => (
+                  ].map((item, index) => (
                     <Card
                       key={index}
                       sx={{
@@ -1025,7 +943,7 @@ const Filters: FC<FilterProps> = (props) => {
                       qty: "6",
                       icon: <HotelRoundedIcon />,
                     },
-                  ].map((item,index) => (
+                  ].map((item, index) => (
                     <Card
                       key={index}
                       sx={{
@@ -1099,7 +1017,7 @@ const Filters: FC<FilterProps> = (props) => {
                 }}
                 renderValue={(selected) => (
                   <Box sx={{ display: "flex", flexWrap: "wrap" }}>
-                    {(selected as unknown as string[]).map((amenity,index) => (
+                    {(selected as unknown as string[]).map((amenity, index) => (
                       <Chip
                         key={index}
                         size="sm"
@@ -1113,7 +1031,7 @@ const Filters: FC<FilterProps> = (props) => {
                   </Box>
                 )}
               >
-                {amenities.map((amenity,index) => (
+                {amenities.map((amenity, index) => (
                   <MenuItem key={index} value={amenity}>
                     {amenity}
                   </MenuItem>
@@ -1136,7 +1054,6 @@ const Filters: FC<FilterProps> = (props) => {
                 />
               )}
             </FormControl>
-            
           </DialogContent>
           <Divider sx={{ mt: "auto" }} />
           <Stack
@@ -1166,12 +1083,12 @@ const Filters: FC<FilterProps> = (props) => {
                 set_Bedrooms(0);
                 set_Bathrooms(0);
                 setBathrooms(0);
-                setPrice([0, 100]);
-                setSize([0, 100]);
-                setPriceRange([100000, 500000]);
-                setSizeRange([100, 6900]);
-                set_PriceRange([100000, 500000]);
-                set_SizeRange([100, 6900]);
+                setPrice([0]);
+                setSize([0]);
+                setPriceRange([0]);
+                setSizeRange([0]);
+                set_PriceRange([0]);
+                set_SizeRange([0]);
                 setStatus("");
                 set_Status("");
                 setStat("");

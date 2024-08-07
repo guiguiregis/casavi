@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useRef, useEffect, use } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Box, TextField } from "@mui/material";
-import { useJsApiLoader } from "@react-google-maps/api";
+import { useJsApiLoader, Autocomplete } from "@react-google-maps/api";
 import { Library } from "@googlemaps/js-api-loader";
 
 const libraries: Library[] = ["places"];
@@ -16,127 +16,10 @@ const greyMapStyle = [
     elementType: "labels.icon",
     stylers: [{ visibility: "off" }],
   },
-  // {
-  //   elementType: "geometry",
-  //   stylers: [{ color: "#ebe3cd" }],
-  // },
   {
     elementType: "labels.text.fill",
     stylers: [{ color: "#7b6cd8" }],
   },
-//   {
-//     elementType: "labels.text.stroke",
-//     stylers: [{ color: "#f5f1e6" }],
-//   },
-  // {
-  //   featureType: "administrative",
-  //   elementType: "geometry.stroke",
-  //   stylers: [{ color: "#c9b2a6" }],
-  // },
-  // {
-  //   featureType: "administrative.land_parcel",
-  //   elementType: "geometry.stroke",
-  //   stylers: [{ color: "#dcd2be" }],
-  // },
-  // {
-  //   featureType: "administrative.land_parcel",
-  //   elementType: "labels.text.fill",
-  //   stylers: [{ color: "#ae9e90" }],
-  // },
-  // {
-  //   featureType: "landscape.natural",
-  //   elementType: "geometry",
-  //   stylers: [{ color: "#dfd2ae" }],
-  // },
-//   {
-//     featureType: "poi",
-//     elementType: "geometry",
-//     stylers: [{ color: "#e3dfff" }],
-//   },
-  // {
-  //   featureType: "poi",
-  //   elementType: "labels.text.fill",
-  //   stylers: [{ color: "#93817c" }],
-  // },
-  // {
-  //   featureType: "poi.business",
-  //   stylers: [{ visibility: "off" }],
-  // },
-  // {
-  //   featureType: "poi.park",
-  //   elementType: "geometry.fill",
-  //   stylers: [{ color: "#a5b076" }],
-  // },
-  // {
-  //   featureType: "poi.park",
-  //   elementType: "labels.text.fill",
-  //   stylers: [{ color: "#447530" }],
-  // },
-//   {
-//     featureType: "road",
-//     elementType: "geometry",
-//     stylers: [{ color: "#7b6cd8" }],
-//   },
-  // {
-  //   featureType: "road.arterial",
-  //   elementType: "geometry",
-  //   stylers: [{ color: "#fdfcf8" }],
-  // },
-  // {
-  //   featureType: "road.highway",
-  //   elementType: "geometry",
-  //   stylers: [{ color: "#f8c967" }],
-  // },
-  // {
-  //   featureType: "road.highway",
-  //   elementType: "geometry.stroke",
-  //   stylers: [{ color: "#e9bc62" }],
-  // },
-  // {
-  //   featureType: "road.highway.controlled_access",
-  //   elementType: "geometry",
-  //   stylers: [{ color: "#e98d58" }],
-  // },
-  // {
-  //   featureType: "road.highway.controlled_access",
-  //   elementType: "geometry.stroke",
-  //   stylers: [{ color: "#db8555" }],
-  // },
-  // {
-  //   featureType: "road.local",
-  //   elementType: "labels.text.fill",
-  //   stylers: [{ color: "#806b63" }],
-  // },
-  // {
-  //   featureType: "transit.line",
-  //   elementType: "geometry",
-  //   stylers: [{ color: "#dfd2ae" }],
-  // },
-  // {
-  //   featureType: "transit.line",
-  //   elementType: "labels.text.fill",
-  //   stylers: [{ color: "#8f7d77" }],
-  // },
-  // {
-  //   featureType: "transit.line",
-  //   elementType: "labels.text.stroke",
-  //   stylers: [{ color: "#ebe3cd" }],
-  // },
-  // {
-  //   featureType: "transit.station",
-  //   elementType: "geometry",
-  //   stylers: [{ color: "#dfd2ae" }],
-  // },
-  // {
-  //   featureType: "water",
-  //   elementType: "geometry.fill",
-  //   stylers: [{ color: "#b9d3c2" }],
-  // },
-  // {
-  //   featureType: "water",
-  //   elementType: "labels.text.fill",
-  //   stylers: [{ color: "#92998d" }],
-  // },
 ];
 
 const CustomAutocomplete = ({
@@ -148,11 +31,13 @@ const CustomAutocomplete = ({
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
   const [zip, setZip] = useState("");
+  const [country, setCountry] = useState("");
   const [fullAddress, setFullAddress] = useState("");
 
   const mapRef = useRef<HTMLDivElement | null>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [marker, setMarker] = useState<google.maps.Marker | null>(null);
+  const countryAutocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
 
   const geocoder = useRef<google.maps.Geocoder | null>(null);
   const defaultGeolocation = { lat: 18.483402, lng: -69.929611 };
@@ -183,7 +68,6 @@ const CustomAutocomplete = ({
         });
         setMarker(markerInstance);
 
-        // Add click event listener to the map
         mapInstance.addListener("click", (event: google.maps.MapMouseEvent) => {
           const location = event.latLng;
           if (location) {
@@ -195,14 +79,12 @@ const CustomAutocomplete = ({
             markerInstance.setPosition(newLocation);
             markerInstance.setVisible(true);
 
-            // Reverse geocoding to get address details
             geocoder.current?.geocode(
               { location: newLocation },
               (results, status) => {
                 if (status === "OK" && results && results[0]) {
                   const addressComponents = results[0].address_components;
-                  const newAddress =
-                    extractAddressComponents(addressComponents);
+                  const newAddress = extractAddressComponents(addressComponents);
                   setAddress(newAddress);
                   setFullAddress(results[0].formatted_address);
                 } else {
@@ -213,22 +95,43 @@ const CustomAutocomplete = ({
           }
         });
       }
+
+      if (countryAutocompleteRef.current) {
+        countryAutocompleteRef.current = new window.google.maps.places.Autocomplete(
+          document.getElementById("country-autocomplete"),
+          {
+            types: ["(regions)"],
+            componentRestrictions: { country: [] },
+          }
+        );
+        countryAutocompleteRef.current.addListener("place_changed", () => {
+          const place = countryAutocompleteRef.current?.getPlace();
+          if (place && place.address_components) {
+            const countryComponent = place.address_components.find(
+              (component) => component.types.includes("country")
+            );
+            if (countryComponent) {
+              setCountry(countryComponent.long_name);
+            }
+          }
+        });
+      }
     }
   }, [isLoaded]);
 
-  const extractAddressComponents = (
-    components: google.maps.GeocoderAddressComponent[]
-  ) => {
+  const extractAddressComponents = (components: google.maps.GeocoderAddressComponent[]) => {
     const address: {
       street: string;
       city: string;
       state: string;
       zip: string;
+      country: string;
     } = {
       street: "",
       city: "",
       state: "",
       zip: "",
+      country: "",
     };
 
     components.forEach((component) => {
@@ -247,19 +150,23 @@ const CustomAutocomplete = ({
       if (component.types.includes("postal_code")) {
         address.zip = component.long_name;
       }
+      if (component.types.includes("country")) {
+        address.country = component.long_name;
+      }
     });
 
     setStreet(address.street);
     setCity(address.city);
     setState(address.state);
     setZip(address.zip);
+    setCountry(address.country);
 
     return address;
   };
 
   useEffect(() => {
-    if (street || city || state || zip) {
-      const address = `${street}, ${city}, ${state}, ${zip}, Dominican Republic`;
+    if (street || city || state || zip || country) {
+      const address = `${street}, ${city}, ${state}, ${zip}, ${country}`;
       setFullAddress(address);
 
       if (geocoder.current) {
@@ -287,7 +194,7 @@ const CustomAutocomplete = ({
               city,
               state,
               zip,
-              country: "Dominican Republic",
+              country,
             });
           } else {
             console.error("Geocoding failed: ", status);
@@ -295,17 +202,18 @@ const CustomAutocomplete = ({
         });
       }
     }
-  }, [street, city, state, zip, map, marker, setGeolocation, setAddress]);
+  }, [street, city, state, zip, country, map, marker, setGeolocation, setAddress]);
 
   useEffect(() => {
     if (
-      (geolocation.lat === defaultGeolocation.lat &&
-        geolocation.lng === defaultGeolocation.lng) 
+      geolocation.lat === defaultGeolocation.lat &&
+      geolocation.lng === defaultGeolocation.lng
     ) {
       setStreet("");
       setCity("");
       setState("");
       setZip("");
+      setCountry("");
       setFullAddress("");
     }
   }, [geolocation]);
@@ -340,18 +248,27 @@ const CustomAutocomplete = ({
         />
         <TextField
           fullWidth
-          required
+          //required
           label="State"
           value={state}
           onChange={(e) => setState(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
         />
         <TextField
-          required
           fullWidth
+          
           label="Zip Code"
           value={zip}
           onChange={(e) => setZip(e.target.value)}
+          style={{ marginBottom: "0.5rem" }}
+        />
+        <TextField
+          fullWidth
+          required
+          label="Country"
+          id="country-autocomplete"
+          value={country}
+          onChange={(e) => setCountry(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
         />
       </Box>

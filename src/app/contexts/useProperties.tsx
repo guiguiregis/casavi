@@ -99,18 +99,16 @@ const useProperties = ({
           else queryProperty = queryProperty.eq("bathrooms", bathrooms);
         }
 
-        if ((priceRange ?? []).length > 0) {
-          //console.log("priceRange", priceRange);
-          queryProperty = queryProperty.or(`price->>0.gte.${priceRange![0]}`);
-          queryProperty = queryProperty.or(`price->>0.lte.${priceRange![1]}`);
-        }
+        // if ((priceRange ?? []).length > 0) {
+        //   //console.log("priceRange", priceRange);
+        //   queryProperty = queryProperty.or(`price->>0.lte.${priceRange![0]}`);
+        // }
 
-        if ((sizeRange ?? []).length > 0) {
-          //console.log("sizeRange", sizeRange);
-          queryProperty = queryProperty
-            .gte("size", sizeRange![0])
-            .lte("size", sizeRange![1]);
-        }
+        // if ((sizeRange ?? []).length > 0) {
+        //   //console.log("sizeRange", sizeRange);
+        //   queryProperty = queryProperty
+        //     .lte("size", sizeRange![0]);
+        // }
 
         if (selectedAmenities && selectedAmenities.length > 0) {
           //console.log("selectedAmenities", selectedAmenities);
@@ -119,6 +117,8 @@ const useProperties = ({
             selectedAmenities
           );
         }
+
+        queryProperty = queryProperty.eq("draft", false);
 
       const { data, error, count }: any = await queryProperty;
 
