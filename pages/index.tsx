@@ -363,9 +363,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       lat: property.geolocation?.lat,
       lng: property.geolocation?.lng,
     };
-  }
-  );
-
+  });
 
   const matches = useMediaQuery("(max-width:768px)");
 
@@ -552,7 +550,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             )}
           </Box>
 
-          {showMap && !AddProperty && (
+          {showMap && (
             <Box
               sx={{
                 minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "35%" },
@@ -586,15 +584,13 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               >
                 {/* <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} size="large" /> */}
                 <GoogleMap
-                  markers={
-                    properties.map((mark:any) => {
-                      return {
-                        lat: mark.geolocation?.lat,
-                        lng: mark.geolocation?.lng,
-                      };
-                    })
-                  }
-                  mapHeight={matches ? '100%' : "calc(100vh - 150px)"}
+                  markers={properties.map((mark: any) => {
+                    return {
+                      lat: mark.geolocation?.lat,
+                      lng: mark.geolocation?.lng,
+                    };
+                  })}
+                  mapHeight={matches ? "100%" : "calc(100vh - 150px)"}
                   mapWidth={"100%"}
                 />
               </Skeleton>
@@ -636,6 +632,10 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             <Fab
               variant="extended"
               onClick={() => {
+                //setShowMap(false);
+                // setTimeout(() => {
+                //   setAddPropertyModal(true);
+                // }, 2000);
                 setAddPropertyModal(!AddProperty);
               }}
               sx={{
@@ -645,7 +645,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 backgroundColor: "#7b6cd8",
               }}
             >
-              {/* <MapIcon sx={{ ml: 1 }} /> */}
               <Typography
                 sx={{
                   color: "white",
@@ -678,7 +677,13 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
         <AddPropertyModal
           open={AddProperty}
           filters={filters}
-          onClose={() => setAddPropertyModal(false)}
+          onClose={() => {
+            setAddPropertyModal(false);
+            //setShowMap(true)
+            // setTimeout(() => {
+            //   setShowMap(true)
+            // }, 1000)
+          }}
           companies={companies}
           user={profile}
         />

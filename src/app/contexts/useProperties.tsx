@@ -126,7 +126,7 @@ const useProperties = ({
         setError(error);
         setLoading(false);
       } else {
-        //console.log("data", Math.ceil(count / limit), data);
+        //console.log("data", data);
 
         setProperties(data);
         if(!property && limit && page && setTotalPages)

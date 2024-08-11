@@ -8,6 +8,7 @@ import { AuthProvider } from "@/app/contexts/AuthContext";
 import { useRouter } from "next/router";
 import { useMediaQuery } from "@mui/material";
 import { SearchProvider } from "@/app/contexts/SearchContext";
+import { GoogleMapsProvider } from "@/app/contexts/GoogleMapsProvider";
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const matches = useMediaQuery("(max-width:950px)");
@@ -15,6 +16,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 
   return (
     <AuthProvider>
+      <GoogleMapsProvider>
       <SearchProvider>
         {/* <Head>
           <title>Casavi test</title>
@@ -28,6 +30,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           <Component {...pageProps} />
         </main>
       </SearchProvider>
+      </GoogleMapsProvider>
     </AuthProvider>
   );
 }

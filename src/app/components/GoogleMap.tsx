@@ -1,6 +1,6 @@
-// components/GoogleMap.tsx
 import React, { useMemo } from 'react';
-import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
+import { GoogleMap, LoadScript, Marker, useJsApiLoader } from '@react-google-maps/api';
+import { useGoogleMaps } from '../contexts/GoogleMapsProvider';
 
 interface MarkerData {
   lat: number;
@@ -19,8 +19,10 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
     height: mapHeight,
   };
 
+  const { isLoaded, loadError } = useGoogleMaps();
+
   const { center, zoom } = useMemo(() => {
-    if (markers.length === 0) {
+    if (!isLoaded || markers.length === 0) {
       return { center: { lat: 0, lng: 0 }, zoom: 2 };
     }
 
@@ -28,7 +30,6 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
       return { center: { lat: markers[0].lat, lng: markers[0].lng }, zoom: 15 };
     }
 
-    // For multiple markers, calculate bounds and derive center and zoom level
     let bounds = new window.google.maps.LatLngBounds();
     markers.forEach((marker) => {
       bounds.extend(new window.google.maps.LatLng(marker.lat, marker.lng));
@@ -39,7 +40,6 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
       lng: bounds.getCenter().lng(),
     };
 
-    // Calculate appropriate zoom level based on bounds
     const getZoomLevel = () => {
       const WORLD_DIM = { height: 256, width: 256 };
       const ZOOM_MAX = 21;
@@ -70,28 +70,29 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
     const calculatedZoom = getZoomLevel();
 
     return { center: calculatedCenter, zoom: calculatedZoom };
-  }, [markers]);
+  }, [markers, isLoaded]);
+
+  if (loadError) return <div>Error loading maps</div>;
+  if (!isLoaded) return <div>Loading...</div>;
 
   return (
-    <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}>
-      <GoogleMap
-        mapContainerStyle={mapContainerStyle}
-        center={center}
-        zoom={zoom}
-        options={{
-          disableDefaultUI: true,
-          clickableIcons: false,
-          draggable: false,
-          zoomControl: false,
-          scrollwheel: false,
-          gestureHandling: 'none',
-        }}
-      >
-        {markers.map((marker,index) => (
-          <Marker key={index} position={{ lat: marker.lat, lng: marker.lng }} />
-        ))}
-      </GoogleMap>
-    </LoadScript>
+    <GoogleMap
+      mapContainerStyle={mapContainerStyle}
+      center={center}
+      zoom={zoom}
+      options={{
+        disableDefaultUI: true,
+        clickableIcons: false,
+        draggable: false,
+        zoomControl: false,
+        scrollwheel: false,
+        gestureHandling: 'none',
+      }}
+    >
+      {markers.map((marker, index) => (
+        <Marker key={index} position={{ lat: marker.lat, lng: marker.lng }} />
+      ))}
+    </GoogleMap>
   );
 };
 

@@ -89,7 +89,7 @@ export default function PropertyCard({
       <Link href={`/property/${property.id}`} passHref>
         <Card
           variant="solid"
-          sx={{ width: "auto", backgroundColor: "white", textDecoration: "none" }}
+          sx={{ width: "auto", backgroundColor: "white", textDecoration: "none", padding: 1.5 }}
           component="a"
         >
           <AspectRatio ratio="1">

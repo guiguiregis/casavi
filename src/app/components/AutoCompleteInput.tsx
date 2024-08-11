@@ -1,8 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useRef, useEffect } from "react";
 import { Box, TextField } from "@mui/material";
-import { useJsApiLoader, Autocomplete } from "@react-google-maps/api";
+//import { useJsApiLoader, Autocomplete as GoogleAutocomplete } from "@react-google-maps/api";
 import { Library } from "@googlemaps/js-api-loader";
+import { useGoogleMaps } from "../contexts/GoogleMapsProvider";
 
 const libraries: Library[] = ["places"];
 
@@ -26,7 +27,11 @@ const CustomAutocomplete = ({
   setAddress,
   geolocation,
   setGeolocation,
-}: any) => {
+}: {
+  setAddress: (address: any) => void;
+  geolocation: { lat: number; lng: number };
+  setGeolocation: (location: { lat: number; lng: number }) => void;
+}) => {
   const [street, setStreet] = useState("");
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
@@ -37,17 +42,16 @@ const CustomAutocomplete = ({
   const mapRef = useRef<HTMLDivElement | null>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [marker, setMarker] = useState<google.maps.Marker | null>(null);
+
+  const streetAutocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
   const countryAutocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
 
   const geocoder = useRef<google.maps.Geocoder | null>(null);
   const defaultGeolocation = { lat: 18.483402, lng: -69.929611 };
-  const { isLoaded, loadError } = useJsApiLoader({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
-    libraries,
-  });
+  const { isLoaded, loadError } = useGoogleMaps();
 
   useEffect(() => {
-    if (isLoaded && window.google) {
+    if (isLoaded && window.google && mapRef.current) {
       geocoder.current = new window.google.maps.Geocoder();
 
       if (mapRef.current) {
@@ -96,12 +100,30 @@ const CustomAutocomplete = ({
         });
       }
 
-      if (countryAutocompleteRef.current) {
+      // Street Address Autocomplete
+      if (streetAutocompleteRef.current === null) {
+        streetAutocompleteRef.current = new window.google.maps.places.Autocomplete(
+          document.getElementById("street-address") as HTMLInputElement,
+          {
+            types: ["address"],
+          }
+        );
+        streetAutocompleteRef.current.addListener("place_changed", () => {
+          const place = streetAutocompleteRef.current?.getPlace();
+          if (place && place.address_components) {
+            const newAddress = extractAddressComponents(place.address_components);
+            setAddress(newAddress);
+            setFullAddress(place.formatted_address || "");
+          }
+        });
+      }
+
+      // Country Autocomplete
+      if (countryAutocompleteRef.current === null) {
         countryAutocompleteRef.current = new window.google.maps.places.Autocomplete(
           document.getElementById("country-autocomplete") as HTMLInputElement,
           {
             types: ["(regions)"],
-            componentRestrictions: { country: [] },
           }
         );
         countryAutocompleteRef.current.addListener("place_changed", () => {
@@ -139,7 +161,7 @@ const CustomAutocomplete = ({
         address.street = `${component.long_name} ${address.street}`;
       }
       if (component.types.includes("route")) {
-        address.street += component.long_name;
+        address.street += ` ${component.long_name}`;
       }
       if (component.types.includes("locality")) {
         address.city = component.long_name;
@@ -234,6 +256,7 @@ const CustomAutocomplete = ({
           fullWidth
           required
           label="Street Address"
+          id="street-address"
           value={street}
           onChange={(e) => setStreet(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
@@ -248,7 +271,6 @@ const CustomAutocomplete = ({
         />
         <TextField
           fullWidth
-          //required
           label="State"
           value={state}
           onChange={(e) => setState(e.target.value)}
@@ -256,7 +278,6 @@ const CustomAutocomplete = ({
         />
         <TextField
           fullWidth
-          
           label="Zip Code"
           value={zip}
           onChange={(e) => setZip(e.target.value)}

@@ -28,6 +28,7 @@ const SearchContext = createContext({
   setCustomAmenity: (_query: string) => {},
   filterCount: 0,
   setFilterCount: (_query: number) => {},
+  searchResults: [],
 });
 
 export const useSearch = () => useContext(SearchContext);
@@ -49,6 +50,7 @@ export const SearchProvider = ({ children }: { children: React.ReactNode }) => {
   );
   const [customAmenity, setCustomAmenity] = React.useState("");
   const [filterCount, setFilterCount] = React.useState(0);
+  const [searchResults, setSearchResults] = React.useState([]);
 
   return (
     <SearchContext.Provider
@@ -79,6 +81,7 @@ export const SearchProvider = ({ children }: { children: React.ReactNode }) => {
         setCustomAmenity,
         filterCount,
         setFilterCount,
+        searchResults,
       }}
     >
       {children}
