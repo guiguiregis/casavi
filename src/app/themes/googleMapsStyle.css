@@ -1,0 +1,9 @@
+.google-map-container .gm-style .gmnoprint, 
+.google-map-container .gm-style .gmnoprint a, 
+.google-map-container .gm-style .gm-style-cc {
+  display: none !important;
+}
+
+.google-map-container .gm-style .gmnoprint div {
+  display: none !important;
+}

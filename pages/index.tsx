@@ -189,7 +189,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ].id,
     index,
     setTotalPages,
-    query: '',//searchQuery,
+    query: "", //searchQuery,
     _query: query,
     status,
     rentalOptions,
@@ -403,10 +403,10 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           <Box
             sx={{
               width: showMap
-                ? { xs: "100%", sm: "100%", md: "49vw", lg: "70%" }
+                ? { xs: "100%", sm: "100%", md: "49vw", lg: "60%" }
                 : "100%",
               pl: 2,
-              pr: { xs: 0, sm: 0, md: showMap ? 0 : 0, lg: 0 },
+              //pr: { xs: 0, sm: 0, md: showMap ? 0 : 0, lg: 0 },
               pt: 4,
               pb: { xs: 20, sm: 20, md: 5 },
             }}
@@ -485,35 +485,24 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                     width: "100%",
                   }}
                 >
-                  <Grid
-                    container
-                    rowSpacing={4}
-                    columnSpacing={{ xs: 2, md: 2 }}
+                  <Box
                     sx={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: 2,
+                      justifyContent: "flex-start",
                       width: "100%",
                     }}
-                    columns={
-                      showMap
-                        ? { xs: 2, sm: 6, md: 4.5, lg: 5 }
-                        : { xs: 5, sm: 6, md: 6, lg: 12 }
-                    }
                   >
                     {filteredProperties.map((property, index) => (
-                      <Grid
-                        xs={showMap ? 2.2 : 5}
-                        sm={showMap ? 2 : 2}
-                        md={showMap ? 2.15 : 2}
-                        lg={showMap ? 1.5 : 2}
+                      <PropertyCard
                         key={index}
-                      >
-                        <PropertyCard
-                          property={property}
-                          locale={locale}
-                          setOpen={setOpen}
-                        />
-                      </Grid>
+                        property={property}
+                        locale={locale}
+                        setOpen={setOpen}
+                      />
                     ))}
-                  </Grid>
+                  </Box>
                   <Box
                     sx={{ display: "flex", justifyContent: "center", mt: 2 }}
                   >
@@ -553,7 +542,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           {showMap && (
             <Box
               sx={{
-                minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "35%" },
+                minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "48%" },
                 height: {
                   xs: "calc(50vh - 100px)",
                   sm: "calc(50vh - 150px)",
@@ -582,12 +571,15 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 loading={searchLoading}
                 sx={{ opacity: loading ? 0.5 : 1 }} // Conditional opacity based on loading
               >
-                
                 <GoogleMap
                   markers={properties.map((mark: any) => {
                     return {
                       lat: mark.geolocation?.lat,
                       lng: mark.geolocation?.lng,
+                      title: mark.title,
+                      image: mark.images[0].link,
+                      description: mark.description,
+                      property: mark,
                     };
                   })}
                   mapHeight={matches ? "100%" : "calc(100vh - 150px)"}
@@ -596,6 +588,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               </Skeleton>
             </Box>
           )}
+          
           {!loading && (
             <Fab
               variant="extended"
@@ -632,7 +625,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             <Fab
               variant="extended"
               onClick={() => {
-                
                 setAddPropertyModal(!AddProperty);
               }}
               sx={{

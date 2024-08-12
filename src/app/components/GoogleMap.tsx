@@ -1,10 +1,18 @@
-import React, { useMemo } from 'react';
-import { GoogleMap, LoadScript, Marker, useJsApiLoader } from '@react-google-maps/api';
+/* eslint-disable @next/next/no-img-element */
+import React, { useMemo, useState } from 'react';
+import { GoogleMap, InfoWindow, Marker } from '@react-google-maps/api';
 import { useGoogleMaps } from '../contexts/GoogleMapsProvider';
+import { Card, CardMedia, CardContent, Typography, Box, Chip } from '@mui/material';
+import PropertyCard from './PropertyCard';
+import { Property } from '../utils/interfaces';
 
 interface MarkerData {
   lat: number;
   lng: number;
+  title?: string;
+  image?: string;
+  description?: string;
+  property?: Property;
 }
 
 interface GoogleMapProps {
@@ -14,12 +22,52 @@ interface GoogleMapProps {
 }
 
 const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapWidth }) => {
+  const [selectedMarker, setSelectedMarker] = useState<MarkerData | null>(null);
+  
   const mapContainerStyle = {
     width: mapWidth,
     height: mapHeight,
   };
 
   const { isLoaded, loadError } = useGoogleMaps();
+
+  const mapStyles = [
+    {
+      featureType: "administrative.country",
+      elementType: "labels",
+      stylers: [{ visibility: "off" }]
+    },
+    {
+      featureType: "water",
+      elementType: "labels",
+      stylers: [{ visibility: "off" }]
+    },
+    {
+      featureType: "administrative",
+      elementType: "geometry",
+      stylers: [{ visibility: "off" }]
+    },
+    {
+      featureType: "landscape.natural",
+      elementType: "labels",
+      stylers: [{ visibility: "off" }]
+    },
+    {
+      featureType: "road",
+      elementType: "labels",
+      stylers: [{ visibility: "off" }]
+    },
+    {
+      featureType: "poi",
+      elementType: "labels",
+      stylers: [{ visibility: "off" }]
+    },
+    {
+      featureType: "transit",
+      elementType: "labels",
+      stylers: [{ visibility: "off" }]
+    },
+  ];
 
   const { center, zoom } = useMemo(() => {
     if (!isLoaded || markers.length === 0) {
@@ -75,6 +123,14 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
   if (loadError) return <div>Error loading maps</div>;
   if (!isLoaded) return <div>Loading...</div>;
 
+  const handleMarkerClick = (marker: MarkerData) => {
+    setSelectedMarker(marker);
+  };
+
+  const handleCloseInfoWindow = () => {
+    setSelectedMarker(null);
+  };
+
   return (
     <GoogleMap
       mapContainerStyle={mapContainerStyle}
@@ -83,15 +139,61 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
       options={{
         disableDefaultUI: true,
         clickableIcons: false,
-        draggable: false,
-        zoomControl: false,
-        scrollwheel: false,
-        gestureHandling: 'none',
+        draggable: true, // Allow dragging the map
+        zoomControl: true, // Enable zoom controls
+        scrollwheel: true, // Enable zooming with the mouse scroll
+        gestureHandling: 'auto', // Enable gesture handling
+        zoomControlOptions: {
+          position: window.google.maps.ControlPosition.TOP_LEFT, // Position the zoom controls here
+        },
+        styles: mapStyles,
       }}
     >
       {markers.map((marker, index) => (
-        <Marker key={index} position={{ lat: marker.lat, lng: marker.lng }} />
+        <Marker key={index} position={{ lat: marker.lat, lng: marker.lng }} onClick={() => handleMarkerClick(marker)} />
       ))}
+      {selectedMarker && (
+        <InfoWindow
+          position={{ lat: selectedMarker.lat, lng: selectedMarker.lng }}
+          onCloseClick={handleCloseInfoWindow}
+        >
+          {/* <Card sx={{ maxWidth: 245, padding:'0px' }}>
+            <CardMedia
+              component="img"
+              height="140"
+              image={selectedMarker.image}
+              alt={selectedMarker.title}
+            />
+            <CardContent>
+              <Box display="flex" justifyContent="space-between" alignItems="center">
+                <Chip label={`selectedMarker.status`} />
+                
+              </Box>
+              <Typography gutterBottom sx={{
+                fontSize: 16,
+                fontWeight: 500,
+                marginTop: '10px',
+              }}>
+                {selectedMarker.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {`selectedMarker.address`}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                By ABC Realty
+              </Typography>
+              <Typography sx={{
+                fontSize: 16,
+                fontWeight: 500,
+                marginTop: '10px',
+              }}>
+                {`selectedMarker.priceRange`}
+              </Typography>
+            </CardContent>
+          </Card> */}
+          <PropertyCard property={selectedMarker.property} locale={'en'}/>
+        </InfoWindow>
+      )}
     </GoogleMap>
   );
 };
