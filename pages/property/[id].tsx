@@ -297,11 +297,6 @@ const PropertyPage = () => {
     //`https://calendly.com/support-cozey/telephone-en?first_name=${values.firstName}&last_name=${values.lastName}&email=${values.email}&phone_number=1${updatedNumber}&location=1${updatedNumber}`,
   }
 
-  const handleOpenImageModal = (index: SetStateAction<number>) => {
-    setCurrentImageIndex(index);
-    setOpenImageModal(true);
-  };
-
   return (
     <>
       <Head>
