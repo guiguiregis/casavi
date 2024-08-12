@@ -274,7 +274,7 @@ export const faqs = [
 export const tables = {
   users: "Users",
   companies: "Companies",
-  properties: 'Properties_duplicate',
+  properties: 'properties',//'Properties_duplicate',
   invites: "Invites",
   notifications: "notifications",
   plan: "plan",

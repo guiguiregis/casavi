@@ -1,10 +1,22 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useMemo, useState } from 'react';
-import { GoogleMap, InfoWindow, Marker } from '@react-google-maps/api';
-import { useGoogleMaps } from '../contexts/GoogleMapsProvider';
-import { Card, CardMedia, CardContent, Typography, Box, Chip } from '@mui/material';
-import PropertyCard from './PropertyCard';
-import { Property } from '../utils/interfaces';
+import React, { useMemo, useState } from "react";
+import {
+  GoogleMap,
+  InfoWindow,
+  Marker,
+  OverlayView,
+} from "@react-google-maps/api";
+import { useGoogleMaps } from "../contexts/GoogleMapsProvider";
+import {
+  Card,
+  CardMedia,
+  CardContent,
+  Typography,
+  Box,
+  Chip,
+} from "@mui/material";
+import PropertyCard from "./PropertyCard";
+import { Property } from "../utils/interfaces";
 
 interface MarkerData {
   lat: number;
@@ -21,9 +33,13 @@ interface GoogleMapProps {
   mapWidth: string;
 }
 
-const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapWidth }) => {
+const GoogleMapComponent: React.FC<GoogleMapProps> = ({
+  markers,
+  mapHeight,
+  mapWidth,
+}) => {
   const [selectedMarker, setSelectedMarker] = useState<MarkerData | null>(null);
-  
+
   const mapContainerStyle = {
     width: mapWidth,
     height: mapHeight,
@@ -35,37 +51,37 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
     {
       featureType: "administrative.country",
       elementType: "labels",
-      stylers: [{ visibility: "off" }]
+      stylers: [{ visibility: "off" }],
     },
     {
       featureType: "water",
       elementType: "labels",
-      stylers: [{ visibility: "off" }]
+      stylers: [{ visibility: "off" }],
     },
     {
       featureType: "administrative",
       elementType: "geometry",
-      stylers: [{ visibility: "off" }]
+      stylers: [{ visibility: "off" }],
     },
     {
       featureType: "landscape.natural",
       elementType: "labels",
-      stylers: [{ visibility: "off" }]
+      stylers: [{ visibility: "off" }],
     },
     {
       featureType: "road",
       elementType: "labels",
-      stylers: [{ visibility: "off" }]
+      stylers: [{ visibility: "off" }],
     },
     {
       featureType: "poi",
       elementType: "labels",
-      stylers: [{ visibility: "off" }]
+      stylers: [{ visibility: "off" }],
     },
     {
       featureType: "transit",
       elementType: "labels",
-      stylers: [{ visibility: "off" }]
+      stylers: [{ visibility: "off" }],
     },
   ];
 
@@ -93,7 +109,7 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
       const ZOOM_MAX = 21;
 
       const latRad = (lat: number) => {
-        const sin = Math.sin(lat * Math.PI / 180);
+        const sin = Math.sin((lat * Math.PI) / 180);
         const radX2 = Math.log((1 + sin) / (1 - sin)) / 2;
         return Math.max(Math.min(radX2, Math.PI), -Math.PI) / 2;
       };
@@ -131,6 +147,11 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
     setSelectedMarker(null);
   };
 
+  const getPixelPositionOffset = (width: number, height: number) => ({
+    x: 0,
+    y: -30,
+  });
+
   return (
     <GoogleMap
       mapContainerStyle={mapContainerStyle}
@@ -142,7 +163,7 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
         draggable: true, // Allow dragging the map
         zoomControl: true, // Enable zoom controls
         scrollwheel: true, // Enable zooming with the mouse scroll
-        gestureHandling: 'auto', // Enable gesture handling
+        gestureHandling: "auto", // Enable gesture handling
         zoomControlOptions: {
           position: window.google.maps.ControlPosition.TOP_LEFT, // Position the zoom controls here
         },
@@ -150,49 +171,90 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({ markers, mapHeight, mapW
       }}
     >
       {markers.map((marker, index) => (
-        <Marker key={index} position={{ lat: marker.lat, lng: marker.lng }} onClick={() => handleMarkerClick(marker)} />
+        // <Marker
+        //   key={index}
+        //   position={{ lat: marker.lat, lng: marker.lng }}
+        //   onClick={() => handleMarkerClick(marker)}
+        //   onMouseOver={() => handleMarkerClick(marker)}
+        //   onMouseOut={handleCloseInfoWindow}
+        // />
+        <OverlayView
+          key={index}
+          position={{ lat: marker.lat, lng: marker.lng }}
+          mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
+          //getPixelPositionOffset={getPixelPositionOffset}
+        >
+          <Box
+            onClick={() => handleMarkerClick(marker)}
+            onMouseOver={() => handleMarkerClick(marker)}
+            onMouseOut={handleCloseInfoWindow}
+            sx={{
+              backgroundColor: "#7b6cd8",
+              borderRadius: "50%", // Rounded corners
+              //padding: "8px 16px", // Padding for content inside the marker
+              boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
+              display: "inline-flex", // Inline-flex for proper text centering
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: "20px", // Minimum width to ensure consistency
+              minHeight: "20px", // Minimum height to ensure consistency
+              cursor: "pointer",
+              '&:hover': {
+                backgroundColor: "#7a6cd869",
+                minWidth: "30px",
+                minHeight: "30px",
+              }
+            }}
+          >
+            <Box 
+            sx={{
+              backgroundColor: "white",
+              borderRadius: "50%", // Rounded corners
+              //padding: "8px 16px", // Padding for content inside the marker
+              boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
+              display: "inline-flex", // Inline-flex for proper text centering
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: "6px", // Minimum width to ensure consistency
+              minHeight: "6px", // Minimum height to ensure consistency
+            }}
+            >
+
+            </Box>
+            {/* <Typography
+              sx={{
+                fontSize: "0.8rem", // Small font size
+                color: "white", // White text color
+                textAlign: "center", // Center text
+                fontFamily: "Poppins", // Roboto font
+              }}
+            >{marker.title}</Typography> */}
+          </Box>
+        </OverlayView>
       ))}
       {selectedMarker && (
-        <InfoWindow
+        <OverlayView
           position={{ lat: selectedMarker.lat, lng: selectedMarker.lng }}
-          onCloseClick={handleCloseInfoWindow}
+          mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
+          getPixelPositionOffset={getPixelPositionOffset}
         >
-          {/* <Card sx={{ maxWidth: 245, padding:'0px' }}>
-            <CardMedia
-              component="img"
-              height="140"
-              image={selectedMarker.image}
-              alt={selectedMarker.title}
+          <Box
+            sx={{
+              backgroundColor: "white",
+              borderRadius: 2,
+              padding: 1,
+              boxShadow: 3,
+              width: "fit-content",
+              transform: "translate(-50%, -100%)", // Adjust position to center above marker
+            }}
+          >
+            <PropertyCard
+              property={selectedMarker.property}
+              locale={"en"}
+              cardType="info"
             />
-            <CardContent>
-              <Box display="flex" justifyContent="space-between" alignItems="center">
-                <Chip label={`selectedMarker.status`} />
-                
-              </Box>
-              <Typography gutterBottom sx={{
-                fontSize: 16,
-                fontWeight: 500,
-                marginTop: '10px',
-              }}>
-                {selectedMarker.title}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {`selectedMarker.address`}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                By ABC Realty
-              </Typography>
-              <Typography sx={{
-                fontSize: 16,
-                fontWeight: 500,
-                marginTop: '10px',
-              }}>
-                {`selectedMarker.priceRange`}
-              </Typography>
-            </CardContent>
-          </Card> */}
-          <PropertyCard property={selectedMarker.property} locale={'en'}/>
-        </InfoWindow>
+          </Box>
+        </OverlayView>
       )}
     </GoogleMap>
   );

@@ -189,7 +189,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ].id,
     index,
     setTotalPages,
-    query: "", //searchQuery,
+    query: '',//searchQuery,
     _query: query,
     status,
     rentalOptions,
@@ -403,10 +403,10 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           <Box
             sx={{
               width: showMap
-                ? { xs: "100%", sm: "100%", md: "49vw", lg: "60%" }
+                ? { xs: "100%", sm: "100%", md: "49vw", lg: "50%" }
                 : "100%",
               pl: 2,
-              //pr: { xs: 0, sm: 0, md: showMap ? 0 : 0, lg: 0 },
+              pr: { xs: 0, sm: 0, md: showMap ? 0 : 0, lg: 0 },
               pt: 4,
               pb: { xs: 20, sm: 20, md: 5 },
             }}
@@ -485,24 +485,35 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                     width: "100%",
                   }}
                 >
-                  <Box
+                  <Grid
+                    container
+                    rowSpacing={4}
+                    columnSpacing={{ xs: 2, md: 2 }}
                     sx={{
-                      display: "flex",
-                      flexWrap: "wrap",
-                      gap: 2,
-                      justifyContent: "flex-start",
                       width: "100%",
                     }}
+                    columns={
+                      showMap
+                        ? { xs: 2, sm: 6, md: 4.5, lg: 5 }
+                        : { xs: 5, sm: 6, md: 6, lg: 12 }
+                    }
                   >
                     {filteredProperties.map((property, index) => (
-                      <PropertyCard
+                      <Grid
+                        xs={showMap ? 2.2 : 5}
+                        sm={showMap ? 2 : 2}
+                        md={showMap ? 2.15 : 2}
+                        lg={showMap ? 1.5 : 2}
                         key={index}
-                        property={property}
-                        locale={locale}
-                        setOpen={setOpen}
-                      />
+                      >
+                        <PropertyCard
+                          property={property}
+                          locale={locale}
+                          setOpen={setOpen}
+                        />
+                      </Grid>
                     ))}
-                  </Box>
+                  </Grid>
                   <Box
                     sx={{ display: "flex", justifyContent: "center", mt: 2 }}
                   >
@@ -542,7 +553,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           {showMap && (
             <Box
               sx={{
-                minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "48%" },
+                minWidth: { xs: "100%", sm: "100%", md: "45%", lg: "50%" },
                 height: {
                   xs: "calc(50vh - 100px)",
                   sm: "calc(50vh - 150px)",
@@ -571,6 +582,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 loading={searchLoading}
                 sx={{ opacity: loading ? 0.5 : 1 }} // Conditional opacity based on loading
               >
+                
                 <GoogleMap
                   markers={properties.map((mark: any) => {
                     return {
@@ -579,7 +591,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                       title: mark.title,
                       image: mark.images[0].link,
                       description: mark.description,
-                      property: mark,
+                      property: mark
                     };
                   })}
                   mapHeight={matches ? "100%" : "calc(100vh - 150px)"}
@@ -588,7 +600,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
               </Skeleton>
             </Box>
           )}
-          
           {!loading && (
             <Fab
               variant="extended"
@@ -605,7 +616,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             >
               <Typography
                 sx={{
-                  color: "black",
+                  color: "#7b6cd8",
                   textTransform: "none",
                   fontFamily: "poppins",
                 }}
@@ -618,7 +629,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   ? "Mostrar mapa"
                   : "Show map"}
               </Typography>
-              <MapIcon sx={{ ml: 1 }} />
+              <MapIcon sx={{ ml: 1,color:'#7b6cd8' }} />
             </Fab>
           )}
           {profile?.role === "realtor" && (
@@ -632,6 +643,9 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 bottom: matches ? 70 : 20,
                 left: matches ? 20 : 95,
                 backgroundColor: "#7b6cd8",
+                '&:hover': {
+                  backgroundColor: "#493f8d",
+                }
               }}
             >
               <Typography

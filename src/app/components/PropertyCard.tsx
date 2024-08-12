@@ -19,12 +19,14 @@ interface PropertyCardProps {
   property: Property | any;
   locale: any;
   setOpen?: any;
+  cardType?: string;
 }
 
 export default function PropertyCard({
   property,
   locale,
   setOpen,
+  cardType,
 }: PropertyCardProps) {
   const { user, loadingUser } = useUsers({
     id: property.owner_id,
@@ -86,11 +88,19 @@ export default function PropertyCard({
 
   return (
     !loadingUser && (
-      <Link href={`/property/${property.id}`} passHref>
+      // <Link href={`/property/${property.id}`} passHref>
         <Card
           variant="solid"
-          sx={{ width: "250px", backgroundColor: "white", textDecoration: "none", padding: 1.5 }}
+          sx={{ width: cardType === 'info' ? "200px" : 'auto', backgroundColor: "white", textDecoration: "none", 
+            padding: cardType === 'info' ? "0px" : 1.5,
+            cursor: "pointer",
+           }}
           component="a"
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            window.location.href = `/property/${property.id}`;
+          }}
         >
           <AspectRatio ratio="1">
             <Box
@@ -143,8 +153,8 @@ export default function PropertyCard({
               position: "absolute",
               zIndex: 2,
               borderRadius: "50%",
-              right: "1.7rem",
-              top: ".7rem",
+              right: cardType === 'info' ? "1rem" : "1.7rem",
+              top: cardType === 'info' ? ".05rem" : ".7rem",
               transform: "translateY(50%)",
               color: "black",
             }}
@@ -178,8 +188,8 @@ export default function PropertyCard({
               px: 1,
               position: "absolute",
               zIndex: 2,
-              left: "1.7rem",
-              top: "1.0rem",
+              left: cardType === 'info' ? "0.9rem" : "1.7rem",
+              top: cardType === 'info' ? "0.5rem" : "1.0rem",
               transform: "translateY(50%)",
             }}
           >
@@ -199,8 +209,8 @@ export default function PropertyCard({
               px: 1,
               position: "absolute",
               zIndex: 2,
-              left: "1.7rem",
-              top: "2.9rem",
+              left: cardType === 'info' ? "0.9rem" : "1.7rem",
+              top: cardType === 'info' ? "2.4rem" : "2.9rem",
               transform: "translateY(50%)",
             }}
           >
@@ -242,7 +252,7 @@ export default function PropertyCard({
             <Typography level="title-md">${property.price[0]}</Typography>
           </CardContent>
         </Card>
-      </Link>
+      // </Link>
     )
   );
 }
