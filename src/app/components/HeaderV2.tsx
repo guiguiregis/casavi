@@ -27,14 +27,23 @@ import {
 } from "@mui/joy";
 import AuthModal, { handleLogout } from "./AuthModal";
 import { useState } from "react";
-import { Container, Dialog, Divider, useMediaQuery } from "@mui/material";
+import {
+  Container,
+  Dialog,
+  Divider,
+  useMediaQuery,
+  TextField,
+  Popper,
+} from "@mui/material";
+import { styled } from "@mui/system";
 import { useRouter } from "next/router";
 import IconComponent from "./IconComponent";
-import { AuthContextType } from "../utils/interfaces";
+import { AuthContextType, Property } from "../utils/interfaces";
 import FormControl from "@mui/joy/FormControl";
-import Input from "@mui/joy/Input";
+import Autocomplete from "@mui/material/Autocomplete";
 import { useSearch } from "../contexts/SearchContext";
 import NotificationCenter from "./NotificationCenter";
+import useProperties from "../contexts/useProperties";
 
 const Header = () => {
   const { userProfile, profile, loadingProfile }: any = useAuth();
@@ -44,7 +53,17 @@ const Header = () => {
     openFilter,
     setOpenFilter,
     filterCount,
+    searchResults,
   } = useSearch();
+  const { properties, loading, setLoading, error } = useProperties({
+    page: 1,
+    limit: 10,
+    index: 0,
+    query: searchQuery,
+  });
+
+  console.log("searchResults", properties, searchQuery);
+
   const locale = useRouter().locale;
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -77,7 +96,59 @@ const Header = () => {
     },
   ];
 
-  const shouldShowSearch = !["/property", "/favorites", "/messages", "/team", "/account-listings", "/account-settings", "/invite-login", "/profile"].some(path => router.asPath.includes(path));
+  const SearchOption = ({ option }: { option: Property }) => (
+    <Box sx={{ display: "flex", alignItems: "center" }}
+    onClick={() => router.push(`/property/${option.id}`)}
+    >
+      <img
+        src={option.images[0].link}
+        alt={option.title}
+        style={{ width: 80, height: 80, marginRight: 10, borderRadius: "8px" }}
+      />
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignContent: "flex-start",
+          gap: "5px",
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "18px",
+            color: "#535861",
+          }}
+        >
+          {option.title}
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "12px",
+            color: "#7a7c81",
+          }}
+        >
+          {option.address.street}, {option.address.city},{" "}
+          {option.address.country}
+        </Typography>
+      </Box>
+    </Box>
+  );
+
+  const shouldShowSearch = ![
+    "/property",
+    "/favorites",
+    "/messages",
+    "/team",
+    "/account-listings",
+    "/account-settings",
+    "/invite-login",
+    "/profile",
+  ].some((path) => router.asPath.includes(path));
 
   const HeaderContent = (
     <Toolbar
@@ -120,104 +191,140 @@ const Header = () => {
         </Link>
       </Box>
 
-      {!router.asPath.includes("property") &&
-        !router.asPath.includes("/favorites") &&
-        !router.asPath.includes("/review") &&
-        !router.asPath.includes("/messages") &&
-        !router.asPath.includes("/team") &&
-        !router.asPath.includes("/account-listings") &&
-        !router.asPath.includes("/account-settings") &&
-        !router.asPath.includes("/invite-login") &&
-        !router.asPath.includes("/profile") && (
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: {
-                xs: "center",
-                sm: "center",
-                md: "flex-start",
-                lg: "flex-start",
-              },
+      {shouldShowSearch && (
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: {
+              xs: "center",
+              sm: "center",
+              md: "flex-start",
+              lg: "flex-start",
+            },
 
+            width: "100%",
+            mx: { xs: 0, sm: "55px", md: "55px", lg: "55px" },
+          }}
+        >
+          <FormControl
+            sx={{
               width: "100%",
-              mx: { xs: 0, sm: "55px", md: "55px", lg: "55px" },
-              //ml: { xs: 1, md: 0 },
             }}
           >
-            <FormControl
-              sx={{
-                width: "100%",
+            <Autocomplete
+              freeSolo
+              fullWidth
+              options={searchQuery === "" ? [] : properties}
+              getOptionLabel={(option) => {
+                if (typeof option === "string") {
+                  return option;
+                }
+                return option.title;
               }}
-            >
-              <Input
-                fullWidth
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={
-                  locale === "en" ? "Search a Property" : "Buscar Una Propiedad"
-                }
-                startDecorator={
-                  <IconButton>
-                    <IconComponent
-                      src="/images/search.png"
-                      alt="search"
-                      width={24}
-                      height={24}
-                    />
-                  </IconButton>
-                }
-                endDecorator={
-                  matches && (
-                    <IconButton onClick={() => setOpenFilter(true)}>
-                      <Badge
-                        badgeContent={filterCount}
-                        invisible={filterCount > 0 ? false : true}
-                        slotProps={{
-                          badge: {
-                            sx: {
-                              bgcolor: "#7b6cd8",
-                              color: "white",
-                            },
-                          },
-                        }}
+              inputValue={searchQuery}
+              onInputChange={(event, newInputValue) =>
+                setSearchQuery(newInputValue)
+              }
+              slotProps={{
+                popper: {
+                  sx: {
+                    zIndex: 11000,
+                  },
+                },
+                
+              }}
+              renderOption={(props, option) => (
+                <li {...props}>
+                  <SearchOption option={option} />
+                </li>
+              )}
+              
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  placeholder={
+                    locale === "en"
+                      ? "Search a Property"
+                      : "Buscar Una Propiedad"
+                  }
+                  
+                  InputProps={{   
+                    ...params.InputProps,
+                    
+                    startAdornment: (
+                      <IconButton
                       >
-                        <TuneIcon
-                          sx={{
-                            color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
-                          }}
+                        <IconComponent
+                          src="/images/search.png"
+                          alt="search"
+                          width={24}
+                          height={24}
                         />
-                      </Badge>
-                    </IconButton>
-                  )
-                }
-                sx={{
-                  width: { xs: "auto", sm: "auto", md: "440px", lg: "440px" },
-
+                      </IconButton>
+                    ),
+                    endAdornment: matches && (
+                      <IconButton onClick={() => setOpenFilter(true)}>
+                        <Badge
+                          badgeContent={filterCount}
+                          invisible={filterCount > 0 ? false : true}
+                          slotProps={{
+                            badge: {
+                              sx: {
+                                bgcolor: "#7b6cd8",
+                                color: "white",
+                              },
+                            },
+                          }}
+                        >
+                          <TuneIcon
+                            sx={{
+                              color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
+                            }}
+                          />
+                        </Badge>
+                      </IconButton>
+                    ),
+                  }}
+                  
+                />
+              )}
+              sx={{
+                width: { xs: "auto", sm: "auto", md: "440px", lg: "440px" },
+                //height: "44px",
+                //borderRadius: "8px",
+                "& .MuiInputBase-root": {
                   height: "44px",
                   borderRadius: "8px",
-                  boxShadow: "none",
-                  "::placeholder": {
-                    // Targeting the placeholder pseudo-element
-                    color: "#e4d8d8f", // Customize color as needed
-
-                    //opacity: 1, // Ensures the color is consistently rendered
-                    fontFamily: "Poppins",
-                    fontWeight: 500,
-                    fontSize: "16px",
-                  },
-                  input: {
-                    // This ensures the text input aligns well with your placeholder styles
-                    "&::placeholder": {
-                      color: "gray", // Ensures consistency for browsers that might need this specificity
-                      fontStyle: "italic",
-                    },
-                  },
-                }}
-              />
-            </FormControl>
-          </Box>
-        )}
+                },
+                "& .MuiOutlinedInput-root": {
+                  height: "44px",
+                  //borderRadius: "8px",
+                  //paddingLeft: "30px",
+                  paddingBottom: "45px",
+                },
+                // "& .MuiInputBase-input": {
+                //   padding: "8px 0px", // Adjust padding for text alignment
+                // },
+                // "& .MuiOutlinedInput-notchedOutline": {
+                //   borderRadius: "8px",
+                // },
+                // "::placeholder": {
+                //   color: "#e4d8d8f",
+                //   fontFamily: "Poppins",
+                //   fontWeight: 500,
+                //   fontSize: "66px",
+                // },
+                // input: {
+                //   "&::placeholder": {
+                //     color: "gray",
+                //     fontStyle: "italic",
+                //   },
+                // },
+              }}
+            />
+          </FormControl>
+        </Box>
+      )}
 
       <Box
         sx={{
@@ -294,22 +401,22 @@ const Header = () => {
                   right: 10,
                 }}
               >
-                {profileMenu.map((item, index) => (
+                {profileMenu.map((item, index) =>
                   profile?.role !== "realtor" && index === 2 ? null : (
                     <MenuItem
-                    key={index}
-                    onClick={item.onClick}
-                    sx={{
-                      "&:hover": {
-                        backgroundColor: "#f5f5f5",
-                        borderRadius: "8px",
-                      },
-                    }}
-                  >
-                    {item.text}
-                  </MenuItem>
+                      key={index}
+                      onClick={item.onClick}
+                      sx={{
+                        "&:hover": {
+                          backgroundColor: "#f5f5f5",
+                          borderRadius: "8px",
+                        },
+                      }}
+                    >
+                      {item.text}
+                    </MenuItem>
                   )
-                ))}
+                )}
               </Menu>
             </Dropdown>
           </>
@@ -382,7 +489,7 @@ const Header = () => {
         sx={{
           boxShadow: "none",
           backgroundColor: "white",
-          zIndex: 9000,
+          zIndex: 8000,
           borderBottom: "1px solid #dddddd", // Conditionally hide bottom border
         }}
       >
@@ -401,7 +508,6 @@ const Header = () => {
         open={open}
         sx={{ zIndex: 11000, overflow: "scroll" }}
         onClose={handleClose}
-        
       >
         <ModalDialog
           // sx={{

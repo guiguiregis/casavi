@@ -189,7 +189,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ].id,
     index,
     setTotalPages,
-    query: searchQuery,
+    query: '',//searchQuery,
     _query: query,
     status,
     rentalOptions,
@@ -582,7 +582,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                 loading={searchLoading}
                 sx={{ opacity: loading ? 0.5 : 1 }} // Conditional opacity based on loading
               >
-                {/* <CsGoogleMap markers={mapMarkers} setShowMap={setShowMap} size="large" /> */}
+                
                 <GoogleMap
                   markers={properties.map((mark: any) => {
                     return {
@@ -632,10 +632,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
             <Fab
               variant="extended"
               onClick={() => {
-                //setShowMap(false);
-                // setTimeout(() => {
-                //   setAddPropertyModal(true);
-                // }, 2000);
+                
                 setAddPropertyModal(!AddProperty);
               }}
               sx={{
@@ -679,10 +676,6 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           filters={filters}
           onClose={() => {
             setAddPropertyModal(false);
-            //setShowMap(true)
-            // setTimeout(() => {
-            //   setShowMap(true)
-            // }, 1000)
           }}
           companies={companies}
           user={profile}
