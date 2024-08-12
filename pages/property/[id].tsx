@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useAuth } from "@/app/contexts/AuthContext";
 import useProperties from "@/app/contexts/useProperties";
-import { use, useEffect, useState } from "react";
+import { SetStateAction, use, useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -25,6 +25,7 @@ import {
 } from "@mui/joy";
 import { useRouter } from "next/router";
 import {
+  Dialog,
   IconButton,
   ImageList,
   ImageListItem,
@@ -60,6 +61,10 @@ import { tables } from "@/app/utils/data";
 import ShareModal from "@/app/components/ShareModal";
 import Head from "next/head";
 import GoogleMap from "@/app/components/GoogleMap";
+import CloseIcon from "@mui/icons-material/Close";
+import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
+import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -103,6 +108,23 @@ const PropertyPage = () => {
   const [logType, setLogType] = useState(true);
   const [alert, setAlert] = useState("");
   const [openShareModal, setOpenShareModal] = useState(false);
+  const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
+  const [selectedMediaIndex, setSelectedMediaIndex] = useState(0);
+
+  const handleMediaOpen = (index: SetStateAction<number>) => {
+    setSelectedMediaIndex(index);
+    setIsMediaModalOpen(true);
+  };
+
+  const handleMediaClose = () => setIsMediaModalOpen(false);
+
+  const showPreviousMedia = () => {
+    setSelectedMediaIndex((prevIndex) => prevIndex - 1);
+  };
+
+  const showNextMedia = () => {
+    setSelectedMediaIndex((prevIndex) => prevIndex + 1);
+  };
 
   const handleShareClick = () => {
     setOpenShareModal(true);
@@ -275,6 +297,11 @@ const PropertyPage = () => {
     //`https://calendly.com/support-cozey/telephone-en?first_name=${values.firstName}&last_name=${values.lastName}&email=${values.email}&phone_number=1${updatedNumber}&location=1${updatedNumber}`,
   }
 
+  const handleOpenImageModal = (index: SetStateAction<number>) => {
+    setCurrentImageIndex(index);
+    setOpenImageModal(true);
+  };
+
   return (
     <>
       <Head>
@@ -298,8 +325,15 @@ const PropertyPage = () => {
           spacing={{ xs: 1, sm: 2, md: 5 }}
           justifyContent="center"
         >
-          <Box sx={{ width: { xs: "100%", sm: "50%" } }}>
-            {/* Image Gallery */}
+          {/* Image Gallery */}
+          <Box
+            sx={{
+              width: { xs: "100%", sm: "50%" },
+              position: "sticky",
+              top: 100, // Adjust based on your layout, this will be the distance from the top of the viewport
+              zIndex: 10,
+            }}
+          >
             <Box
               sx={{
                 display: "flex",
@@ -531,6 +565,7 @@ const PropertyPage = () => {
                     >
                       <Button
                         startDecorator={<FilterRoundedIcon />}
+                        onClick={() => handleMediaOpen(0)}
                         sx={{
                           backgroundColor: "#8771D1",
                           color: "#ffffff",
@@ -599,6 +634,7 @@ const PropertyPage = () => {
             </Grid>
             {/* )} */}
           </Box>
+          {/* End Image Gallery */}
           {/*  */}
           <Box sx={{ pt: 6, width: { xs: "100%", sm: "50%" } }}>
             {/* Property Details */}
@@ -1463,6 +1499,79 @@ const PropertyPage = () => {
           description={description}
           imageUrl={imageUrl}
         />
+        <Modal
+          open={isMediaModalOpen}
+          onClose={handleMediaClose}
+          sx={{
+            zIndex: 22000,
+          }}
+        >
+          <DialogContent
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              width: "100%",
+              height: "100%",
+              backgroundColor: "rgba(0, 0, 0, 0.5)",
+              overflow: "hidden",
+            }}
+          >
+            <IconButton
+              sx={{
+                position: "absolute",
+                top: 16,
+                right: 16,
+                color: "white",
+              }}
+              onClick={handleMediaClose}
+            >
+              <CloseIcon />
+            </IconButton>
+
+            <IconButton
+              sx={{
+                position: "absolute",
+                left: 16,
+                top: "50%",
+                transform: "translateY(-50%)",
+                color: "white",
+                backgroundColor: "rgba(0, 0, 0, 0.5)",
+                "&:hover": {
+                  backgroundColor: "rgba(0, 0, 0, 0.7)",
+                },
+              }}
+              onClick={showPreviousMedia}
+              disabled={selectedMediaIndex === 0}
+            >
+              <ArrowBackIosNewIcon />
+            </IconButton>
+
+            <IconButton
+              sx={{
+                position: "absolute",
+                right: 16,
+                top: "50%",
+                transform: "translateY(-50%)",
+                color: "white",
+                backgroundColor: "rgba(0, 0, 0, 0.5)",
+                "&:hover": {
+                  backgroundColor: "rgba(0, 0, 0, 0.7)",
+                },
+              }}
+              onClick={showNextMedia}
+              disabled={selectedMediaIndex === property.images.length - 1}
+            >
+              <ArrowForwardIosIcon />
+            </IconButton>
+
+            <img
+              src={property.images[selectedMediaIndex]?.link}
+              alt={`Property Image ${selectedMediaIndex + 1}`}
+              style={{ maxHeight: "90%", maxWidth: "90%" }}
+            />
+          </DialogContent>
+        </Modal>
         {/* <Alert icon={<FavoriteBorderRoundedIcon fontSize="large" />} severity="success">
       This success Alert has a custom icon.
     </Alert> */}
