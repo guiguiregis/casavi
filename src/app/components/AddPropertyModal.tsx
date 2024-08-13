@@ -175,7 +175,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
     e.preventDefault();
     if (validateForm()) {
       setIsLoading(true);
-      
+
       let media: { link: string; featured: boolean }[] = [];
 
       try {
@@ -490,7 +490,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
 
   const handleDraftChange = (event: any) => {
     setIsDraft(event.target.checked);
-  }
+  };
 
   const IOSSwitch = styled((props: SwitchProps) => (
     <Switch
@@ -749,7 +749,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -795,7 +795,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -850,7 +850,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -907,7 +907,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -1001,7 +1001,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -1185,7 +1185,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -1267,7 +1267,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                     <Box
                       sx={{
                         display: "flex",
-                        flexDirection: "row",
+                        flexDirection: { xs: "column", sm: "row" },
                         gap: "1rem",
                         width: "100%",
                       }}
@@ -1294,7 +1294,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             required
                             sx={{
                               fontFamily: "Poppins",
-                              fontSize: "24px",
+                              fontSize: "19px",
                               fontWeight: "medium",
                             }}
                           >
@@ -1341,7 +1341,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             required
                             sx={{
                               fontFamily: "Poppins",
-                              fontSize: "24px",
+                              fontSize: "18px",
                               fontWeight: "medium",
                             }}
                           >
@@ -1360,7 +1360,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         <Box
                           sx={{
                             display: "flex",
-                            flexDirection: "row",
+                            flexDirection: { xs: "column", sm: "row" },
                             gap: "1rem",
                           }}
                         >
@@ -1421,7 +1421,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -1516,7 +1516,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -1610,7 +1610,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -1719,7 +1719,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -1874,7 +1874,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           required
                           sx={{
                             fontFamily: "Poppins",
-                            fontSize: "24px",
+                            fontSize: "19px",
                             fontWeight: "medium",
                           }}
                         >
@@ -2009,83 +2009,149 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   flexDirection: "row",
                   gap: "1rem",
                   justifyContent: "space-between",
-                  //width: "100%",
-                  //maxWidth: "900px",
                   paddingRight: ".5rem",
+                  //flexWrap: "wrap", // Allows wrapping to new lines when needed
                 }}
               >
                 <Button
-                  sx={{
-                    display: "flex",
-                    backgroundColor: "#e6eaec",
-                    color: "black",
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    textTransform: "none",
-                    borderRadius: "8px",
-                    padding: ".5rem",
-                    paddingInline: "2rem",
-                    "&:hover": {
-                      backgroundColor: "#abacac",
-                    },
-                  }}
-                  disabled={isLoading}
-                  onClick={() => {
-                    setPropertyData({});
-                    setImages([]);
-                    setVideos([]);
-                    setMediaFiles([]);
-                    setSelectedMedia(null);
-                    setSelectedMediaIndex(null);
-                    setError(null);
-                    setErrorVid(null);
-                    setType("");
-                    setValue("");
-                    setSize(0);
-                    setPrice(0);
-                    setTitle("");
-                    setDescription("");
-                    setAddress({
-                      street: "",
-                      city: "",
-                      state: "",
-                      zip: "",
-                      country: "",
-                    });
-                    setBedrooms(0);
-                    setBathrooms(0);
-                    setStatus("");
-                    setRentalOptions("");
-                    setSelectedAmenities([]);
-                    setAmenities([
-                      "Free Parking",
-                      "Home security",
-                      "Gym",
-                      "Pool",
-                      "24 Hour Security",
-                      "Access Control",
-                    ]);
-                    setCustomAmenity("");
-                    setCurrency("USD");
-                    setRealtor("");
-                    setState("");
-                    setGeolocation({
-                      lat: 18.483402,
-                      lng: -69.929611,
-                    });
-                  }}
-                >
-                  Clear
-                </Button>
+                    sx={{
+                      display: { xs: "none", sm: "flex" }, // Block on small screens
+                      backgroundColor: "#e6eaec",
+                      color: "black",
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      textTransform: "none",
+                      borderRadius: "8px",
+                      padding: ".5rem",
+                      paddingInline: "2rem",
+                      textAlign: "left",
+                      "&:hover": {
+                        backgroundColor: "#abacac",
+                      },
+                    }}
+                    disabled={isLoading}
+                    onClick={() => {
+                      // Resetting form fields
+                      setPropertyData({});
+                      setImages([]);
+                      setVideos([]);
+                      setMediaFiles([]);
+                      setSelectedMedia(null);
+                      setSelectedMediaIndex(null);
+                      setError(null);
+                      setErrorVid(null);
+                      setType("");
+                      setValue("");
+                      setSize(0);
+                      setPrice(0);
+                      setTitle("");
+                      setDescription("");
+                      setAddress({
+                        street: "",
+                        city: "",
+                        state: "",
+                        zip: "",
+                        country: "",
+                      });
+                      setBedrooms(0);
+                      setBathrooms(0);
+                      setStatus("");
+                      setRentalOptions("");
+                      setSelectedAmenities([]);
+                      setAmenities([
+                        "Free Parking",
+                        "Home security",
+                        "Gym",
+                        "Pool",
+                        "24 Hour Security",
+                        "Access Control",
+                      ]);
+                      setCustomAmenity("");
+                      setCurrency("USD");
+                      setRealtor("");
+                      setState("");
+                      setGeolocation({
+                        lat: 18.483402,
+                        lng: -69.929611,
+                      });
+                    }}
+                  >
+                    Clear
+                  </Button>
                 <Box
                   sx={{
                     display: "flex",
-                    flexDirection: "row",
+                    flexDirection: { xs: "column", sm: "row" }, // Column on small screens
                     gap: "1rem",
-                    justifyContent: "right",
+                    justifyContent: 'right',
                     width: "100%",
                   }}
                 >
+                  <Button
+                    sx={{
+                      display: { xs: "flex", sm: "none" }, // Block on small screens
+                      backgroundColor: "#e6eaec",
+                      color: "black",
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      textTransform: "none",
+                      borderRadius: "8px",
+                      padding: ".5rem",
+                      paddingInline: "2rem",
+                      textAlign: "left",
+                      "&:hover": {
+                        backgroundColor: "#abacac",
+                      },
+                    }}
+                    disabled={isLoading}
+                    onClick={() => {
+                      // Resetting form fields
+                      setPropertyData({});
+                      setImages([]);
+                      setVideos([]);
+                      setMediaFiles([]);
+                      setSelectedMedia(null);
+                      setSelectedMediaIndex(null);
+                      setError(null);
+                      setErrorVid(null);
+                      setType("");
+                      setValue("");
+                      setSize(0);
+                      setPrice(0);
+                      setTitle("");
+                      setDescription("");
+                      setAddress({
+                        street: "",
+                        city: "",
+                        state: "",
+                        zip: "",
+                        country: "",
+                      });
+                      setBedrooms(0);
+                      setBathrooms(0);
+                      setStatus("");
+                      setRentalOptions("");
+                      setSelectedAmenities([]);
+                      setAmenities([
+                        "Free Parking",
+                        "Home security",
+                        "Gym",
+                        "Pool",
+                        "24 Hour Security",
+                        "Access Control",
+                      ]);
+                      setCustomAmenity("");
+                      setCurrency("USD");
+                      setRealtor("");
+                      setState("");
+                      setGeolocation({
+                        lat: 18.483402,
+                        lng: -69.929611,
+                      });
+                    }}
+                  >
+                    Clear
+                  </Button>
                   <Button
                     sx={{
                       display: "flex",
@@ -2112,21 +2178,24 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                     label="Set As Draft"
                     value={isDraft}
                     onChange={handleDraftChange}
+                    sx={{
+                      whiteSpace: "nowrap",
+                    }}
                   />
+
                   <Button
                     onClick={() => submitRef.current?.click()}
                     disabled={isLoading}
                     sx={{
-                      //width: "100%",
                       backgroundColor: "#7b6cd8",
                       color: "white",
                       fontFamily: "Poppins",
-                      //fontSize: "20px",
                       fontWeight: "medium",
                       textTransform: "none",
                       borderRadius: "8px",
                       padding: ".5rem",
                       paddingInline: "2rem",
+                      width: { xs: "100%", sm: "auto" }, // Full width on small screens
                       "&:hover": {
                         backgroundColor: "#554a9f",
                       },
