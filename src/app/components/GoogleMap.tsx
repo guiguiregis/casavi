@@ -14,9 +14,13 @@ import {
   Typography,
   Box,
   Chip,
+  IconButton,
 } from "@mui/material";
 import PropertyCard from "./PropertyCard";
 import { Property } from "../utils/interfaces";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
+import MyLocationIcon from "@mui/icons-material/MyLocation";
 
 interface MarkerData {
   lat: number;
@@ -40,6 +44,8 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
 }) => {
   const [selectedMarker, setSelectedMarker] = useState<MarkerData | null>(null);
   const [loading, setLoading] = useState(false);
+  const defaultCenter = { lat: 37.7749, lng: -122.4194 }; // Example default coordinates (San Francisco)
+  const defaultZoom = 10; // Example default zoom level
 
   const mapContainerStyle = {
     width: mapWidth,
@@ -47,6 +53,7 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
   };
 
   const { isLoaded, loadError } = useGoogleMaps();
+  const [map, setMap] = useState<google.maps.Map | null>(null);
 
   const mapStyles = [
     {
@@ -126,8 +133,8 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
       const lngDiff = ne.lng() - sw.lng();
       const lngFraction = (lngDiff < 0 ? lngDiff + 360 : lngDiff) / 360;
 
-      const latZoom = zoom(WORLD_DIM.height*2, 256, latFraction);
-      const lngZoom = zoom(WORLD_DIM.width*2, 256, lngFraction);
+      const latZoom = zoom(WORLD_DIM.height * 2, 256, latFraction);
+      const lngZoom = zoom(WORLD_DIM.width * 2, 256, lngFraction);
 
       return Math.min(latZoom, lngZoom, ZOOM_MAX);
     };
@@ -148,103 +155,193 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
     setSelectedMarker(null);
   };
 
+  const handleZoomIn = () => {
+    if (map) {
+      map.setZoom(map.getZoom()! + 1);
+    }
+  };
+
+  const handleZoomOut = () => {
+    if (map) {
+      map.setZoom(map.getZoom()! - 1);
+    }
+  };
+
+  const handleRecenter = () => {
+    if (map) {
+      map.setCenter(center);
+      map.setZoom(zoom);
+    }
+  };
+
   const getPixelPositionOffset = (width: number, height: number) => ({
     x: 0,
     y: -30,
   });
 
   return (
-    <GoogleMap
-      mapContainerStyle={mapContainerStyle}
-      center={center}
-      zoom={zoom}
-      options={{
-        disableDefaultUI: true,
-        clickableIcons: false,
-        draggable: true, // Allow dragging the map
-        zoomControl: true, // Enable zoom controls
-        scrollwheel: true, // Enable zooming with the mouse scroll
-        gestureHandling: "auto", // Enable gesture handling
-        zoomControlOptions: {
-          position: window.google.maps.ControlPosition.TOP_LEFT, // Position the zoom controls here
-        },
-        styles: mapStyles,
-      }}
-    >
-      {markers.map((marker, index) => (
-        
-        <OverlayView
-          key={index}
-          position={{ lat: marker.lat, lng: marker.lng }}
-          mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
-        
-        >
-          <Box
-            onClick={() => handleMarkerClick(marker)}
-            onMouseOver={() => handleMarkerClick(marker)}
-            onMouseOut={handleCloseInfoWindow}
-            sx={{
-              backgroundColor: "#7b6cd8",
-              borderRadius: "50%", // Rounded corners
-              boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
-              display: "inline-flex", // Inline-flex for proper text centering
-              alignItems: "center",
-              justifyContent: "center",
-              minWidth: "20px", // Minimum width to ensure consistency
-              minHeight: "20px", // Minimum height to ensure consistency
-              cursor: "pointer",
-              '&:hover': {
-                backgroundColor: "#7a6cd869",
-                minWidth: "30px",
-                minHeight: "30px",
-              }
-            }}
+    <>
+      <GoogleMap
+        mapContainerStyle={mapContainerStyle}
+        center={center}
+        onLoad={(map) => setMap(map)}
+        zoom={zoom}
+        options={{
+          disableDefaultUI: true,
+          clickableIcons: false,
+          draggable: true, // Allow dragging the map
+          zoomControl: false, // Enable zoom controls
+          scrollwheel: true, // Enable zooming with the mouse scroll
+          gestureHandling: "auto", // Enable gesture handling
+          zoomControlOptions: {
+            position: window.google.maps.ControlPosition.TOP_LEFT, // Position the zoom controls here
+          },
+          styles: mapStyles,
+        }}
+      >
+        {markers.map((marker, index) => (
+          <OverlayView
+            key={index}
+            position={{ lat: marker.lat, lng: marker.lng }}
+            mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
           >
-            <Box 
-            sx={{
-              backgroundColor: "white",
-              borderRadius: "50%", // Rounded corners
-              boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
-              display: "inline-flex", // Inline-flex for proper text centering
-              alignItems: "center",
-              justifyContent: "center",
-              minWidth: "6px", // Minimum width to ensure consistency
-              minHeight: "6px", // Minimum height to ensure consistency
-            }}
+            <Box
+              onClick={() => handleMarkerClick(marker)}
+              onMouseOver={() => handleMarkerClick(marker)}
+              onMouseOut={handleCloseInfoWindow}
+              sx={{
+                backgroundColor: "#7b6cd8",
+                borderRadius: "50%", // Rounded corners
+                boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
+                display: "inline-flex", // Inline-flex for proper text centering
+                alignItems: "center",
+                justifyContent: "center",
+                minWidth: "20px", // Minimum width to ensure consistency
+                minHeight: "20px", // Minimum height to ensure consistency
+                cursor: "pointer",
+                "&:hover": {
+                  backgroundColor: "#7a6cd869",
+                  minWidth: "30px",
+                  minHeight: "30px",
+                },
+              }}
             >
-
+              <Box
+                sx={{
+                  backgroundColor: "white",
+                  borderRadius: "50%", // Rounded corners
+                  boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
+                  display: "inline-flex", // Inline-flex for proper text centering
+                  alignItems: "center",
+                  justifyContent: "center",
+                  minWidth: "6px", // Minimum width to ensure consistency
+                  minHeight: "6px", // Minimum height to ensure consistency
+                }}
+              ></Box>
             </Box>
-          </Box>
-        </OverlayView>
-      ))}
-      {selectedMarker && (
-        <OverlayView
-          position={{ lat: selectedMarker.lat, lng: selectedMarker.lng }}
-          mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
-          getPixelPositionOffset={getPixelPositionOffset}
-        >
-          <Box
-            sx={{
-              backgroundColor: "white",
-              borderRadius: 2,
-              padding: 1,
-              boxShadow: 3,
-              width: "fit-content",
-              transform: "translate(-42%, -100%)",
-              display: loading ? "none" : "flex",
-            }}
+          </OverlayView>
+        ))}
+        {selectedMarker && (
+          <OverlayView
+            position={{ lat: selectedMarker.lat, lng: selectedMarker.lng }}
+            mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
+            getPixelPositionOffset={getPixelPositionOffset}
           >
-            <PropertyCard
-              property={selectedMarker.property}
-              locale={"en"}
-              cardType="info"
-              loading={loading}
-              setLoading={setLoading}
-            />
-          </Box>
-        </OverlayView>
-      )}
-    </GoogleMap>
+            <Box
+              sx={{
+                backgroundColor: "white",
+                borderRadius: 2,
+                padding: 1,
+                boxShadow: 3,
+                width: "fit-content",
+                transform: "translate(-42%, -100%)",
+                display: loading ? "none" : "flex",
+              }}
+            >
+              <PropertyCard
+                property={selectedMarker.property}
+                locale={"en"}
+                cardType="info"
+                loading={loading}
+                setLoading={setLoading}
+              />
+            </Box>
+          </OverlayView>
+        )}
+      </GoogleMap>
+      {/* Custom Zoom Controls */}
+      <Box
+        sx={{
+          position: "absolute",
+          top: 10,
+          right: 10,
+          display: "flex",
+          flexDirection: "column",
+          gap: 1,
+        }}
+      >
+        <IconButton
+          sx={{
+            backgroundColor: "white",
+            borderRadius: "50%",
+            boxShadow: 3,
+            "&:hover": {
+              backgroundColor: "#7b6cd8",
+            },
+          }}
+          onClick={handleZoomIn}
+        >
+          <AddIcon
+            sx={{
+              color: "#7b6cd8",
+              "&:hover": {
+                color: "white",
+              },
+            }}
+          />
+        </IconButton>
+        <IconButton
+          sx={{
+            backgroundColor: "white",
+            borderRadius: "50%",
+            boxShadow: 3,
+            "&:hover": {
+              backgroundColor: "#7b6cd8",
+            },
+          }}
+          onClick={handleZoomOut}
+        >
+          <RemoveIcon
+            sx={{
+              color: "#7b6cd8",
+              "&:hover": {
+                color: "white",
+              },
+            }}
+          />
+        </IconButton>
+        <IconButton
+          sx={{
+            backgroundColor: "white",
+            borderRadius: "50%",
+            boxShadow: 3,
+            "&:hover": {
+              backgroundColor: "#7b6cd8",
+            },
+          }}
+          onClick={handleRecenter}
+        >
+          <MyLocationIcon
+            sx={{
+              color: "#7b6cd8",
+              "&:hover": {
+                color: "white",
+              },
+            }}
+          />
+        </IconButton>
+      </Box>
+    </>
   );
 };
 

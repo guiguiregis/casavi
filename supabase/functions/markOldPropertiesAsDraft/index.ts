@@ -1,42 +1,42 @@
-import { serve } from 'https://deno.land/x/sift@0.4.3/mod.ts';
-import { createClient } from '@supabase/supabase-js';
+// import { serve } from 'https://deno.land/x/sift@0.4.3/mod.ts';
+// import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = Deno.env.get('SUPABASE_URL');
-const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-const supabase = createClient(supabaseUrl, supabaseKey);
+// const supabaseUrl = Deno.env.get('SUPABASE_URL');
+// const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+// const supabase = createClient(supabaseUrl, supabaseKey);
 
-serve(async () => {
-  const { data: properties, error } = await supabase
-    .from('properties')
-    .select('id, created_at, draft');
+// serve(async () => {
+//   const { data: properties, error } = await supabase
+//     .from('properties')
+//     .select('id, created_at, draft');
 
-  if (error) {
-    return new Response(JSON.stringify({ error: 'Error fetching properties' }), {
-      status: 500,
-    });
-  }
+//   if (error) {
+//     return new Response(JSON.stringify({ error: 'Error fetching properties' }), {
+//       status: 500,
+//     });
+//   }
 
-  const today = new Date();
+//   const today = new Date();
 
-  const propertiesToUpdate = properties.filter((property) => {
-    const createdAt = new Date(property.created_at);
-    const diffInDays = Math.floor((today - createdAt) / (1000 * 60 * 60 * 24));
-    return diffInDays > 30 && !property.draft;
-  });
+//   const propertiesToUpdate = properties.filter((property) => {
+//     const createdAt = new Date(property.created_at);
+//     const diffInDays = Math.floor((today - createdAt) / (1000 * 60 * 60 * 24));
+//     return diffInDays > 30 && !property.draft;
+//   });
 
-  for (const property of propertiesToUpdate) {
-    const { error: updateError } = await supabase
-      .from('properties')
-      .update({ draft: true })
-      .eq('id', property.id);
+//   for (const property of propertiesToUpdate) {
+//     const { error: updateError } = await supabase
+//       .from('properties')
+//       .update({ draft: true })
+//       .eq('id', property.id);
 
-    if (updateError) {
-      console.error(`Error updating property ${property.id}:`, updateError);
-    }
-  }
+//     if (updateError) {
+//       console.error(`Error updating property ${property.id}:`, updateError);
+//     }
+//   }
 
-  return new Response('Properties updated successfully', { status: 200 });
-});
+//   return new Response('Properties updated successfully', { status: 200 });
+// });
 
 
 
