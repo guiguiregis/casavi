@@ -39,6 +39,7 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
   mapWidth,
 }) => {
   const [selectedMarker, setSelectedMarker] = useState<MarkerData | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const mapContainerStyle = {
     width: mapWidth,
@@ -125,8 +126,8 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
       const lngDiff = ne.lng() - sw.lng();
       const lngFraction = (lngDiff < 0 ? lngDiff + 360 : lngDiff) / 360;
 
-      const latZoom = zoom(WORLD_DIM.height, 256, latFraction);
-      const lngZoom = zoom(WORLD_DIM.width, 256, lngFraction);
+      const latZoom = zoom(WORLD_DIM.height*2, 256, latFraction);
+      const lngZoom = zoom(WORLD_DIM.width*2, 256, lngFraction);
 
       return Math.min(latZoom, lngZoom, ZOOM_MAX);
     };
@@ -171,18 +172,12 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
       }}
     >
       {markers.map((marker, index) => (
-        // <Marker
-        //   key={index}
-        //   position={{ lat: marker.lat, lng: marker.lng }}
-        //   onClick={() => handleMarkerClick(marker)}
-        //   onMouseOver={() => handleMarkerClick(marker)}
-        //   onMouseOut={handleCloseInfoWindow}
-        // />
+        
         <OverlayView
           key={index}
           position={{ lat: marker.lat, lng: marker.lng }}
           mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
-          //getPixelPositionOffset={getPixelPositionOffset}
+        
         >
           <Box
             onClick={() => handleMarkerClick(marker)}
@@ -191,7 +186,6 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
             sx={{
               backgroundColor: "#7b6cd8",
               borderRadius: "50%", // Rounded corners
-              //padding: "8px 16px", // Padding for content inside the marker
               boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
               display: "inline-flex", // Inline-flex for proper text centering
               alignItems: "center",
@@ -210,7 +204,6 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
             sx={{
               backgroundColor: "white",
               borderRadius: "50%", // Rounded corners
-              //padding: "8px 16px", // Padding for content inside the marker
               boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.2)", // Subtle shadow for depth
               display: "inline-flex", // Inline-flex for proper text centering
               alignItems: "center",
@@ -221,14 +214,6 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
             >
 
             </Box>
-            {/* <Typography
-              sx={{
-                fontSize: "0.8rem", // Small font size
-                color: "white", // White text color
-                textAlign: "center", // Center text
-                fontFamily: "Poppins", // Roboto font
-              }}
-            >{marker.title}</Typography> */}
           </Box>
         </OverlayView>
       ))}
@@ -245,13 +230,16 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
               padding: 1,
               boxShadow: 3,
               width: "fit-content",
-              transform: "translate(-50%, -100%)", // Adjust position to center above marker
+              transform: "translate(-42%, -100%)",
+              display: loading ? "none" : "flex",
             }}
           >
             <PropertyCard
               property={selectedMarker.property}
               locale={"en"}
               cardType="info"
+              loading={loading}
+              setLoading={setLoading}
             />
           </Box>
         </OverlayView>

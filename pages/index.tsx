@@ -442,7 +442,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                       <Skeleton
                         variant="rectangular"
                         width="100%"
-                        height="258px"
+                        height="190px"
                         sx={{ borderRadius: "8px" }}
                       />
                       <Skeleton

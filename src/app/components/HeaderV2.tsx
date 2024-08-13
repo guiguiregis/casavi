@@ -11,6 +11,7 @@ import Box from "@mui/material/Box";
 import Link from "next/link";
 import { useAuth } from "../contexts/AuthContext";
 import TuneIcon from "@mui/icons-material/Tune";
+import CloseIcon from "@mui/icons-material/Close";
 import {
   Button,
   DialogTitle,
@@ -97,8 +98,9 @@ const Header = () => {
   ];
 
   const SearchOption = ({ option }: { option: Property }) => (
-    <Box sx={{ display: "flex", alignItems: "center" }}
-    onClick={() => router.push(`/property/${option.id}`)}
+    <Box
+      sx={{ display: "flex", alignItems: "center" }}
+      onClick={() => router.push(`/property/${option.id}`)}
     >
       <img
         src={option.images[0].link}
@@ -231,14 +233,12 @@ const Header = () => {
                     zIndex: 11000,
                   },
                 },
-                
               }}
               renderOption={(props, option) => (
                 <li {...props}>
                   <SearchOption option={option} />
                 </li>
               )}
-              
               renderInput={(params) => (
                 <TextField
                   {...params}
@@ -248,44 +248,61 @@ const Header = () => {
                       : "Buscar Una Propiedad"
                   }
                   
-                  InputProps={{   
+                  InputProps={{
                     ...params.InputProps,
-                    
+
                     startAdornment: (
-                      <IconButton
-                      >
-                        <IconComponent
+                      <IconComponent
                           src="/images/search.png"
                           alt="search"
                           width={24}
                           height={24}
                         />
-                      </IconButton>
                     ),
-                    endAdornment: matches && (
-                      <IconButton onClick={() => setOpenFilter(true)}>
-                        <Badge
-                          badgeContent={filterCount}
-                          invisible={filterCount > 0 ? false : true}
-                          slotProps={{
-                            badge: {
-                              sx: {
-                                bgcolor: "#7b6cd8",
-                                color: "white",
-                              },
-                            },
-                          }}
-                        >
-                          <TuneIcon
+                    endAdornment: (
+                      <>
+                        {searchQuery && (
+                          <IconButton
+                            onClick={() => setSearchQuery("")}
                             sx={{
-                              color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
+                              position: "absolute",
+                              right: 0,
+                              top: 0,
+                              bottom: 0,
+                              color: "#A2A0B0",
+                              '&:hover': {
+                                backgroundColor: "transparent",
+                              }
                             }}
-                          />
-                        </Badge>
-                      </IconButton>
+                          >
+                            <CloseIcon />
+                          </IconButton>
+                        )}
+                        {matches && (
+                        <IconButton onClick={() => setOpenFilter(true)}>
+                          <Badge
+                            badgeContent={filterCount}
+                            invisible={filterCount > 0 ? false : true}
+                            slotProps={{
+                              badge: {
+                                sx: {
+                                  bgcolor: "#7b6cd8",
+                                  color: "white",
+                                },
+                              },
+                            }}
+                          >
+                            <TuneIcon
+                              sx={{
+                                color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
+                              }}
+                            />
+                          </Badge>
+                        </IconButton>
+                        )}
+                      </>
                     ),
                   }}
-                  
                 />
               )}
               sx={{
