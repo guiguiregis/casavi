@@ -250,7 +250,6 @@ const Header = () => {
                   
                   InputProps={{
                     ...params.InputProps,
-
                     startAdornment: (
                       <IconComponent
                           src="/images/search.png"
@@ -317,26 +316,10 @@ const Header = () => {
                   height: "44px",
                   //borderRadius: "8px",
                   //paddingLeft: "30px",
-                  paddingBottom: "45px",
+                  paddingBottom: "35px",
+                  paddingTop: "4px",
                 },
-                // "& .MuiInputBase-input": {
-                //   padding: "8px 0px", // Adjust padding for text alignment
-                // },
-                // "& .MuiOutlinedInput-notchedOutline": {
-                //   borderRadius: "8px",
-                // },
-                // "::placeholder": {
-                //   color: "#e4d8d8f",
-                //   fontFamily: "Poppins",
-                //   fontWeight: 500,
-                //   fontSize: "66px",
-                // },
-                // input: {
-                //   "&::placeholder": {
-                //     color: "gray",
-                //     fontStyle: "italic",
-                //   },
-                // },
+                
               }}
             />
           </FormControl>

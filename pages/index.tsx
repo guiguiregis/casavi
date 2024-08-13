@@ -571,7 +571,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   md: showMap ? 0 : "-35%",
                   lg: showMap ? 0 : "-35%",
                 }, // Animation trigger
-                transition: "right 10.5s ease-in-out", // Smooth transition for the 'right' property
+                //marginTop: { xs: 0, sm: 12, md: 0, lg: 0 },
+                //transition: "right 10.5s ease-in-out", // Smooth transition for the 'right' property
               }}
             >
               <Skeleton

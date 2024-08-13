@@ -15,6 +15,7 @@ import {
   Box,
   Chip,
   IconButton,
+  useMediaQuery,
 } from "@mui/material";
 import PropertyCard from "./PropertyCard";
 import { Property } from "../utils/interfaces";
@@ -46,6 +47,8 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
   const [loading, setLoading] = useState(false);
   const defaultCenter = { lat: 37.7749, lng: -122.4194 }; // Example default coordinates (San Francisco)
   const defaultZoom = 10; // Example default zoom level
+
+  const matches = useMediaQuery("(max-width:768px)");
 
   const mapContainerStyle = {
     width: mapWidth,
@@ -273,7 +276,7 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
       <Box
         sx={{
           position: "absolute",
-          top: 10,
+          top: matches ? 160 : 10,
           right: 10,
           display: "flex",
           flexDirection: "column",
