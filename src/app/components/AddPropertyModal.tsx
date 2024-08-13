@@ -772,6 +772,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         value={title}
                         onChange={handleInputChange}
                         required
+                        
                       />
                     </Box>
                     <Box

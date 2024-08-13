@@ -65,6 +65,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
+import { GetServerSideProps } from "next";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -80,14 +81,18 @@ function capitalizeFirstLetter(string: string) {
   return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
-const PropertyPage = () => {
+interface ListingsProps {
+  properties: Property[];
+}
+
+const PropertyPage = ({ properties }: ListingsProps) => {
   const router = useRouter();
   const { id } = router.query;
   const matches = useMediaQuery("(max-width:600px)");
   const [property, setProperty] = useState<Property>();
   const { push, asPath, query, locale, isReady } = router;
   const [mapMarkers, setMapMarkers] = useState<any>([]);
-  const { properties, loading, setLoading, error } = useProperties({
+  const { properties:properts, loading, setLoading, error } = useProperties({
     property: true,
   });
   const { user, loadingUser, setLoadingUser } = useUsers({
@@ -173,12 +178,12 @@ const PropertyPage = () => {
   const handleClose = () => setOpen(false);
 
   useEffect(() => {
-    if (properties && !loading) {
-      setProperty(properties.filter((property) => property.id === id)[0]);
+    if (properties.length > 0) {
+      setProperty(properties[0]);
 
       setMapMarkers([properties[0]]);
     }
-  }, [properties, loading, router.query, id]);
+  }, [properties]);
 
   useEffect(() => {
     if (profile) {
@@ -191,14 +196,14 @@ const PropertyPage = () => {
       if (favorites)
         setIsFavorite(profile.favorite_properties.includes(id as string));
     }
-  }, [profile, id]);
+  }, [id, profile]);
 
-  if (loading) {
-    return <CircularProgress />;
-  }
+  // if (loading) {
+  //   return <CircularProgress />;
+  // }
 
-  if (error) {
-    console.error("Error fetching properties:", error);
+  if (properties.length === 0) {
+    console.error("Error fetching properties:");
     return (
       <Typography variant="body1" color="error">
         Failed to load properties. Please try again later.
@@ -324,7 +329,7 @@ const PropertyPage = () => {
           <Box
             sx={{
               width: { xs: "100%", sm: "50%" },
-              position: "sticky",
+              //position: "sticky",
               top: 100, // Adjust based on your layout, this will be the distance from the top of the viewport
               zIndex: 10,
             }}
@@ -618,7 +623,7 @@ const PropertyPage = () => {
                       alt={`property image ${index}`}
                       style={{
                         width: "100%",
-                        height: !matches ? "auto" : "150px",
+                        height: "150px",
                         objectFit: "cover",
                         borderRadius: 10,
                       }}
@@ -856,36 +861,6 @@ const PropertyPage = () => {
                         Send Message
                       </Typography>
                     </Button>
-                    {/* <Button
-              sx={{
-                height: "100%",
-                backgroundColor: "transparent",
-                border: "1px solid #8871d1",
-                textTransform: "none",
-                "&:hover": {
-                  backgroundColor: "#8871d1",
-                  color: "white",
-                  border: "1px solid #8871d1",
-                },
-              }}
-              onClick={() => {
-                setShowBookCallForm(!showBookCallForm);
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: "Poppins",
-                  fontWeight: "medium",
-                  fontSize: "16px",
-                  color: "#8871d1",
-                  "&:hover": {
-                    color: "white",
-                  },
-                }}
-              >
-                Book a Call
-              </Typography>
-            </Button> */}
                   </>
                 )}
                 {!profile && (
@@ -1233,6 +1208,7 @@ const PropertyPage = () => {
             >
               {locale === "es" ? "Descripción" : "Property Details"}
             </Typography>
+
             <Typography variant="body2" sx={{ mt: 2, fontFamily: "Poppins" }}>
               {property.description}
             </Typography>
@@ -1430,13 +1406,23 @@ const PropertyPage = () => {
                   ]}
                   mapHeight={"400px"}
                   mapWidth={"100%"}
+                  showZooms={false}
                 />
               </Box>
             </Box>
 
-            {properties.length > 0 && (
+            {properts.length > 0 && (
               <>
-                <Typography
+                {properties
+                    .slice(0, 3)
+                    .filter(
+                      (prop) =>
+                        (prop.state !== property.state ||
+                        prop.type === property.type ||
+                        prop.status === property.status) &&
+                        prop.id !== property.id
+                    ).length > 0 &&
+                  <Typography
                   sx={{
                     fontFamily: "Poppins",
                     fontWeight: "medium",
@@ -1446,7 +1432,7 @@ const PropertyPage = () => {
                   }}
                 >
                   Similar Properties
-                </Typography>
+                </Typography>}
                 <Grid
                   container
                   spacing={0.3}
@@ -1457,13 +1443,14 @@ const PropertyPage = () => {
                     .slice(0, 3)
                     .filter(
                       (prop) =>
-                        prop.state !== property.state ||
+                        (prop.state !== property.state ||
                         prop.type === property.type ||
-                        prop.status === property.status
+                        prop.status === property.status) &&
+                        prop.id !== property.id
                     )
                     .map((prop, index) => (
                       <Grid xs={6} sm={6} md={4} lg={4} key={index}>
-                        <PropertyCard property={prop} locale={locale} />
+                        <PropertyCard property={prop} locale={locale} cardType="info" />
                       </Grid>
                     ))}
                 </Grid>
@@ -1573,6 +1560,27 @@ const PropertyPage = () => {
       </Container>
     </>
   );
+};
+
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const { id } = context.params as { id: string };
+
+  const { data: properties, error } = await supabase
+    .from(`${tables.properties}`)
+    .select("*")
+    .eq("id", id);
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  // const { properties, loading, setLoading, error } = useProperties({
+  //     property: true,
+  //   });
+
+  if (error) {
+    console.error("Error fetching listings:", error);
+    return { props: { properties: [] } };
+  }
+
+  return { props: { properties } };
 };
 
 export default PropertyPage;

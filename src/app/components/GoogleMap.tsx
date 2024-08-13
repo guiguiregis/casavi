@@ -36,12 +36,14 @@ interface GoogleMapProps {
   markers: MarkerData[];
   mapHeight: string;
   mapWidth: string;
+  showZooms?: boolean;
 }
 
 const GoogleMapComponent: React.FC<GoogleMapProps> = ({
   markers,
   mapHeight,
   mapWidth,
+  showZooms = true,
 }) => {
   const [selectedMarker, setSelectedMarker] = useState<MarkerData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -273,77 +275,79 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
         )}
       </GoogleMap>
       {/* Custom Zoom Controls */}
-      <Box
-        sx={{
-          position: "absolute",
-          top: matches ? 160 : 10,
-          right: 10,
-          display: "flex",
-          flexDirection: "column",
-          gap: 1,
-        }}
-      >
-        <IconButton
+      {showZooms && (
+        <Box
           sx={{
-            backgroundColor: "white",
-            borderRadius: "50%",
-            boxShadow: 3,
-            "&:hover": {
-              backgroundColor: "#7b6cd8",
-            },
+            position: "absolute",
+            top: matches ? 160 : 10,
+            right: 10,
+            display: "flex",
+            flexDirection: "column",
+            gap: 1,
           }}
-          onClick={handleZoomIn}
         >
-          <AddIcon
+          <IconButton
             sx={{
-              color: "#7b6cd8",
+              backgroundColor: "white",
+              borderRadius: "50%",
+              boxShadow: 3,
               "&:hover": {
-                color: "white",
+                backgroundColor: "#7b6cd8",
               },
             }}
-          />
-        </IconButton>
-        <IconButton
-          sx={{
-            backgroundColor: "white",
-            borderRadius: "50%",
-            boxShadow: 3,
-            "&:hover": {
-              backgroundColor: "#7b6cd8",
-            },
-          }}
-          onClick={handleZoomOut}
-        >
-          <RemoveIcon
+            onClick={handleZoomIn}
+          >
+            <AddIcon
+              sx={{
+                color: "#7b6cd8",
+                "&:hover": {
+                  color: "white",
+                },
+              }}
+            />
+          </IconButton>
+          <IconButton
             sx={{
-              color: "#7b6cd8",
+              backgroundColor: "white",
+              borderRadius: "50%",
+              boxShadow: 3,
               "&:hover": {
-                color: "white",
+                backgroundColor: "#7b6cd8",
               },
             }}
-          />
-        </IconButton>
-        <IconButton
-          sx={{
-            backgroundColor: "white",
-            borderRadius: "50%",
-            boxShadow: 3,
-            "&:hover": {
-              backgroundColor: "#7b6cd8",
-            },
-          }}
-          onClick={handleRecenter}
-        >
-          <MyLocationIcon
+            onClick={handleZoomOut}
+          >
+            <RemoveIcon
+              sx={{
+                color: "#7b6cd8",
+                "&:hover": {
+                  color: "white",
+                },
+              }}
+            />
+          </IconButton>
+          <IconButton
             sx={{
-              color: "#7b6cd8",
+              backgroundColor: "white",
+              borderRadius: "50%",
+              boxShadow: 3,
               "&:hover": {
-                color: "white",
+                backgroundColor: "#7b6cd8",
               },
             }}
-          />
-        </IconButton>
-      </Box>
+            onClick={handleRecenter}
+          >
+            <MyLocationIcon
+              sx={{
+                color: "#7b6cd8",
+                "&:hover": {
+                  color: "white",
+                },
+              }}
+            />
+          </IconButton>
+        </Box>
+      )}
     </>
   );
 };
