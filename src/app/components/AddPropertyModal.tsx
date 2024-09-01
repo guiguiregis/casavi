@@ -57,9 +57,13 @@ import ErrorOutlineRoundedIcon from "@mui/icons-material/ErrorOutlineRounded";
 import StripeSubscriptionView from "./StripeSubscriptionView";
 import { tables } from "../utils/data";
 import Swal from "sweetalert2";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import dayjs from "dayjs";
 
 interface AddPropertyModalProps {
-  onClose: (updateMode?:boolean) => void;
+  onClose: (updateMode?: boolean) => void;
   open: boolean;
   filters: any[];
   companies: Company[];
@@ -138,6 +142,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   const [errorVid, setErrorVid] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isDraft, setIsDraft] = useState(false);
+  const [movingDate, setMovingDate] = useState(dayjs());
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -167,8 +172,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
     }
     if (event.target.name === "status") {
       setStatus(event.target.value);
-      if(event.target.value === "For Sale"){
-        setRentalOptions('');
+      if (event.target.value === "For Sale") {
+        setRentalOptions("");
       }
     }
     if (event.target.name === "state") {
@@ -193,7 +198,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
 
       let media: { link: string; featured: boolean }[] = [];
 
-      if(existingImages.length > 0){
+      if (existingImages.length > 0) {
         media = existingImages;
       }
 
@@ -224,7 +229,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
 
               if (publicUrlData) {
                 console.log("Public URL:", publicUrlData.publicUrl);
-                
+
                 media.push({
                   link: publicUrlData.publicUrl,
                   featured: media.length === 0,
@@ -237,52 +242,56 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
         );
 
         // If all uploads succeed, set the property data
-        const data = updateMode ? { 
-          title,
-            description,
-            type: [value],
-            status,
-            rental_option: rentalOptions === "" ? null : rentalOptions,
-            price: [price],
-            size,
-            bedrooms,
-            bathrooms,
-            address,
-            geolocation,
-            owner_id: realtor,
-            amenities: selectedAmenities,
-            images: media,
-            sold: false,
-            date_sold: null,
-            state,
-            draft: isDraft,
-            updated_at: new Date(),
-            parking: false,
-            listing_status: property?.listing_status,
-         } : {
-            title,
-            description,
-            type: [value],
-            status,
-            rental_option: rentalOptions === "" ? null : rentalOptions,
-            price: [price],
-            size,
-            bedrooms,
-            bathrooms,
-            address,
-            geolocation,
-            owner_id: realtor,
-            amenities: selectedAmenities,
-            images: media,
-            sold: false,
-            date_sold: null,
-            state,
-            draft: isDraft,
-            created_at: new Date(),
-            updated_at: new Date(),
-            parking: false,
-            listing_status: "listed",
-        };
+        const data = updateMode
+          ? {
+              title,
+              description,
+              type: [value],
+              status,
+              rental_option: rentalOptions === "" ? null : rentalOptions,
+              price: [price],
+              size,
+              bedrooms,
+              bathrooms,
+              address,
+              geolocation,
+              owner_id: realtor,
+              amenities: selectedAmenities,
+              images: media,
+              sold: false,
+              date_sold: null,
+              state,
+              draft: isDraft,
+              updated_at: new Date().toISOString(),
+              parking: false,
+              listing_status: property?.listing_status,
+              moving_date: movingDate ? movingDate.toISOString() : null,
+            }
+          : {
+              title,
+              description,
+              type: [value],
+              status,
+              rental_option: rentalOptions === "" ? null : rentalOptions,
+              price: [price],
+              size,
+              bedrooms,
+              bathrooms,
+              address,
+              geolocation,
+              owner_id: realtor,
+              amenities: selectedAmenities,
+              images: media,
+              sold: false,
+              date_sold: null,
+              state,
+              draft: isDraft,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+              parking: false,
+              listing_status: "listed",
+              moving_date: movingDate ? movingDate.toISOString() : null,
+            };
 
         setPropertyData(data);
         console.log("Property Data", data);
@@ -291,8 +300,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
           const { error: propertyError } = await supabase
             .from(`${tables.properties}`)
             .update({
-              ...
-              data
+              ...data,
             })
             .eq("id", property!.id);
           if (propertyError) {
@@ -458,9 +466,9 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
       requiredFields.push(rentalOptions);
     }
 
-    if(updateMode && property && existingImages.length > 0){
+    if (updateMode && property && existingImages.length > 0) {
       requiredFields.push(existingImages.length > 0);
-    } else if (updateMode && property && existingImages.length === 0){
+    } else if (updateMode && property && existingImages.length === 0) {
       requiredFields.push(mediaFiles.length > 0);
     }
 
@@ -473,15 +481,6 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   const VALID_EXTENSIONS = ["png", "jpeg", "jpg", "mp4", "webm", "ogg"];
   const MAX_FILENAME_LENGTH = 100; // Example max length
   const VALID_FILENAME_REGEX = /^[a-zA-Z0-9_-]+$/;
-
-  const isValidFileName = (fileName: any) => {
-    const [name, extension] = fileName.split(".").slice(-2);
-    const isValidExtension = VALID_EXTENSIONS.includes(extension.toLowerCase());
-    const isValidName = VALID_FILENAME_REGEX.test(name);
-    const isWithinLengthLimit = name.length <= MAX_FILENAME_LENGTH;
-
-    return isValidExtension && isValidName && isWithinLengthLimit;
-  };
 
   // Helper function to generate a random file name
   const generateRandomFileName = (file: File): string => {
@@ -758,9 +757,20 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
       setRealtor(property?.owner_id);
       setSelectedAmenities(property?.amenities);
       setExistingImages(property.images || []);
-      //setMediaFiles(property?.images);
       setState(property?.state as string);
       setIsDraft(property?.draft as boolean);
+      if (property?.moving_date) {
+        const dateObject = dayjs(property.moving_date);
+        // Check if the dayjs object is valid
+        if (dateObject.isValid()) {
+          console.log("Date Object", dateObject.toDate());
+          setMovingDate(dateObject);
+        } else {
+          console.error("Invalid date:", property.moving_date);
+        }
+      }
+      // console.log("Property", property);
+      // console.log("Existing date", dayjs(property.moving_date).toDate());
     }
   }, [property, updateMode]);
 
@@ -990,8 +1000,17 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         onChange={handleInputChange}
                         required
                         sx={{
-                          '& .MuiOutlinedInput-root': {
-                            borderRadius: '12px', // Set the desired border radius here
+                          "& .MuiOutlinedInput-root": {
+                            borderRadius: "12px",
+                            fontFamily: "Poppins",
+                            fontSize: "16px",
+                            color: "#6C7077",
+                            "&:hover fieldset": {
+                              borderColor: "#8771D1",
+                            },
+                            "&.Mui-focused fieldset": {
+                              borderColor: "#8771D1",
+                            },
                           },
                         }}
                       />
@@ -1579,8 +1598,17 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           onChange={handleInputChange}
                           required
                           sx={{
-                            '& .MuiOutlinedInput-root': {
-                              borderRadius: '12px', // Set the desired border radius here
+                            "& .MuiOutlinedInput-root": {
+                              borderRadius: "12px",
+                              fontFamily: "Poppins",
+                              fontSize: "16px",
+                              color: "#6C7077",
+                              "&:hover fieldset": {
+                                borderColor: "#8771D1",
+                              },
+                              "&.Mui-focused fieldset": {
+                                borderColor: "#8771D1",
+                              },
                             },
                           }}
                         />
@@ -1639,8 +1667,17 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             onChange={handleInputChange}
                             required
                             sx={{
-                              '& .MuiOutlinedInput-root': {
-                                borderRadius: '12px', // Set the desired border radius here
+                              "& .MuiOutlinedInput-root": {
+                                borderRadius: "12px",
+                                fontFamily: "Poppins",
+                                fontSize: "16px",
+                                color: "#6C7077",
+                                "&:hover fieldset": {
+                                  borderColor: "#8771D1",
+                                },
+                                "&.Mui-focused fieldset": {
+                                  borderColor: "#8771D1",
+                                },
                               },
                             }}
                           />
@@ -1651,6 +1688,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             required
                             sx={{
                               borderRadius: "12px",
+                              
                             }}
                             MenuProps={{
                               sx: {
@@ -1929,7 +1967,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             style: {
                               maxHeight: 324, // You can change this value to fit your design
                               width: 250, // Adjust width to match the input field or other UI elements
-                              borderRadius: '12px',
+                              borderRadius: "12px",
                               boxShadow: "0 2px 10px 0 rgba(0,0,0,0.1)",
                               padding: "8px",
                             },
@@ -1979,6 +2017,56 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           }}
                         />
                       )}
+                    </Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "1rem",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          width: "100%",
+                        }}
+                      >
+                        <FormLabel
+                          required
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "19px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          {layout.filters.movingDateTitle[locale]}
+                        </FormLabel>
+                        <IconButton
+                          onClick={() => setMovingDate(dayjs)}
+                          sx={{ color: "gray" }}
+                          aria-label="clear-moving-date"
+                          size="small"
+                        >
+                          <ClearIcon />
+                        </IconButton>
+                      </Box>
+
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                          //label="Select Moving Date"
+                          value={movingDate}
+                          onChange={(newDate: any) => setMovingDate(newDate)}
+                          sx={{
+                            "& .MuiOutlinedInput-root": {
+                              borderRadius: "12px", // Set the desired border radius here
+                            },
+                          }}
+                        />
+                      </LocalizationProvider>
                     </Box>
                     <Box
                       sx={{

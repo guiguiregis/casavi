@@ -317,6 +317,7 @@ export interface Property {
   sold: boolean;
   date_sold: string|null;
   listing_status: string;
+  moving_date: string|null;
 };
 
 export interface LocaleString {
@@ -353,6 +354,7 @@ export interface Filter {
     amenitiesTitle: LocaleString;
     options: FilterOption[];
   };
+  movingDateTitle: LocaleString;
   custom_text: LocaleString;
   add_button_text: LocaleString;
 }

@@ -25,6 +25,7 @@ import {
 } from "@mui/joy";
 import { useRouter } from "next/router";
 import {
+  Avatar,
   Dialog,
   IconButton,
   ImageList,
@@ -72,6 +73,7 @@ import AddPropertyModal from "@/app/components/AddPropertyModal";
 import useCompany from "@/app/contexts/useCompany";
 import { update } from "lodash";
 import Swal from "sweetalert2";
+import { deepPurple } from "@mui/material/colors";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -219,7 +221,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
 
   const scrollToBookingForm = () => {
     if (bookingFormRef.current) {
-      bookingFormRef.current.scrollIntoView({ behavior: 'smooth' });
+      bookingFormRef.current.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -255,7 +257,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
   const scrollToBottom = () => {
     window.scrollTo({
       top: document.body.scrollHeight,
-      behavior: 'smooth'
+      behavior: "smooth",
     });
   };
 
@@ -274,7 +276,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
         if (property?.listing_status === "delisted") {
           const { data, error } = await supabase
             .from(`${tables.properties}`)
-            .update({ updated_at: new Date(), listing_status: 'listed' })
+            .update({ updated_at: new Date(), listing_status: "listed" })
             .eq("id", id);
           if (error) {
             console.error("Error updating property:", error);
@@ -286,7 +288,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
         } else {
           const { data, error } = await supabase
             .from("Properties")
-            .update({ updated_at: new Date(), listing_status: 'delisted' })
+            .update({ updated_at: new Date(), listing_status: "delisted" })
             .eq("id", id);
           if (error) {
             console.error("Error updating property:", error);
@@ -696,7 +698,9 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                           px: 2,
                         }}
                       >
-                        {property.rental_option ? property.rental_option : property.state}
+                        {property.rental_option
+                          ? property.rental_option
+                          : property.state}
                       </Typography>
                     </Box>
                     {property.images.length > 0 && (
@@ -754,7 +758,6 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                     objectFit: "cover",
                     borderRadius: 10,
                   }}
-                  
                 />
               </Card>
 
@@ -1258,17 +1261,17 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
               </Box>
 
               <Typography
-                  id="map"
-                  sx={{
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "18px",
-                    mt: 4,
-                    mb: 3,
-                  }}
-                >
-                  {locale === "es" ? "Contactos" : "Contact"}
-                </Typography>
+                id="map"
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "18px",
+                  mt: 4,
+                  mb: 3,
+                }}
+              >
+                {locale === "es" ? "Contactos" : "Contact"}
+              </Typography>
 
               <Stack
                 direction="row"
@@ -1286,7 +1289,6 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                   gap: 2,
                 }}
               >
-                
                 <Box
                   sx={{
                     display: "flex",
@@ -1296,118 +1298,95 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                     justifyContent: "center",
                   }}
                 >
+                  <Avatar
+                    src={user?.avatar}
+                    alt={`${user?.first_name} ${user?.last_name}`}
+                    sx={{
+                      width: 80,
+                      height: 80,
+                      marginRight: 2,
+                      bgcolor: deepPurple[500],
+                    }}
+                  />
                   <Box
                     sx={{
-                      backgroundColor: "#a99fff",
-                      borderRadius: "100%",
+                      flexGrow: 1,
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "center",
-                      alignItems: "center",
-                      height: "90px",
-                      width: "90px",
-                      overflow: "hidden",
+                      alignItems: "flex-start",
+                      gap: 1,
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "16px",
                     }}
                   >
-                    <Link href={`/profile/${user?.user_id}`}>
-                      <img
-                        src={user?.avatar}
-                        alt=""
-                        style={{
-                          width: "100px",
-                          height: "100px",
-                          objectFit: "cover",
-                        }}
-                      />
-                    </Link>
-                  </Box>
-                  <Link href={`/profile/${user?.user_id}`} underline="none">
-                    <Box
+                    <Typography
                       sx={{
-                        flexGrow: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
-                        alignItems: "flex-start",
-                        gap: 1,
                         fontFamily: "Poppins",
                         fontWeight: "medium",
-                        fontSize: "16px",
+                        fontSize: "14px",
+                        color: "#000000",
                       }}
                     >
-                      <Typography
+                      {user?.first_name} {user?.last_name}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        fontWeight: "medium",
+                        fontSize: "14px",
+                        color: "#84878E",
+                      }}
+                      onClick={() => {
+                        push(`/team`);
+                      }}
+                    >
+                      {locale === "es" ? "Empresa" : "Company"}:
+                      <span style={{ color: "#000000" }}> {user?.company}</span>
+                    </Typography>
+                    {/* socials*/}
+                    {user?.socials && (
+                      <Box
                         sx={{
-                          fontFamily: "Poppins",
-                          fontWeight: "medium",
-                          fontSize: "14px",
-                          color: "#000000",
+                          display: "flex",
+                          alignItems: "flex-start",
+                          ml: -1,
                         }}
                       >
-                        {user?.first_name} {user?.last_name}
-                      </Typography>
-                      <Typography
-                        sx={{
-                          fontFamily: "Poppins",
-                          fontWeight: "medium",
-                          fontSize: "14px",
-                          color: "#84878E",
-                        }}
-                        onClick={() => {
-                          push(`/team`);
-                        }}
-                      >
-                        {locale === "es" ? "Empresa" : "Company"}:
-                        <span style={{ color: "#000000" }}>
-                          {" "}
-                          {user?.company}
-                        </span>
-                      </Typography>
-                      {/* socials*/}
-                      {user?.socials && (
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "flex-start",
-                            ml: -1,
-                          }}
-                        >
-                          <IconButton>
-                            <Link href={user?.socials.facebook} target="_blank">
-                              <IconComponent
-                                src="/images/facebookblue.png"
-                                alt="Facebook"
-                                width={20}
-                                height={20}
-                              />
-                            </Link>
-                          </IconButton>
-                          <IconButton>
-                            <Link
-                              href={user?.socials.instagram}
-                              target="_blank"
-                            >
-                              <IconComponent
-                                src="/images/instagramblue.png"
-                                alt="Instagram"
-                                width={20}
-                                height={20}
-                              />
-                            </Link>
-                          </IconButton>
-                          <IconButton>
-                            <Link href={user?.socials.twitter} target="_blank">
-                              <IconComponent
-                                src="/images/linkedinblue.png"
-                                alt="Twitter"
-                                width={20}
-                                height={20}
-                              />
-                            </Link>
-                          </IconButton>
-                        </Box>
-                      )}
-                    </Box>
-                  </Link>
+                        <IconButton>
+                          <Link href={user?.socials.facebook} target="_blank">
+                            <IconComponent
+                              src="/images/facebookblue.png"
+                              alt="Facebook"
+                              width={20}
+                              height={20}
+                            />
+                          </Link>
+                        </IconButton>
+                        <IconButton>
+                          <Link href={user?.socials.instagram} target="_blank">
+                            <IconComponent
+                              src="/images/instagramblue.png"
+                              alt="Instagram"
+                              width={20}
+                              height={20}
+                            />
+                          </Link>
+                        </IconButton>
+                        <IconButton>
+                          <Link href={user?.socials.twitter} target="_blank">
+                            <IconComponent
+                              src="/images/linkedinblue.png"
+                              alt="Twitter"
+                              width={20}
+                              height={20}
+                            />
+                          </Link>
+                        </IconButton>
+                      </Box>
+                    )}
+                  </Box>
                 </Box>
 
                 <Box
@@ -1520,7 +1499,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
               {/* Contact */}
               {showBookCallForm && (
                 <Box
-                ref={bookingFormRef}
+                  ref={bookingFormRef}
                   sx={{
                     display: "flex",
                     flexDirection: "column",
@@ -1778,7 +1757,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
           <AddPropertyModal
             onClose={(updateMode) => {
               setOpenAddPropertyModal(false);
-              if(updateMode){
+              if (updateMode) {
                 //router.push(`/property/${property.id}`);
                 router.reload();
               }

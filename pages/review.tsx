@@ -1276,7 +1276,8 @@ const ReviewPage = ({layout}:HomePageProps) => {
                     parking: false,
                     sold: property.sold,
                     date_sold: "",
-                    listing_status: ""
+                    listing_status: "",
+                    moving_date: "",
                   },
                 ]}
                 setShowMap={true}
