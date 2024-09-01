@@ -316,4 +316,192 @@ export interface Property {
   parking: boolean;
   sold: boolean;
   date_sold: string|null;
+  listing_status: string;
 };
+
+export interface LocaleString {
+  [key: string]: string;
+}
+
+export interface FilterOption {
+  label: LocaleString;
+}
+
+export interface Filter {
+  filterTitle: LocaleString;
+  propertySellingStatus: {
+    title: LocaleString;
+    options: FilterOption[];
+  };
+  rentalOptions: {
+    title: LocaleString;
+    options: FilterOption[];
+  };
+  propertyType: {
+    title: LocaleString;
+    options: FilterOption[];
+  };
+  status: {
+    title: LocaleString;
+    options: FilterOption[];
+  };
+  priceTitle: LocaleString;
+  sizeTitle: LocaleString;
+  bathroomTitle: LocaleString;
+  bedroomTitle: LocaleString;
+  amenities: {
+    amenitiesTitle: LocaleString;
+    options: FilterOption[];
+  };
+  custom_text: LocaleString;
+  add_button_text: LocaleString;
+}
+
+interface PropertyErrorMessage {
+  title: LocaleString;
+  text: LocaleString;
+}
+
+interface ProfileDropdown {
+  setting: LocaleString;
+  profile: LocaleString;
+  listing: LocaleString;
+  logout: LocaleString;
+}
+
+interface NotificationText {
+  notification_text: LocaleString;
+}
+
+interface TimeText {
+  day_text: LocaleString;
+  hour_text: LocaleString;
+  minute_text: LocaleString;
+  second_text: LocaleString;
+}
+
+interface Notifications {
+  time_text: TimeText;
+  view_all: LocaleString;
+  notifications: NotificationText[];
+}
+
+interface NavBar {
+  home: LocaleString;
+  messages: LocaleString;
+  favorites: LocaleString;
+  teams: LocaleString;
+  connection: LocaleString;
+}
+
+export interface Location {
+  title: LocaleString;
+  address: LocaleString;
+  address_placeholder: LocaleString;
+  city: LocaleString;
+  city_placeholder: LocaleString;
+  state: LocaleString;
+  state_placeholder: LocaleString;
+  zip: LocaleString;
+  zip_placeholder: LocaleString;
+  country: LocaleString;
+}
+
+interface AddPhoto {
+  title: LocaleString;
+  subtitle: LocaleString;
+  error_message: LocaleString;
+}
+
+export interface AddPropertyModal {
+  back_button_text: LocaleString;
+  token_text: LocaleString;
+  title: LocaleString;
+  propertyName: LocaleString;
+  location: Location;
+  description: LocaleString;
+  description_placeholder: LocaleString;
+  add_photo: AddPhoto;
+  contact_title: LocaleString;
+  clear_button_text: LocaleString;
+  preview_button_text: LocaleString;
+  draft_text: LocaleString;
+  submit_button_text: LocaleString;
+}
+
+export interface LoginModal {
+  title: LocaleString;
+  email: LocaleString;
+  email_placeholder: LocaleString;
+  password: LocaleString;
+  password_placeholder: LocaleString;
+  forgot_password: LocaleString;
+  new_password_placeholder: LocaleString;
+  reset_password_button: LocaleString;
+  login_button_text: LocaleString;
+  need_account_text: LocaleString;
+  signup_button_text: LocaleString;
+}
+
+export interface SubscriptionPlan {
+  title: LocaleString;
+  plans: {
+    plan: LocaleString;
+    price: LocaleString;
+    price_frequency: LocaleString;
+    price_details: LocaleString;
+    description: LocaleString;
+    features: LocaleString[];
+    cta: LocaleString;
+    type: string;
+    stripe: string;
+  }[];
+}
+
+export interface SignupModal {
+  title: LocaleString;
+  user_type_selector: {
+    title: LocaleString;
+    user_type: LocaleString[];
+  };
+  first_name: LocaleString;
+  first_name_placeholder: LocaleString;
+  last_name: LocaleString;
+  last_name_placeholder: LocaleString;
+  company_name: LocaleString;
+  email: LocaleString;
+  email_placeholder: LocaleString;
+  password: LocaleString;
+  password_placeholder: LocaleString;
+  confirm_password: LocaleString;
+  confirm_password_placeholder: LocaleString;
+  signup_button_text: LocaleString;
+  have_account_text: LocaleString;
+  login_button_text: LocaleString;
+  subscription_plan: SubscriptionPlan;
+}
+
+export interface LayoutPageProps {
+  app_name: string;
+  search_placeholder: LocaleString;
+  login_button: LocaleString;
+  signup_button: LocaleString;
+  filters: Filter;
+  apply_filters_button: LocaleString;
+  clear_filters_button: LocaleString;
+  show_map_button: LocaleString;
+  hide_map_button: LocaleString;
+  property_error_message: PropertyErrorMessage;
+  profile_dropdown: ProfileDropdown;
+  notifications: Notifications;
+  nav_bar: NavBar;
+  add_property_button: LocaleString;
+  addPropertyModal: AddPropertyModal;
+  loginModal: LoginModal;
+  signupModal: SignupModal;
+  filter_all_text: LocaleString;
+  filter_listed_title: LocaleString;
+  filter_delisted_title: LocaleString;
+  filter_draft_title: LocaleString;
+  filter_undraft_title: LocaleString;
+}

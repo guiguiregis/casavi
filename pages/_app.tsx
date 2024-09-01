@@ -9,28 +9,45 @@ import { useRouter } from "next/router";
 import { useMediaQuery } from "@mui/material";
 import { SearchProvider } from "@/app/contexts/SearchContext";
 import { GoogleMapsProvider } from "@/app/contexts/GoogleMapsProvider";
+import { client } from "lib/sanity.client";
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
+import { withPageLayout } from "lib/withPageLayout";
 
-export default function MyApp({ Component, pageProps }: AppProps) {
+function MyApp({ Component, pageProps }: AppProps) {
   const matches = useMediaQuery("(max-width:950px)");
   const router = useRouter();
 
   return (
     <AuthProvider>
       <GoogleMapsProvider>
-      <SearchProvider>
-        {/* <Head>
+        <SearchProvider>
+          {/* <Head>
           <title>Casavi test</title>
           <meta name="viewport" content="initial-scale=1, width=device-width" />
         </Head> */}
-        <LeftNavBar />
-        <HeaderV2 />
-        <main style={{ marginLeft: matches ? 0 : !router.asPath.includes('property') && !router.asPath.includes('review') && !router.asPath.includes('/profile') && !router.asPath.includes('/account-settings') ? 80 : 0 }}>
-          {" "}
-          {/* Add padding equal to the drawer width */}
-          <Component {...pageProps} />
-        </main>
-      </SearchProvider>
+          <LeftNavBar layout={pageProps.layout} />
+          <HeaderV2 layout={pageProps.layout} />
+          <main
+            style={{
+              marginLeft: matches
+                ? 0
+                : !router.asPath.includes("property") &&
+                  !router.asPath.includes("review") &&
+                  !router.asPath.includes("/profile") &&
+                  !router.asPath.includes("/account-settings") &&
+                  !router.asPath.includes("/account-listings")
+                ? 80
+                : 0,
+            }}
+          >
+            {" "}
+            {/* Add padding equal to the drawer width */}
+            <Component {...pageProps} />
+          </main>
+        </SearchProvider>
       </GoogleMapsProvider>
     </AuthProvider>
   );
 }
+
+export default MyApp;

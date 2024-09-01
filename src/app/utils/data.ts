@@ -279,7 +279,7 @@ export const tables = {
   notifications: "notifications",
   plan: "plan",
   messages: "Messages",
-
+  avatars: "users_avatar",
 };
 
 

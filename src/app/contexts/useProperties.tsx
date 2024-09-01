@@ -119,6 +119,7 @@ const useProperties = ({
         }
 
         queryProperty = queryProperty.eq("draft", false);
+        queryProperty = queryProperty.eq("listing_status", "listed");
 
       const { data, error, count }: any = await queryProperty;
 

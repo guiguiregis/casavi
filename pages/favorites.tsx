@@ -2,7 +2,7 @@ import React, { use, useEffect, useState } from "react";
 import "../src/app/globals.css";
 import Box from "@mui/joy/Box";
 import useProperties from "@/app/contexts/useProperties";
-import { Property } from "@/app/utils/interfaces";
+import { LayoutPageProps, Property } from "@/app/utils/interfaces";
 import { useRouter } from "next/router";
 import { useSearch } from "@/app/contexts/SearchContext";
 import IconComponent from "@/app/components/IconComponent";
@@ -10,8 +10,14 @@ import { Card, CardContent, Grid, Skeleton, Stack } from "@mui/joy";
 import PropertyCard from "@/app/components/PropertyCard";
 import { Pagination, Typography } from "@mui/material";
 import { useAuth } from "@/app/contexts/AuthContext";
+import { client } from "lib/sanity.client";
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
 
-const DefaultPage: React.FC = () => {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+const DefaultPage = ({layout}:HomePageProps) => {
   const router = useRouter();
 
   const {
@@ -52,7 +58,7 @@ const DefaultPage: React.FC = () => {
       ),
     },
     {
-      id: "Apartement",
+      id: "apartement",
       text: { es: "Apartamentos", en: "Apartments" },
       icon: (
         <IconComponent
@@ -266,7 +272,7 @@ const DefaultPage: React.FC = () => {
                 >
                   {filteredProperties.map((property, index) => (
                     <Grid xs={5} sm={2} md={2} lg={2} key={index}>
-                      <PropertyCard property={property} locale={locale} />
+                      <PropertyCard property={property} locale={locale} texts={layout}/>
                     </Grid>
                   ))}
                 </Grid>
@@ -319,7 +325,7 @@ const DefaultPage: React.FC = () => {
                     )
                     .map((prop, index) => (
                       <Grid xs={5} sm={2} md={2} lg={2} key={index}>
-                        <PropertyCard property={prop} locale={locale}  />
+                        <PropertyCard property={prop} locale={locale} texts={layout}  />
                       </Grid>
                     ))}
                 </Grid>
@@ -370,6 +376,27 @@ const DefaultPage: React.FC = () => {
       )}
     </Box>
   );
+};
+
+export async function getStaticProps() {
+
+  const data = await client.fetch(pageLayoutQuery);
+
+  //console.log("look",data);
+
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      layout: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
 };
 
 export default DefaultPage;

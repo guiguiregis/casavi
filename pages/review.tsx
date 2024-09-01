@@ -1270,6 +1270,7 @@ const ReviewPage = () => {
                     parking: false,
                     sold: property.sold,
                     date_sold: "",
+                    listing_status: ""
                   },
                 ]}
                 setShowMap={true}
@@ -1327,7 +1328,7 @@ const ReviewPage = () => {
           }}
         >
           <DialogContent>
-            <AuthModal closeDialog={handleClose} logType={logType} />
+            <AuthModal closeDialog={handleClose} logType={logType} loginData={{}} signupData={{}} />
           </DialogContent>
         </ModalDialog>
       </Modal> */}

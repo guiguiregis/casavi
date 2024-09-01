@@ -35,18 +35,28 @@ import {
   useMediaQuery,
   TextField,
   Popper,
+  Avatar,
 } from "@mui/material";
 import { styled } from "@mui/system";
 import { useRouter } from "next/router";
 import IconComponent from "./IconComponent";
-import { AuthContextType, Property } from "../utils/interfaces";
+import {
+  AuthContextType,
+  LayoutPageProps,
+  Property,
+} from "../utils/interfaces";
 import FormControl from "@mui/joy/FormControl";
 import Autocomplete from "@mui/material/Autocomplete";
 import { useSearch } from "../contexts/SearchContext";
 import NotificationCenter from "./NotificationCenter";
 import useProperties from "../contexts/useProperties";
+import { deepPurple } from "@mui/material/colors";
 
-const Header = () => {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+const Header = ({ layout }: HomePageProps) => {
   const { userProfile, profile, loadingProfile }: any = useAuth();
   const {
     searchQuery,
@@ -63,8 +73,6 @@ const Header = () => {
     query: searchQuery,
   });
 
-  console.log("searchResults", properties, searchQuery);
-
   const locale = useRouter().locale;
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -77,19 +85,19 @@ const Header = () => {
 
   const profileMenu = [
     {
-      text: locale === "en" ? "Settings" : "Ajustes",
+      text: layout?.profile_dropdown.setting[locale as string],
       onClick: () => router.push("/account-settings"),
     },
     {
-      text: locale === "en" ? "Profile" : "Perfil",
+      text: layout?.profile_dropdown.profile[locale as string],
       onClick: () => router.push("/profile"),
     },
     {
-      text: locale === "en" ? "My Listings" : "Mis Propiedades",
+      text: layout?.profile_dropdown.listing[locale as string],
       onClick: () => router.push(`/account-listings/${profile?.user_id}`),
     },
     {
-      text: locale === "en" ? "Logout" : "Cerrar Sesión",
+      text: layout?.profile_dropdown.logout[locale as string],
       onClick: () => {
         handleLogout({ closeDialog: handleClose });
         router.push("/");
@@ -158,6 +166,19 @@ const Header = () => {
         justifyContent: "space-between",
         alignItems: "center",
         height: "80px",
+        "&.MuiToolbar-root": {
+          padding:
+            router.asPath.includes("/property") ||
+            router.asPath.includes("/profile") ||
+            router.asPath.includes("/favorites") ||
+            router.asPath.includes("/messages") ||
+            router.asPath.includes("/team") ||
+            router.asPath.includes("/invite-login") ||
+            router.asPath.includes("/account-listings") ||
+            router.asPath.includes("account-settings")
+              ? "0"
+              : "24px",
+        },
       }}
     >
       <Box
@@ -247,16 +268,15 @@ const Header = () => {
                       ? "Search a Property"
                       : "Buscar Una Propiedad"
                   }
-                  
                   InputProps={{
                     ...params.InputProps,
                     startAdornment: (
                       <IconComponent
-                          src="/images/search.png"
-                          alt="search"
-                          width={24}
-                          height={24}
-                        />
+                        src="/images/search.png"
+                        alt="search"
+                        width={24}
+                        height={24}
+                      />
                     ),
                     endAdornment: (
                       <>
@@ -269,35 +289,36 @@ const Header = () => {
                               top: 0,
                               bottom: 0,
                               color: "#A2A0B0",
-                              '&:hover': {
+                              "&:hover": {
                                 backgroundColor: "transparent",
-                              }
+                              },
                             }}
                           >
                             <CloseIcon />
                           </IconButton>
                         )}
                         {matches && (
-                        <IconButton onClick={() => setOpenFilter(true)}>
-                          <Badge
-                            badgeContent={filterCount}
-                            invisible={filterCount > 0 ? false : true}
-                            slotProps={{
-                              badge: {
-                                sx: {
-                                  bgcolor: "#7b6cd8",
-                                  color: "white",
+                          <IconButton onClick={() => setOpenFilter(true)}>
+                            <Badge
+                              badgeContent={filterCount}
+                              invisible={filterCount > 0 ? false : true}
+                              slotProps={{
+                                badge: {
+                                  sx: {
+                                    bgcolor: "#7b6cd8",
+                                    color: "white",
+                                  },
                                 },
-                              },
-                            }}
-                          >
-                            <TuneIcon
-                              sx={{
-                                color: filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
                               }}
-                            />
-                          </Badge>
-                        </IconButton>
+                            >
+                              <TuneIcon
+                                sx={{
+                                  color:
+                                    filterCount > 0 ? "#7b6cd8" : "#A2A0B0",
+                                }}
+                              />
+                            </Badge>
+                          </IconButton>
                         )}
                       </>
                     ),
@@ -319,7 +340,6 @@ const Header = () => {
                   paddingBottom: "35px",
                   paddingTop: "4px",
                 },
-                
               }}
             />
           </FormControl>
@@ -366,12 +386,17 @@ const Header = () => {
                     gap: "10px",
                   }}
                 >
-                  <AccountCircle
-                    fontSize="large"
+                  {profile &&
+                  <Avatar
+                    src={profile?.avatar}
+                    alt={`${profile?.first_name} ${profile.last_name}`}
                     sx={{
-                      color: "#A2A0B0",
+                      width: 52,
+                      height: 52,
+                      marginRight: 2,
+                      bgcolor: deepPurple[500],
                     }}
-                  />
+                  />}
                   <Typography
                     sx={{
                       display: { xs: "none", sm: "flex", lg: "flex" },
@@ -407,9 +432,17 @@ const Header = () => {
                       key={index}
                       onClick={item.onClick}
                       sx={{
+                        color: "#535861",
+                        fontFamily: "Poppins",
+                        fontWeight: 500,
+                        fontSize: "16px",
+                        padding: "10px",
                         "&:hover": {
                           backgroundColor: "#f5f5f5",
                           borderRadius: "8px",
+                        },
+                        "&.MuiMenuItem-root": {
+                          color: "#535861",
                         },
                       }}
                     >
@@ -452,7 +485,7 @@ const Header = () => {
                   },
                 }}
               >
-                {locale === "en" ? "Login" : "Iniciar sesión"}
+                {layout?.login_button[locale as string]}
               </Button>
               <Button
                 aria-label="account"
@@ -473,7 +506,7 @@ const Header = () => {
                   },
                 }}
               >
-                {locale === "en" ? "Sign Up" : "Registrarse"}
+                {layout?.signup_button[locale as string]}
               </Button>
             </Box>
           )
@@ -516,7 +549,12 @@ const Header = () => {
           size="lg"
         >
           <DialogContent>
-            <AuthModal closeDialog={handleClose} logType={logType} />
+            <AuthModal
+              closeDialog={handleClose}
+              logType={logType}
+              loginData={layout?.loginModal}
+              signupData={layout?.signupModal}
+            />
           </DialogContent>
         </ModalDialog>
       </Modal>

@@ -9,11 +9,12 @@ import IconButton from "@mui/joy/IconButton";
 import Link from "next/link";
 import Favorite from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import { Property, UserProfile } from "../utils/interfaces";
+import { Filter, LayoutPageProps, Property, UserProfile } from "../utils/interfaces";
 import useUsers from "@/app/contexts/useUsers";
 import { useAuth } from "../contexts/AuthContext";
-import { Box, Skeleton } from "@mui/material";
+import { Box, CardActions, Menu, MenuItem } from "@mui/material";
 import { CardCover } from "@mui/joy";
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 
 interface PropertyCardProps {
   property: Property | any;
@@ -22,6 +23,10 @@ interface PropertyCardProps {
   cardType?: string;
   loading?: boolean;
   setLoading?: any;
+  realtorMode?: boolean;
+  onDraft?: (property:Property) => void;
+  onDelistEnlist?: (property:Property) => void;
+  texts: LayoutPageProps;
 }
 
 export default function PropertyCard({
@@ -31,6 +36,10 @@ export default function PropertyCard({
   cardType,
   loading,
   setLoading,
+  realtorMode,
+  onDraft,
+  onDelistEnlist,
+  texts,
 }: PropertyCardProps) {
   const { user, loadingUser } = useUsers({
     id: property.owner_id,
@@ -38,6 +47,8 @@ export default function PropertyCard({
   const { profile, updateUser, setLoadingProfile }: any = useAuth();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
+  const [openMenu, setOpenMenu] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const handleDotClick = (index: number, event: React.MouseEvent) => {
     event.stopPropagation();
@@ -52,12 +63,25 @@ export default function PropertyCard({
           profile.favorite_properties.includes(property.id as string)
         );
       if (setLoading) {
-        console.log("setting loading to false", loadingUser);
-
         setLoading(loadingUser);
       }
     }
   }, [loadingUser, profile, property.id, setLoading]);
+
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
+    event.stopPropagation();
+    setAnchorEl(event.currentTarget);
+    setOpenMenu(true);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+    setOpenMenu(false);
+  };
+
+  const handleCardClick = () => {
+    window.location.href = `/property/${property.id}`;
+  };
 
   function AddFavorite(id: string) {
     let favorites = profile?.favorite_properties || [];
@@ -92,7 +116,6 @@ export default function PropertyCard({
   }
 
   return !loadingUser && (
-    // <Link href={`/property/${property.id}`} passHref>
     <Card
       variant="solid"
       sx={{
@@ -101,15 +124,46 @@ export default function PropertyCard({
         textDecoration: "none",
         padding: cardType === "info" ? "0px" : 1.5,
         cursor: "pointer",
-      }}
-      component="a"
-      onClick={(event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        window.location.href = `/property/${property.id}`;
+        position: 'relative',
       }}
     >
-      <AspectRatio ratio="1">
+      {realtorMode && (
+        <CardActions sx={{
+          height: 4,
+          padding: 0,
+          //paddingTop: .2,
+          //margin: 0,
+          display: 'flex',
+          justifyContent: 'flex-end',
+        }}>
+          <IconButton
+            onClick={handleMenuOpen}
+          >
+            <MoreHorizIcon />
+          </IconButton>
+          <Menu
+            anchorEl={anchorEl}
+            open={openMenu}
+            onClose={handleMenuClose}
+            PaperProps={{
+              style: {
+                maxHeight: 48 * 4.5,
+                width: '20ch',
+              },
+            }}
+          >
+            <MenuItem
+             onClick={() => { onDraft !== undefined && onDraft(property); handleMenuClose(); }}>{property.draft ? texts.filter_undraft_title[locale]:texts.filter_draft_title[locale]}</MenuItem>
+            <MenuItem onClick={() => { onDelistEnlist !== undefined && onDelistEnlist(property); handleMenuClose(); }}>
+              {property.listing_status === 'listed' ? texts.filter_delisted_title[locale] : texts.filter_listed_title[locale]}
+            </MenuItem>
+          </Menu>
+        </CardActions>
+      )}
+      <Box
+      onClick={handleCardClick}
+      >
+        <AspectRatio ratio="1">
         <Box
           sx={{
             position: "absolute",
@@ -158,10 +212,10 @@ export default function PropertyCard({
         sx={{
           backgroundColor: "white",
           position: "absolute",
-          zIndex: 2,
+          zIndex: 3,
           borderRadius: "50%",
           right: cardType === "info" ? "1rem" : "1.7rem",
-          top: cardType === "info" ? ".05rem" : ".7rem",
+          top: cardType === "info" ? ".05rem" : "1.2rem",
           transform: "translateY(50%)",
           color: "black",
         }}
@@ -196,11 +250,11 @@ export default function PropertyCard({
           position: "absolute",
           zIndex: 2,
           left: cardType === "info" ? "0.9rem" : "1.7rem",
-          top: cardType === "info" ? "0.5rem" : "1.0rem",
+          top: cardType === "info" ? "0.5rem" : "1.7rem",
           transform: "translateY(50%)",
         }}
       >
-        {property.status}
+        {texts?.filters.propertySellingStatus.options.filter((option) => option.label['en'] === property.status)[0].label[locale as string]}
       </Typography>
       <Typography
         sx={{
@@ -217,11 +271,11 @@ export default function PropertyCard({
           position: "absolute",
           zIndex: 2,
           left: cardType === "info" ? "0.9rem" : "1.7rem",
-          top: cardType === "info" ? "2.4rem" : "2.9rem",
+          top: cardType === "info" ? "2.4rem" : "3.7rem",
           transform: "translateY(50%)",
         }}
       >
-        {property.state}
+        {texts?.filters.status.options.filter((option) => option.label['en'] === property.state)[0].label[locale as string]}
       </Typography>
       <CardContent>
         <Typography
@@ -255,6 +309,7 @@ export default function PropertyCard({
         </Typography>
         <Typography level="title-md">${property.price[0]}</Typography>
       </CardContent>
+      </Box>
     </Card>
   );
 }

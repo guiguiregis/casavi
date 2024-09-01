@@ -2,18 +2,21 @@ import { Box, Button, Grid, Typography } from '@mui/material';
 import React from 'react';
 import { pricing } from '../utils/data';
 import { loadStripe } from "@stripe/stripe-js";
+import { SubscriptionPlan } from '../utils/interfaces';
 
 interface Props {
     // Define your component's props here
     email: string;
     setEmail: (email: string) => void;
+    data: SubscriptionPlan
+    locale: any
 }
 
 const stripePromise = loadStripe(
     process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
   );
 
-const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDetails, description,type,index,email }: any) => {
+const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDetails, description,type,index,email,cta }: any) => {
     return (
       <Box
         sx={{
@@ -34,7 +37,7 @@ const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDeta
           }}
           variant="h6"
         >
-          {title.en}
+          {title}
         </Typography>
         <Typography
           sx={{
@@ -43,7 +46,7 @@ const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDeta
           }}
           variant="h5"
         >
-          {price}{priceFrequency.en}
+          {price}{priceFrequency}
         </Typography>
         <Typography
           sx={{
@@ -52,7 +55,7 @@ const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDeta
           }}
           variant="body1"
         >
-          {priceDetails.en}
+          {priceDetails}
         </Typography>
         <Typography
           sx={{
@@ -61,7 +64,7 @@ const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDeta
           }}
           variant="body1"
         >
-          {description.en}
+          {description}
         </Typography>
        
         <Box
@@ -72,7 +75,7 @@ const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDeta
           }}
         >
           {features.map((feature: any, index: any) => (
-            <Typography key={index}>{feature.en}</Typography>
+            <Typography key={index}>{feature}</Typography>
           ))}
         </Box>
         <Button
@@ -87,7 +90,7 @@ const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDeta
             handleSubscribe(index,email);
           }}
         >
-          Select Plan
+          {cta}
         </Button>
       </Box>
     );
@@ -110,9 +113,10 @@ const SubscriptionPlanBox = ({ title, price, features, priceFrequency, priceDeta
     await stripe?.redirectToCheckout({ sessionId });
   };
 
-const StripeSubscriptionView: React.FC<Props> = ({email,setEmail}) => {
+const StripeSubscriptionView: React.FC<Props> = ({email,setEmail,data,locale}) => {
     // Add your component logic here
-
+    console.log("data:", data);
+    
     return (
         <Box>
           <Box>
@@ -125,7 +129,7 @@ const StripeSubscriptionView: React.FC<Props> = ({email,setEmail}) => {
               }}
               variant="h5"
             >
-              Subscription Plans
+              {data.title[locale as string]}
             </Typography>
             
             <Grid container spacing={3} sx={{
@@ -133,18 +137,19 @@ const StripeSubscriptionView: React.FC<Props> = ({email,setEmail}) => {
                 justifyContent: "center",
                 gap: "1rem",
             }}>
-              {pricing.map((plan,index:number) => (
+              {data.plans.map((plan,index:number) => (
                 <Grid item xs={12} sm={6} md={5} key={index}>
                   <SubscriptionPlanBox
-                    description={plan.description}
-                    priceFrequency={plan.priceFrequency}
-                    priceDetails={plan.priceDetails}
-                    title={plan.title}
-                    price={plan.price}
-                    features={plan.features}
+                    description={plan.description[locale as string]}
+                    priceFrequency={plan.price_frequency[locale as string]}
+                    priceDetails={plan.price_details[locale as string]}
+                    title={plan.plan[locale as string]}
+                    price={plan.price[locale as string]}
+                    features={plan.features.map(f => f[locale as string])}
                     type={plan.type}
                     index={index}
                     email={email}
+                    cta={plan.cta[locale as string]}
                   />
                 </Grid>
               ))}

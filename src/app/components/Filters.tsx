@@ -3,11 +3,9 @@ import Chip from "@mui/joy/Chip";
 import Tabs from "@mui/joy/Tabs";
 import TabList from "@mui/joy/TabList";
 import Tab, { tabClasses } from "@mui/joy/Tab";
-import TabPanel from "@mui/joy/TabPanel";
 import { FC } from "react";
 import {
   AppBar,
-  InputLabel,
   MenuItem,
   OutlinedInput,
   TextField,
@@ -15,44 +13,35 @@ import {
   useMediaQuery,
   Select,
   InputAdornment,
+  IconButton,
   //Chip,
 } from "@mui/material";
 import Button from "@mui/joy/Button";
 import TuneIcon from "@mui/icons-material/Tune";
 import Drawer from "@mui/joy/Drawer";
-import List from "@mui/joy/List";
 import Divider from "@mui/joy/Divider";
-import ListItem from "@mui/joy/ListItem";
-import ListItemButton from "@mui/joy/ListItemButton";
 import DialogTitle from "@mui/joy/DialogTitle";
 import DialogContent from "@mui/joy/DialogContent";
 import ModalClose from "@mui/joy/ModalClose";
 import FormControl from "@mui/joy/FormControl";
 import FormLabel from "@mui/joy/FormLabel";
-import FormHelperText from "@mui/joy/FormHelperText";
 import Stack from "@mui/joy/Stack";
 import RadioGroup from "@mui/joy/RadioGroup";
 import Radio from "@mui/joy/Radio";
 import Sheet from "@mui/joy/Sheet";
-import Switch from "@mui/joy/Switch";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import ApartmentRoundedIcon from "@mui/icons-material/ApartmentRounded";
 import MeetingRoomRoundedIcon from "@mui/icons-material/MeetingRoomRounded";
 import HotelRoundedIcon from "@mui/icons-material/HotelRounded";
-import Done from "@mui/icons-material/Done";
-import AspectRatio from "@mui/joy/AspectRatio";
-import Checkbox from "@mui/joy/Checkbox";
 import { Card, CardContent, Box, Container } from "@mui/joy";
-import { CssVarsProvider } from "@mui/joy/styles";
 import Skeleton from "@mui/joy/Skeleton";
-import Slider, { sliderClasses } from "@mui/joy/Slider";
 import { useSearch } from "../contexts/SearchContext";
 import Badge from "@mui/joy/Badge";
-//import Select from "@mui/joy/Select";
-//import Option from "@mui/joy/Option";
+import { Filter, LocaleString } from "../utils/interfaces";
+import CloseIcon from "@mui/icons-material/Close";
 
 interface FilterProps {
-  filters: { id: string; text: { en: string; es: string }; icon: any }[];
+  filters: { id: string; text: LocaleString; icon: any }[];
   index: number;
   setIndex: (index: number) => void;
   setPage: (index: number) => void;
@@ -61,6 +50,8 @@ interface FilterProps {
   searchLoading?: boolean;
   setSearchLoading?: any;
   locale: any;
+  data: Filter;
+  text:any
   scrollBack: any;
 }
 
@@ -76,6 +67,8 @@ const Filters: FC<FilterProps> = (props) => {
     searchLoading,
     locale,
     scrollBack,
+    data,
+    text,
   } = props;
   const {
     openFilter,
@@ -103,6 +96,7 @@ const Filters: FC<FilterProps> = (props) => {
     filterCount,
     setFilterCount,
   } = useSearch();
+  const selectRef = React.useRef<any>(null);
   const [_status, set_Status] = React.useState(status);
   const [_rentalOptions, set_RentalOptions] = React.useState("");
   const [_type, set_Type] = React.useState(type);
@@ -116,14 +110,9 @@ const Filters: FC<FilterProps> = (props) => {
   const [_selectedAmenities, set_SelectedAmenities] =
     React.useState<string[]>(selectedAmenities);
   const [_customAmenity, set_CustomAmenity] = React.useState("");
-  const [amenities, setAmenities] = React.useState([
-    "Free Parking",
-    "Home security",
-    "Gym",
-    "Pool",
-    "24 Hour Security",
-    "Access Control",
-  ]);
+  const [amenities, setAmenities] = React.useState(
+    data.amenities.options.map((option) => option.label[locale])
+  );
 
   const handleAmenityChange = (event: any) => {
     const {
@@ -164,25 +153,25 @@ const Filters: FC<FilterProps> = (props) => {
   const handlePriceChange = (event: any) => {
     const value = event.target.value;
     setPrice(value);
-    set_PriceRange([
-      0,
-      value,
-    ]);
+    set_PriceRange([0, value]);
   };
 
   const handleSizeChange = (event: any) => {
     const value = event.target.value;
     setSize(value);
-    set_SizeRange([
-      0,
-      value
-    ]);
+    set_SizeRange([0, value]);
   };
 
   const valueText = (value: any) => {
     // Map the slider value to actual price range
     const realValue = mapSliderValueToPrice(value);
     return `${realValue} USD`;
+  };
+
+  const handleClose = () => {
+    if (selectRef.current) {
+      selectRef.current.close();
+    }
   };
 
   const mapSliderValueToPrice = (sliderValue: any) => {
@@ -347,7 +336,7 @@ const Filters: FC<FilterProps> = (props) => {
                         marginTop: "5px",
                       }}
                     >
-                      {locale === "en" ? filter.text.en : filter.text.es}
+                      {filter.text[locale]}
                     </Typography>
                   </Skeleton>
                 </Tab>
@@ -431,12 +420,12 @@ const Filters: FC<FilterProps> = (props) => {
           }}
         >
           <ModalClose />
-          <DialogTitle>Filters</DialogTitle>
+          <DialogTitle>{data.filterTitle[locale]}</DialogTitle>
           <Divider inset="none" />
           <DialogContent sx={{ gap: 2 }}>
             <FormControl>
               <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
-                Property Selling Status
+                {data.propertySellingStatus.title[locale]}
               </FormLabel>
               <RadioGroup
                 value={_status || ""}
@@ -457,11 +446,13 @@ const Filters: FC<FilterProps> = (props) => {
                 >
                   {[
                     {
-                      name: "For Sale",
+                      name: data.propertySellingStatus.options[0].label[locale],
+                      value: "For Sale",
                       icon: <HomeRoundedIcon />,
                     },
                     {
-                      name: "For Rent",
+                      name: data.propertySellingStatus.options[1].label[locale],
+                      value: "For Rent",
                       icon: <ApartmentRoundedIcon />,
                     },
                   ].map((item, index) => (
@@ -484,12 +475,12 @@ const Filters: FC<FilterProps> = (props) => {
                         overlay
                         checked={_status === item.name}
                         variant="outlined"
-                        value={item.name}
+                        value={item.value}
                         sx={{ mt: -2 }}
                         slotProps={{
                           action: {
                             sx: {
-                              ...(_status === item.name && {
+                              ...(_status === item.value && {
                                 borderWidth: 2,
                                 borderColor: "#7b6cd8",
                               }),
@@ -509,7 +500,7 @@ const Filters: FC<FilterProps> = (props) => {
                   <FormLabel
                     sx={{ typography: "title-sm", fontWeight: "bold" }}
                   >
-                    Rental Options
+                    {data.rentalOptions.title[locale]}
                   </FormLabel>
                   <RadioGroup
                     value={_rentalOptions || ""}
@@ -531,22 +522,25 @@ const Filters: FC<FilterProps> = (props) => {
                     >
                       {[
                         {
-                          name: "Rental Unfurnished",
+                          name: data.rentalOptions.options[0].label[locale],
+                          value: data.rentalOptions.options[0].label["en"],
                           icon: <HomeRoundedIcon />,
                         },
                         {
-                          name: "Rental Furnished",
+                          name: data.rentalOptions.options[1].label[locale],
+                          value: data.rentalOptions.options[1].label["en"],
                           icon: <ApartmentRoundedIcon />,
                         },
                         {
-                          name: "Temporary Vacation Rental",
+                          name: data.rentalOptions.options[2].label[locale],
+                          value: data.rentalOptions.options[2].label["en"],
                           icon: <MeetingRoomRoundedIcon />,
                         },
                       ].map((item, index) => (
                         <Card
                           key={index}
                           sx={{
-                            ...(_rentalOptions === item.name && {
+                            ...(_rentalOptions === item.value && {
                               color: "white",
                               backgroundColor: "#7b6cd8",
                             }),
@@ -560,15 +554,15 @@ const Filters: FC<FilterProps> = (props) => {
                           <Radio
                             disableIcon
                             overlay
-                            checked={_rentalOptions === item.name}
+                            checked={_rentalOptions === item.value}
                             variant="outlined"
                             //color="neutral"
-                            value={item.name}
+                            value={item.value}
                             sx={{ mt: -2 }}
                             slotProps={{
                               action: {
                                 sx: {
-                                  ...(_rentalOptions === item.name && {
+                                  ...(_rentalOptions === item.value && {
                                     borderWidth: 2,
                                     borderColor: "#7b6cd8",
                                   }),
@@ -589,7 +583,7 @@ const Filters: FC<FilterProps> = (props) => {
 
             <FormControl>
               <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
-                Property Type
+                {data.propertyType.title[locale]}
               </FormLabel>
               <RadioGroup
                 value={_type || ""}
@@ -657,7 +651,7 @@ const Filters: FC<FilterProps> = (props) => {
               <FormLabel
                 sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
               >
-                Status
+                {data.status.title[locale]}
               </FormLabel>
               <RadioGroup
                 value={_stat || ""}
@@ -677,22 +671,25 @@ const Filters: FC<FilterProps> = (props) => {
                 >
                   {[
                     {
-                      name: "New",
+                      name: data.status.options[0].label[locale],
+                      value: data.status.options[0].label["en"],
                       icon: <HomeRoundedIcon />,
                     },
                     {
-                      name: "Pre-construction",
+                      name: data.status.options[1].label[locale],
+                      value: data.status.options[1].label["en"],
                       icon: <ApartmentRoundedIcon />,
                     },
                     {
-                      name: "Living",
+                      name: data.status.options[2].label[locale],
+                      value: data.status.options[2].label["en"],
                       icon: <MeetingRoomRoundedIcon />,
                     },
                   ].map((item, index) => (
                     <Card
                       key={index}
                       sx={{
-                        ...(_stat === item.name && {
+                        ...(_stat === item.value && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
                         }),
@@ -706,15 +703,15 @@ const Filters: FC<FilterProps> = (props) => {
                       <Radio
                         disableIcon
                         overlay
-                        checked={_stat === item.name}
+                        checked={_stat === item.value}
                         variant="outlined"
                         //color="neutral"
-                        value={item.name}
+                        value={item.value}
                         sx={{ mt: -2 }}
                         slotProps={{
                           action: {
                             sx: {
-                              ...(_stat === item.name && {
+                              ...(_stat === item.value && {
                                 borderWidth: 2,
                                 borderColor: "#7b6cd8",
                               }),
@@ -731,76 +728,77 @@ const Filters: FC<FilterProps> = (props) => {
               </RadioGroup>
             </FormControl>
 
-            <Box sx={{
-              display: "flex",
-              flexDirection: "row",
-              gap: 2,
-              justifyContent: "space-between",
-            }}>
-            <FormControl>
-              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
-                Price
-              </FormLabel>
-              <Box
-                sx={{
-                  display: "flex",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
-                  width: "100%", 
-                  alignItems: "flex-start",
-                  justifyContent: "center",
-                  flexDirection: "column",
-                  //mx: 3,
-                }}
-              >
-                <TextField
-                  value={price}
-                  onChange={handlePriceChange}
-                  placeholder="Enter maximum price"
-                  type="number"
-                  InputProps={{
-                    //startAdornment: <span>$</span>,
-                    inputProps: { min: 0 },
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 2,
+                justifyContent: "space-between",
+              }}
+            >
+              <FormControl>
+                <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+                  {data.priceTitle[locale]}
+                </FormLabel>
+                <Box
+                  sx={{
+                    display: "flex",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
+                    width: "100%",
+                    alignItems: "flex-start",
+                    justifyContent: "center",
+                    flexDirection: "column",
+                    //mx: 3,
                   }}
-                  sx={{ width: "100%" }}
-                />
-              </Box>
-            </FormControl>
+                >
+                  <TextField
+                    value={price}
+                    onChange={handlePriceChange}
+                    placeholder="Enter maximum price"
+                    type="number"
+                    InputProps={{
+                      //startAdornment: <span>$</span>,
+                      inputProps: { min: 0 },
+                    }}
+                    sx={{ width: "100%" }}
+                  />
+                </Box>
+              </FormControl>
 
-            <FormControl>
-              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
-                Size
-              </FormLabel>
-              <Box
-                sx={{
-                  display: "flex",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
-                  width: "100%",
-                  alignItems: "flex-start",
-                  justifyContent: "center",
-                  flexDirection: "column",
-                  //mx: 3,
-                }}
-              >
-                <TextField
-                  value={size}
-                  onChange={handleSizeChange}
-                  placeholder="Enter Size"
-                  type="number"
-                  InputProps={{
-          
-                    inputProps: { min: 0 },
+              <FormControl>
+                <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+                  {data.sizeTitle[locale]}
+                </FormLabel>
+                <Box
+                  sx={{
+                    display: "flex",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
+                    width: "100%",
+                    alignItems: "flex-start",
+                    justifyContent: "center",
+                    flexDirection: "column",
+                    //mx: 3,
                   }}
-                  sx={{ width: "100%" }}
-                />
-              </Box>
-            </FormControl>
+                >
+                  <TextField
+                    value={size}
+                    onChange={handleSizeChange}
+                    placeholder="Enter Size"
+                    type="number"
+                    InputProps={{
+                      inputProps: { min: 0 },
+                    }}
+                    sx={{ width: "100%" }}
+                  />
+                </Box>
+              </FormControl>
             </Box>
 
             <FormControl>
               <FormLabel
                 sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
               >
-                Bedrooms
+                {data.bedroomTitle[locale]}
               </FormLabel>
               <RadioGroup
                 value={_bedrooms || 1}
@@ -897,7 +895,7 @@ const Filters: FC<FilterProps> = (props) => {
               <FormLabel
                 sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
               >
-                Bathrooms
+                {data.bathroomTitle[locale]}
               </FormLabel>
               <RadioGroup
                 value={_bathrooms || 1}
@@ -994,13 +992,14 @@ const Filters: FC<FilterProps> = (props) => {
               <FormLabel
                 sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
               >
-                Amenities
+                {data.amenities.amenitiesTitle[locale]}
               </FormLabel>
               <Select
                 multiple
                 value={_selectedAmenities}
                 onChange={handleAmenityChange}
                 input={<OutlinedInput id="select-multiple-chip" />}
+                
                 MenuProps={{
                   sx: {
                     zIndex: 10001,
@@ -1030,13 +1029,31 @@ const Filters: FC<FilterProps> = (props) => {
                     ))}
                   </Box>
                 )}
+                ref={selectRef}
               >
-                {amenities.map((amenity, index) => (
-                  <MenuItem key={index} value={amenity}>
-                    {amenity}
-                  </MenuItem>
-                ))}
-                <MenuItem value={"Custom"}>Custom</MenuItem>
+                {/* <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    width: "100%",
+                    marginBottom: "8px",
+                  }}
+                  ref={selectRef}
+                >
+                  <IconButton onClick={handleClose}>
+                    <CloseIcon />
+                  </IconButton>
+                </Box> */}
+                {amenities
+                  .filter((c) => c !== amenities[amenities.length - 1])
+                  .map((amenity, index) => (
+                    <MenuItem key={index} value={amenity}>
+                      {amenity}
+                    </MenuItem>
+                  ))}
+                <MenuItem value={"Custom"}>
+                  {amenities[amenities.length - 1]}
+                </MenuItem>
               </Select>
               {_selectedAmenities.includes("Custom") && (
                 <TextField
@@ -1047,7 +1064,9 @@ const Filters: FC<FilterProps> = (props) => {
                   InputProps={{
                     endAdornment: customAmenity && (
                       <InputAdornment position="end">
-                        <Button onClick={addCustomAmenity}>Add</Button>
+                        <Button onClick={addCustomAmenity}>
+                          {data.add_button_text[locale]}
+                        </Button>
                       </InputAdornment>
                     ),
                   }}
@@ -1071,14 +1090,9 @@ const Filters: FC<FilterProps> = (props) => {
               }}
               onClick={() => {
                 setType("");
-                setAmenities([
-                  "Free Parking",
-                  "Home security",
-                  "Gym",
-                  "Pool",
-                  "24 Hour Security",
-                  "Access Control",
-                ]);
+                setAmenities(
+                  data.amenities.options.map((option) => option.label[locale])
+                );
                 setBedrooms(0);
                 set_Bedrooms(0);
                 set_Bathrooms(0);
@@ -1103,7 +1117,7 @@ const Filters: FC<FilterProps> = (props) => {
                 setOpenFilter(false);
               }}
             >
-              {locale === "en" ? "Clear" : "Limpiar Filtros"}
+              {text.clear[locale]}
             </Button>
             <Button
               sx={{
@@ -1114,7 +1128,7 @@ const Filters: FC<FilterProps> = (props) => {
                 applyFilters();
               }}
             >
-              {locale === "en" ? "Apply Filters" : "Apply filters"}
+              {text.apply[locale]}
             </Button>
           </Stack>
         </Sheet>

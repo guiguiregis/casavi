@@ -42,6 +42,7 @@
     "react-swipeable-views": "^0.14.0",
     "stripe": "^16.4.0",
     "styled-components": "^6.1.11",
+    "sweetalert2": "^11.12.4",
     "uuid": "^10.0.0"
   },
   "devDependencies": {

@@ -18,6 +18,7 @@ import { useRouter } from "next/router";
 import useCompany from "../contexts/useCompany";
 import CloseIcon from "@mui/icons-material/Close";
 import StripeSubscriptionView from "./StripeSubscriptionView";
+import { LoginModal, SignupModal } from "../utils/interfaces";
 
 export const handleLogout = async ({ closeDialog }: any) => {
   const { error } = await supabase.auth.signOut();
@@ -28,7 +29,15 @@ export const handleLogout = async ({ closeDialog }: any) => {
   }
 };
 
-function AuthModal({ closeDialog, logType }: any) {
+export interface AuthProps {
+  closeDialog: () => void;
+  logType: boolean;
+  loginData: LoginModal;
+  signupData: SignupModal;
+}
+
+
+function AuthModal({ closeDialog, logType,loginData,signupData }: AuthProps) {
   //const { user }: any = useAuth();
   const { companies, loadingCompanies, error } = useCompany();
   const [email, setEmail] = useState("");
@@ -48,7 +57,7 @@ function AuthModal({ closeDialog, logType }: any) {
 
   const { locale } = router;
 
-  const agents = ["Individual", "Realtor"];
+  const agents = signupData.user_type_selector.user_type.map(t => t[locale as string]) //["Individual", "Realtor"];
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
@@ -294,7 +303,7 @@ function AuthModal({ closeDialog, logType }: any) {
             }}
             variant="h5"
           >
-            {isLogin ? "Log In" : "Sign Up"}
+            {isLogin ? loginData.title[locale as string] : signupData.title[locale as string]}
           </Typography>
           <Divider
             sx={{
@@ -325,9 +334,7 @@ function AuthModal({ closeDialog, logType }: any) {
                   pl: "1rem",
                 }}
               >
-                {locale === "es"
-                  ? "Selecciona tu tipo de cuenta"
-                  : "Select your account type"}
+                {signupData.user_type_selector.title[locale as string]}
               </Typography>
               <CustomTabs data={agents} value={agent} setValue={setAgent} />
             </Box>
@@ -343,7 +350,7 @@ function AuthModal({ closeDialog, logType }: any) {
             >
               <OutlinedInput
                 //label="First Name"
-                placeholder="First Name"
+                placeholder={signupData.first_name_placeholder[locale as string]}
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -354,7 +361,7 @@ function AuthModal({ closeDialog, logType }: any) {
               />
               <OutlinedInput
                 //label="Last Name"
-                placeholder="Last Name"
+                placeholder={signupData.last_name_placeholder[locale as string]}
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
@@ -375,7 +382,7 @@ function AuthModal({ closeDialog, logType }: any) {
               }}
             >
               <OutlinedInput
-                placeholder="Company Name"
+                placeholder={signupData.company_name[locale as string]}
                 type="text"
                 value={companyName}
                 onChange={(e) => {
@@ -389,7 +396,7 @@ function AuthModal({ closeDialog, logType }: any) {
             </Box>
           </Box>
           <OutlinedInput
-            placeholder="Email"
+            placeholder={signupData.email_placeholder[locale as string]}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -400,7 +407,7 @@ function AuthModal({ closeDialog, logType }: any) {
           />
           {!companyExists && (
             <OutlinedInput
-              placeholder="Password"
+              placeholder={signupData.password_placeholder[locale as string]}
               type={showPassword ? "text" : "password"}
               endAdornment={
                 <InputAdornment position="end">
@@ -448,7 +455,7 @@ function AuthModal({ closeDialog, logType }: any) {
                 }}
                 onClick={() => setPasswordReset(true)}
               >
-                Forgot your password?
+                {loginData.forgot_password[locale as string]}
               </Typography>
               <IconButton
                 sx={{
@@ -477,7 +484,7 @@ function AuthModal({ closeDialog, logType }: any) {
             >
               <OutlinedInput
                 //label="Password"
-                placeholder="New Password"
+                placeholder={signupData.confirm_password[locale as string]}
                 type={showPassword ? "text" : "password"}
                 endAdornment={
                   <InputAdornment position="end">
@@ -506,7 +513,7 @@ function AuthModal({ closeDialog, logType }: any) {
                 }}
                 onClick={sendResetPasswordEmail}
               >
-                Reset Password
+                {loginData.reset_password_button[locale as string]}
               </Button>
             </Box>
           </Box>
@@ -549,7 +556,7 @@ function AuthModal({ closeDialog, logType }: any) {
                 }}
                 onClick={handleAuth}
               >
-                {isLogin ? "Log In" : "Sign Up"}
+                {isLogin ? loginData.login_button_text[locale as string] : signupData.signup_button_text[locale as string]}
               </Button>
               {!isLogin && agent === 1 && (
                 <Box
@@ -596,7 +603,7 @@ function AuthModal({ closeDialog, logType }: any) {
             }}
           >
             <Typography variant="body2">
-              {isLogin ? "Need an account? " : "Already have an account? "}
+              {isLogin ? loginData.need_account_text[locale as string] : signupData.have_account_text[locale as string]}
             </Typography>
             <Typography
               sx={{
@@ -610,14 +617,14 @@ function AuthModal({ closeDialog, logType }: any) {
                 setErrorMessage("");
               }}
             >
-              {isLogin ? " Sign Up" : " Log In"}
+              {isLogin ? signupData.signup_button_text[locale as string] : loginData.login_button_text[locale as string]}
             </Typography>
           </Box>
         </>
       )}
       {signStep === 1 && (
         <>
-        <StripeSubscriptionView email={email} setEmail={setEmail} />
+        <StripeSubscriptionView email={email} setEmail={setEmail} data={signupData.subscription_plan} locale={locale} />
         {!isLogin && agent === 1 && (
           <Box
             sx={{

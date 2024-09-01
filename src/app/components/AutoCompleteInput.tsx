@@ -4,6 +4,7 @@ import { Box, TextField } from "@mui/material";
 //import { useJsApiLoader, Autocomplete as GoogleAutocomplete } from "@react-google-maps/api";
 import { Library } from "@googlemaps/js-api-loader";
 import { useGoogleMaps } from "../contexts/GoogleMapsProvider";
+import { Location } from "../utils/interfaces";
 
 const libraries: Library[] = ["places"];
 
@@ -25,18 +26,30 @@ const greyMapStyle = [
 
 const CustomAutocomplete = ({
   setAddress,
+  address,
   geolocation,
   setGeolocation,
+  data,
+  locale
 }: {
   setAddress: (address: any) => void;
+  address?: {
+    street: string;
+    city: string;
+    state: string;
+    zip: string;
+    country: string;
+  };
   geolocation: { lat: number; lng: number };
   setGeolocation: (location: { lat: number; lng: number }) => void;
+  data: Location;
+  locale: any;
 }) => {
-  const [street, setStreet] = useState("");
-  const [city, setCity] = useState("");
-  const [state, setState] = useState("");
-  const [zip, setZip] = useState("");
-  const [country, setCountry] = useState("");
+  const [street, setStreet] = useState(address ? address.street : "");
+  const [city, setCity] = useState(address ? address.city : "");
+  const [state, setState] = useState(address ? address.state : "");
+  const [zip, setZip] = useState(address ? address.zip : "");
+  const [country, setCountry] = useState(address ? address.country : "");
   const [fullAddress, setFullAddress] = useState("");
 
   const mapRef = useRef<HTMLDivElement | null>(null);
@@ -142,7 +155,7 @@ const CustomAutocomplete = ({
   }, [isLoaded]);
 
   const extractAddressComponents = (components: google.maps.GeocoderAddressComponent[]) => {
-    const address: {
+    const m_address: {
       street: string;
       city: string;
       state: string;
@@ -158,32 +171,32 @@ const CustomAutocomplete = ({
 
     components.forEach((component) => {
       if (component.types.includes("street_number")) {
-        address.street = `${component.long_name} ${address.street}`;
+        m_address.street = `${component.long_name} ${m_address.street}`;
       }
       if (component.types.includes("route")) {
-        address.street += ` ${component.long_name}`;
+        m_address.street += ` ${component.long_name}`;
       }
       if (component.types.includes("locality")) {
-        address.city = component.long_name;
+        m_address.city = component.long_name;
       }
       if (component.types.includes("administrative_area_level_1")) {
-        address.state = component.long_name;
+        m_address.state = component.long_name;
       }
       if (component.types.includes("postal_code")) {
-        address.zip = component.long_name;
+        m_address.zip = component.long_name;
       }
       if (component.types.includes("country")) {
-        address.country = component.long_name;
+        m_address.country = component.long_name;
       }
     });
 
-    setStreet(address.street);
-    setCity(address.city);
-    setState(address.state);
-    setZip(address.zip);
-    setCountry(address.country);
+    setStreet(m_address.street);
+    setCity(m_address.city);
+    setState(m_address.state);
+    setZip(m_address.zip);
+    setCountry(m_address.country);
 
-    return address;
+    return m_address;
   };
 
   useEffect(() => {
@@ -255,42 +268,72 @@ const CustomAutocomplete = ({
         <TextField
           fullWidth
           required
-          label="Street Address"
+          //label={data.address[locale]}
+          placeholder={data.address_placeholder[locale]}
           id="street-address"
           value={street}
           onChange={(e) => setStreet(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '12px', // Set the desired border radius here
+            },
+          }}
         />
         <TextField
           fullWidth
           required
-          label="City"
+          //label={data.city[locale]}
+          placeholder={data.city[locale]}
           value={city}
           onChange={(e) => setCity(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '12px', // Set the desired border radius here
+            },
+          }}
         />
         <TextField
           fullWidth
-          label="State"
+          //label={data.state[locale]}
+          placeholder={data.state[locale]}
           value={state}
           onChange={(e) => setState(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '12px', // Set the desired border radius here
+            },
+          }}
         />
         <TextField
           fullWidth
-          label="Zip Code"
+          //label={data.zip[locale]}
+          placeholder={data.zip_placeholder[locale]}
           value={zip}
           onChange={(e) => setZip(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '12px', // Set the desired border radius here
+            },
+          }}
         />
         <TextField
           fullWidth
           required
-          label="Country"
+          //label={data.country[locale]}
+          placeholder={data.country[locale]}
           id="country-autocomplete"
           value={country}
           onChange={(e) => setCountry(e.target.value)}
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '12px', // Set the desired border radius here
+            },
+          }}
         />
       </Box>
       <div
@@ -298,7 +341,7 @@ const CustomAutocomplete = ({
         style={{
           height: "300px",
           marginTop: ".5rem",
-          borderRadius: "8px",
+          borderRadius: "12px",
           zIndex: 1,
         }}
       />

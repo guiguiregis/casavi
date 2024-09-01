@@ -34,8 +34,13 @@ import {
 import { styled } from "@mui/material/styles";
 import { v4 as uuidv4 } from "uuid"; // If you're using the uuid library
 import supabase from "../../../lib/supabaseClient";
-import React, { useEffect, useRef, useState } from "react";
-import { Company, Property, UserProfile } from "../utils/interfaces";
+import React, { use, useEffect, useRef, useState } from "react";
+import {
+  Company,
+  LayoutPageProps,
+  Property,
+  UserProfile,
+} from "../utils/interfaces";
 import ClearIcon from "@mui/icons-material/Clear";
 import AutoCompleteInput from "./AutoCompleteInput";
 import { useRouter } from "next/router";
@@ -51,17 +56,22 @@ import WarningIcon from "@mui/icons-material/Warning";
 import ErrorOutlineRoundedIcon from "@mui/icons-material/ErrorOutlineRounded";
 import StripeSubscriptionView from "./StripeSubscriptionView";
 import { tables } from "../utils/data";
+import Swal from "sweetalert2";
 
 interface AddPropertyModalProps {
-  onClose: () => void;
+  onClose: (updateMode?:boolean) => void;
   open: boolean;
   filters: any[];
   companies: Company[];
   user: any;
+  locale: any;
+  layout: LayoutPageProps;
+  updateMode?: boolean;
+  property?: Property;
 }
 
 const propertyTypes = [
-  { label: "House", value: "house" },
+  { label: "Home", value: "home" },
   { label: "Apartment", value: "Apartement" },
   { label: "Commercial", value: "commercial" },
   { label: "Land", value: "land" },
@@ -73,7 +83,12 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   filters,
   companies,
   user,
+  layout,
+  locale,
+  updateMode = false,
+  property,
 }) => {
+  const data = layout.addPropertyModal;
   const [propertyData, setPropertyData] = useState({});
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const submitRef = useRef<HTMLButtonElement | null>(null);
@@ -101,18 +116,16 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   const [rentalOptions, setRentalOptions] = useState("");
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [currency, setCurrency] = useState("USD");
-  const [amenities, setAmenities] = React.useState([
-    "Free Parking",
-    "Home security",
-    "Gym",
-    "Pool",
-    "24 Hour Security",
-    "Access Control",
-  ]);
+  const [amenities, setAmenities] = React.useState(
+    layout.filters.amenities.options.map((option) => option.label[locale])
+  );
   const [realtor, setRealtor] = useState("");
   const [customAmenity, setCustomAmenity] = React.useState("");
   const [images, setImages] = useState<File[]>([]);
   const [videos, setVideos] = useState<File[]>([]);
+  const [existingImages, setExistingImages] = useState<
+    { link: string; featured: boolean }[]
+  >(property?.images || []);
   const [mediaFiles, setMediaFiles] = useState<File[]>([]);
   const [selectedMedia, setSelectedMedia] = useState<File | null>(null);
   const [selectedMediaIndex, setSelectedMediaIndex] = useState<number | null>(
@@ -125,7 +138,6 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   const [errorVid, setErrorVid] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isDraft, setIsDraft] = useState(false);
-  let { locale } = useRouter();
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -155,6 +167,9 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
     }
     if (event.target.name === "status") {
       setStatus(event.target.value);
+      if(event.target.value === "For Sale"){
+        setRentalOptions('');
+      }
     }
     if (event.target.name === "state") {
       setState(event.target.value);
@@ -177,6 +192,10 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
       setIsLoading(true);
 
       let media: { link: string; featured: boolean }[] = [];
+
+      if(existingImages.length > 0){
+        media = existingImages;
+      }
 
       try {
         // Upload mediaFiles list to supabase storage with new names
@@ -205,6 +224,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
 
               if (publicUrlData) {
                 console.log("Public URL:", publicUrlData.publicUrl);
+                
                 media.push({
                   link: publicUrlData.publicUrl,
                   featured: media.length === 0,
@@ -217,60 +237,120 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
         );
 
         // If all uploads succeed, set the property data
-        const data = {
+        const data = updateMode ? { 
           title,
-          description,
-          type: [value],
-          status,
-          rental_option: rentalOptions,
-          price: [price],
-          size,
-          bedrooms,
-          bathrooms,
-          address,
-          geolocation,
-          owner_id: realtor,
-          amenities: selectedAmenities,
-          images: media,
-          sold: false,
-          date_sold: null,
-          state,
-          draft: isDraft,
-          created_at: new Date(),
-          updated_at: new Date(),
-          parking: false,
+            description,
+            type: [value],
+            status,
+            rental_option: rentalOptions === "" ? null : rentalOptions,
+            price: [price],
+            size,
+            bedrooms,
+            bathrooms,
+            address,
+            geolocation,
+            owner_id: realtor,
+            amenities: selectedAmenities,
+            images: media,
+            sold: false,
+            date_sold: null,
+            state,
+            draft: isDraft,
+            updated_at: new Date(),
+            parking: false,
+            listing_status: property?.listing_status,
+         } : {
+            title,
+            description,
+            type: [value],
+            status,
+            rental_option: rentalOptions === "" ? null : rentalOptions,
+            price: [price],
+            size,
+            bedrooms,
+            bathrooms,
+            address,
+            geolocation,
+            owner_id: realtor,
+            amenities: selectedAmenities,
+            images: media,
+            sold: false,
+            date_sold: null,
+            state,
+            draft: isDraft,
+            created_at: new Date(),
+            updated_at: new Date(),
+            parking: false,
+            listing_status: "listed",
         };
+
         setPropertyData(data);
         console.log("Property Data", data);
-        //upload the property data to the database
-        const { error: propertyError } = await supabase
-          .from(`${tables.properties}`)
-          .insert([data]);
-        if (propertyError) {
-          console.error("Error inserting property:", propertyError);
-          alert(
-            "Error inserting property. Please try again or contact support"
-          );
-          throw propertyError; // Throw error to skip further processing
-        }
-        // Update the company tokens
-        const { data: companyData, error: companyError } = await supabase
-          .from("Companies")
-          .update({ tokens: company!.tokens - 1 })
-          .eq("id", company!.id);
-        if (companyError) {
-          console.error("Error updating company:", companyError);
-          alert("Error updating company. Please try again or contact support");
-          throw companyError; // Throw error to skip further processing
+        if (updateMode) {
+          //Update the property data in the database
+          const { error: propertyError } = await supabase
+            .from(`${tables.properties}`)
+            .update({
+              ...
+              data
+            })
+            .eq("id", property!.id);
+          if (propertyError) {
+            console.error("Error updating property:", propertyError);
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: "Error updating property. Please try again or contact support",
+            });
+            throw propertyError; // Throw error to skip further processing
+          }
+        } else {
+          //upload the property data to the database
+          const { error: propertyError } = await supabase
+            .from(`${tables.properties}`)
+            .insert([data]);
+          if (propertyError) {
+            console.error("Error inserting property:", propertyError);
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: "Error inserting property. Please try again or contact support",
+            });
+
+            throw propertyError; // Throw error to skip further processing
+          }
+          // Update the company tokens
+          const { data: companyData, error: companyError } = await supabase
+            .from("Companies")
+            .update({ tokens: company!.tokens - 1 })
+            .eq("id", company!.id);
+          if (companyError) {
+            console.error("Error updating company:", companyError);
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: "Error updating company. Please try again or contact support",
+            });
+            throw companyError; // Throw error to skip further processing
+          }
         }
       } catch (error) {
         console.error("Submission failed:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: "Submission failed. Please try again or contact support",
+        });
       } finally {
         setIsLoading(false); // Set loading to false after the submission is complete
-        onClose();
+        onClose(updateMode);
       }
     } else {
-      alert("Please fill in all required fields.");
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "Please fill in all required fields.",
+      });
     }
   };
 
@@ -378,6 +458,12 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
       requiredFields.push(rentalOptions);
     }
 
+    if(updateMode && property && existingImages.length > 0){
+      requiredFields.push(existingImages.length > 0);
+    } else if (updateMode && property && existingImages.length === 0){
+      requiredFields.push(mediaFiles.length > 0);
+    }
+
     // Check if all required fields have a value
     return requiredFields.every(
       (field) => field !== "" && field !== null && field !== undefined
@@ -458,6 +544,10 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   const handleMediaClose = () => {
     setIsMediaModalOpen(false);
     setSelectedMedia(null);
+  };
+
+  const handleExistingImageDelete = (index: number) => {
+    setExistingImages((prevImages) => prevImages.filter((_, i) => i !== index));
   };
 
   const handleMediaDelete = (index: number) => {
@@ -547,6 +637,133 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
     },
   }));
 
+  const resetFormFields = (
+    updateMode: boolean,
+    setPropertyData: React.Dispatch<React.SetStateAction<{}>>,
+    setImages: React.Dispatch<React.SetStateAction<File[]>>,
+    setVideos: React.Dispatch<React.SetStateAction<File[]>>,
+    setMediaFiles: React.Dispatch<React.SetStateAction<File[]>>,
+    setSelectedMedia: React.Dispatch<React.SetStateAction<File | null>>,
+    setSelectedMediaIndex: React.Dispatch<React.SetStateAction<number | null>>,
+    setError: React.Dispatch<React.SetStateAction<string | null>>,
+    setErrorVid: React.Dispatch<React.SetStateAction<string | null>>,
+    setType: React.Dispatch<React.SetStateAction<string>>,
+    setValue: React.Dispatch<React.SetStateAction<string>>,
+    setSize: React.Dispatch<React.SetStateAction<number>>,
+    setPrice: React.Dispatch<React.SetStateAction<number>>,
+    setTitle: React.Dispatch<React.SetStateAction<string>>,
+    setDescription: React.Dispatch<React.SetStateAction<string>>,
+    setAddress: React.Dispatch<
+      React.SetStateAction<{
+        street: string;
+        city: string;
+        state: string;
+        zip: string;
+        country: string;
+      }>
+    >,
+    setBedrooms: React.Dispatch<React.SetStateAction<number>>,
+    setBathrooms: React.Dispatch<React.SetStateAction<number>>,
+    setStatus: React.Dispatch<React.SetStateAction<string>>,
+    setRentalOptions: React.Dispatch<React.SetStateAction<string>>,
+    setSelectedAmenities: React.Dispatch<React.SetStateAction<string[]>>,
+    setAmenities: React.Dispatch<React.SetStateAction<string[]>>,
+    setCustomAmenity: React.Dispatch<React.SetStateAction<string>>,
+    setCurrency: React.Dispatch<React.SetStateAction<string>>,
+    setRealtor: React.Dispatch<React.SetStateAction<string>>,
+    setState: React.Dispatch<React.SetStateAction<string>>,
+    setGeolocation: React.Dispatch<
+      React.SetStateAction<{ lat: number; lng: number }>
+    >,
+    property: Property | undefined
+  ) => {
+    if (!updateMode) {
+      // Resetting form fields
+      setPropertyData({});
+      setImages([]);
+      setVideos([]);
+      setMediaFiles([]);
+      setSelectedMedia(null);
+      setSelectedMediaIndex(null);
+      setError(null);
+      setErrorVid(null);
+      setType("");
+      setValue("");
+      setSize(0);
+      setPrice(0);
+      setTitle("");
+      setDescription("");
+      setAddress({
+        street: "",
+        city: "",
+        state: "",
+        zip: "",
+        country: "",
+      });
+      setBedrooms(0);
+      setBathrooms(0);
+      setStatus("");
+      setRentalOptions("");
+      setSelectedAmenities([]);
+      setAmenities([
+        "Free Parking",
+        "Home security",
+        "Gym",
+        "Pool",
+        "24 Hour Security",
+        "Access Control",
+      ]);
+      setCustomAmenity("");
+      setCurrency("USD");
+      setRealtor("");
+      setState("");
+      setGeolocation({
+        lat: 18.483402,
+        lng: -69.929611,
+      });
+    } else {
+      if (property) {
+        setTitle(property?.title);
+        setDescription(property?.description as string);
+        setValue(property?.type[0]);
+        setStatus(property?.status as string);
+        setRentalOptions(property?.rental_option as string);
+        setPrice(property?.price[0]);
+        setSize(property?.size);
+        setBedrooms(property?.bedrooms);
+        setBathrooms(property?.bathrooms);
+        setAddress(property?.address);
+        setGeolocation(property?.geolocation);
+        setRealtor(property?.owner_id);
+        setSelectedAmenities(property?.amenities);
+        //setMediaFiles(property?.images);
+        setState(property?.state as string);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (updateMode && property) {
+      setTitle(property?.title);
+      setDescription(property?.description as string);
+      setValue(property?.type[0]);
+      setStatus(property?.status as string);
+      setRentalOptions(property?.rental_option as string);
+      setPrice(property?.price[0]);
+      setSize(property?.size);
+      setBedrooms(property?.bedrooms);
+      setBathrooms(property?.bathrooms);
+      setAddress(property?.address);
+      setGeolocation(property?.geolocation);
+      setRealtor(property?.owner_id);
+      setSelectedAmenities(property?.amenities);
+      setExistingImages(property.images || []);
+      //setMediaFiles(property?.images);
+      setState(property?.state as string);
+      setIsDraft(property?.draft as boolean);
+    }
+  }, [property, updateMode]);
+
   useEffect(() => {
     const fetchRealtors = async () => {
       const companyRealtors = companies.filter((company) =>
@@ -577,53 +794,50 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
         sx={{
           zIndex: 11000,
           overflow: "scroll",
-          // margin: "1rem",
-          // borderRadius: "1rem",
         }}
         onClose={() => {
-          setPropertyData({});
-          setImages([]);
-          setVideos([]);
-          setMediaFiles([]);
-          setSelectedMedia(null);
-          setSelectedMediaIndex(null);
-          setError(null);
-          setErrorVid(null);
-          setType("");
-          setValue("");
-          setSize(0);
-          setPrice(0);
-          setTitle("");
-          setDescription("");
-          setAddress({
-            street: "",
-            city: "",
-            state: "",
-            zip: "",
-            country: "",
-          });
-          setBedrooms(0);
-          setBathrooms(0);
-          setStatus("");
-          setRentalOptions("");
-          setSelectedAmenities([]);
-          setAmenities([
-            "Free Parking",
-            "Home security",
-            "Gym",
-            "Pool",
-            "24 Hour Security",
-            "Access Control",
-          ]);
-          setCustomAmenity("");
-          setCurrency("USD");
-          setRealtor("");
-          setState("");
-          setGeolocation({
-            lat: 18.483402,
-            lng: -69.929611,
-          });
-          onClose();
+          if (!updateMode) {
+            setPropertyData({});
+            setImages([]);
+            setVideos([]);
+            setMediaFiles([]);
+            setSelectedMedia(null);
+            setSelectedMediaIndex(null);
+            setError(null);
+            setErrorVid(null);
+            setType("");
+            setValue("");
+            setSize(0);
+            setPrice(0);
+            setTitle("");
+            setDescription("");
+            setAddress({
+              street: "",
+              city: "",
+              state: "",
+              zip: "",
+              country: "",
+            });
+            setBedrooms(0);
+            setBathrooms(0);
+            setStatus("");
+            setRentalOptions("");
+            setSelectedAmenities([]);
+            setAmenities(
+              layout.filters.amenities.options.map(
+                (option) => option.label[locale]
+              )
+            );
+            setCustomAmenity("");
+            setCurrency("USD");
+            setRealtor("");
+            setState("");
+            setGeolocation({
+              lat: 18.483402,
+              lng: -69.929611,
+            });
+          }
+          onClose(false);
         }}
       >
         {user.subscription.status === "active" ? (
@@ -635,6 +849,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   flexDirection: "column",
                   gap: "1rem",
                   paddingRight: ".5rem",
+                  width: { xs: "100%", sm: "100%", md: "100%", lg: "100%" },
                 }}
               >
                 <Box
@@ -648,7 +863,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   }}
                 >
                   <Box
-                    onClick={onClose}
+                    onClick={() => onClose(false)}
                     sx={{
                       display: "flex",
                       flexDirection: "row",
@@ -675,36 +890,38 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       }}
                       variant="h5"
                     >
-                      Back
+                      {data.back_button_text[locale]}
                     </Typography>
                   </Box>
 
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      textAlign: "left",
-                      fontSize: "10px",
-                      fontWeight: "regular",
-                      padding: 0,
-                      margin: 0,
-                    }}
-                  >
+                  {!updateMode && (
                     <Typography
                       sx={{
                         fontFamily: "Poppins",
-                        fontSize: "34px",
-                        fontWeight: "medium",
-                        color: "#a8f31e",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        textAlign: "left",
+                        fontSize: "10px",
+                        fontWeight: "regular",
+                        padding: 0,
+                        margin: 0,
                       }}
                     >
-                      {company?.tokens}
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontSize: "34px",
+                          fontWeight: "medium",
+                          color: "#a8f31e",
+                        }}
+                      >
+                        {company?.tokens}
+                      </Typography>
+                      {data.token_text[locale]}
                     </Typography>
-                    tokens
-                  </Typography>
+                  )}
                 </Box>
 
                 <Typography
@@ -716,7 +933,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   }}
                   variant="h5"
                 >
-                  Add a New property
+                  {data.title[locale]}
                 </Typography>
 
                 <form onSubmit={handleSubmit}>
@@ -753,7 +970,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Property Name
+                          {data.propertyName[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setTitle("")}
@@ -772,7 +989,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         value={title}
                         onChange={handleInputChange}
                         required
-                        
+                        sx={{
+                          '& .MuiOutlinedInput-root': {
+                            borderRadius: '12px', // Set the desired border radius here
+                          },
+                        }}
                       />
                     </Box>
                     <Box
@@ -800,7 +1021,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Location
+                          {data.location.title[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => {
@@ -826,8 +1047,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
 
                       <AutoCompleteInput
                         setAddress={setAddress}
+                        address={address}
                         geolocation={geolocation}
                         setGeolocation={setGeolocation}
+                        data={data.location}
+                        locale={locale}
                       />
                     </Box>
                     <Box
@@ -835,6 +1059,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         display: "flex",
                         flexDirection: "column",
                         gap: "1rem",
+                        width: "100%",
                       }}
                     >
                       <Box
@@ -855,7 +1080,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Description
+                          {data.description[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setDescription("")}
@@ -866,26 +1091,31 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           <ClearIcon />
                         </IconButton>
                       </Box>
-
-                      <TextareaAutosize
-                        //label="Description"
-                        name="description"
-                        value={description}
-                        placeholder="Write Text"
-                        onChange={handleInputChange}
-                        required
-                        minRows={8}
-                        style={{
+                      <Box
+                        sx={{
                           width: "100%",
-                          paddingTop: ".5rem",
-                          paddingLeft: ".5rem",
-                          paddingRight: ".5rem",
-                          paddingBottom: ".5rem",
-                          borderRadius: "0.5rem",
+
+                          borderRadius: "12px",
                           border: "1px solid #ccc",
                           fontFamily: "Poppins",
                         }}
-                      ></TextareaAutosize>
+                      >
+                        <TextareaAutosize
+                          //label="Description"
+                          name="description"
+                          value={description}
+                          placeholder={data.description_placeholder[locale]}
+                          onChange={handleInputChange}
+                          required
+                          minRows={8}
+                          style={{
+                            margin: ".5rem",
+                            width: "97%",
+                            backgroundColor: "transparent",
+                            border: "none",
+                          }}
+                        />
+                      </Box>
                     </Box>
                     <Box
                       sx={{
@@ -912,7 +1142,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Property Type
+                          {layout.filters.propertyType.title[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setValue("")}
@@ -949,6 +1179,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                     color: "white",
                                   },
                                   mb: 1.5,
+                                  borderRadius: "12px",
                                 }}
                               >
                                 <CardContent
@@ -960,13 +1191,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                   }}
                                 >
                                   {filter.icon}
-                                  <Typography>
-                                    {
-                                      (locale = "en"
-                                        ? filter.text.en
-                                        : filter.text.es)
-                                    }
-                                  </Typography>
+                                  <Typography>{filter.text[locale]}</Typography>
                                 </CardContent>
                                 <Radio
                                   disableRipple
@@ -1006,7 +1231,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Property Selling Status
+                          {layout.filters.propertySellingStatus.title[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setStatus("")}
@@ -1025,11 +1250,19 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       >
                         {[
                           {
-                            name: "For Sale",
+                            name: layout.filters.propertySellingStatus
+                              .options[0].label[locale],
+                            value:
+                              layout.filters.propertySellingStatus.options[0]
+                                .label["en"],
                             icon: <HomeRoundedIcon />,
                           },
                           {
-                            name: "For Rent",
+                            name: layout.filters.propertySellingStatus
+                              .options[1].label[locale],
+                            value:
+                              layout.filters.propertySellingStatus.options[1]
+                                .label["en"],
                             icon: <ApartmentRoundedIcon />,
                           },
                         ].map((item, index) => (
@@ -1041,7 +1274,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             control={
                               <Card
                                 sx={{
-                                  ...(status === item.name && {
+                                  ...(status === item.value && {
                                     color: "white",
                                     backgroundColor: "#7b6cd8",
                                   }),
@@ -1051,6 +1284,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                     color: "white",
                                   },
                                   mb: 1.5,
+                                  borderRadius: "12px",
                                 }}
                               >
                                 <CardContent
@@ -1065,8 +1299,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                 </CardContent>
                                 <Radio
                                   disableRipple
-                                  checked={status === item.name}
-                                  value={item.name}
+                                  checked={status === item.value}
+                                  value={item.value}
                                   sx={{ mt: -2, display: "none" }}
                                 />
                               </Card>
@@ -1095,7 +1329,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                 fontWeight: "medium",
                               }}
                             >
-                              Rental Status
+                              {layout.filters.rentalOptions.title[locale]}
                             </FormLabel>
                             <IconButton
                               onClick={() => setRentalOptions("")}
@@ -1115,26 +1349,41 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           >
                             {[
                               {
-                                name: "Rental Unfurnished",
+                                name: layout.filters.rentalOptions.options[0]
+                                  .label[locale],
+                                value:
+                                  layout.filters.rentalOptions.options[0].label[
+                                    "en"
+                                  ],
                                 icon: <HomeRoundedIcon />,
                               },
                               {
-                                name: "Rental Furnished",
+                                name: layout.filters.rentalOptions.options[1]
+                                  .label[locale],
+                                value:
+                                  layout.filters.rentalOptions.options[1].label[
+                                    "en"
+                                  ],
                                 icon: <ApartmentRoundedIcon />,
                               },
                               {
-                                name: "Temporary Vacation Rental",
+                                name: layout.filters.rentalOptions.options[2]
+                                  .label[locale],
+                                value:
+                                  layout.filters.rentalOptions.options[2].label[
+                                    "en"
+                                  ],
                                 icon: <MeetingRoomRoundedIcon />,
                               },
                             ].map((item, index) => (
                               <FormControlLabel
                                 key={index}
-                                value={item.name}
+                                value={item.value}
                                 sx={{ ml: 0.2 }}
                                 control={
                                   <Card
                                     sx={{
-                                      ...(rentalOptions === item.name && {
+                                      ...(rentalOptions === item.value && {
                                         color: "white",
                                         backgroundColor: "#7b6cd8",
                                       }),
@@ -1144,6 +1393,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                         color: "white",
                                       },
                                       mb: 1.5,
+                                      borderRadius: "12px",
                                     }}
                                   >
                                     <CardContent
@@ -1158,8 +1408,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                     </CardContent>
                                     <Radio
                                       disableRipple
-                                      checked={rentalOptions === item.name}
-                                      value={item.name}
+                                      checked={rentalOptions === item.value}
+                                      value={item.value}
                                       sx={{ mt: -2, display: "none" }}
                                     />
                                   </Card>
@@ -1190,7 +1440,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          State
+                          {layout.filters.status.title[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setState("")}
@@ -1210,27 +1460,36 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       >
                         {[
                           {
-                            name: "New",
+                            name: layout.filters.status.options[0].label[
+                              locale
+                            ],
+                            value: layout.filters.status.options[0].label["en"],
                             icon: <HomeRoundedIcon />,
                           },
                           {
-                            name: "Pre-construction",
+                            name: layout.filters.status.options[1].label[
+                              locale
+                            ],
+                            value: layout.filters.status.options[1].label["en"],
                             icon: <ApartmentRoundedIcon />,
                           },
                           {
-                            name: "Living",
+                            name: layout.filters.status.options[2].label[
+                              locale
+                            ],
+                            value: layout.filters.status.options[2].label["en"],
                             icon: <MeetingRoomRoundedIcon />,
                           },
                         ].map((item, index) => (
                           <FormControlLabel
                             key={index}
-                            value={item.name}
+                            value={item.value}
                             labelPlacement="end"
                             sx={{ ml: 0.2 }}
                             control={
                               <Card
                                 sx={{
-                                  ...(state === item.name && {
+                                  ...(state === item.value && {
                                     color: "white",
                                     backgroundColor: "#7b6cd8",
                                   }),
@@ -1240,6 +1499,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                     color: "white",
                                   },
                                   mb: 1.5,
+                                  borderRadius: "12px",
                                 }}
                               >
                                 <CardContent
@@ -1254,8 +1514,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                 </CardContent>
                                 <Radio
                                   disableRipple
-                                  checked={state === item.name}
-                                  value={item.name}
+                                  checked={state === item.value}
+                                  value={item.value}
                                   sx={{ mt: -2, display: "none" }}
                                 />
                               </Card>
@@ -1299,7 +1559,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                               fontWeight: "medium",
                             }}
                           >
-                            Size (m²)
+                            {layout.filters.sizeTitle[locale]}
                           </FormLabel>
                           <IconButton
                             onClick={() => setSize(0)}
@@ -1318,6 +1578,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           value={size}
                           onChange={handleInputChange}
                           required
+                          sx={{
+                            '& .MuiOutlinedInput-root': {
+                              borderRadius: '12px', // Set the desired border radius here
+                            },
+                          }}
                         />
                       </Box>
                       <Box
@@ -1346,7 +1611,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                               fontWeight: "medium",
                             }}
                           >
-                            Price
+                            {layout.filters.priceTitle[locale]}
                           </FormLabel>
                           <IconButton
                             onClick={() => setPrice(0)}
@@ -1373,12 +1638,20 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             value={price}
                             onChange={handleInputChange}
                             required
+                            sx={{
+                              '& .MuiOutlinedInput-root': {
+                                borderRadius: '12px', // Set the desired border radius here
+                              },
+                            }}
                           />
                           <Select
                             fullWidth
                             value={currency}
                             onChange={handleCurrencyChange}
                             required
+                            sx={{
+                              borderRadius: "12px",
+                            }}
                             MenuProps={{
                               sx: {
                                 zIndex: 20001,
@@ -1426,7 +1699,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Bedrooms
+                          {layout.filters.bedroomTitle[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setBedrooms(0)}
@@ -1464,11 +1737,13 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                     color: "white",
                                   },
                                   mb: 1.5,
+                                  borderRadius: "12px",
                                   width: "50px",
                                   height: "50px",
                                   display: "flex",
                                   justifyContent: "center",
                                   alignItems: "center",
+                                  padding: "0",
                                 }}
                               >
                                 <CardContent
@@ -1521,7 +1796,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Bathrooms
+                          {layout.filters.bathroomTitle[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setBathrooms(0)}
@@ -1558,11 +1833,13 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                     color: "white",
                                   },
                                   mb: 1.5,
+                                  borderRadius: "12px",
                                   width: "50px",
                                   height: "50px",
                                   display: "flex",
                                   justifyContent: "center",
                                   alignItems: "center",
+                                  padding: "0",
                                 }}
                               >
                                 <CardContent
@@ -1615,18 +1892,15 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Amenities
+                          {layout.filters.amenities.amenitiesTitle[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => {
-                            setAmenities([
-                              "Free Parking",
-                              "Home security",
-                              "Gym",
-                              "Pool",
-                              "24 Hour Security",
-                              "Access Control",
-                            ]);
+                            setAmenities(
+                              layout.filters.amenities.options.map(
+                                (option) => option.label[locale]
+                              )
+                            );
                             setSelectedAmenities([]);
                             setCustomAmenity("");
                           }}
@@ -1644,6 +1918,9 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         value={selectedAmenities}
                         onChange={handleAmenityChange}
                         input={<OutlinedInput id="select-multiple-chip" />}
+                        sx={{
+                          borderRadius: "12px",
+                        }}
                         MenuProps={{
                           sx: {
                             zIndex: 20001,
@@ -1652,7 +1929,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             style: {
                               maxHeight: 324, // You can change this value to fit your design
                               width: 250, // Adjust width to match the input field or other UI elements
-                              borderRadius: 12,
+                              borderRadius: '12px',
                               boxShadow: "0 2px 10px 0 rgba(0,0,0,0.1)",
                               padding: "8px",
                             },
@@ -1676,12 +1953,16 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           </Box>
                         )}
                       >
-                        {amenities.map((amenity, index) => (
-                          <MenuItem key={index} value={amenity}>
-                            {amenity}
-                          </MenuItem>
-                        ))}
-                        <MenuItem value={"Custom"}>Custom</MenuItem>
+                        {amenities
+                          .filter((c) => c !== amenities[amenities.length - 1])
+                          .map((amenity, index) => (
+                            <MenuItem key={index} value={amenity}>
+                              {amenity}
+                            </MenuItem>
+                          ))}
+                        <MenuItem value={"Custom"}>
+                          {amenities[amenities.length - 1]}
+                        </MenuItem>
                       </Select>
                       {selectedAmenities.includes("Custom") && (
                         <TextField
@@ -1724,7 +2005,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Add Photos/Videos
+                          {data.add_photo.title[locale as string]}
                         </FormLabel>
                         <IconButton
                           onClick={() => {
@@ -1776,7 +2057,9 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             color: "#5a5d72",
                           }}
                         >
-                          <Typography>Add Media</Typography>
+                          <Typography>
+                            {data.add_photo.subtitle[locale]}
+                          </Typography>
                           <Typography
                             style={{
                               fontSize: "11px",
@@ -1799,6 +2082,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         </Typography>
                       )}
                       <Box
+                        id="image-section"
                         sx={{
                           display: "flex",
                           flexDirection: "row",
@@ -1806,6 +2090,68 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                           gap: "1rem",
                         }}
                       >
+                        {updateMode &&
+                          existingImages.map((image, index) => (
+                            <Box
+                              key={`existing-${index}`}
+                              sx={{
+                                position: "relative",
+                                display: "inline-block",
+                                width: "100px",
+                                height: "100px",
+                                overflow: "hidden",
+                                borderRadius: "8px",
+                                cursor: "pointer",
+                              }}
+                            >
+                              <IconButton
+                                sx={{
+                                  position: "absolute",
+                                  top: 0,
+                                  right: 0,
+                                  zIndex: 1,
+                                  color: "white",
+                                  backgroundColor: "rgba(0, 0, 0, 0.5)",
+                                  borderRadius: "50%",
+                                  padding: "2px",
+                                  "&:hover": {
+                                    backgroundColor: "rgba(0, 0, 0, 0.7)",
+                                  },
+                                }}
+                                onClick={() => handleExistingImageDelete(index)}
+                              >
+                                <CloseIcon fontSize="small" />
+                              </IconButton>
+                              {image.link.endsWith(".mp4") ||
+                              image.link.endsWith(".webm") ||
+                              image.link.endsWith(".ogg") ? (
+                                <video
+                                  src={image.link}
+                                  controls
+                                  style={{ width: "100%", height: "100%" }}
+                                  onClick={() => {
+                                    setSelectedMediaIndex(index);
+                                    setIsMediaModalOpen(true);
+                                  }}
+                                />
+                              ) : (
+                                <img
+                                  src={image.link}
+                                  alt={`Existing Media ${index}`}
+                                  style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                  }}
+                                  onClick={() => {
+                                    setSelectedMediaIndex(index);
+                                    setIsMediaModalOpen(true);
+                                  }}
+                                />
+                              )}
+                            </Box>
+                          ))}
+
                         {mediaFiles.map((file, index) => (
                           <Box
                             key={index}
@@ -1879,7 +2225,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             fontWeight: "medium",
                           }}
                         >
-                          Contact
+                          {data.contact_title[locale]}
                         </FormLabel>
                         <IconButton
                           onClick={() => setRealtor("")}
@@ -1897,6 +2243,9 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         value={realtor}
                         onChange={handleRealtorChange}
                         required
+                        sx={{
+                          borderRadius: "12px",
+                        }}
                         MenuProps={{
                           sx: {
                             zIndex: 20001,
@@ -1998,7 +2347,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         },
                       }}
                     >
-                      {isLoading ? <CircularProgress /> : "Publish"}
+                      {isLoading ? (
+                        <CircularProgress />
+                      ) : (
+                        data.submit_button_text[locale]
+                      )}
                     </Button>
                   </FormControl>
                 </form>
@@ -2015,76 +2368,63 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                 }}
               >
                 <Button
-                    sx={{
-                      display: { xs: "none", sm: "flex" }, // Block on small screens
-                      backgroundColor: "#e6eaec",
-                      color: "black",
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      textTransform: "none",
-                      borderRadius: "8px",
-                      padding: ".5rem",
-                      paddingInline: "2rem",
-                      textAlign: "left",
-                      "&:hover": {
-                        backgroundColor: "#abacac",
-                      },
-                    }}
-                    disabled={isLoading}
-                    onClick={() => {
-                      // Resetting form fields
-                      setPropertyData({});
-                      setImages([]);
-                      setVideos([]);
-                      setMediaFiles([]);
-                      setSelectedMedia(null);
-                      setSelectedMediaIndex(null);
-                      setError(null);
-                      setErrorVid(null);
-                      setType("");
-                      setValue("");
-                      setSize(0);
-                      setPrice(0);
-                      setTitle("");
-                      setDescription("");
-                      setAddress({
-                        street: "",
-                        city: "",
-                        state: "",
-                        zip: "",
-                        country: "",
-                      });
-                      setBedrooms(0);
-                      setBathrooms(0);
-                      setStatus("");
-                      setRentalOptions("");
-                      setSelectedAmenities([]);
-                      setAmenities([
-                        "Free Parking",
-                        "Home security",
-                        "Gym",
-                        "Pool",
-                        "24 Hour Security",
-                        "Access Control",
-                      ]);
-                      setCustomAmenity("");
-                      setCurrency("USD");
-                      setRealtor("");
-                      setState("");
-                      setGeolocation({
-                        lat: 18.483402,
-                        lng: -69.929611,
-                      });
-                    }}
-                  >
-                    Clear
-                  </Button>
+                  sx={{
+                    display: { xs: "none", sm: "flex" }, // Block on small screens
+                    backgroundColor: "#e6eaec",
+                    color: "black",
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    textTransform: "none",
+                    borderRadius: "8px",
+                    padding: ".5rem",
+                    paddingInline: "2rem",
+                    textAlign: "left",
+                    "&:hover": {
+                      backgroundColor: "#abacac",
+                    },
+                  }}
+                  disabled={isLoading}
+                  onClick={() => {
+                    resetFormFields(
+                      updateMode,
+                      setPropertyData,
+                      setImages,
+                      setVideos,
+                      setMediaFiles,
+                      setSelectedMedia,
+                      setSelectedMediaIndex,
+                      setError,
+                      setErrorVid,
+                      setType,
+                      setValue,
+                      setSize,
+                      setPrice,
+                      setTitle,
+                      setDescription,
+                      setAddress,
+                      setBedrooms,
+                      setBathrooms,
+                      setStatus,
+                      setRentalOptions,
+                      setSelectedAmenities,
+                      setAmenities,
+                      setCustomAmenity,
+                      setCurrency,
+                      setRealtor,
+                      setState,
+                      setGeolocation,
+                      property
+                    );
+                  }}
+                >
+                  {data.clear_button_text[locale]}
+                </Button>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: { xs: "column", sm: "row" }, // Column on small screens
                     gap: "1rem",
-                    justifyContent: 'right',
+                    justifyContent: "right",
                     width: "100%",
                   }}
                 >
@@ -2106,83 +2446,73 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                     }}
                     disabled={isLoading}
                     onClick={() => {
-                      // Resetting form fields
-                      setPropertyData({});
-                      setImages([]);
-                      setVideos([]);
-                      setMediaFiles([]);
-                      setSelectedMedia(null);
-                      setSelectedMediaIndex(null);
-                      setError(null);
-                      setErrorVid(null);
-                      setType("");
-                      setValue("");
-                      setSize(0);
-                      setPrice(0);
-                      setTitle("");
-                      setDescription("");
-                      setAddress({
-                        street: "",
-                        city: "",
-                        state: "",
-                        zip: "",
-                        country: "",
-                      });
-                      setBedrooms(0);
-                      setBathrooms(0);
-                      setStatus("");
-                      setRentalOptions("");
-                      setSelectedAmenities([]);
-                      setAmenities([
-                        "Free Parking",
-                        "Home security",
-                        "Gym",
-                        "Pool",
-                        "24 Hour Security",
-                        "Access Control",
-                      ]);
-                      setCustomAmenity("");
-                      setCurrency("USD");
-                      setRealtor("");
-                      setState("");
-                      setGeolocation({
-                        lat: 18.483402,
-                        lng: -69.929611,
-                      });
+                      resetFormFields(
+                        updateMode,
+                        setPropertyData,
+                        setImages,
+                        setVideos,
+                        setMediaFiles,
+                        setSelectedMedia,
+                        setSelectedMediaIndex,
+                        setError,
+                        setErrorVid,
+                        setType,
+                        setValue,
+                        setSize,
+                        setPrice,
+                        setTitle,
+                        setDescription,
+                        setAddress,
+                        setBedrooms,
+                        setBathrooms,
+                        setStatus,
+                        setRentalOptions,
+                        setSelectedAmenities,
+                        setAmenities,
+                        setCustomAmenity,
+                        setCurrency,
+                        setRealtor,
+                        setState,
+                        setGeolocation,
+                        property
+                      );
                     }}
                   >
-                    Clear
+                    {data.clear_button_text[locale]}
                   </Button>
-                  <Button
-                    sx={{
-                      display: "flex",
-                      backgroundColor: "#e6eaec",
-                      color: "black",
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      textTransform: "none",
-                      borderRadius: "8px",
-                      padding: ".5rem",
-                      paddingInline: "2rem",
-                      "&:hover": {
-                        backgroundColor: "#abacac",
-                      },
-                    }}
-                    disabled={isLoading}
-                    onClick={handleReview}
-                  >
-                    Preview
-                  </Button>
-
-                  <FormControlLabel
-                    control={<IOSSwitch sx={{ m: 1 }} defaultChecked />}
-                    label="Set As Draft"
-                    value={isDraft}
-                    onChange={handleDraftChange}
-                    sx={{
-                      whiteSpace: "nowrap",
-                    }}
-                  />
+                  {!updateMode && (
+                    <>
+                      <Button
+                        sx={{
+                          display: "flex",
+                          backgroundColor: "#e6eaec",
+                          color: "black",
+                          fontFamily: "Poppins",
+                          fontWeight: "medium",
+                          textTransform: "none",
+                          borderRadius: "8px",
+                          padding: ".5rem",
+                          paddingInline: "2rem",
+                          "&:hover": {
+                            backgroundColor: "#abacac",
+                          },
+                        }}
+                        disabled={isLoading}
+                        onClick={handleReview}
+                      >
+                        {data.preview_button_text[locale]}
+                      </Button>
+                      <FormControlLabel
+                        control={<IOSSwitch sx={{ m: 1 }} defaultChecked />}
+                        label={data.draft_text[locale]}
+                        value={isDraft}
+                        onChange={handleDraftChange}
+                        sx={{
+                          whiteSpace: "nowrap",
+                        }}
+                      />
+                    </>
+                  )}
 
                   <Button
                     onClick={() => submitRef.current?.click()}
@@ -2210,7 +2540,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         size={12}
                       />
                     ) : (
-                      "Publish"
+                      data.submit_button_text[locale]
                     )}
                   </Button>
                 </Box>
@@ -2240,7 +2570,9 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                     fontWeight: "medium",
                   }}
                 >
-                  You do not have enough tokens to add a new property
+                  {locale === "en"
+                    ? "You do not have enough tokens to add a new property."
+                    : "No tienes suficientes tokens para agregar una nueva propiedad."}
                 </Typography>
               </DialogContent>
             </ModalDialog>
@@ -2259,12 +2591,10 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                 height: "100%",
               }}
             >
-              <StripeSubscriptionView
-                email={user.email}
-                setEmail={function (email: string): void {
-                  throw new Error("Function not implemented.");
-                }}
-              />
+              {/* <StripeSubscriptionView
+                  email={user.email}
+                  data={data}
+                  locale={locale}              /> */}
             </DialogContent>
           </ModalDialog>
         ) : (
@@ -2289,13 +2619,15 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   fontWeight: "medium",
                 }}
               >
-                Reach out to your admin to update your subscription
+                {locale === "en"
+                  ? "Reach out to your admin to update your subscription"
+                  : "Comuníquese con su administrador para actualizar su suscripción."}
               </Typography>
             </DialogContent>
           </ModalDialog>
         )}
       </Modal>
-      {selectedMediaIndex !== null && mediaFiles[selectedMediaIndex] && (
+      {selectedMediaIndex !== null && (
         <Modal
           open={isMediaModalOpen}
           onClose={handleMediaClose}
@@ -2321,7 +2653,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                 right: 16,
                 color: "white",
               }}
-              onClick={handleMediaClose}
+              onClick={() => setIsMediaModalOpen(false)}
             >
               <CloseIcon />
             </IconButton>
@@ -2337,7 +2669,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   backgroundColor: "rgba(0, 0, 0, 0.7)",
                 },
               }}
-              onClick={showPreviousMedia}
+              onClick={() =>
+                setSelectedMediaIndex((prevIndex) =>
+                  prevIndex! > 0 ? prevIndex! - 1 : prevIndex
+                )
+              }
               disabled={selectedMediaIndex === 0}
             >
               <ArrowBackIosNewIcon />
@@ -2355,20 +2691,51 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                   backgroundColor: "rgba(0, 0, 0, 0.7)",
                 },
               }}
-              onClick={showNextMedia}
-              disabled={selectedMediaIndex === mediaFiles.length - 1}
+              onClick={() =>
+                setSelectedMediaIndex((prevIndex) =>
+                  prevIndex! < existingImages.length + mediaFiles.length - 1
+                    ? prevIndex! + 1
+                    : prevIndex
+                )
+              }
+              disabled={
+                selectedMediaIndex ===
+                existingImages.length + mediaFiles.length - 1
+              }
             >
               <ArrowForwardIosIcon />
             </IconButton>
-            {mediaFiles[selectedMediaIndex!].type.startsWith("image/") ? (
+            {selectedMediaIndex! < existingImages.length ? (
+              existingImages[selectedMediaIndex!].link.endsWith(".mp4") ||
+              existingImages[selectedMediaIndex!].link.endsWith(".webm") ||
+              existingImages[selectedMediaIndex!].link.endsWith(".ogg") ? (
+                <video
+                  src={existingImages[selectedMediaIndex!].link}
+                  controls
+                  style={{ maxHeight: "90%", maxWidth: "90%" }}
+                />
+              ) : (
+                <img
+                  src={existingImages[selectedMediaIndex!].link}
+                  alt="Selected Media"
+                  style={{ maxHeight: "90%", maxWidth: "90%" }}
+                />
+              )
+            ) : mediaFiles[
+                selectedMediaIndex! - existingImages.length
+              ].type.startsWith("image/") ? (
               <img
-                src={URL.createObjectURL(mediaFiles[selectedMediaIndex!])}
+                src={URL.createObjectURL(
+                  mediaFiles[selectedMediaIndex! - existingImages.length]
+                )}
                 alt="Selected Media"
                 style={{ maxHeight: "90%", maxWidth: "90%" }}
               />
             ) : (
               <video
-                src={URL.createObjectURL(mediaFiles[selectedMediaIndex!])}
+                src={URL.createObjectURL(
+                  mediaFiles[selectedMediaIndex! - existingImages.length]
+                )}
                 controls
                 style={{ maxHeight: "90%", maxWidth: "90%" }}
               />

@@ -7,6 +7,7 @@ import {
   Button,
   Typography,
   Box,
+  Alert,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
@@ -17,6 +18,7 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import LinkIcon from "@mui/icons-material/Link";
 import IconComponent from "./IconComponent";
+import CheckIcon from '@mui/icons-material/Check';
 
 interface ShareModalProps {
   open: boolean;
@@ -25,6 +27,7 @@ interface ShareModalProps {
   title: string;
   description: string;
   imageUrl: string;
+  locale?: string;
 }
 
 const ShareModal: React.FC<ShareModalProps> = ({
@@ -34,11 +37,16 @@ const ShareModal: React.FC<ShareModalProps> = ({
   title,
   description,
   imageUrl,
+  locale,
 }) => {
+  const [urlCopied, setUrlCopied] = React.useState(false);
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(shareUrl);
-    alert("Lien copié dans le presse-papiers!");
+    setUrlCopied(true);
+    setTimeout(() => {
+      setUrlCopied(false);
+    }, 3000);
   };
 
   // Generate URLs for sharing with rich media content
@@ -54,13 +62,17 @@ const ShareModal: React.FC<ShareModalProps> = ({
   const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
   return (
-    <Dialog
+    <><Dialog
       open={open}
       onClose={onClose}
       maxWidth="sm"
       fullWidth
       sx={{
         zIndex: 9999,
+        ".MuiDialog-paper": {
+          borderRadius: "12px",
+          padding: 0,
+        },
       }}
     >
       <DialogTitle
@@ -88,8 +100,8 @@ const ShareModal: React.FC<ShareModalProps> = ({
       </DialogTitle>
       <DialogContent dividers>
         {/* <Typography variant="body2" sx={{ mb: 2 }}>
-          Partager
-        </Typography> */}
+      Partager
+    </Typography> */}
         <Box sx={{ display: "flex", justifyContent: "space-around", mb: 2 }}>
           <IconButton
             sx={{
@@ -133,18 +145,17 @@ const ShareModal: React.FC<ShareModalProps> = ({
               src="/images/logo-blue.png"
               alt="Discover"
               width={24}
-              height={24}
-            />
+              height={24} />
           </IconButton>
-            <IconButton
-                sx={{
-                color: "#8771D1",
-                }}
-                href={linkedinShareUrl}
-                target="_blank"
-            >
-                <LinkedInIcon fontSize="large" />
-            </IconButton>
+          <IconButton
+            sx={{
+              color: "#8771D1",
+            }}
+            href={linkedinShareUrl}
+            target="_blank"
+          >
+            <LinkedInIcon fontSize="large" />
+          </IconButton>
         </Box>
         <Box
           sx={{
@@ -152,7 +163,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
             alignItems: "center",
             justifyContent: "center",
             border: "1px solid rgba(0, 0, 0, 0.12)",
-            borderRadius: "8px",
+            borderRadius: "12px",
             padding: "8px",
           }}
         >
@@ -190,6 +201,27 @@ const ShareModal: React.FC<ShareModalProps> = ({
         </Box>
       </DialogContent>
     </Dialog>
+    {
+      urlCopied && <Alert
+        icon={<CheckIcon fontSize="inherit" />}
+        severity="success"
+        variant="filled"
+        sx={{
+          position: "fixed",
+          bottom: 16,
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 29999,
+        }}
+      >
+        <Box sx={{ display: "flex", alignItems: "center" }}>
+          <Typography>
+            {locale === "en" ? "Copied to Clipboard" : "Copié dans le presse-papiers"}
+          </Typography>
+        </Box>
+      </Alert>
+    }
+    </>
   );
 };
 

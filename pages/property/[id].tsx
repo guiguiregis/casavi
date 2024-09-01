@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useAuth } from "@/app/contexts/AuthContext";
 import useProperties from "@/app/contexts/useProperties";
-import { SetStateAction, use, useEffect, useState } from "react";
+import { SetStateAction, use, useEffect, useRef, useState } from "react";
 import {
   Box,
   Button,
@@ -45,7 +45,7 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { Property, UserProfile } from "@/app/utils/interfaces";
+import { LayoutPageProps, Property, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import WestRoundedIcon from "@mui/icons-material/WestRounded";
@@ -66,6 +66,12 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import { GetServerSideProps } from "next";
+import { client } from "lib/sanity.client";
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
+import AddPropertyModal from "@/app/components/AddPropertyModal";
+import useCompany from "@/app/contexts/useCompany";
+import { update } from "lodash";
+import Swal from "sweetalert2";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -83,9 +89,10 @@ function capitalizeFirstLetter(string: string) {
 
 interface ListingsProps {
   properties: Property[];
+  layout: LayoutPageProps;
 }
 
-const PropertyPage = ({ properties }: ListingsProps) => {
+const PropertyPage = ({ properties, layout }: ListingsProps) => {
   const router = useRouter();
   const { id } = router.query;
   const matches = useMediaQuery("(max-width:600px)");
@@ -105,7 +112,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
   });
   const { userProfile, profile, updateUser, setLoadingProfile }: any =
     useAuth();
-
+  const { companies, loadingCompanies } = useCompany();
   const [isFavorite, setIsFavorite] = useState(false);
   const [showBookCallForm, setShowBookCallForm] = useState(false);
   const [name, setName] = useState(profile?.first_name || "");
@@ -120,6 +127,107 @@ const PropertyPage = ({ properties }: ListingsProps) => {
   const [openShareModal, setOpenShareModal] = useState(false);
   const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
   const [selectedMediaIndex, setSelectedMediaIndex] = useState(0);
+  const [openAddPropertyModal, setOpenAddPropertyModal] = useState(false);
+  const [filters, setFilters] = useState<any[]>([
+    {
+      id: "home",
+      text: layout.filters.propertyType.options[0].label,
+      icon: (
+        <IconComponent
+          src="/images/tabHouse.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "apartement",
+      text: layout.filters.propertyType.options[1].label,
+      icon: (
+        <IconComponent
+          src="/images/tabAppartment.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "villa",
+      text: layout.filters.propertyType.options[2].label,
+      icon: (
+        <IconComponent
+          src="/images/tabVilla.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "penthouse",
+      text: layout.filters.propertyType.options[3].label,
+      icon: (
+        <IconComponent
+          src="/images/tabPenthouse.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "business",
+      text: layout.filters.propertyType.options[4].label,
+      icon: (
+        <IconComponent
+          src="/images/tabBusiness.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "building",
+      text: layout.filters.propertyType.options[5].label,
+      icon: (
+        <IconComponent
+          src="/images/tabBuilding.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+    {
+      id: "farm",
+      text: { es: "Fincas", en: "Farms" },
+      icon: (
+        <IconComponent
+          src="/images/tabFarm.png"
+          alt="Discover"
+          width={24}
+          height={24}
+        />
+      ),
+    },
+  ]);
+
+  const bookingFormRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToBookingForm = () => {
+    if (bookingFormRef.current) {
+      bookingFormRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    if (showBookCallForm) {
+      scrollToBookingForm();
+    }
+  }, [showBookCallForm]);
 
   const handleMediaOpen = (index: SetStateAction<number>) => {
     setSelectedMediaIndex(index);
@@ -144,35 +252,48 @@ const PropertyPage = ({ properties }: ListingsProps) => {
     setOpenShareModal(false);
   };
 
+  const scrollToBottom = () => {
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: 'smooth'
+    });
+  };
+
   const shareUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/property/${property?.id}`;
 
   const listingOptions = [
     {
       text: "Edit Listing",
       onClick: () => {
-        //push(`/profile/${user?.user_id}`);
+        setOpenAddPropertyModal(true);
       },
     },
     {
-      text: property?.sold ? "Mark as Available" : "Mark as Sold",
+      text: property?.listing_status === "listed" ? "Delist" : "Enlist",
       onClick: async () => {
-        if (!property?.sold) {
+        if (property?.listing_status === "delisted") {
           const { data, error } = await supabase
             .from(`${tables.properties}`)
-            .update({ updated_at: new Date().toISOString(), sold: true })
+            .update({ updated_at: new Date(), listing_status: 'listed' })
             .eq("id", id);
           if (error) {
             console.error("Error updating property:", error);
-            setAlert("Failed to update property. Please try again later.");
+            Swal.fire({
+              icon: "error",
+              title: "Failed to update property. Please try again later.",
+            });
           }
         } else {
           const { data, error } = await supabase
             .from("Properties")
-            .update({ updated_at: new Date().toISOString(), sold: false })
+            .update({ updated_at: new Date(), listing_status: 'delisted' })
             .eq("id", id);
           if (error) {
             console.error("Error updating property:", error);
-            setAlert("Failed to update property. Please try again later.");
+            Swal.fire({
+              icon: "error",
+              title: "Failed to update property. Please try again later.",
+            });
           }
         }
       },
@@ -202,10 +323,6 @@ const PropertyPage = ({ properties }: ListingsProps) => {
         setIsFavorite(profile.favorite_properties.includes(id as string));
     }
   }, [id, profile]);
-
-  // if (loading) {
-  //   return <CircularProgress />;
-  // }
 
   if (properties.length === 0) {
     console.error("Error fetching properties:");
@@ -356,7 +473,13 @@ const PropertyPage = ({ properties }: ListingsProps) => {
             <Box
               sx={{
                 pt: 2,
-                width: { xs: "100%", sm: "100%", md: "100%", lg: "670px",xl:'700px' }, // Full width in tablet mode (md)
+                width: {
+                  xs: "100%",
+                  sm: "100%",
+                  md: "100%",
+                  lg: "684px",
+                  xl: "724px",
+                }, // Full width in tablet mode (md)
                 pr: { xs: 0, sm: 0, md: 0, lg: 2.5 },
               }}
             >
@@ -525,6 +648,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                   boxShadow: "none",
                   backgroundColor: "transparent",
                   padding: 0,
+                  cursor: "pointer",
                 }}
               >
                 <CardCover>
@@ -556,7 +680,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                           px: 2,
                         }}
                       >
-                        {property.sold ? "Sold" : property.status}
+                        {property.status}
                       </Typography>
                       <Typography
                         sx={{
@@ -572,7 +696,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                           px: 2,
                         }}
                       >
-                        {property.state}
+                        {property.rental_option ? property.rental_option : property.state}
                       </Typography>
                     </Box>
                     {property.images.length > 0 && (
@@ -630,6 +754,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                     objectFit: "cover",
                     borderRadius: 10,
                   }}
+                  
                 />
               </Card>
 
@@ -642,6 +767,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                         boxShadow: "none",
                         backgroundColor: "transparent",
                         padding: 0,
+                        cursor: "pointer",
                       }}
                     >
                       <img
@@ -653,6 +779,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                           objectFit: "cover",
                           borderRadius: 10,
                         }}
+                        onClick={() => handleMediaOpen(index + 1)}
                       />
                     </Card>
                   </Grid>
@@ -679,7 +806,13 @@ const PropertyPage = ({ properties }: ListingsProps) => {
             <Box
               sx={{
                 pt: 7,
-                width: { xs: "100%", sm: "100%", md: "100%", lg: "650px",xl:'690px' },
+                width: {
+                  xs: "100%",
+                  sm: "100%",
+                  md: "100%",
+                  lg: "674px",
+                  xl: "704px",
+                },
                 pl: { xs: 0, lg: 2.5 },
               }}
             >
@@ -734,12 +867,416 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                 {`$${property.price[0]}`}
               </Typography>
 
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "18px",
+                  mt: 4,
+                  mb: 3,
+                }}
+              >
+                Keypoints
+              </Typography>
+              <Stack
+                direction="row"
+                spacing={2}
+                mt={2}
+                flexWrap="wrap"
+                useFlexGap
+                sx={{
+                  fontFamily: "Poppins",
+                }}
+              >
+                <Box
+                  sx={{
+                    width: "auto",
+                    height: 64,
+                    backgroundColor: "#8871d117",
+                    borderRadius: 8,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "16px",
+                    //py: 1,
+                    px: 2,
+                    gap: 0.5,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "14px",
+                      color: "#6C7077",
+                    }}
+                  >
+                    {locale === "es" ? "Tipo" : "Type"}
+                  </Typography>
+                  {capitalizeFirstLetter(property.type[0])}
+                </Box>
+                <Box
+                  sx={{
+                    width: "auto",
+                    height: 64,
+                    backgroundColor: "#8871d117",
+                    borderRadius: 8,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "16px",
+                    px: 2,
+                    gap: 0.5,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "14px",
+                      color: "#6C7077",
+                    }}
+                  >
+                    {locale === "es" ? "State" : "State"}
+                  </Typography>
+                  {property.state}
+                </Box>
+                <Box
+                  sx={{
+                    width: "auto",
+                    height: 64,
+                    backgroundColor: "#8871d117",
+                    borderRadius: 8,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "16px",
+                    //py: 1,
+                    px: 2,
+                    gap: 0.5,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "14px",
+                      color: "#6C7077",
+                    }}
+                  >
+                    {locale === "es" ? "Habitaciones" : "Bedrooms"}
+                  </Typography>
+                  {property.bedrooms}
+                </Box>
+                <Box
+                  sx={{
+                    width: "auto",
+                    height: 64,
+                    backgroundColor: "#8871d117",
+                    borderRadius: 8,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "16px",
+                    //py: 1,
+                    px: 2,
+                    gap: 0.5,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "14px",
+                      color: "#6C7077",
+                    }}
+                  >
+                    {locale === "es" ? "Baños" : "Bathrooms"}
+                  </Typography>
+                  {property.bathrooms}
+                </Box>
+                <Box
+                  sx={{
+                    width: "auto",
+                    height: 64,
+                    backgroundColor: "#8871d117",
+                    borderRadius: 8,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "16px",
+                    //py: 1,
+                    px: 2,
+                    gap: 0.5,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "14px",
+                      color: "#6C7077",
+                    }}
+                  >
+                    {locale === "es" ? "Tamaño" : "Size"}
+                  </Typography>
+                  {property.size} m²
+                </Box>
+              </Stack>
+
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "18px",
+                  mt: 4,
+                  mb: 3,
+                }}
+              >
+                {locale === "es" ? "Descripción" : "Description"}
+              </Typography>
+
+              <Typography
+                variant="body2"
+                sx={{ mt: 2, fontFamily: "Poppins", color: "#6C7077" }}
+              >
+                {property.description}
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "18px",
+                  mt: 4,
+                  mb: 3,
+                }}
+              >
+                {locale === "es" ? "Características" : "Amenities"}
+              </Typography>
+              <Grid container spacing={2} mt={1}>
+                {property.amenities?.map((amenity, index) => (
+                  <Grid xs={12} sm={6} key={index}>
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <CheckCircleOutline
+                        fontSize="medium"
+                        sx={{
+                          color: "#8771D1",
+                          //mb: 0.5,
+                        }}
+                      />
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontWeight: "regular",
+                          fontSize: "14px",
+                          color: "#6C7077",
+                        }}
+                      >
+                        {amenity}
+                      </Typography>
+                    </Stack>
+                  </Grid>
+                ))}
+              </Grid>
+
+              {property.state === "Pre-construction" && (
+                <>
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "18px",
+                      mt: 4,
+                      mb: 3,
+                    }}
+                  >
+                    {locale === "es" ? "Cronograma" : "Timeline"}
+                  </Typography>
+                  <Box
+                    sx={{
+                      flexGrow: 1,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 2,
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "16px",
+                      mt: 1,
+                    }}
+                  >
+                    <Grid container spacing={2} alignItems="center">
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "regular",
+                            fontSize: "14px",
+                            color: "#6C7077",
+                          }}
+                        >
+                          Selling Status:
+                        </Typography>
+                      </Grid>
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "medium",
+                            fontSize: "16px",
+                          }}
+                        >
+                          {property.sold ? "Sold" : property.status}
+                        </Typography>
+                      </Grid>
+
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "regular",
+                            fontSize: "14px",
+                            color: "#6C7077",
+                          }}
+                        >
+                          Sale Started:
+                        </Typography>
+                      </Grid>
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "medium",
+                            fontSize: "16px",
+                          }}
+                        >
+                          June 2024
+                        </Typography>
+                      </Grid>
+
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "regular",
+                            fontSize: "14px",
+                            color: "#6C7077",
+                          }}
+                        >
+                          Construction Status:
+                        </Typography>
+                      </Grid>
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "medium",
+                            fontSize: "16px",
+                          }}
+                        >
+                          {property.state}
+                        </Typography>
+                      </Grid>
+
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "regular",
+                            fontSize: "14px",
+                            color: "#6C7077",
+                          }}
+                        >
+                          Construction Started:
+                        </Typography>
+                      </Grid>
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "medium",
+                            fontSize: "16px",
+                          }}
+                        >
+                          June 2022
+                        </Typography>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                </>
+              )}
+
+              <Box>
+                <Typography
+                  id="map"
+                  sx={{
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "18px",
+                    mt: 4,
+                    mb: 3,
+                  }}
+                >
+                  {locale === "es" ? "Ubicación" : "Location"}
+                </Typography>
+                <Box
+                  sx={{
+                    width: "100%",
+                    height: "330px",
+                    borderRadius: "10px",
+                    overflow: "hidden",
+                  }}
+                >
+                  <GoogleMap
+                    markers={[
+                      {
+                        lat: property.geolocation.lat,
+                        lng: property.geolocation.lng,
+                      },
+                    ]}
+                    mapHeight={"400px"}
+                    mapWidth={"100%"}
+                    showZooms={false}
+                    texts={layout}
+                  />
+                </Box>
+              </Box>
+
+              <Typography
+                  id="map"
+                  sx={{
+                    fontFamily: "Poppins",
+                    fontWeight: "medium",
+                    fontSize: "18px",
+                    mt: 4,
+                    mb: 3,
+                  }}
+                >
+                  {locale === "es" ? "Contactos" : "Contact"}
+                </Typography>
+
               <Stack
                 direction="row"
                 spacing={2}
                 flexWrap="wrap"
                 sx={{
                   my: 2,
+                  mb: 4,
                   // p: 2,
                   // borderRadius: 10,
                   // border: "1px solid #8771D1",
@@ -749,6 +1286,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                   gap: 2,
                 }}
               >
+                
                 <Box
                   sx={{
                     display: "flex",
@@ -982,6 +1520,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
               {/* Contact */}
               {showBookCallForm && (
                 <Box
+                ref={bookingFormRef}
                   sx={{
                     display: "flex",
                     flexDirection: "column",
@@ -1075,391 +1614,6 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                   </Button>
                 </Box>
               )}
-              <Typography
-                sx={{
-                  fontFamily: "Poppins",
-                  fontWeight: "medium",
-                  fontSize: "18px",
-                  mt: 4,
-                  mb: 3,
-                }}
-              >
-                Keypoints
-              </Typography>
-              <Stack
-                direction="row"
-                spacing={2}
-                mt={2}
-                flexWrap="wrap"
-                useFlexGap
-                sx={{
-                  fontFamily: "Poppins",
-                }}
-              >
-                <Box
-                  sx={{
-                    width: "auto",
-                    height: 64,
-                    backgroundColor: "#8871d117",
-                    borderRadius: 8,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "16px",
-                    //py: 1,
-                    px: 2,
-                    gap: 0.5,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "14px",
-                      color: "#6C7077",
-                    }}
-                  >
-                    {locale === "es" ? "Tipo" : "Type"}
-                  </Typography>
-                  {capitalizeFirstLetter(property.type[0])}
-                </Box>
-                <Box
-                  sx={{
-                    width: "auto",
-                    height: 64,
-                    backgroundColor: "#8871d117",
-                    borderRadius: 8,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "16px",
-                    px: 2,
-                    gap: 0.5,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "14px",
-                      color: "#6C7077",
-                    }}
-                  >
-                    {locale === "es" ? "State" : "State"}
-                  </Typography>
-                  {property.state}
-                </Box>
-                <Box
-                  sx={{
-                    width: "auto",
-                    height: 64,
-                    backgroundColor: "#8871d117",
-                    borderRadius: 8,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "16px",
-                    //py: 1,
-                    px: 2,
-                    gap: 0.5,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "14px",
-                      color: "#6C7077",
-                    }}
-                  >
-                    {locale === "es" ? "Habitaciones" : "Bedrooms"}
-                  </Typography>
-                  {property.bedrooms}
-                </Box>
-                <Box
-                  sx={{
-                    width: "auto",
-                    height: 64,
-                    backgroundColor: "#8871d117",
-                    borderRadius: 8,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "16px",
-                    //py: 1,
-                    px: 2,
-                    gap: 0.5,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "14px",
-                      color: "#6C7077",
-                    }}
-                  >
-                    {locale === "es" ? "Baños" : "Bathrooms"}
-                  </Typography>
-                  {property.bathrooms}
-                </Box>
-                <Box
-                  sx={{
-                    width: "auto",
-                    height: 64,
-                    backgroundColor: "#8871d117",
-                    borderRadius: 8,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "16px",
-                    //py: 1,
-                    px: 2,
-                    gap: 0.5,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "14px",
-                      color: "#6C7077",
-                    }}
-                  >
-                    {locale === "es" ? "Tamaño" : "Size"}
-                  </Typography>
-                  {property.size} m²
-                </Box>
-              </Stack>
-
-              <Typography
-                sx={{
-                  fontFamily: "Poppins",
-                  fontWeight: "medium",
-                  fontSize: "18px",
-                  mt: 4,
-                  mb: 3,
-                }}
-              >
-                {locale === "es" ? "Descripción" : "Property Details"}
-              </Typography>
-
-              <Typography variant="body2" sx={{ mt: 2, fontFamily: "Poppins" }}>
-                {property.description}
-              </Typography>
-
-              <Typography
-                sx={{
-                  fontFamily: "Poppins",
-                  fontWeight: "medium",
-                  fontSize: "18px",
-                  mt: 4,
-                  mb: 3,
-                }}
-              >
-                {locale === "es" ? "Características" : "Amenities"}
-              </Typography>
-              <Grid container spacing={2} mt={1}>
-                {property.amenities?.map((amenity, index) => (
-                  <Grid xs={12} sm={6} key={index}>
-                    <Stack direction="row" alignItems="center" spacing={1}>
-                      <CheckCircleOutline
-                        fontSize="medium"
-                        sx={{
-                          color: "#8771D1",
-                          //mb: 0.5,
-                        }}
-                      />
-                      <Typography
-                        sx={{
-                          fontFamily: "Poppins",
-                          fontWeight: "regular",
-                          fontSize: "14px",
-                          color: "#6C7077",
-                        }}
-                      >
-                        {amenity}
-                      </Typography>
-                    </Stack>
-                  </Grid>
-                ))}
-              </Grid>
-
-              {property.state === "Pre-construction" && (
-                <>
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "18px",
-                      mt: 4,
-                      mb: 3,
-                    }}
-                  >
-                    {locale === "es" ? "Cronograma" : "Timeline"}
-                  </Typography>
-                  <Box
-                    sx={{
-                      flexGrow: 1,
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 2,
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "16px",
-                      mt: 1,
-                    }}
-                  >
-                    <Grid container spacing={2} alignItems="center">
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
-                          }}
-                        >
-                          Selling Status:
-                        </Typography>
-                      </Grid>
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "medium",
-                            fontSize: "16px",
-                          }}
-                        >
-                          {property.sold ? "Sold" : property.status}
-                        </Typography>
-                      </Grid>
-
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
-                          }}
-                        >
-                          Sale Started:
-                        </Typography>
-                      </Grid>
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "medium",
-                            fontSize: "16px",
-                          }}
-                        >
-                          June 2024
-                        </Typography>
-                      </Grid>
-
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
-                          }}
-                        >
-                          Construction Status:
-                        </Typography>
-                      </Grid>
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "medium",
-                            fontSize: "16px",
-                          }}
-                        >
-                          {property.state}
-                        </Typography>
-                      </Grid>
-
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
-                          }}
-                        >
-                          Construction Started:
-                        </Typography>
-                      </Grid>
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "medium",
-                            fontSize: "16px",
-                          }}
-                        >
-                          June 2022
-                        </Typography>
-                      </Grid>
-                    </Grid>
-                  </Box>
-                </>
-              )}
-
-              <Box>
-                <Typography
-                  id="map"
-                  sx={{
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "18px",
-                    mt: 4,
-                    mb: 3,
-                  }}
-                >
-                  {locale === "es" ? "Ubicación" : "Location"}
-                </Typography>
-                <Box
-                  sx={{
-                    width: "100%",
-                    height: "330px",
-                    borderRadius: "10px",
-                    overflow: "hidden",
-                  }}
-                >
-                  <GoogleMap
-                    markers={[
-                      {
-                        lat: property.geolocation.lat,
-                        lng: property.geolocation.lng,
-                      },
-                    ]}
-                    mapHeight={"400px"}
-                    mapWidth={"100%"}
-                    showZooms={false}
-                  />
-                </Box>
-              </Box>
 
               {properts.length > 0 && (
                 <>
@@ -1505,6 +1659,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
                             property={prop}
                             locale={locale}
                             cardType="info"
+                            texts={layout}
                           />
                         </Grid>
                       ))}
@@ -1526,10 +1681,16 @@ const PropertyPage = ({ properties }: ListingsProps) => {
             }}
           >
             <DialogContent>
-              <AuthModal closeDialog={handleClose} logType={logType} />
+              <AuthModal
+                closeDialog={handleClose}
+                logType={logType}
+                loginData={layout.loginModal}
+                signupData={layout.signupModal}
+              />
             </DialogContent>
           </ModalDialog>
         </Modal>
+
         <ShareModal
           open={openShareModal}
           onClose={handleCloseShareModal}
@@ -1537,7 +1698,9 @@ const PropertyPage = ({ properties }: ListingsProps) => {
           title={title}
           description={description}
           imageUrl={imageUrl}
+          locale={locale}
         />
+
         <Modal
           open={isMediaModalOpen}
           onClose={handleMediaClose}
@@ -1611,9 +1774,25 @@ const PropertyPage = ({ properties }: ListingsProps) => {
             />
           </DialogContent>
         </Modal>
-        {/* <Alert icon={<FavoriteBorderRoundedIcon fontSize="large" />} severity="success">
-      This success Alert has a custom icon.
-    </Alert> */}
+        {!loadingCompanies && profile && (
+          <AddPropertyModal
+            onClose={(updateMode) => {
+              setOpenAddPropertyModal(false);
+              if(updateMode){
+                //router.push(`/property/${property.id}`);
+                router.reload();
+              }
+            }}
+            open={openAddPropertyModal}
+            filters={filters}
+            companies={companies}
+            user={profile}
+            locale={locale}
+            layout={layout}
+            property={property}
+            updateMode={true}
+          />
+        )}
       </Container>
     </>
   );
@@ -1621,6 +1800,7 @@ const PropertyPage = ({ properties }: ListingsProps) => {
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const { id } = context.params as { id: string };
+  const data = await client.fetch(pageLayoutQuery);
 
   const { data: properties, error } = await supabase
     .from(`${tables.properties}`)
@@ -1634,10 +1814,26 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   if (error) {
     console.error("Error fetching listings:", error);
-    return { props: { properties: [] } };
+    return {
+      props: {
+        properties: [],
+        layout: data[0],
+      },
+    };
   }
 
-  return { props: { properties } };
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      properties,
+      layout: data[0],
+    },
+  };
 };
 
 export default PropertyPage;

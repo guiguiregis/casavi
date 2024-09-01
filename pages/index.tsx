@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import { FC, use, useState } from "react";
 import { joinPageQuery } from "../helpers/queries/joinPage";
-import { HomeProps, JoinPageProps, Property } from "@/app/utils/interfaces";
+import { HomeProps, JoinPageProps, LayoutPageProps, Property } from "@/app/utils/interfaces";
 import { useEffect } from "react";
 import "../src/app/globals.css";
 import Filters from "@/app/components/Filters";
@@ -38,6 +38,8 @@ import AddPropertyModal from "@/app/components/AddPropertyModal";
 import AutocompleteInput from "@/app/components/AutoCompleteInput";
 import useCompany from "@/app/contexts/useCompany";
 import GoogleMap from "@/app/components/GoogleMap";
+import { client } from "../lib/sanity.client"
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
 
 interface MarkerData {
   lat: number;
@@ -52,7 +54,11 @@ interface GoogleMapProps {
   zoom?: number;
 }
 
-const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+const HomePage = ({layout}:HomePageProps) => {
   const router = useRouter();
   const {
     searchQuery,
@@ -81,10 +87,12 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
   const { companies, loadingCompanies } = useCompany();
   const { token } = router.query;
 
+  //console.log("layout",layout);
+  
   const [filters, setFilters] = useState<any[]>([
     {
-      id: "house",
-      text: { es: "Casas", en: "Houses" },
+      id: "home",
+      text: layout.filters.propertyType.options[0].label,
       icon: (
         <IconComponent
           src="/images/tabHouse.png"
@@ -95,8 +103,8 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
       ),
     },
     {
-      id: "Apartement",
-      text: { es: "Apartamentos", en: "Apartments" },
+      id: "apartement",
+      text: layout.filters.propertyType.options[1].label,
       icon: (
         <IconComponent
           src="/images/tabAppartment.png"
@@ -108,7 +116,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     },
     {
       id: "villa",
-      text: { es: "Villas", en: "Villas" },
+      text: layout.filters.propertyType.options[2].label,
       icon: (
         <IconComponent
           src="/images/tabVilla.png"
@@ -120,7 +128,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     },
     {
       id: "penthouse",
-      text: { es: "Penthouse", en: "Penthouses" },
+      text: layout.filters.propertyType.options[3].label,
       icon: (
         <IconComponent
           src="/images/tabPenthouse.png"
@@ -132,7 +140,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     },
     {
       id: "business",
-      text: { es: "Negocios", en: "Businesses" },
+      text: layout.filters.propertyType.options[4].label,
       icon: (
         <IconComponent
           src="/images/tabBusiness.png"
@@ -144,7 +152,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
     },
     {
       id: "building",
-      text: { es: "Edificios", en: "Buildings" },
+      text: layout.filters.propertyType.options[5].label,
       icon: (
         <IconComponent
           src="/images/tabBuilding.png"
@@ -380,6 +388,11 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           setLoading={setLoading}
           loading={loading}
           locale={locale}
+          data={layout.filters}
+          text={
+            {apply:layout.apply_filters_button,
+            clear:layout.clear_filters_button}
+          }
           scrollBack={scrollToTop}
         />
         <Box
@@ -510,6 +523,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                           property={property}
                           locale={locale}
                           setOpen={setOpen}
+                          texts={layout}
                         />
                       </Grid>
                     ))}
@@ -597,6 +611,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   })}
                   mapHeight={matches ? "100%" : "calc(100vh - 150px)"}
                   mapWidth={"100%"}
+                  texts={layout}
                 />
               </Skeleton>
             </Box>
@@ -622,13 +637,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   fontFamily: "poppins",
                 }}
               >
-                {showMap
-                  ? locale === "es"
-                    ? "Ocultar Mapa"
-                    : "Hide Map"
-                  : locale === "es"
-                  ? "Mostrar mapa"
-                  : "Show map"}
+                {showMap ? layout.hide_map_button[locale as string]: layout.show_map_button[locale as string]}
               </Typography>
               <MapIcon sx={{ ml: 1,color:'#7b6cd8' }} />
             </Fab>
@@ -656,7 +665,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
                   fontFamily: "poppins",
                 }}
               >
-                {locale === "es" ? "Agregar Propiedad" : "Add Property"}
+                {layout.add_property_button[locale as string]}
               </Typography>
             </Fab>
           )}
@@ -673,7 +682,7 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           }}
         >
           <DialogContent>
-            <AuthModal closeDialog={handleClose} logType={true} />
+            <AuthModal closeDialog={handleClose} logType={true} loginData={layout.loginModal} signupData={layout.signupModal} />
           </DialogContent>
         </ModalDialog>
       </Modal>
@@ -686,10 +695,33 @@ const HomePage: FC<HomeProps> = ({ joinPageProps }) => {
           }}
           companies={companies}
           user={profile}
+          locale={locale}
+          layout={layout}
         />
       )}
     </Box>
   );
+};
+
+export async function getStaticProps() {
+
+  const data = await client.fetch(pageLayoutQuery);
+
+  //console.log("look",data);
+
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      layout: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
 };
 
 export default HomePage;

@@ -30,6 +30,7 @@ import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import Paper from "@mui/material/Paper";
 import AuthModal, { handleLogout } from "./AuthModal";
 import { useAuth } from "../contexts/AuthContext";
+import { LayoutPageProps } from "../utils/interfaces";
 
 const drawerWidth = 80;
 
@@ -40,14 +41,18 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   justifyContent: "flex-end",
 }));
 
-export default function LeftNavBar() {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+export default function LeftNavBar({layout}:HomePageProps) {
   const router = useRouter();
   const { user, profile,userProfile }: any = useAuth();
   const { locale } = router;
 
   const menu = [
     {
-      text: "Home",
+      text: layout?.nav_bar?.home[locale as string],
       icon: (
         <IconComponent
           src="/images/Home.svg"
@@ -67,7 +72,7 @@ export default function LeftNavBar() {
       path: "/",
     },
     {
-      text: "Messages",
+      text: layout?.nav_bar?.messages[locale as string],
       icon: (
         <IconComponent
           src="/images/message.png"
@@ -87,7 +92,7 @@ export default function LeftNavBar() {
       path: "/messages",
     },
     {
-      text: "Favorites",
+      text: layout?.nav_bar?.favorites[locale as string],
       icon: (
         <IconComponent
           src="/images/Favs.svg"
@@ -107,7 +112,7 @@ export default function LeftNavBar() {
       path: "/favorites",
     },
     {
-      text: "Team",
+      text: layout?.nav_bar?.teams[locale as string],
       icon: (
         <IconComponent
           src="/images/Teams.svg"
@@ -127,7 +132,7 @@ export default function LeftNavBar() {
       path: "/team",
     },
     {
-      text: "Connection",
+      text: layout?.nav_bar?.connection[locale as string],
       icon: (
         <AccountCircle
           fontSize="large"
@@ -152,15 +157,19 @@ export default function LeftNavBar() {
 
   const profileMenu = [
     {
-      text: locale === "en" ? "Settings" : "Ajustes",
-      onClick: () => console.log("Profile"),
+      text: layout?.profile_dropdown.setting[locale as string],
+      onClick: () => router.push("/account-settings"),
     },
     {
-      text: locale === "en" ? "Profile" : "Perfil",
-      onClick: () => console.log("Profile"),
+      text: layout?.profile_dropdown.profile[locale as string],
+      onClick: () => router.push("/profile"),
     },
     {
-      text: locale === "en" ? "Logout" : "Cerrar sesión",
+      text: layout?.profile_dropdown.listing[locale as string],
+      onClick: () => router.push(`/account-listings/${profile?.user_id}`),
+    },
+    {
+      text: layout?.profile_dropdown.logout[locale as string],
       onClick: () => handleLogout({ closeDialog: handleClose }),
     },
   ];
@@ -327,6 +336,7 @@ export default function LeftNavBar() {
                 <AuthModal
                   closeDialog={() => setOpenProfile(false)}
                   logType={false}
+                  
                 />
               </DialogContent>
             </ModalDialog>
@@ -443,7 +453,7 @@ export default function LeftNavBar() {
           }}
         >
           <DialogContent>
-            <AuthModal closeDialog={handleLogClose} logType={logType} />
+            <AuthModal closeDialog={handleLogClose} logType={logType} loginData={layout.loginModal} signupData={layout.signupModal} />
           </DialogContent>
         </ModalDialog>
       </Modal>

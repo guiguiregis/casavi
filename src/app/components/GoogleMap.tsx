@@ -18,7 +18,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import PropertyCard from "./PropertyCard";
-import { Property } from "../utils/interfaces";
+import { Property, Filter, LayoutPageProps } from "../utils/interfaces";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
@@ -37,6 +37,7 @@ interface GoogleMapProps {
   mapHeight: string;
   mapWidth: string;
   showZooms?: boolean;
+  texts: LayoutPageProps;
 }
 
 const GoogleMapComponent: React.FC<GoogleMapProps> = ({
@@ -44,6 +45,7 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
   mapHeight,
   mapWidth,
   showZooms = true,
+  texts,
 }) => {
   const [selectedMarker, setSelectedMarker] = useState<MarkerData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -265,10 +267,11 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
             >
               <PropertyCard
                 property={selectedMarker.property}
-                locale={"en"}
+                locale={'en'}
                 cardType="info"
                 loading={loading}
                 setLoading={setLoading}
+                texts={texts}
               />
             </Box>
           </OverlayView>
