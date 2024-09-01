@@ -4,6 +4,11 @@ import { useRouter } from 'next/router';
 import Box from '@mui/joy/Box';
 import { client } from 'lib/sanity.client';
 import { pageLayoutQuery } from 'helpers/queries/pageLayoutQuery';
+import { LayoutPageProps } from '@/app/utils/interfaces';
+
+interface HomePageProps {
+    layout: LayoutPageProps;
+  }
 
 const DefaultPage = ({layout}:HomePageProps) => {
     const router = useRouter();

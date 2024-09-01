@@ -17,6 +17,11 @@ import CustomTabs from "@/app/components/CustomTabs";
 import { VisibilityOff, Visibility } from "@mui/icons-material";
 import { client } from "lib/sanity.client";
 import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
+import { LayoutPageProps } from "@/app/utils/interfaces";
+
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
 
 const InviteLoginPage = ({layout}:HomePageProps) => {
   const router = useRouter();

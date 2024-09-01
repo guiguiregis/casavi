@@ -46,7 +46,7 @@ const DefaultPage = ({layout}:HomePageProps) => {
   const { push, asPath, query, locale, isReady } = router;
   const [filters, setFilters] = useState<any[]>([
     {
-      id: "house",
+      id: "home",
       text: { es: "Casas", en: "Houses" },
       icon: (
         <IconComponent
