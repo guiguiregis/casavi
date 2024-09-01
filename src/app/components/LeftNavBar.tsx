@@ -335,8 +335,7 @@ export default function LeftNavBar({layout}:HomePageProps) {
               <DialogContent>
                 <AuthModal
                   closeDialog={() => setOpenProfile(false)}
-                  logType={false}
-                  
+                  logType={false} loginData={layout.loginModal} signupData={layout.signupModal}                  
                 />
               </DialogContent>
             </ModalDialog>
