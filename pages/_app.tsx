@@ -25,8 +25,10 @@ function MyApp({ Component, pageProps }: AppProps) {
           <title>Casavi test</title>
           <meta name="viewport" content="initial-scale=1, width=device-width" />
         </Head> */}
-          <LeftNavBar layout={pageProps.layout} />
-          <HeaderV2 layout={pageProps.layout} />
+        
+          { pageProps.layout &&
+            <><LeftNavBar layout={pageProps.layout} /><HeaderV2 layout={pageProps.layout} /></>
+          }
           <main
             style={{
               marginLeft: matches
