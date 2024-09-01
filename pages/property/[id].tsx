@@ -1831,7 +1831,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   return {
     props: {
       properties,
-      layout: data[0],
+      layout: data[0] || null,
     },
   };
 };

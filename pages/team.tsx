@@ -1155,7 +1155,7 @@ export async function getStaticProps() {
 
   return {
     props: {
-      layout: data[0],
+      layout: data[0] || null,
     },
     revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
   };

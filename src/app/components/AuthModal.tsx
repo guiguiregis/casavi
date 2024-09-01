@@ -285,7 +285,12 @@ function AuthModal({ closeDialog, logType,loginData,signupData }: AuthProps) {
     }
   };
 
+  if(loginData === undefined || signupData === undefined){
+    return <></>
+  }
+
   return (
+    
     <Stack
       sx={{
         display: "flex",
