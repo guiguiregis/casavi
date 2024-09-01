@@ -2,8 +2,15 @@ import React from 'react';
 import '../src/app/globals.css';
 import Box from '@mui/joy/Box';
 import { Container } from '@mui/material';
+import { client } from 'lib/sanity.client';
+import { pageLayoutQuery } from 'helpers/queries/pageLayoutQuery';
+import { LayoutPageProps } from '@/app/utils/interfaces';
 
-const DefaultPage: React.FC = () => {
+interface HomePageProps {
+    layout: LayoutPageProps;
+}
+
+const DefaultPage = ({layout}:HomePageProps) => {
     return (
         <Container maxWidth='xl'>
             <Box sx={{marginTop:'90px'}}>
@@ -14,5 +21,26 @@ const DefaultPage: React.FC = () => {
         
     );
 };
+
+export async function getStaticProps() {
+
+    const data = await client.fetch(pageLayoutQuery);
+  
+    //console.log("look",data);
+  
+  
+    if (!data) {
+      return {
+        notFound: true,
+      };
+    }
+  
+    return {
+      props: {
+        layout: data[0],
+      },
+      revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+    };
+  };
 
 export default DefaultPage;

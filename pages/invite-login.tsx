@@ -15,8 +15,10 @@ import {
 } from "@mui/material";
 import CustomTabs from "@/app/components/CustomTabs";
 import { VisibilityOff, Visibility } from "@mui/icons-material";
+import { client } from "lib/sanity.client";
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
 
-const InviteLoginPage = () => {
+const InviteLoginPage = ({layout}:HomePageProps) => {
   const router = useRouter();
   const { locale } = router;
   const [email, setEmail] = useState("");
@@ -343,6 +345,27 @@ const InviteLoginPage = () => {
       </Container>
     </Box>
   );
+};
+
+export async function getStaticProps() {
+
+  const data = await client.fetch(pageLayoutQuery);
+
+  //console.log("look",data);
+
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      layout: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
 };
 
 export default InviteLoginPage;

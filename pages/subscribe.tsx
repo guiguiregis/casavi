@@ -3,10 +3,17 @@ import { useRouter } from 'next/router';
 import { loadStripe } from '@stripe/stripe-js';
 import supabase from '../lib/supabaseClient';
 import { useAuth } from '@/app/contexts/AuthContext';
+import { client } from 'lib/sanity.client';
+import { pageLayoutQuery } from 'helpers/queries/pageLayoutQuery';
+import { LayoutPageProps } from '@/app/utils/interfaces';
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
 
-const Subscribe = () => {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+const Subscribe = ({layout}:HomePageProps) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
@@ -55,6 +62,27 @@ const Subscribe = () => {
       </button>
     </div>
   );
+};
+
+export async function getStaticProps() {
+
+  const data = await client.fetch(pageLayoutQuery);
+
+  //console.log("look",data);
+
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      layout: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
 };
 
 export default Subscribe;

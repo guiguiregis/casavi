@@ -44,7 +44,7 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { UserProfile } from "@/app/utils/interfaces";
+import { LayoutPageProps, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import WestRoundedIcon from "@mui/icons-material/WestRounded";
@@ -56,6 +56,8 @@ import AuthModal from "@/app/components/AuthModal";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import supabase from "lib/supabaseClient";
+import { client } from "lib/sanity.client";
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
 
 // Define a Property interface
 interface Property {
@@ -78,7 +80,11 @@ interface Property {
   user: UserProfile;
 }
 
-const ReviewPage = () => {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+const ReviewPage = ({layout}:HomePageProps) => {
   const router = useRouter();
   const { push, locale } = router;
   const matches = useMediaQuery("(max-width:600px)");
@@ -1337,6 +1343,27 @@ const ReviewPage = () => {
       </Alert> */}
     </Container>
   );
+};
+
+export async function getStaticProps() {
+
+  const data = await client.fetch(pageLayoutQuery);
+
+  //console.log("look",data);
+
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      layout: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
 };
 
 export default ReviewPage;

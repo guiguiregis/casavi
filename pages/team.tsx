@@ -48,13 +48,19 @@ import { TreeItem } from "@mui/x-tree-view/TreeItem";
 import axios from "axios";
 import SuccessDialog from "@/app/components/SuccessDialog";
 import router from "next/router";
-import { UserProfile } from "@/app/utils/interfaces";
+import { LayoutPageProps, UserProfile } from "@/app/utils/interfaces";
 import CustomTabs from "@/app/components/CustomTabs";
 import DateRangeRoundedIcon from "@mui/icons-material/DateRangeRounded";
 import useProperties from "@/app/contexts/useProperties";
 import { tables } from "@/app/utils/data";
+import { client } from "lib/sanity.client";
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
 
-const TeamPage: React.FC = () => {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+const TeamPage = ({layout}:HomePageProps) => {
   const { companies, loadingCompanies } = useCompany();
   const {
     userProfile,
@@ -1132,6 +1138,27 @@ const TeamPage: React.FC = () => {
       )}
     </Box>
   );
+};
+
+export async function getStaticProps() {
+
+  const data = await client.fetch(pageLayoutQuery);
+
+  //console.log("look",data);
+
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      layout: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
 };
 
 export default TeamPage;

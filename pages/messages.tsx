@@ -2,8 +2,10 @@ import React from 'react';
 import '../src/app/globals.css';
 import { useRouter } from 'next/router';
 import Box from '@mui/joy/Box';
+import { client } from 'lib/sanity.client';
+import { pageLayoutQuery } from 'helpers/queries/pageLayoutQuery';
 
-const DefaultPage: React.FC = () => {
+const DefaultPage = ({layout}:HomePageProps) => {
     const router = useRouter();
     const { locale } = router;
     return (
@@ -13,5 +15,26 @@ const DefaultPage: React.FC = () => {
         </Box>
     );
 };
+
+export async function getStaticProps() {
+
+    const data = await client.fetch(pageLayoutQuery);
+  
+    //console.log("look",data);
+  
+  
+    if (!data) {
+      return {
+        notFound: true,
+      };
+    }
+  
+    return {
+      props: {
+        layout: data[0],
+      },
+      revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+    };
+  };
 
 export default DefaultPage;

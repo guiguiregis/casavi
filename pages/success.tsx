@@ -6,8 +6,15 @@ import { Box, Container } from "@mui/material";
 import axios from "axios";
 import supabase from "lib/supabaseClient";
 import useCompany from "@/app/contexts/useCompany";
+import { client } from "lib/sanity.client";
+import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
+import { LayoutPageProps } from "@/app/utils/interfaces";
 
-const SuccessPage = () => {
+interface HomePageProps {
+  layout: LayoutPageProps;
+}
+
+const SuccessPage = ({layout}:HomePageProps) => {
   const { userProfile, profile, loadingProfile }: any = useAuth();
   const { companies,loadingCompanies } = useCompany()
   const [companyError, setCompanyError] = useState<string | null>(null);
@@ -166,6 +173,27 @@ const SuccessPage = () => {
       </Box>
     </Container>
   );
+};
+
+export async function getStaticProps() {
+
+  const data = await client.fetch(pageLayoutQuery);
+
+  //console.log("look",data);
+
+
+  if (!data) {
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: {
+      layout: data[0],
+    },
+    revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
+  };
 };
 
 export default SuccessPage;
