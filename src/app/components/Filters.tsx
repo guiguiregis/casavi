@@ -51,7 +51,7 @@ interface FilterProps {
   setSearchLoading?: any;
   locale: any;
   data: Filter;
-  text:any
+  text: any;
   scrollBack: any;
 }
 
@@ -402,36 +402,67 @@ const Filters: FC<FilterProps> = (props) => {
         open={openFilter}
         onClose={toggleDrawer(false)}
         anchor="right"
-        size={matches ? "lg" : "md"}
+        size="md"
         sx={{
           zIndex: 10000,
+        }}
+        slotProps={{
+          content: {
+            sx: {
+              bgcolor: "transparent",
+              //p: 3,
+              boxShadow: "none",
+              width: "715px",
+            },
+          },
         }}
       >
         <Sheet
           sx={{
-            p: 1,
+            borderRadius: "16px 0 0 16px",
+            p: "24px",
             display: "flex",
             flexDirection: "column",
             gap: 2,
             height: "100%",
             overflow: "auto",
-            mt: 4,
+            // p: 1,
+            // display: "flex",
+            // flexDirection: "column",
+            // gap: 2,
+            // height: "100%",
+            // overflow: "auto",
+            //mt: 4,
             width: "100%",
           }}
         >
           <ModalClose />
-          <DialogTitle>{data.filterTitle[locale]}</DialogTitle>
+          <DialogTitle>
+            <Typography
+              sx={{
+                fontFamily: "Poppins",
+                fontSize: "24px",
+              }}
+            >
+              {data.filterTitle[locale]}
+            </Typography>
+          </DialogTitle>
           <Divider inset="none" />
           <DialogContent sx={{ gap: 2 }}>
             <FormControl>
-              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+              <FormLabel
+                sx={{
+                  fontFamily: "Poppins",
+                  fontSize: "19px",
+                  fontWeight: "medium",
+                  color: "#6e6e6e",
+                }}
+              >
                 {data.propertySellingStatus.title[locale]}
               </FormLabel>
               <RadioGroup
                 value={_status || ""}
                 onChange={(event) => {
-                  //event.target.value
-                  const selectedValue = event.target.value;
                   set_Status(event.target.value);
                   set_RentalOptions("");
                 }}
@@ -459,16 +490,24 @@ const Filters: FC<FilterProps> = (props) => {
                     <Card
                       key={index}
                       sx={{
+                        borderRadius: "12px",
                         ...(_status === item.name && {
                           color: "white",
                           backgroundColor: "#7b6cd8",
                         }),
-                        boxShadow: "none",
                         "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                       }}
                     >
                       <CardContent>
-                        <Typography>{item.name}</Typography>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "14px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          {item.name}
+                        </Typography>
                       </CardContent>
                       <Radio
                         disableIcon
@@ -498,7 +537,12 @@ const Filters: FC<FilterProps> = (props) => {
               {_status === "For Rent" && (
                 <>
                   <FormLabel
-                    sx={{ typography: "title-sm", fontWeight: "bold" }}
+                    sx={{
+                      fontFamily: "Poppins",
+                      fontSize: "19px",
+                      fontWeight: "medium",
+                      color: "#6e6e6e",
+                    }}
                   >
                     {data.rentalOptions.title[locale]}
                   </FormLabel>
@@ -546,10 +590,28 @@ const Filters: FC<FilterProps> = (props) => {
                             }),
                             boxShadow: "none",
                             "&:hover": { bgcolor: "#7b6cd8", color: "white" },
+                            borderRadius: "12px",
+                            
                           }}
                         >
-                          <CardContent>
-                            <Typography sx={{}}>{item.name}</Typography>
+                          <CardContent
+                          sx={{
+                            display: "flex",
+                            justifyContent: "center", // Centers the content horizontally
+                            alignItems: "center", // Centers the content vertically
+                            textAlign: 'left',
+                            height: "100%", // Ensures the CardContent takes the full height of the Card
+                          }}
+                          >
+                            <Typography
+                              sx={{
+                                fontFamily: "Poppins",
+                                fontSize: "14px",
+                                fontWeight: "medium",
+                              }}
+                            >
+                              {item.name}
+                            </Typography>
                           </CardContent>
                           <Radio
                             disableIcon
@@ -582,8 +644,17 @@ const Filters: FC<FilterProps> = (props) => {
             </FormControl>
 
             <FormControl>
-              <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
-                {data.propertyType.title[locale]}
+              <FormLabel>
+                <Typography
+                  sx={{
+                    fontFamily: "Poppins",
+                    fontSize: "19px",
+                    fontWeight: "medium",
+                    color: "#6e6e6e",
+                  }}
+                >
+                  {data.propertyType.title[locale]}
+                </Typography>
               </FormLabel>
               <RadioGroup
                 value={_type || ""}
@@ -611,11 +682,18 @@ const Filters: FC<FilterProps> = (props) => {
                         }),
                         boxShadow: "none",
                         "&:hover": { bgcolor: "#7b6cd8", color: "white" },
+                        borderRadius: "12px",
                       }}
                     >
                       <CardContent>
                         {item.icon}
-                        <Typography>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "14px",
+                            fontWeight: "medium",
+                          }}
+                        >
                           {locale === "en" ? item.text.en : item.text.es}
                         </Typography>
                       </CardContent>
@@ -649,7 +727,12 @@ const Filters: FC<FilterProps> = (props) => {
 
             <FormControl>
               <FormLabel
-                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+                sx={{
+                  fontFamily: "Poppins",
+                  fontSize: "19px",
+                  fontWeight: "medium",
+                  color: "#6e6e6e",
+                }}
               >
                 {data.status.title[locale]}
               </FormLabel>
@@ -695,10 +778,17 @@ const Filters: FC<FilterProps> = (props) => {
                         }),
                         boxShadow: "none",
                         "&:hover": { bgcolor: "#7b6cd8", color: "white" },
+                        borderRadius: "12px",
                       }}
                     >
                       <CardContent>
-                        <Typography>{item.name}</Typography>
+                        <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontSize: "14px",
+                          fontWeight: "medium",
+                        }}
+                        >{item.name}</Typography>
                       </CardContent>
                       <Radio
                         disableIcon
@@ -731,24 +821,32 @@ const Filters: FC<FilterProps> = (props) => {
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "row",
+                flexDirection: { xs: "column", sm: "row" }, // Stack in column on small screens, row on larger screens
                 gap: 2,
                 justifyContent: "space-between",
+                width: "100%", // Ensure the Box takes the full width
               }}
             >
-              <FormControl>
-                <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+              <FormControl sx={{ flex: 1 }}>
+                {" "}
+                {/* Flex 1 makes it occupy equal space */}
+                <FormLabel
+                  sx={{
+                    fontFamily: "Poppins",
+                    fontSize: "19px",
+                    fontWeight: "medium",
+                    color: "#6e6e6e",
+                  }}
+                >
                   {data.priceTitle[locale]}
                 </FormLabel>
                 <Box
                   sx={{
                     display: "flex",
-                    gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
                     width: "100%",
                     alignItems: "flex-start",
                     justifyContent: "center",
                     flexDirection: "column",
-                    //mx: 3,
                   }}
                 >
                   <TextField
@@ -757,27 +855,43 @@ const Filters: FC<FilterProps> = (props) => {
                     placeholder="Enter maximum price"
                     type="number"
                     InputProps={{
-                      //startAdornment: <span>$</span>,
                       inputProps: { min: 0 },
                     }}
-                    sx={{ width: "100%" }}
+                    sx={{
+                      width: "100%",
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                        fontFamily: "Poppins",
+                        fontSize: "14px",
+                        fontWeight: "medium",
+                      },
+                      
+                      
+                    }}
                   />
                 </Box>
               </FormControl>
 
-              <FormControl>
-                <FormLabel sx={{ typography: "title-md", fontWeight: "bold" }}>
+              <FormControl sx={{ flex: 1, mt: { xs: 2, sm: 0 } }}>
+                {" "}
+                {/* Flex 1 for equal space and margin top for spacing in small screens */}
+                <FormLabel
+                  sx={{
+                    fontFamily: "Poppins",
+                    fontSize: "19px",
+                    fontWeight: "medium",
+                    color: "#6e6e6e",
+                  }}
+                >
                   {data.sizeTitle[locale]}
                 </FormLabel>
                 <Box
                   sx={{
                     display: "flex",
-                    gridTemplateColumns: "repeat(auto-fill, minmax(100%, 1fr))",
                     width: "100%",
                     alignItems: "flex-start",
                     justifyContent: "center",
                     flexDirection: "column",
-                    //mx: 3,
                   }}
                 >
                   <TextField
@@ -788,7 +902,15 @@ const Filters: FC<FilterProps> = (props) => {
                     InputProps={{
                       inputProps: { min: 0 },
                     }}
-                    sx={{ width: "100%" }}
+                    sx={{
+                      width: "100%",
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                        fontFamily: "Poppins",
+                        fontSize: "14px",
+                        fontWeight: "medium",
+                      },
+                    }}
                   />
                 </Box>
               </FormControl>
@@ -796,7 +918,12 @@ const Filters: FC<FilterProps> = (props) => {
 
             <FormControl>
               <FormLabel
-                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+                sx={{
+                  fontFamily: "Poppins",
+                  fontSize: "19px",
+                  fontWeight: "medium",
+                  color: "#6e6e6e",
+                }}
               >
                 {data.bedroomTitle[locale]}
               </FormLabel>
@@ -857,10 +984,17 @@ const Filters: FC<FilterProps> = (props) => {
                         }),
                         boxShadow: "none",
                         "&:hover": { bgcolor: "#7b6cd8", color: "white" },
+                        borderRadius: "12px",
                       }}
                     >
                       <CardContent>
-                        <Typography>{item.name}</Typography>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "14px",
+                            fontWeight: "medium",
+                          }}
+                        >{item.name}</Typography>
                       </CardContent>
                       <Radio
                         disableIcon
@@ -893,7 +1027,12 @@ const Filters: FC<FilterProps> = (props) => {
 
             <FormControl>
               <FormLabel
-                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+                sx={{
+                  fontFamily: "Poppins",
+                  fontSize: "19px",
+                  fontWeight: "medium",
+                  color: "#6e6e6e",
+                }}
               >
                 {data.bathroomTitle[locale]}
               </FormLabel>
@@ -954,10 +1093,17 @@ const Filters: FC<FilterProps> = (props) => {
                         }),
                         boxShadow: "none",
                         "&:hover": { bgcolor: "#7b6cd8", color: "white" },
+                        borderRadius: "12px",
                       }}
                     >
                       <CardContent>
-                        <Typography>{item.name}</Typography>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "14px",
+                            fontWeight: "medium",
+                          }}
+                        >{item.name}</Typography>
                       </CardContent>
                       <Radio
                         disableIcon
@@ -990,7 +1136,12 @@ const Filters: FC<FilterProps> = (props) => {
 
             <FormControl>
               <FormLabel
-                sx={{ typography: "title-md", fontWeight: "bold", mt: 2 }}
+                sx={{
+                  fontFamily: "Poppins",
+                  fontSize: "19px",
+                  fontWeight: "medium",
+                  color: "#6e6e6e",
+                }}
               >
                 {data.amenities.amenitiesTitle[locale]}
               </FormLabel>
@@ -999,7 +1150,9 @@ const Filters: FC<FilterProps> = (props) => {
                 value={_selectedAmenities}
                 onChange={handleAmenityChange}
                 input={<OutlinedInput id="select-multiple-chip" />}
-                
+                sx={{
+                  borderRadius: "12px",
+                }}
                 MenuProps={{
                   sx: {
                     zIndex: 10001,
@@ -1011,6 +1164,10 @@ const Filters: FC<FilterProps> = (props) => {
                       borderRadius: 12,
                       boxShadow: "0 2px 10px 0 rgba(0,0,0,0.1)",
                       padding: "8px",
+                      fontFamily: "Poppins",
+                      fontSize: "14px",
+                      fontWeight: "medium",
+                      color: "#6e6e6e",
                     },
                   },
                 }}
@@ -1022,7 +1179,13 @@ const Filters: FC<FilterProps> = (props) => {
                         size="sm"
                         variant="soft"
                         color="primary"
-                        sx={{ m: 0.5 }}
+                        sx={{ 
+                          m: 0.5,
+                          fontFamily: "Poppins",
+                          fontSize: "11px",
+                          fontWeight: "medium",
+                          padding: "4px 10px",
+                         }}
                       >
                         {amenity}
                       </Chip>
@@ -1031,19 +1194,6 @@ const Filters: FC<FilterProps> = (props) => {
                 )}
                 ref={selectRef}
               >
-                {/* <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "flex-end",
-                    width: "100%",
-                    marginBottom: "8px",
-                  }}
-                  ref={selectRef}
-                >
-                  <IconButton onClick={handleClose}>
-                    <CloseIcon />
-                  </IconButton>
-                </Box> */}
                 {amenities
                   .filter((c) => c !== amenities[amenities.length - 1])
                   .map((amenity, index) => (
