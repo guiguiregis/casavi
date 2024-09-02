@@ -402,17 +402,22 @@ const Filters: FC<FilterProps> = (props) => {
         open={openFilter}
         onClose={toggleDrawer(false)}
         anchor="right"
-        size="md"
+        size="lg"
         sx={{
           zIndex: 10000,
+          "& .MuiDrawer-paper": {
+            width: matchesFilter2 ? "100%" : "400px",
+            backgroundColor: "#f8f5f5",
+            border: "none",
+            boxShadow: "none",
+          },
         }}
         slotProps={{
           content: {
             sx: {
               bgcolor: "transparent",
-              //p: 3,
               boxShadow: "none",
-              width: "715px",
+              maxWidth: "715px",
             },
           },
         }}
@@ -425,14 +430,6 @@ const Filters: FC<FilterProps> = (props) => {
             flexDirection: "column",
             gap: 2,
             height: "100%",
-            overflow: "auto",
-            // p: 1,
-            // display: "flex",
-            // flexDirection: "column",
-            // gap: 2,
-            // height: "100%",
-            // overflow: "auto",
-            //mt: 4,
             width: "100%",
           }}
         >
@@ -442,13 +439,16 @@ const Filters: FC<FilterProps> = (props) => {
               sx={{
                 fontFamily: "Poppins",
                 fontSize: "24px",
+                fontWeight: "medium",
+                color: "#6e6e6e",
+                pr: 2,
               }}
             >
               {data.filterTitle[locale]}
             </Typography>
           </DialogTitle>
           <Divider inset="none" />
-          <DialogContent sx={{ gap: 2 }}>
+          <DialogContent sx={{ gap: 2,pr: 2, }}>
             <FormControl>
               <FormLabel
                 sx={{
@@ -591,17 +591,16 @@ const Filters: FC<FilterProps> = (props) => {
                             boxShadow: "none",
                             "&:hover": { bgcolor: "#7b6cd8", color: "white" },
                             borderRadius: "12px",
-                            
                           }}
                         >
                           <CardContent
-                          sx={{
-                            display: "flex",
-                            justifyContent: "center", // Centers the content horizontally
-                            alignItems: "center", // Centers the content vertically
-                            textAlign: 'left',
-                            height: "100%", // Ensures the CardContent takes the full height of the Card
-                          }}
+                            sx={{
+                              display: "flex",
+                              justifyContent: "center", // Centers the content horizontally
+                              alignItems: "center", // Centers the content vertically
+                              textAlign: "left",
+                              height: "100%", // Ensures the CardContent takes the full height of the Card
+                            }}
                           >
                             <Typography
                               sx={{
@@ -783,12 +782,14 @@ const Filters: FC<FilterProps> = (props) => {
                     >
                       <CardContent>
                         <Typography
-                        sx={{
-                          fontFamily: "Poppins",
-                          fontSize: "14px",
-                          fontWeight: "medium",
-                        }}
-                        >{item.name}</Typography>
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontSize: "14px",
+                            fontWeight: "medium",
+                          }}
+                        >
+                          {item.name}
+                        </Typography>
                       </CardContent>
                       <Radio
                         disableIcon
@@ -865,8 +866,6 @@ const Filters: FC<FilterProps> = (props) => {
                         fontSize: "14px",
                         fontWeight: "medium",
                       },
-                      
-                      
                     }}
                   />
                 </Box>
@@ -994,7 +993,9 @@ const Filters: FC<FilterProps> = (props) => {
                             fontSize: "14px",
                             fontWeight: "medium",
                           }}
-                        >{item.name}</Typography>
+                        >
+                          {item.name}
+                        </Typography>
                       </CardContent>
                       <Radio
                         disableIcon
@@ -1103,7 +1104,9 @@ const Filters: FC<FilterProps> = (props) => {
                             fontSize: "14px",
                             fontWeight: "medium",
                           }}
-                        >{item.name}</Typography>
+                        >
+                          {item.name}
+                        </Typography>
                       </CardContent>
                       <Radio
                         disableIcon
@@ -1179,13 +1182,13 @@ const Filters: FC<FilterProps> = (props) => {
                         size="sm"
                         variant="soft"
                         color="primary"
-                        sx={{ 
+                        sx={{
                           m: 0.5,
                           fontFamily: "Poppins",
                           fontSize: "11px",
                           fontWeight: "medium",
                           padding: "4px 10px",
-                         }}
+                        }}
                       >
                         {amenity}
                       </Chip>
@@ -1201,27 +1204,53 @@ const Filters: FC<FilterProps> = (props) => {
                       {amenity}
                     </MenuItem>
                   ))}
-                <MenuItem value={"Custom"}>
+                <MenuItem value={amenities[amenities.length - 1]}>
                   {amenities[amenities.length - 1]}
                 </MenuItem>
               </Select>
-              {_selectedAmenities.includes("Custom") && (
-                <TextField
-                  label="Custom Amenity"
-                  value={customAmenity}
-                  onChange={handleCustomAmenityChange}
-                  sx={{ mt: 2 }}
-                  InputProps={{
-                    endAdornment: customAmenity && (
-                      <InputAdornment position="end">
-                        <Button onClick={addCustomAmenity}>
-                          {data.add_button_text[locale]}
-                        </Button>
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-              )}
+              {/* {_selectedAmenities.includes("Custom") && ( */}
+              <TextField
+                //label="Custom Amenity"
+                placeholder={data.custom_text[locale]}
+                value={customAmenity}
+                onChange={handleCustomAmenityChange}
+                sx={{
+                  mt: 2,
+                  mb: 2,
+                  width: "100%",
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "12px",
+                    fontFamily: "Poppins",
+                    fontSize: "14px",
+                    fontWeight: "medium",
+                  },
+                }}
+                InputProps={{
+                  endAdornment: customAmenity && (
+                    <InputAdornment position="end">
+                      <Button
+                        sx={{
+                          //borderRadius: "px",
+                          ontFamily: "Poppins",
+                          fontSize: "14px",
+                          fontWeight: "medium",
+
+                          backgroundColor: "#ffffff",
+                          color: "#7b6cd8",
+                          "&:hover": {
+                            backgroundColor: "#dadada",
+                            color: "#ffffff",
+                          },
+                        }}
+                        onClick={addCustomAmenity}
+                      >
+                        {data.add_button_text[locale]}
+                      </Button>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              {/* )} */}
             </FormControl>
           </DialogContent>
           <Divider sx={{ mt: "auto" }} />
@@ -1237,6 +1266,8 @@ const Filters: FC<FilterProps> = (props) => {
               color="neutral"
               sx={{
                 width: "100%",
+                borderRadius: "12px",
+                padding: "12px",
               }}
               onClick={() => {
                 setType("");
@@ -1267,18 +1298,37 @@ const Filters: FC<FilterProps> = (props) => {
                 setOpenFilter(false);
               }}
             >
-              {text.clear[locale]}
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontSize: "14px",
+                  fontWeight: "medium",
+                }}
+              >
+                {text.clear[locale]}
+              </Typography>
             </Button>
             <Button
               sx={{
                 width: "100%",
                 backgroundColor: "#7b6cd8",
+                borderRadius: "12px",
+                padding: "12px",
               }}
               onClick={() => {
                 applyFilters();
               }}
             >
-              {text.apply[locale]}
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontSize: "14px",
+                  fontWeight: "medium",
+                  color: "white",
+                }}
+              >
+                {text.apply[locale]}
+              </Typography>
             </Button>
           </Stack>
         </Sheet>
