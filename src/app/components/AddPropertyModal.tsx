@@ -142,7 +142,8 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
   const [errorVid, setErrorVid] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isDraft, setIsDraft] = useState(false);
-  const [movingDate, setMovingDate] = useState(dayjs());
+  //const [movingDate, setMovingDate] = useState(dayjs());
+  const [movingDate, setMovingDate] = useState<dayjs.Dayjs | null>(null);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -460,6 +461,10 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
       selectedAmenities.length > 0,
       mediaFiles.length > 0,
     ];
+
+    if (movingDate !== null && !movingDate.isValid()) {
+      requiredFields.push("");
+    }
 
     // Include rentalOptions in the check only if status is "For Rent"
     if (status === "For Rent") {

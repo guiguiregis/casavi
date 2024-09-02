@@ -357,6 +357,11 @@ export interface Filter {
   movingDateTitle: LocaleString;
   custom_text: LocaleString;
   add_button_text: LocaleString;
+  daysLeft: {
+    dayLeftSingular: LocaleString;
+    dayLeftPlural: LocaleString;
+  };
+  listedTitle: LocaleString;
 }
 
 interface PropertyErrorMessage {
@@ -506,4 +511,23 @@ export interface LayoutPageProps {
   filter_delisted_title: LocaleString;
   filter_draft_title: LocaleString;
   filter_undraft_title: LocaleString;
+}
+
+export interface PropertyLayoutPageProps {
+  app_name: string;
+  back_button_text: LocaleString;
+  favorite_button_text: LocaleString;
+  share_button_text: LocaleString;
+  property_options: {
+    label: LocaleString;
+  }[];
+  view_button_text: LocaleString;
+  keypoint_title: LocaleString;
+  description_title: LocaleString;
+  amenities_title: LocaleString;
+  timeline_title: LocaleString;
+  listing_date_title: LocaleString;
+  moving_date_title: LocaleString;
+  location_title: LocaleString;
+  contact_title: LocaleString;
 }

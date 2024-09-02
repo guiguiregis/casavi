@@ -46,7 +46,7 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { LayoutPageProps, Property, UserProfile } from "@/app/utils/interfaces";
+import { LayoutPageProps, Property, PropertyLayoutPageProps, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import WestRoundedIcon from "@mui/icons-material/WestRounded";
@@ -74,6 +74,8 @@ import useCompany from "@/app/contexts/useCompany";
 import { update } from "lodash";
 import Swal from "sweetalert2";
 import { deepPurple } from "@mui/material/colors";
+import dayjs from "dayjs";
+import { propertyLayoutQuery } from "helpers/queries/propertyLayoutQuery";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -92,9 +94,10 @@ function capitalizeFirstLetter(string: string) {
 interface ListingsProps {
   properties: Property[];
   layout: LayoutPageProps;
+  propertyLayout: PropertyLayoutPageProps;
 }
 
-const PropertyPage = ({ properties, layout }: ListingsProps) => {
+const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
   const router = useRouter();
   const { id } = router.query;
   const matches = useMediaQuery("(max-width:600px)");
@@ -112,7 +115,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
   const { user, loadingUser, setLoadingUser } = useUsers({
     id: property?.owner_id,
   });
-  const { userProfile, profile, updateUser, setLoadingProfile }: any =
+  const { userProfile, profile, updateUser, setLoadingProfile,loadingProfile }: any =
     useAuth();
   const { companies, loadingCompanies } = useCompany();
   const [isFavorite, setIsFavorite] = useState(false);
@@ -226,6 +229,12 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
   };
 
   useEffect(() => {
+    if (!userProfile && !loadingProfile) {
+      router.push("/"); // Redirect to home if user is not logged in
+    }
+  }, []);
+
+  useEffect(() => {
     if (showBookCallForm) {
       scrollToBookingForm();
     }
@@ -265,13 +274,13 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
 
   const listingOptions = [
     {
-      text: "Edit Listing",
+      text: propertyLayout.property_options[0].label[locale as string],
       onClick: () => {
         setOpenAddPropertyModal(true);
       },
     },
     {
-      text: property?.listing_status === "listed" ? "Delist" : "Enlist",
+      text: property?.listing_status === "listed" ? propertyLayout.property_options[1].label[locale as string] :propertyLayout.property_options[2].label[locale as string],
       onClick: async () => {
         if (property?.listing_status === "delisted") {
           const { data, error } = await supabase
@@ -325,6 +334,12 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
         setIsFavorite(profile.favorite_properties.includes(id as string));
     }
   }, [id, profile]);
+
+  useEffect(() => {
+    if (property?.listing_status === "delisted" && (profile?.role !== "realtor" || profile)) {
+      router.push("/"); // Redirect to home if user is not logged in
+    }
+  }, [id]);
 
   if (properties.length === 0) {
     console.error("Error fetching properties:");
@@ -426,6 +441,14 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
     //`https://calendly.com/support-cozey/telephone-en?first_name=${values.firstName}&last_name=${values.lastName}&email=${values.email}&phone_number=1${updatedNumber}&location=1${updatedNumber}`,
   }
 
+  function daysLeft() {
+    const created = dayjs(property?.created_at);
+    const thirty_days_later = created.add(30, "days");
+    const today = dayjs();
+    const days_left = thirty_days_later.diff(today, "days");
+    return days_left;
+  }
+
   return (
     <>
       <Head>
@@ -514,7 +537,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                       fontFamily: "Poppins",
                     }}
                   >
-                    Back
+                    {propertyLayout.back_button_text[locale as string]}
                   </Typography>
                 </Button>
                 <Box
@@ -562,7 +585,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                         fontFamily: "Poppins",
                       }}
                     >
-                      Favorite
+                      {propertyLayout.favorite_button_text[locale as string]}
                     </Typography>
                   </Button>
 
@@ -588,7 +611,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                         fontFamily: "Poppins",
                       }}
                     >
-                      Share Listing
+                      {propertyLayout.share_button_text[locale as string]}
                     </Typography>
                   </Button>
 
@@ -682,7 +705,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                           px: 2,
                         }}
                       >
-                        {property.status}
+                        {layout.filters.propertySellingStatus.options.filter(c => c.label['en'] === property.status)[0].label[locale as string]}
                       </Typography>
                       <Typography
                         sx={{
@@ -699,8 +722,8 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                         }}
                       >
                         {property.rental_option
-                          ? property.rental_option
-                          : property.state}
+                          ? layout.filters.rentalOptions.options.filter(c => c.label['en'] === property.rental_option)[0].label[locale as string]
+                          : layout.filters.status.options.filter(c => c.label['en'] === property.state)[0].label[locale as string]}
                       </Typography>
                     </Box>
                     {property.images.length > 0 && (
@@ -740,9 +763,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                               color: "#ffffff",
                             }}
                           >
-                            {locale === "es"
-                              ? "View"
-                              : `View All (${property.images.length})`}
+                            {propertyLayout.view_button_text[locale as string]} ({property.images.length})
                           </Typography>
                         </Button>
                       </Box>
@@ -879,7 +900,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                   mb: 3,
                 }}
               >
-                Keypoints
+                {propertyLayout.keypoint_title[locale as string]}
               </Typography>
               <Stack
                 direction="row"
@@ -917,9 +938,11 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                       color: "#6C7077",
                     }}
                   >
-                    {locale === "es" ? "Tipo" : "Type"}
+                    {layout.filters.propertyType.title[locale as string]}
                   </Typography>
-                  {capitalizeFirstLetter(property.type[0])}
+                  {capitalizeFirstLetter(
+                    layout.filters.propertyType.options.filter(c => c.label['en'].toLowerCase().includes(property.type[0].toLowerCase()))[0].label[locale as string]//property.type[0]
+                  )}
                 </Box>
                 <Box
                   sx={{
@@ -946,9 +969,11 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                       color: "#6C7077",
                     }}
                   >
-                    {locale === "es" ? "State" : "State"}
+                    {layout.filters.status.title[locale as string]}
                   </Typography>
-                  {property.state}
+                  {capitalizeFirstLetter(
+                    layout.filters.status.options.filter(c => c.label['en'] === property.state)[0].label[locale as string]
+                  )}
                 </Box>
                 <Box
                   sx={{
@@ -976,7 +1001,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                       color: "#6C7077",
                     }}
                   >
-                    {locale === "es" ? "Habitaciones" : "Bedrooms"}
+                    {layout.filters.bedroomTitle[locale as string]}
                   </Typography>
                   {property.bedrooms}
                 </Box>
@@ -1006,7 +1031,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                       color: "#6C7077",
                     }}
                   >
-                    {locale === "es" ? "Baños" : "Bathrooms"}
+                    {layout.filters.bathroomTitle[locale as string]}
                   </Typography>
                   {property.bathrooms}
                 </Box>
@@ -1036,7 +1061,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                       color: "#6C7077",
                     }}
                   >
-                    {locale === "es" ? "Tamaño" : "Size"}
+                    {layout.filters.sizeTitle[locale as string]}
                   </Typography>
                   {property.size} m²
                 </Box>
@@ -1051,7 +1076,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                   mb: 3,
                 }}
               >
-                {locale === "es" ? "Descripción" : "Description"}
+                {propertyLayout.description_title[locale as string]}
               </Typography>
 
               <Typography
@@ -1070,7 +1095,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                   mb: 3,
                 }}
               >
-                {locale === "es" ? "Características" : "Amenities"}
+                {propertyLayout.amenities_title[locale as string]}
               </Typography>
               <Grid container spacing={2} mt={1}>
                 {property.amenities?.map((amenity, index) => (
@@ -1091,52 +1116,83 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                           color: "#6C7077",
                         }}
                       >
-                        {amenity}
+                        {layout.filters.amenities.options.filter(c => c.label['en'] === amenity)[0].label[locale as string]}
                       </Typography>
                     </Stack>
                   </Grid>
                 ))}
               </Grid>
 
-              {property.state === "Pre-construction" && (
-                <>
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "18px",
-                      mt: 4,
-                      mb: 3,
-                    }}
-                  >
-                    {locale === "es" ? "Cronograma" : "Timeline"}
-                  </Typography>
-                  <Box
-                    sx={{
-                      flexGrow: 1,
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 2,
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "16px",
-                      mt: 1,
-                    }}
-                  >
-                    <Grid container spacing={2} alignItems="center">
-                      <Grid xs={6}>
+              <Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "18px",
+                  mt: 4,
+                  mb: 3,
+                }}
+              >
+                {propertyLayout.timeline_title[locale as string]}
+              </Typography>
+              <Box
+                sx={{
+                  flexGrow: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 2,
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "16px",
+                  mt: 1,
+                }}
+              >
+                <Grid container spacing={2} alignItems="center">
+                  {profile && profile?.role === "realtor" && (
+                    <><Grid xs={6}>
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontWeight: "regular",
+                          fontSize: "14px",
+                          color: "#6C7077",
+                        }}
+                      >
+                        {propertyLayout.listing_date_title[locale as string]}:
+                      </Typography>
+                    </Grid><Grid xs={6}>
                         <Typography
                           sx={{
                             fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
+                            fontWeight: "medium",
+                            fontSize: "16px",
+                            display: "flex",
+                            alignItems: "center",
                           }}
                         >
-                          Selling Status:
+                          {dayjs(property.created_at).format("MM/DD/YYYY")}{" "}
+                          <Chip>
+                            {property.listing_status === "listed"
+                              ? daysLeft() > 1
+                                ? `${daysLeft()} ${layout.filters.daysLeft.dayLeftPlural[locale as string]}`
+                                : `${daysLeft()} ${layout.filters.daysLeft.dayLeftSingular[locale as string]}`
+                              : `${layout.filters.listedTitle[locale as string]}`}
+                          </Chip>
                         </Typography>
-                      </Grid>
-                      <Grid xs={6}>
+                      </Grid></>
+                  )}
+                  {property.moving_date !== null && (
+                    <><Grid xs={6}>
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontWeight: "regular",
+                          fontSize: "14px",
+                          color: "#6C7077",
+                        }}
+                      >
+                        {propertyLayout.moving_date_title[locale as string]}:
+                      </Typography>
+                    </Grid><Grid xs={6}>
                         <Typography
                           sx={{
                             fontFamily: "Poppins",
@@ -1144,85 +1200,12 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                             fontSize: "16px",
                           }}
                         >
-                          {property.sold ? "Sold" : property.status}
+                          {dayjs(property.moving_date).format("MM/DD/YYYY")}
                         </Typography>
-                      </Grid>
-
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
-                          }}
-                        >
-                          Sale Started:
-                        </Typography>
-                      </Grid>
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "medium",
-                            fontSize: "16px",
-                          }}
-                        >
-                          June 2024
-                        </Typography>
-                      </Grid>
-
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
-                          }}
-                        >
-                          Construction Status:
-                        </Typography>
-                      </Grid>
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "medium",
-                            fontSize: "16px",
-                          }}
-                        >
-                          {property.state}
-                        </Typography>
-                      </Grid>
-
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "regular",
-                            fontSize: "14px",
-                            color: "#6C7077",
-                          }}
-                        >
-                          Construction Started:
-                        </Typography>
-                      </Grid>
-                      <Grid xs={6}>
-                        <Typography
-                          sx={{
-                            fontFamily: "Poppins",
-                            fontWeight: "medium",
-                            fontSize: "16px",
-                          }}
-                        >
-                          June 2022
-                        </Typography>
-                      </Grid>
-                    </Grid>
-                  </Box>
-                </>
-              )}
+                      </Grid></>
+                  )}
+                </Grid>
+              </Box>
 
               <Box>
                 <Typography
@@ -1235,7 +1218,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                     mb: 3,
                   }}
                 >
-                  {locale === "es" ? "Ubicación" : "Location"}
+                  {propertyLayout.location_title[locale as string]}
                 </Typography>
                 <Box
                   sx={{
@@ -1270,7 +1253,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                   mb: 3,
                 }}
               >
-                {locale === "es" ? "Contactos" : "Contact"}
+                {propertyLayout.contact_title[locale as string]}
               </Typography>
 
               <Stack
@@ -1342,7 +1325,7 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
                         push(`/team`);
                       }}
                     >
-                      {locale === "es" ? "Empresa" : "Company"}:
+                      {layout.signupModal.company_name[locale as string]}{" "}:
                       <span style={{ color: "#000000" }}> {user?.company}</span>
                     </Typography>
                     {/* socials*/}
@@ -1780,11 +1763,15 @@ const PropertyPage = ({ properties, layout }: ListingsProps) => {
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const { id } = context.params as { id: string };
   const data = await client.fetch(pageLayoutQuery);
+  const propertyData = await client.fetch(propertyLayoutQuery);
 
   const { data: properties, error } = await supabase
     .from(`${tables.properties}`)
     .select("*")
     .eq("id", id);
+
+    console.log('prop',propertyData[0].property_options[0]);
+    
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   // const { properties, loading, setLoading, error } = useProperties({
@@ -1811,6 +1798,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     props: {
       properties,
       layout: data[0] || null,
+      propertyLayout: propertyData[0] || null,
     },
   };
 };

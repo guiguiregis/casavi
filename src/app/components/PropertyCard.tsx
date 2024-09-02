@@ -15,6 +15,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { Box, CardActions, Menu, MenuItem } from "@mui/material";
 import { CardCover } from "@mui/joy";
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import dayjs from "dayjs";
 
 interface PropertyCardProps {
   property: Property | any;
@@ -82,6 +83,14 @@ export default function PropertyCard({
   const handleCardClick = () => {
     window.location.href = `/property/${property.id}`;
   };
+
+  function daysLeft() {
+    const created = dayjs(property?.created_at);
+    const thirty_days_later = created.add(30, "days");
+    const today = dayjs();
+    const days_left = thirty_days_later.diff(today, "days");
+    return days_left;
+  }
 
   function AddFavorite(id: string) {
     let favorites = profile?.favorite_properties || [];
@@ -277,6 +286,30 @@ export default function PropertyCard({
       >
         {texts?.filters.status.options.filter((option) => option.label['en'] === property.state)[0].label[locale as string]}
       </Typography>
+      {realtorMode && <Typography
+        sx={{
+          fontFamily: "Poppins",
+          fontWeight: "medium",
+          fontSize: "10px",
+          color: "#ffffff",
+          gap: 1,
+          backgroundColor: "#8771D1",
+          borderRadius: "12px",
+          boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+          py: 0.5,
+          px: 1,
+          position: "absolute",
+          zIndex: 2,
+          left: cardType === "info" ? "0.9rem" : "1.7rem",
+          top: cardType === "info" ? "2.4rem" : "5.7rem",
+          transform: "translateY(50%)",
+        }}
+      >
+        {property.listing_status === 'listed' ?
+         daysLeft() > 1 ? `${daysLeft()} ${texts.filters.daysLeft.dayLeftPlural[locale]}` : `${daysLeft()} ${texts.filters.daysLeft.dayLeftSingular[locale]}` 
+         :
+          `${texts.filters.listedTitle[locale]}`}
+      </Typography>}
       <CardContent>
         <Typography
           level="title-md"
