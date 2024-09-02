@@ -25,13 +25,15 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { v4 as uuidv4 } from "uuid";
 import { client } from "lib/sanity.client";
 import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
-import { LayoutPageProps } from "@/app/utils/interfaces";
+import { LayoutPageProps, ProfileLayoutPageProps } from "@/app/utils/interfaces";
+import { profilePageLayoutQuery } from "helpers/queries/profileLayoutQuery";
 
 interface HomePageProps {
   layout: LayoutPageProps;
+  profileLayout: ProfileLayoutPageProps;
 }
 
-const ProfilePage = ({layout}:HomePageProps) => {
+const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
   const router = useRouter();
   const { locale } = router;
   const {
@@ -327,7 +329,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
                     },
                   }}
                 >
-                  Change Picture
+                  {profileLayout?.change_picture_button_text[locale as string]}
                   <input
                     type="file"
                     hidden
@@ -335,20 +337,20 @@ const ProfilePage = ({layout}:HomePageProps) => {
                     onChange={handleFileChange}
                   />
                 </Button>
-                {formData.avatarUrl && (
+                {/* {formData.avatarUrl && (
                   <IconButton
                     onClick={handleDeleteAvatar}
                     sx={{ color: "red" }}
                   >
                     <DeleteIcon />
                   </IconButton>
-                )}
+                )} */}
               </Box>
             </Box>
             <TextField
               fullWidth
               //label="First Name"
-              placeholder="First Name"
+              placeholder= {profileLayout?.first_name_title[locale as string]}
               name="firstName"
               value={formData.firstName}
               onChange={handleInputChange}
@@ -372,7 +374,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Last Name"
-              placeholder="Last Name"
+              placeholder= {profileLayout?.last_name_title[locale as string]}
               name="lastName"
               value={formData.lastName}
               onChange={handleInputChange}
@@ -420,7 +422,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Phone Number"
-              placeholder="Phone Number"
+              placeholder= {profileLayout?.phone_number_title[locale as string]}
               name="phoneNumber"
               value={formData.phoneNumber}
               onChange={handleInputChange}
@@ -444,7 +446,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Address"
-              placeholder="Address"
+              placeholder= {profileLayout?.adress_title[locale as string]}
               name="address"
               value={formData.address}
               onChange={handleInputChange}
@@ -467,7 +469,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="City"
-              placeholder="City"
+              placeholder= {profileLayout?.city_title[locale as string]}
               name="city"
               value={formData.city}
               onChange={handleInputChange}
@@ -490,7 +492,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="State"
-              placeholder="State"
+              placeholder= {profileLayout?.state_title[locale as string]}
               name="state"
               value={formData.state}
               onChange={handleInputChange}
@@ -513,7 +515,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Zip Code"
-              placeholder="Zip Code"
+              placeholder= {profileLayout?.zip_title[locale as string]}
               name="zipCode"
               value={formData.zipCode}
               onChange={handleInputChange}
@@ -544,7 +546,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
                   color: "#6C7077",
                 }}
               >
-                Socials
+                {profileLayout?.socials.title[locale as string]}
               </Typography>
               <TextField
                 fullWidth
@@ -697,7 +699,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
                 },
               }}
             >
-              Update Profile
+              {profileLayout?.update_button_text[locale as string]}
             </Button>
           </Box>
         </form>
@@ -714,7 +716,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
                 color: "#6C7077",
               }}
             >
-              Update Email & Password
+              {profileLayout?.password_title[locale as string]}
             </Typography>
             <TextField
               fullWidth
@@ -741,7 +743,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             />
             <TextField
               fullWidth
-              placeholder="New Password"
+              placeholder= {profileLayout?.new_password_title[locale as string]}
               name="newPassword"
               type="password"
               value={authFormData.newPassword}
@@ -764,7 +766,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
             />
             <TextField
               fullWidth
-              placeholder="Confirm Password"
+              placeholder= {profileLayout?.confirm_password_title[locale as string]}
               name="confirmPassword"
               type="password"
               value={authFormData.confirmPassword}
@@ -801,7 +803,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
                 },
               }}
             >
-              Update Email & Password
+              {profileLayout?.password_button_text[locale as string]}
             </Button>
             {emailUpdated && (
               <Typography
@@ -837,7 +839,7 @@ const ProfilePage = ({layout}:HomePageProps) => {
 export async function getStaticProps() {
 
   const data = await client.fetch(pageLayoutQuery);
-
+  const profileData = await client.fetch(profilePageLayoutQuery);
   //console.log("look",data);
 
 
@@ -850,6 +852,7 @@ export async function getStaticProps() {
   return {
     props: {
       layout: data[0] || null,
+      profileLayout: profileData[0] || null,
     },
     revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
   };

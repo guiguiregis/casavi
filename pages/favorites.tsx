@@ -8,10 +8,12 @@ import { useSearch } from "@/app/contexts/SearchContext";
 import IconComponent from "@/app/components/IconComponent";
 import { Card, CardContent, Grid, Skeleton, Stack } from "@mui/joy";
 import PropertyCard from "@/app/components/PropertyCard";
-import { Pagination, Typography } from "@mui/material";
+import { Checkbox, CheckboxProps, FormControlLabel, FormGroup, Pagination, Typography } from "@mui/material";
 import { useAuth } from "@/app/contexts/AuthContext";
 import { client } from "lib/sanity.client";
 import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
+import Swal from 'sweetalert2'
+import { styled } from '@mui/material/styles';
 
 interface HomePageProps {
   layout: LayoutPageProps;
@@ -137,13 +139,15 @@ const DefaultPage = ({layout}:HomePageProps) => {
   const [showMap, setShowMap] = useState(false);
   const [amenities, setAmenities] = useState([]);
   const [mapMarkers, setMapMarkers] = useState<any>([]);
-  const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
+  const [selectedStatuses, setSelectedStatuses] = useState<string[]>(['all']);
   const limit = showMap ? 9 : 12;
   const { properties, loading, setLoading, error } = useProperties({
     property: true,
   });
   const { userProfile, profile, updateUser, setLoadingProfile }: any =
     useAuth();
+
+    const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
 
   useEffect(() => {
     if (properties && !loading && profile) {
@@ -171,10 +175,259 @@ const DefaultPage = ({layout}:HomePageProps) => {
     });
   };
 
+  const BpIcon = styled('span')(({ theme }) => ({
+    borderRadius: 3,
+    width: 16,
+    height: 16,
+    boxShadow:
+      theme.palette.mode === 'dark'
+        ? '0 0 0 1px rgb(16 22 26 / 40%)'
+        : 'inset 0 0 0 1px rgba(16,22,26,.2), inset 0 -1px 0 rgba(16,22,26,.1)',
+    backgroundColor: theme.palette.mode === 'dark' ? '#394b59' : '#f5f8fa',
+    backgroundImage:
+      theme.palette.mode === 'dark'
+        ? 'linear-gradient(180deg,hsla(0,0%,100%,.05),hsla(0,0%,100%,0))'
+        : 'linear-gradient(180deg,hsla(0,0%,100%,.8),hsla(0,0%,100%,0))',
+    '.Mui-focusVisible &': {
+      outline: '2px auto rgba(19,124,189,.6)',
+      outlineOffset: 2,
+    },
+    'input:hover ~ &': {
+      backgroundColor: theme.palette.mode === 'dark' ? '#30404d' : '#ebf1f5',
+    },
+    'input:disabled ~ &': {
+      boxShadow: 'none',
+      background:
+        theme.palette.mode === 'dark' ? 'rgba(57,75,89,.5)' : 'rgba(206,217,224,.5)',
+    },
+  }));
+  
+  const BpCheckedIcon = styled(BpIcon)({
+    backgroundColor: '#8771D1',
+    backgroundImage: 'linear-gradient(180deg,hsla(0,0%,100%,.1),hsla(0,0%,100%,0))',
+    '&::before': {
+      display: 'block',
+      width: 16,
+      height: 16,
+      backgroundImage:
+        "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath" +
+        " fill-rule='evenodd' clip-rule='evenodd' d='M12 5c-.28 0-.53.11-.71.29L7 9.59l-2.29-2.3a1.003 " +
+        "1.003 0 00-1.42 1.42l3 3c.18.18.43.29.71.29s.53-.11.71-.29l5-5A1.003 1.003 0 0012 5z' fill='%23fff'/%3E%3C/svg%3E\")",
+      content: '""',
+    },
+    'input:hover ~ &': {
+      backgroundColor: '#8771D1',
+    },
+  });
+
+  function BpCheckbox(props: CheckboxProps) {
+    return (
+      <Checkbox
+        sx={{
+          '&:hover': { bgcolor: 'transparent' },
+        }}
+        disableRipple
+        color="default"
+        checkedIcon={<BpCheckedIcon />}
+        icon={<BpIcon />}
+        inputProps={{ 'aria-label': 'Checkbox demo' }}
+        {...props}
+      />
+    );
+  }
+
+  const handleStatusChange = (status: string) => {
+    if (status === 'all') {
+      setSelectedStatuses(['all']);
+    } else {
+      setSelectedStatuses((prevStatuses) => {
+        if (prevStatuses.includes(status)) {
+          return prevStatuses.filter((s) => s !== status);
+        } else {
+          const updatedStatuses = prevStatuses.filter((s) => s !== 'all');
+          return [...updatedStatuses, status];
+        }
+      });
+    }
+  };
+
+  const m_filteredProperties = filteredProperties.filter((property) => {
+    if (selectedStatuses.includes('all')) {
+      return true;
+    }
+    if (selectedStatuses.includes('draft') && property.draft) {
+      return true;
+    }
+    if (selectedStatuses.includes('undraft') && !property.draft) {
+      return true;
+    }
+    if (selectedStatuses.includes(property.listing_status)) {
+      return true;
+    }
+    return false;
+  });
+
   const randomIndex = Math.floor(Math.random() * properties.length);
 
   return (
-    <Box sx={{ marginTop: "90px", marginX: "10px" }}>
+    <Box sx={{ marginTop: "120px", marginX: "10px" }}>
+      <Box
+        sx={{
+          marginTop: "80px",
+          marginInline: "15px",
+          borderRadius: "12px",
+          backgroundColor: "white",
+          padding: "10px",
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "10px",
+          fontSize: "20px",
+          fontFamily: "Poppins",
+          fontWeight: "medium",
+          
+        }}
+      >
+        <Typography sx={{
+          fontFamily: "Poppins",
+          fontWeight: "medium",
+          fontSize: "18px",
+          color: "#A2A0B0",
+        }}>{layout?.filters.filterTitle[locale as string]}</Typography>
+        <FormGroup row >
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={selectedStatuses.includes('all')}
+                onChange={() => handleStatusChange('all')}
+                // sx={{
+                //   '& .MuiSvgIcon-root': {
+                //     borderRadius: '10px', // Customize border radius here
+                //   },
+                //   color: '#A2A0B0', // Default color
+                //   '&.Mui-checked': {
+                //     color: '#8771D1', // Customize selected color here
+                //   },
+                  
+                // }}
+                sx={{
+                  '&:hover': { bgcolor: 'transparent' },
+                }}
+                disableRipple
+                color="default"
+                checkedIcon={<BpCheckedIcon />}
+                icon={<BpIcon />}
+              />
+            }
+            label={layout?.filter_all_text[locale as string]}
+            sx={{
+              fontWeight: 'bold',
+              color: '#A2A0B0',
+              '& .MuiFormControlLabel-label': {
+                fontSize: '1rem',
+                color: '#A2A0B0',
+              },
+            }}
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={selectedStatuses.includes('listed')}
+                onChange={() => handleStatusChange('listed')}
+                sx={{
+                  '&:hover': { bgcolor: 'transparent' },
+                }}
+                disableRipple
+                color="default"
+                checkedIcon={<BpCheckedIcon />}
+                icon={<BpIcon />}
+              />
+            }
+            label={layout?.filter_listed_title[locale as string]}
+            sx={{
+              fontWeight: 'bold',
+              color: '#A2A0B0',
+              '& .MuiFormControlLabel-label': {
+                fontSize: '1rem',
+                color: '#A2A0B0',
+              },
+            }}
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={selectedStatuses.includes('delisted')}
+                onChange={() => handleStatusChange('delisted')}
+                sx={{
+                  '&:hover': { bgcolor: 'transparent' },
+                }}
+                disableRipple
+                color="default"
+                checkedIcon={<BpCheckedIcon />}
+                icon={<BpIcon />}
+              />
+            }
+            label={layout?.filter_delisted_title[locale as string]}
+            sx={{
+              fontWeight: 'bold',
+              color: '#A2A0B0',
+              '& .MuiFormControlLabel-label': {
+                fontSize: '1rem',
+                color: '#A2A0B0',
+              },
+            }}
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={selectedStatuses.includes('draft')}
+                onChange={() => handleStatusChange('draft')}
+                sx={{
+                  '&:hover': { bgcolor: 'transparent' },
+                }}
+                disableRipple
+                color="default"
+                checkedIcon={<BpCheckedIcon />}
+                icon={<BpIcon />}
+              />
+            }
+            label={layout?.filter_draft_title[locale as string]}
+            sx={{
+              fontWeight: 'bold',
+              color: '#A2A0B0',
+              '& .MuiFormControlLabel-label': {
+                fontSize: '1rem',
+                color: '#A2A0B0',
+              },
+            }}
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={selectedStatuses.includes('undraft')}
+                onChange={() => handleStatusChange('undraft')}
+                sx={{
+                  '&:hover': { bgcolor: 'transparent' },
+                }}
+                disableRipple
+                color="default"
+                checkedIcon={<BpCheckedIcon />}
+                icon={<BpIcon />}
+              />
+            }
+            label={layout?.filter_undraft_title[locale as string]}
+            sx={{
+              fontWeight: 'bold',
+              color: '#A2A0B0',
+              '& .MuiFormControlLabel-label': {
+                fontSize: '1rem',
+                color: '#A2A0B0',
+              },
+            }}
+          />
+        </FormGroup>
+      </Box>
       {userProfile ? (
         <Box
           sx={{
@@ -245,7 +498,7 @@ const DefaultPage = ({layout}:HomePageProps) => {
                 </Grid>
               ))}
             </Grid>
-          ) : filteredProperties.length > 0 ? (
+          ) : m_filteredProperties.length > 0 ? (
             <Box
               sx={{
                 display: "flex",
@@ -291,44 +544,6 @@ const DefaultPage = ({layout}:HomePageProps) => {
                   width: "100%",
                 }}
               >
-                <Typography
-                  sx={{
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "23px",
-                    mt: 4,
-                    mb: 1,
-                  }}
-                >
-                  {locale === "es"
-                    ? "Propiedades similares"
-                    : "Properties you may like"}
-                </Typography>
-
-                <Grid
-                  container
-                  rowSpacing={4}
-                  columnSpacing={{ xs: 2, md: 2 }}
-                  mt={1}
-                  sx={{
-                    width: "100%",
-                  }}
-                  columns={{ xs: 5, sm: 6, md: 6, lg: 12 }}
-                >
-                  {properties
-                    .slice(0, 5)
-                    .filter(
-                      (prop) =>
-                        (prop.state !== properties[randomIndex].state ||
-                        prop.status === properties[randomIndex].status) &&
-                        profile && profile.favorite_properties && !profile.favorite_properties.includes(prop.id)
-                    )
-                    .map((prop, index) => (
-                      <Grid xs={5} sm={2} md={2} lg={2} key={index}>
-                        <PropertyCard property={prop} locale={locale} texts={layout}  />
-                      </Grid>
-                    ))}
-                </Grid>
               </Stack>
             </Box>
           ) : (
@@ -352,6 +567,48 @@ const DefaultPage = ({layout}:HomePageProps) => {
               </CardContent>
             </Card>
           )}
+          {loading ? (
+            <></>
+          ) : filteredProperties.length > 0 ? (
+            <><Typography
+                sx={{
+                  fontFamily: "Poppins",
+                  fontWeight: "medium",
+                  fontSize: "23px",
+                  mt: 4,
+                  mb: 1,
+                }}
+              >
+                {locale === "es"
+                  ? "Propiedades similares"
+                  : "Properties you may like"}
+              </Typography><Grid
+                container
+                rowSpacing={4}
+                columnSpacing={{ xs: 2, md: 2 }}
+                mt={1}
+                sx={{
+                  width: "100%",
+                }}
+                columns={{ xs: 5, sm: 6, md: 6, lg: 12 }}
+              >
+                  {properties
+                    .slice(0, 5)
+                    .filter(
+                      (prop) => (prop.state !== properties[randomIndex].state ||
+                        prop.status === properties[randomIndex].status) &&
+                        profile && profile.favorite_properties && !profile.favorite_properties.includes(prop.id)
+                    )
+                    .map((prop, index) => (
+                      <Grid xs={5} sm={2} md={2} lg={2} key={index}>
+                        <PropertyCard property={prop} locale={locale} texts={layout} />
+                      </Grid>
+                    ))}
+                </Grid></>
+          )
+          :
+          <></>
+          }
         </Box>
       ) : (
         <Card
@@ -374,6 +631,7 @@ const DefaultPage = ({layout}:HomePageProps) => {
           </CardContent>
         </Card>
       )}
+
     </Box>
   );
 };

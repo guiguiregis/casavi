@@ -530,4 +530,32 @@ export interface PropertyLayoutPageProps {
   moving_date_title: LocaleString;
   location_title: LocaleString;
   contact_title: LocaleString;
+  book_button_text: LocaleString;
+  send_button_text: LocaleString;
+  info_title: LocaleString;
+}
+
+export interface ProfileLayoutPageProps {
+  app_name: string;
+  change_picture_button_text: LocaleString;
+  first_name_title: LocaleString;
+  last_name_title: LocaleString;
+  phone_number_title: LocaleString;
+  adress_title: LocaleString;
+  city_title: LocaleString;
+  state_title: LocaleString;
+  zip_title: LocaleString;
+  socials: {
+    title: LocaleString;
+    facebook_title: LocaleString;
+    twitter_title: LocaleString;
+    instagram_title: LocaleString;
+    linkedin_title: LocaleString;
+  };
+  update_button_text: LocaleString;
+  password_title: LocaleString;
+  email_title: LocaleString;
+  new_password_title: LocaleString;
+  confirm_password_title: LocaleString;
+  password_button_text: LocaleString;
 }

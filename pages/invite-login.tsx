@@ -220,7 +220,7 @@ const InviteLoginPage = ({layout}:HomePageProps) => {
             }}
             variant="h5"
           >
-            Sign Up
+            {layout?.signupModal.title[locale as string]}
           </Typography>
 
           <Divider
@@ -247,7 +247,7 @@ const InviteLoginPage = ({layout}:HomePageProps) => {
             >
               <OutlinedInput
                 //label="First Name"
-                placeholder="First Name"
+                placeholder= {layout.signupModal.first_name[locale as string]}
                 type="text"
                 value={firstName}
                 disabled
@@ -259,7 +259,7 @@ const InviteLoginPage = ({layout}:HomePageProps) => {
               />
               <OutlinedInput
                 //label="Last Name"
-                placeholder="Last Name"
+                placeholder={layout.signupModal.last_name[locale as string]}
                 type="text"
                 value={lastName}
                 disabled
@@ -281,7 +281,7 @@ const InviteLoginPage = ({layout}:HomePageProps) => {
               }}
             >
               <OutlinedInput
-                placeholder="Company Name"
+                placeholder= {layout.signupModal.company_name[locale as string]}
                 type="text"
                 value={companyName}
                 disabled
@@ -293,7 +293,7 @@ const InviteLoginPage = ({layout}:HomePageProps) => {
             </Box>
 
             <OutlinedInput
-              placeholder="Email"
+              placeholder= {layout.signupModal.email[locale as string]}
               type="email"
               value={email}
               disabled
@@ -304,7 +304,7 @@ const InviteLoginPage = ({layout}:HomePageProps) => {
             />
 
             <OutlinedInput
-              placeholder="Password"
+              placeholder= {layout.signupModal.password[locale as string]}
               type={showPassword ? "text" : "password"}
               endAdornment={
                 <InputAdornment position="end">
@@ -344,7 +344,7 @@ const InviteLoginPage = ({layout}:HomePageProps) => {
             }}
             onClick={handleAuth}
           >
-            Sign Up
+            {layout.signupModal.signup_button_text[locale as string]}
           </Button>
         </Stack>
       </Container>

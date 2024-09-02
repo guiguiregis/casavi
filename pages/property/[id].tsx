@@ -1441,7 +1441,7 @@ const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
                           },
                         }}
                       >
-                        Book a Call
+                        {propertyLayout.book_button_text[locale as string]}
                       </Typography>
                     </Button>
                   )}
@@ -1496,9 +1496,7 @@ const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
                       width: "100%",
                     }}
                   >
-                    {locale === "es"
-                      ? "Información de Contacto"
-                      : "Your Contact Information"}
+                    {propertyLayout.info_title[locale as string]}
                   </Typography>
                   <Box
                     sx={{
@@ -1511,7 +1509,7 @@ const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
                   >
                     <OutlinedInput
                       //label="First Name"
-                      placeholder="First Name"
+                      placeholder= {layout.signupModal.first_name_placeholder[locale as string]}
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -1522,7 +1520,7 @@ const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
                     />
                     <OutlinedInput
                       //label="Last Name"
-                      placeholder="Last Name"
+                      placeholder={layout.signupModal.last_name_placeholder[locale as string]}
                       type="text"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
@@ -1545,7 +1543,7 @@ const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
                   />
                   <OutlinedInput
                     //label="Email"
-                    placeholder="Email"
+                    placeholder= {layout.signupModal.email_placeholder[locale as string]}
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -1571,7 +1569,7 @@ const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
                         color: "#8871d1",
                       }}
                     >
-                      {locale === "es" ? "Enviar" : "Send"}
+                      {propertyLayout.send_button_text[locale as string]}
                     </Typography>
                   </Button>
                 </Box>

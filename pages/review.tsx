@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useAuth } from "@/app/contexts/AuthContext";
 import useProperties from "@/app/contexts/useProperties";
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import {
   Box,
   Button,
@@ -25,6 +25,7 @@ import {
 } from "@mui/joy";
 import { useRouter } from "next/router";
 import {
+  Avatar,
   IconButton,
   ImageList,
   ImageListItem,
@@ -44,7 +45,7 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { LayoutPageProps, UserProfile } from "@/app/utils/interfaces";
+import { LayoutPageProps, PropertyLayoutPageProps, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import WestRoundedIcon from "@mui/icons-material/WestRounded";
@@ -58,6 +59,9 @@ import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import supabase from "lib/supabaseClient";
 import { client } from "lib/sanity.client";
 import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
+import { propertyLayoutQuery } from "helpers/queries/propertyLayoutQuery";
+import dayjs from "dayjs";
+import { deepPurple } from "@mui/material/colors";
 
 // Define a Property interface
 interface Property {
@@ -78,36 +82,56 @@ interface Property {
   sold: boolean;
   state: string;
   user: UserProfile;
+  listing_status: string;
+  created_at: string;
+  moving_date: string;
 }
 
 interface HomePageProps {
   layout: LayoutPageProps;
+  propertyLayout: PropertyLayoutPageProps;
 }
 
-const ReviewPage = ({layout}:HomePageProps) => {
+const ReviewPage = ({layout,propertyLayout}:HomePageProps) => {
   const router = useRouter();
   const { push, locale } = router;
   const matches = useMediaQuery("(max-width:600px)");
   const [property, setPropertyData] = useState<Property | null>(null);
-  //   const { user, loadingUser, setLoadingUser } = useUsers({
-  //     id: property?.owner_id,
-  //   });
+  const [showBookCallForm, setShowBookCallForm] = useState(false);
+
+  const bookingFormRef = useRef<HTMLDivElement | null>(null);
+ 
   const { userProfile, profile, updateUser, setLoadingProfile }: any =
     useAuth();
-  //const [mapMarkers, setMapMarkers] = useState<any>([]);
-
+  
   const listingOptions = [
     {
-      text: "Edit Listing",
+      text: propertyLayout.property_options[0].label[locale as string],
       onClick: () => {
         //push(`/profile/${user?.user_id}`);
       },
     },
     {
-      text: property?.sold ? "Mark as Available" : "Mark as Sold",
-      onClick: async () => {},
+      text: property?.listing_status === "listed" ? propertyLayout.property_options[1].label[locale as string] :propertyLayout.property_options[2].label[locale as string],
+      onClick: () => {
+        //push(`/profile/${user?.user_id}`);
+      },
     },
   ];
+
+  function capitalizeFirstLetter(string: string) {
+    if (!string) return "";
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  }
+  
+
+  function daysLeft() {
+    const created = dayjs(property?.created_at);
+    const thirty_days_later = created.add(30, "days");
+    const today = dayjs();
+    const days_left = thirty_days_later.diff(today, "days");
+    return days_left;
+  }
 
   useEffect(() => {
     if (router.query.data) {
@@ -125,30 +149,6 @@ const ReviewPage = ({layout}:HomePageProps) => {
   if (!property) return <p>Loading...</p>;
 
   return (
-    // <div>
-    //   <Typography>Review Property</Typography>
-    //   <Typography>Title:{propertyData.title}</Typography>
-    //   <Typography>Description:{propertyData.description}</Typography>
-    //   <Typography><strong>Type:</strong> {propertyData.type.join(", ")}</Typography>
-    //   <Typography><strong>Status:</strong> {propertyData.status}</Typography>
-    //   <Typography><strong>Rental Option:</strong> {propertyData.rental_option}</Typography>
-    //   <Typography><strong>Price:</strong> {propertyData.price[0]}</Typography>
-    //   <Typography><strong>Size:</strong> {propertyData.size} m²</Typography>
-    //   <Typography><strong>Bedrooms:</strong> {propertyData.bedrooms}</Typography>
-    //   <Typography><strong>Bathrooms:</strong> {propertyData.bathrooms}</Typography>
-    //   <Typography><strong>Address:</strong> {JSON.stringify(propertyData.address)}</Typography>
-    //   <Typography><strong>Amenities:</strong> {propertyData.amenities.join(", ")}</Typography>
-    //   <Typography><strong>Images:</strong></Typography>
-    //   <ul>
-    //     {propertyData.images.map((image, index) => (
-    //       <li key={index}>
-    //         <img src={image.link} alt={`Property Image ${index}`} width="100" />
-    //         {image.featured && <span> (Featured)</span>}
-    //       </li>
-    //     ))}
-    //   </ul>
-    //   {/* Include additional details as needed */}
-    // </div>
     <Container maxWidth="xl">
       <Stack
         mx={2}
@@ -181,7 +181,6 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   border: "1px solid #8771D1",
                 },
               }}
-              //   onClick={() => router.back()}
             >
               <Typography
                 variant="body1"
@@ -189,7 +188,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   fontFamily: "Poppins",
                 }}
               >
-                Back
+                {propertyLayout.back_button_text[locale as string]}
               </Typography>
             </Button>
             <Box
@@ -221,7 +220,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                     fontFamily: "Poppins",
                   }}
                 >
-                  Favorite
+                  {propertyLayout.favorite_button_text[locale as string]}
                 </Typography>
               </Button>
 
@@ -246,7 +245,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                     fontFamily: "Poppins",
                   }}
                 >
-                  Share Listing
+                  {propertyLayout.share_button_text[locale as string]}
                 </Typography>
               </Button>
 
@@ -339,7 +338,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                       px: 2,
                     }}
                   >
-                    {property.sold ? "Sold" : property.status}
+                    {layout.filters.propertySellingStatus.options.filter(c => c.label['en'] === property.status)[0].label[locale as string]}
                   </Typography>
                   <Typography
                     sx={{
@@ -355,7 +354,9 @@ const ReviewPage = ({layout}:HomePageProps) => {
                       px: 2,
                     }}
                   >
-                    {property.state}
+                    {property.rental_option
+                          ? layout.filters.rentalOptions.options.filter(c => c.label['en'] === property.rental_option)[0].label[locale as string]
+                          : layout.filters.status.options.filter(c => c.label['en'] === property.state)[0].label[locale as string]}
                   </Typography>
                 </Box>
                 {property.images.length > 0 && (
@@ -394,9 +395,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                           color: "#ffffff",
                         }}
                       >
-                        {locale === "es"
-                          ? "View"
-                          : `View All (${property.images.length})`}
+                        {propertyLayout.view_button_text[locale as string]} ({property.images.length})
                       </Typography>
                     </Button>
                   </Box>
@@ -497,287 +496,6 @@ const ReviewPage = ({layout}:HomePageProps) => {
             {`$${property.price[0]}`}
           </Typography>
           {/* Owner */}
-          <Stack
-            direction="row"
-            spacing={2}
-            flexWrap="wrap"
-            sx={{
-              my: 2,
-              // p: 2,
-              // borderRadius: 10,
-              // border: "1px solid #8771D1",
-              // width: "fit-content",
-              display: "flex",
-              justifyContent: "space-between",
-              gap: 2,
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                gap: 2,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Box
-                sx={{
-                  backgroundColor: "#a99fff",
-                  borderRadius: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  height: "90px",
-                  width: "90px",
-                  overflow: "hidden",
-                }}
-              >
-                <Link href={`/profile/${property.user.user_id}`}>
-                  <img
-                    src={property.user.avatar}
-                    alt=""
-                    style={{
-                      width: "100px",
-                      height: "100px",
-                      objectFit: "cover",
-                    }}
-                  />
-                </Link>
-              </Box>
-              <Link href={`/profile/${property.user.user_id}`} underline="none">
-                <Box
-                  sx={{
-                    flexGrow: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "flex-start",
-                    gap: 1,
-                    fontFamily: "Poppins",
-                    fontWeight: "medium",
-                    fontSize: "16px",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "14px",
-                      color: "#000000",
-                    }}
-                  >
-                    {property.user.first_name} {property.user.last_name}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "14px",
-                      color: "#84878E",
-                    }}
-                    onClick={() => {
-                      push(`/team`);
-                    }}
-                  >
-                    {locale === "es" ? "Empresa" : "Company"}:
-                    <span style={{ color: "#000000" }}>
-                      {" "}
-                      {property.user.company}
-                    </span>
-                  </Typography>
-                  {/* socials*/}
-                  {property.user.socials && (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        ml: -1,
-                      }}
-                    >
-                      <IconButton>
-                        <Link
-                          href={property.user.socials.facebook}
-                          target="_blank"
-                        >
-                          <IconComponent
-                            src="/images/facebookblue.png"
-                            alt="Facebook"
-                            width={20}
-                            height={20}
-                          />
-                        </Link>
-                      </IconButton>
-                      <IconButton>
-                        <Link
-                          href={property.user.socials.instagram}
-                          target="_blank"
-                        >
-                          <IconComponent
-                            src="/images/instagramblue.png"
-                            alt="Instagram"
-                            width={20}
-                            height={20}
-                          />
-                        </Link>
-                      </IconButton>
-                      <IconButton>
-                        <Link
-                          href={property.user.socials.twitter}
-                          target="_blank"
-                        >
-                          <IconComponent
-                            src="/images/linkedinblue.png"
-                            alt="Twitter"
-                            width={20}
-                            height={20}
-                          />
-                        </Link>
-                      </IconButton>
-                    </Box>
-                  )}
-                </Box>
-              </Link>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                gap: 2,
-                width: { xs: "100%", sm: "auto" },
-              }}
-            >
-              {profile?.role === "individual" && (
-                <>
-                  <Button
-                    startDecorator={<ChatBubbleRoundedIcon />}
-                    sx={{
-                      height: "100%",
-                      backgroundColor: "transparent",
-                      textTransform: "none",
-                      border: "1px solid #8871d1",
-                      "&:hover": {
-                        backgroundColor: "#8871d1",
-                        color: "white",
-                        border: "1px solid #8871d1",
-                      },
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "medium",
-                        fontSize: "16px",
-                        color: "#8871d1",
-                        "&:hover": {
-                          color: "white",
-                        },
-                      }}
-                    >
-                      Send Message
-                    </Typography>
-                  </Button>
-                  {/* <Button
-                    sx={{
-                      height: "100%",
-                      backgroundColor: "transparent",
-                      border: "1px solid #8871d1",
-                      textTransform: "none",
-                      "&:hover": {
-                        backgroundColor: "#8871d1",
-                        color: "white",
-                        border: "1px solid #8871d1",
-                      },
-                    }}
-                    onClick={() => {
-                      setShowBookCallForm(!showBookCallForm);
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "medium",
-                        fontSize: "16px",
-                        color: "#8871d1",
-                        "&:hover": {
-                          color: "white",
-                        },
-                      }}
-                    >
-                      Book a Call
-                    </Typography>
-                  </Button> */}
-                </>
-              )}
-              {!profile && (
-                <Button
-                  sx={{
-                    //height: "100%",
-                    backgroundColor: "transparent",
-                    border: "1px solid #8871d1",
-                    textTransform: "none",
-                    "&:hover": {
-                      backgroundColor: "#8871d1",
-                      color: "white",
-                      border: "1px solid #8871d1",
-                    },
-                  }}
-                  //   onClick={() => {
-                  //     setShowBookCallForm(!showBookCallForm);
-                  //   }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "16px",
-                      color: "#8871d1",
-                      "&:hover": {
-                        color: "white",
-                      },
-                    }}
-                  >
-                    Book a Call
-                  </Typography>
-                </Button>
-              )}
-              {profile && profile?.role === "individual" && (
-                <Button
-                  sx={{
-                    //height: "100%",
-                    backgroundColor: "transparent",
-                    border: "1px solid #8871d1",
-                    textTransform: "none",
-                    "&:hover": {
-                      backgroundColor: "#8871d1",
-                      color: "white",
-                      border: "1px solid #8871d1",
-                    },
-                  }}
-                  //   onClick={() => {
-                  //     setShowBookCallForm(!showBookCallForm);
-                  //   }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "Poppins",
-                      fontWeight: "medium",
-                      fontSize: "16px",
-                      color: "#8871d1",
-                      "&:hover": {
-                        color: "white",
-                      },
-                    }}
-                  >
-                    Book a Call
-                  </Typography>
-                </Button>
-              )}
-            </Box>
-          </Stack>
           {/* Contact */}
           {/* {showBookCallForm && (
             <Box
@@ -883,7 +601,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
               mb: 3,
             }}
           >
-            Keypoints
+            {propertyLayout.keypoint_title[locale as string]}
           </Typography>
           <Stack
             direction="row"
@@ -921,9 +639,11 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   color: "#6C7077",
                 }}
               >
-                {locale === "es" ? "Tipo" : "Type"}
+                {layout.filters.propertyType.title[locale as string]}
               </Typography>
-              {property.type}
+              {capitalizeFirstLetter(
+                    layout.filters.propertyType.options.filter(c => c.label['en'].toLowerCase().includes(property.type[0].toLowerCase()))[0].label[locale as string]//property.type[0]
+                  )}
             </Box>
             <Box
               sx={{
@@ -950,9 +670,11 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   color: "#6C7077",
                 }}
               >
-                {locale === "es" ? "State" : "State"}
+                {layout.filters.status.title[locale as string]}
               </Typography>
-              {property.state}
+              {capitalizeFirstLetter(
+                    layout.filters.status.options.filter(c => c.label['en'] === property.state)[0].label[locale as string]
+                  )}
             </Box>
             <Box
               sx={{
@@ -980,7 +702,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   color: "#6C7077",
                 }}
               >
-                {locale === "es" ? "Habitaciones" : "Bedrooms"}
+                {layout.filters.bedroomTitle[locale as string]}
               </Typography>
               {property.bedrooms}
             </Box>
@@ -1010,7 +732,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   color: "#6C7077",
                 }}
               >
-                {locale === "es" ? "Baños" : "Bathrooms"}
+                {layout.filters.bathroomTitle[locale as string]}
               </Typography>
               {property.bathrooms}
             </Box>
@@ -1040,7 +762,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   color: "#6C7077",
                 }}
               >
-                {locale === "es" ? "Tamaño" : "Size"}
+                {layout.filters.sizeTitle[locale as string]}
               </Typography>
               {property.size} m²
             </Box>
@@ -1055,7 +777,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
               mb: 3,
             }}
           >
-            {locale === "es" ? "Descripción" : "Property Details"}
+            {propertyLayout.description_title[locale as string]}
           </Typography>
           <Typography variant="body2" sx={{ mt: 2, fontFamily: "Poppins" }}>
             {property.description}
@@ -1070,7 +792,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
               mb: 3,
             }}
           >
-            {locale === "es" ? "Características" : "Amenities"}
+            {propertyLayout.amenities_title[locale as string]}
           </Typography>
           <Grid container spacing={2} mt={1}>
             {property.amenities?.map((amenity, index) => (
@@ -1098,9 +820,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
             ))}
           </Grid>
 
-          {property.state === "Pre-construction" && (
-            <>
-              <Typography
+          <Typography
                 sx={{
                   fontFamily: "Poppins",
                   fontWeight: "medium",
@@ -1109,7 +829,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   mb: 3,
                 }}
               >
-                {locale === "es" ? "Cronograma" : "Timeline"}
+                {propertyLayout.timeline_title[locale as string]}
               </Typography>
               <Box
                 sx={{
@@ -1124,105 +844,65 @@ const ReviewPage = ({layout}:HomePageProps) => {
                 }}
               >
                 <Grid container spacing={2} alignItems="center">
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "regular",
-                        fontSize: "14px",
-                        color: "#6C7077",
-                      }}
-                    >
-                      Selling Status:
-                    </Typography>
-                  </Grid>
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "medium",
-                        fontSize: "16px",
-                      }}
-                    >
-                      {property.sold ? "Sold" : property.status}
-                    </Typography>
-                  </Grid>
-
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "regular",
-                        fontSize: "14px",
-                        color: "#6C7077",
-                      }}
-                    >
-                      Sale Started:
-                    </Typography>
-                  </Grid>
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "medium",
-                        fontSize: "16px",
-                      }}
-                    >
-                      June 2024
-                    </Typography>
-                  </Grid>
-
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "regular",
-                        fontSize: "14px",
-                        color: "#6C7077",
-                      }}
-                    >
-                      Construction Status:
-                    </Typography>
-                  </Grid>
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "medium",
-                        fontSize: "16px",
-                      }}
-                    >
-                      {property.state}
-                    </Typography>
-                  </Grid>
-
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "regular",
-                        fontSize: "14px",
-                        color: "#6C7077",
-                      }}
-                    >
-                      Construction Started:
-                    </Typography>
-                  </Grid>
-                  <Grid xs={6}>
-                    <Typography
-                      sx={{
-                        fontFamily: "Poppins",
-                        fontWeight: "medium",
-                        fontSize: "16px",
-                      }}
-                    >
-                      June 2022
-                    </Typography>
-                  </Grid>
+                  {profile && profile?.role === "realtor" && (
+                    <><Grid xs={6}>
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontWeight: "regular",
+                          fontSize: "14px",
+                          color: "#6C7077",
+                        }}
+                      >
+                        {propertyLayout.listing_date_title[locale as string]}:
+                      </Typography>
+                    </Grid><Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "medium",
+                            fontSize: "16px",
+                            display: "flex",
+                            alignItems: "center",
+                          }}
+                        >
+                          {dayjs(property.created_at).format("MM/DD/YYYY")}{" "}
+                          <Chip>
+                            {property.listing_status === "listed"
+                              ? daysLeft() > 1
+                                ? `${daysLeft()} ${layout.filters.daysLeft.dayLeftPlural[locale as string]}`
+                                : `${daysLeft()} ${layout.filters.daysLeft.dayLeftSingular[locale as string]}`
+                              : `${layout.filters.listedTitle[locale as string]}`}
+                          </Chip>
+                        </Typography>
+                      </Grid></>
+                  )}
+                  {property.moving_date !== null && (
+                    <><Grid xs={6}>
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontWeight: "regular",
+                          fontSize: "14px",
+                          color: "#6C7077",
+                        }}
+                      >
+                        {propertyLayout.moving_date_title[locale as string]}:
+                      </Typography>
+                    </Grid><Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "medium",
+                            fontSize: "16px",
+                          }}
+                        >
+                          {dayjs(property.moving_date).format("MM/DD/YYYY")}
+                        </Typography>
+                      </Grid></>
+                  )}
                 </Grid>
               </Box>
-            </>
-          )}
 
           <Box>
             <Typography
@@ -1235,7 +915,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
                 mb: 3,
               }}
             >
-              {locale === "es" ? "Ubicación" : "Location"}
+              {propertyLayout.location_title[locale as string]}
             </Typography>
             <Box
               sx={{
@@ -1287,9 +967,8 @@ const ReviewPage = ({layout}:HomePageProps) => {
             </Box>
           </Box>
 
-          {/* {properties.length > 0 && (
-            <>
-              <Typography
+          <Typography
+                id="map"
                 sx={{
                   fontFamily: "Poppins",
                   fontWeight: "medium",
@@ -1298,50 +977,260 @@ const ReviewPage = ({layout}:HomePageProps) => {
                   mb: 3,
                 }}
               >
-                Similar Properties
+                {propertyLayout.contact_title[locale as string]}
               </Typography>
-              <Grid
-                container
-                spacing={0.3}
-                mt={2}
-                columns={{ xs: 12, sm: 2, md: 3, lg: 12 }}
+
+              <Stack
+                direction="row"
+                spacing={2}
+                flexWrap="wrap"
+                sx={{
+                  my: 2,
+                  mb: 4,
+                  // p: 2,
+                  // borderRadius: 10,
+                  // border: "1px solid #8771D1",
+                  // width: "fit-content",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 2,
+                }}
               >
-                {properties
-                  .slice(0, 3)
-                  .filter(
-                    (prop) =>
-                      prop.state !== property.state ||
-                      prop.type === property.type ||
-                      prop.status === property.status
-                  )
-                  .map((prop, index) => (
-                    <Grid xs={6} sm={6} md={4} lg={4} key={index}>
-                      <PropertyCard property={prop} locale={locale} />
-                    </Grid>
-                  ))}
-              </Grid>
-            </>
-          )} */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    gap: 2,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Avatar
+                    src={property.user?.avatar}
+                    alt={`${property.user?.first_name} ${property.user?.last_name}`}
+                    sx={{
+                      width: 80,
+                      height: 80,
+                      marginRight: 2,
+                      bgcolor: deepPurple[500],
+                    }}
+                  />
+                  <Box
+                    sx={{
+                      flexGrow: 1,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                      alignItems: "flex-start",
+                      gap: 1,
+                      fontFamily: "Poppins",
+                      fontWeight: "medium",
+                      fontSize: "16px",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        fontWeight: "medium",
+                        fontSize: "14px",
+                        color: "#000000",
+                      }}
+                    >
+                      {property.user?.first_name} {property.user?.last_name}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        fontWeight: "medium",
+                        fontSize: "14px",
+                        color: "#84878E",
+                      }}
+                      onClick={() => {
+                        push(`/team`);
+                      }}
+                    >
+                      {layout.signupModal.company_name[locale as string]}{" "}:
+                      <span style={{ color: "#000000" }}> {property.user?.company}</span>
+                    </Typography>
+                    {/* socials*/}
+                    {property.user?.socials && (
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          ml: -1,
+                        }}
+                      >
+                        <IconButton>
+                          <Link href={property.user?.socials.facebook} target="_blank">
+                            <IconComponent
+                              src="/images/facebookblue.png"
+                              alt="Facebook"
+                              width={20}
+                              height={20}
+                            />
+                          </Link>
+                        </IconButton>
+                        <IconButton>
+                          <Link href={property.user?.socials.instagram} target="_blank">
+                            <IconComponent
+                              src="/images/instagramblue.png"
+                              alt="Instagram"
+                              width={20}
+                              height={20}
+                            />
+                          </Link>
+                        </IconButton>
+                        <IconButton>
+                          <Link href={property.user?.socials.twitter} target="_blank">
+                            <IconComponent
+                              src="/images/linkedinblue.png"
+                              alt="Twitter"
+                              width={20}
+                              height={20}
+                            />
+                          </Link>
+                        </IconButton>
+                      </Box>
+                    )}
+                  </Box>
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    gap: 2,
+                    width: { xs: "100%", sm: "auto" },
+                  }}
+                >
+    
+                  
+                  <Button
+                      sx={{
+                        //height: "100%",
+                        backgroundColor: "transparent",
+                        border: "1px solid #8871d1",
+                        textTransform: "none",
+                        "&:hover": {
+                          backgroundColor: "#8871d1",
+                          color: "white",
+                          border: "1px solid #8871d1",
+                        },
+                      }}
+                      onClick={() => {
+                        setShowBookCallForm(!showBookCallForm);
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontWeight: "medium",
+                          fontSize: "16px",
+                          color: "#8871d1",
+                          "&:hover": {
+                            color: "white",
+                          },
+                        }}
+                      >
+                        {propertyLayout.book_button_text[locale as string]}
+                      </Typography>
+                    </Button>
+                </Box>
+              </Stack>
+              {/* Contact */}
+              {showBookCallForm && (
+                <Box
+                  ref={bookingFormRef}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "Poppins",
+                      textAlign: "left",
+                      width: "100%",
+                    }}
+                  >
+                    {propertyLayout.info_title[locale as string]}
+                  </Typography>
+                  <Box
+                    sx={{
+                      width: "100%",
+                      display: "flex",
+                      flexDirection: "row",
+                      gap: ".4rem",
+                      textAlign: "center",
+                    }}
+                  >
+                    <OutlinedInput
+                      //label="First Name"
+                      placeholder= {layout.signupModal.first_name_placeholder[locale as string]}
+                      type="text"
+                      
+                      fullWidth
+                      sx={{
+                        borderRadius: "12px",
+                      }}
+                    />
+                    <OutlinedInput
+                      //label="Last Name"
+                      placeholder={layout.signupModal.last_name_placeholder[locale as string]}
+                      type="text"
+                      
+                      fullWidth
+                      sx={{
+                        borderRadius: "12px",
+                      }}
+                    />
+                  </Box>
+                  <OutlinedInput
+                    //label="Email"
+                    placeholder="Phone Number"
+                    type="phone"
+                    
+                    fullWidth
+                    sx={{
+                      borderRadius: "12px",
+                    }}
+                  />
+                  <OutlinedInput
+                    //label="Email"
+                    placeholder= {layout.signupModal.email_placeholder[locale as string]}
+                    type="email"
+                    
+                    fullWidth
+                    sx={{
+                      borderRadius: "12px",
+                    }}
+                  />
+                  <Button
+                    sx={{
+                      height: "100%",
+                      backgroundColor: "#8871d11e",
+                    }}
+                    
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: "Poppins",
+                        fontWeight: "medium",
+                        fontSize: "16px",
+                        color: "#8871d1",
+                      }}
+                    >
+                      {propertyLayout.send_button_text[locale as string]}
+                    </Typography>
+                  </Button>
+                </Box>
+              )}
+
         </Box>
       </Stack>
-      {/* <Modal
-        open={open}
-        sx={{ zIndex: 11000, overflow: "scroll" }}
-        onClose={handleClose}
-      >
-        <ModalDialog
-          sx={{
-            width: "450px",
-          }}
-        >
-          <DialogContent>
-            <AuthModal closeDialog={handleClose} logType={logType} loginData={{}} signupData={{}} />
-          </DialogContent>
-        </ModalDialog>
-      </Modal> */}
-      {/* <Alert icon={<FavoriteBorderRoundedIcon fontSize="large" />} severity="success">
-        This success Alert has a custom icon.
-      </Alert> */}
     </Container>
   );
 };
@@ -1349,7 +1238,7 @@ const ReviewPage = ({layout}:HomePageProps) => {
 export async function getStaticProps() {
 
   const data = await client.fetch(pageLayoutQuery);
-
+  const propertyData = await client.fetch(propertyLayoutQuery);
   //console.log("look",data);
 
 
@@ -1362,6 +1251,7 @@ export async function getStaticProps() {
   return {
     props: {
       layout: data[0] || null,
+      propertyLayout: propertyData[0] || null,
     },
     revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
   };

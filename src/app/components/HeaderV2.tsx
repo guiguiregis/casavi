@@ -154,6 +154,7 @@ const Header = ({ layout }: HomePageProps) => {
     "/favorites",
     "/messages",
     "/team",
+    "/review",
     "/account-listings",
     "/account-settings",
     "/invite-login",
@@ -170,9 +171,7 @@ const Header = ({ layout }: HomePageProps) => {
           padding:
             router.asPath.includes("/property") ||
             router.asPath.includes("/profile") ||
-            router.asPath.includes("/favorites") ||
-            router.asPath.includes("/messages") ||
-            router.asPath.includes("/team") ||
+            router.asPath.includes("/review") ||
             router.asPath.includes("/invite-login") ||
             router.asPath.includes("/account-listings") ||
             router.asPath.includes("account-settings")
@@ -187,9 +186,9 @@ const Header = ({ layout }: HomePageProps) => {
             xs:
               router.asPath.includes("/property") ||
               router.asPath.includes("/profile") ||
-              router.asPath.includes("/favorites") ||
-              router.asPath.includes("/messages") ||
-              router.asPath.includes("/team") ||
+              
+              
+              
               router.asPath.includes("/invite-login") ||
               router.asPath.includes("/account-listings") ||
               router.asPath.includes("account-settings")
