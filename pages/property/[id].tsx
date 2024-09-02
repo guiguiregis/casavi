@@ -46,7 +46,7 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { LayoutPageProps, Property, PropertyLayoutPageProps, UserProfile } from "@/app/utils/interfaces";
+import { LayoutPageProps, ProfileLayoutPageProps, Property, PropertyLayoutPageProps, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import WestRoundedIcon from "@mui/icons-material/WestRounded";
@@ -76,6 +76,7 @@ import Swal from "sweetalert2";
 import { deepPurple } from "@mui/material/colors";
 import dayjs from "dayjs";
 import { propertyLayoutQuery } from "helpers/queries/propertyLayoutQuery";
+import { profilePageLayoutQuery } from "helpers/queries/profileLayoutQuery";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -95,9 +96,10 @@ interface ListingsProps {
   properties: Property[];
   layout: LayoutPageProps;
   propertyLayout: PropertyLayoutPageProps;
+  profileLayout: ProfileLayoutPageProps;
 }
 
-const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
+const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: ListingsProps) => {
   const router = useRouter();
   const { id } = router.query;
   const matches = useMediaQuery("(max-width:600px)");
@@ -1532,7 +1534,7 @@ const PropertyPage = ({ properties, layout,propertyLayout }: ListingsProps) => {
                   </Box>
                   <OutlinedInput
                     //label="Email"
-                    placeholder="Phone Number"
+                    placeholder= {profileLayout.phone_number_title[locale as string]}
                     type="phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -1762,19 +1764,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const { id } = context.params as { id: string };
   const data = await client.fetch(pageLayoutQuery);
   const propertyData = await client.fetch(propertyLayoutQuery);
+  const profileData = await client.fetch(profilePageLayoutQuery);
 
   const { data: properties, error } = await supabase
     .from(`${tables.properties}`)
     .select("*")
     .eq("id", id);
-
-    console.log('prop',propertyData[0].property_options[0]);
-    
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  // const { properties, loading, setLoading, error } = useProperties({
-  //     property: true,
-  //   });
 
   if (error) {
     console.error("Error fetching listings:", error);
@@ -1797,6 +1792,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       properties,
       layout: data[0] || null,
       propertyLayout: propertyData[0] || null,
+      profileLayout: profileData[0] || null,
     },
   };
 };

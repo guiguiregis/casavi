@@ -45,7 +45,7 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { LayoutPageProps, PropertyLayoutPageProps, UserProfile } from "@/app/utils/interfaces";
+import { LayoutPageProps, ProfileLayoutPageProps, PropertyLayoutPageProps, UserProfile } from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import WestRoundedIcon from "@mui/icons-material/WestRounded";
@@ -62,6 +62,7 @@ import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
 import { propertyLayoutQuery } from "helpers/queries/propertyLayoutQuery";
 import dayjs from "dayjs";
 import { deepPurple } from "@mui/material/colors";
+import { profilePageLayoutQuery } from "helpers/queries/profileLayoutQuery";
 
 // Define a Property interface
 interface Property {
@@ -90,9 +91,10 @@ interface Property {
 interface HomePageProps {
   layout: LayoutPageProps;
   propertyLayout: PropertyLayoutPageProps;
+  profileLayout: ProfileLayoutPageProps;
 }
 
-const ReviewPage = ({layout,propertyLayout}:HomePageProps) => {
+const ReviewPage = ({layout,propertyLayout,profileLayout}:HomePageProps) => {
   const router = useRouter();
   const { push, locale } = router;
   const matches = useMediaQuery("(max-width:600px)");
@@ -1190,7 +1192,7 @@ const ReviewPage = ({layout,propertyLayout}:HomePageProps) => {
                   </Box>
                   <OutlinedInput
                     //label="Email"
-                    placeholder="Phone Number"
+                    placeholder= {profileLayout.phone_number_title[locale as string]}
                     type="phone"
                     
                     fullWidth
@@ -1239,6 +1241,7 @@ export async function getStaticProps() {
 
   const data = await client.fetch(pageLayoutQuery);
   const propertyData = await client.fetch(propertyLayoutQuery);
+  const profileData = await client.fetch(profilePageLayoutQuery);
   //console.log("look",data);
 
 
@@ -1252,6 +1255,7 @@ export async function getStaticProps() {
     props: {
       layout: data[0] || null,
       propertyLayout: propertyData[0] || null,
+      profileLayout: profileData[0] || null,
     },
     revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
   };
