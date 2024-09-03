@@ -156,6 +156,7 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
 
   const handleMarkerClick = (marker: MarkerData) => {
     setSelectedMarker(marker);
+    handleRecenterAndZoomIn()
   };
 
   const handleCloseInfoWindow = () => {
@@ -185,6 +186,20 @@ const GoogleMapComponent: React.FC<GoogleMapProps> = ({
     x: 0,
     y: -30,
   });
+
+  const handleRecenterAndZoomIn = () => {
+    if (map) {
+      map.setZoom(zoom*1.25); // Reset zoom level to original
+      map.panTo(center); // Recenter the map to the original center
+    }
+  }
+  
+
+  const handleZoom = () => {
+    if (map) {
+      map.setZoom(32);
+    }
+  };
 
   return (
     <>

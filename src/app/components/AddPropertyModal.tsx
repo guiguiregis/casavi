@@ -30,6 +30,7 @@ import {
   CircularProgress,
   Switch,
   SwitchProps,
+  Avatar,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { v4 as uuidv4 } from "uuid"; // If you're using the uuid library
@@ -2364,6 +2365,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                               fontSize: "16px",
                               fontWeight: "medium",
                               height: "90px",
+                              borderRadius: "12px",
                             }}
                           >
                             <Box
@@ -2382,7 +2384,11 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                   alignItems: "center",
                                 }}
                               >
-                                <img
+                                <Avatar
+                                  src={realtor.avatar}
+                                  sx={{ width: 50, height: 50 }}
+                                />
+                                {/* <img
                                   src={realtor.avatar}
                                   alt="Realtor"
                                   style={{
@@ -2390,7 +2396,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                                     height: "35px",
                                     borderRadius: "50%",
                                   }}
-                                />
+                                /> */}
                               </Box>
                               <Box>
                                 <Typography>

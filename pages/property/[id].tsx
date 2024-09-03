@@ -46,7 +46,13 @@ import {
 } from "@mui/icons-material";
 import IconComponent from "@/app/components/IconComponent";
 import useUsers from "@/app/contexts/useUsers";
-import { LayoutPageProps, ProfileLayoutPageProps, Property, PropertyLayoutPageProps, UserProfile } from "@/app/utils/interfaces";
+import {
+  LayoutPageProps,
+  ProfileLayoutPageProps,
+  Property,
+  PropertyLayoutPageProps,
+  UserProfile,
+} from "@/app/utils/interfaces";
 import PropertyCard from "@/app/components/PropertyCard";
 import CsGoogleMap from "@/app/components/GoogleMaps";
 import WestRoundedIcon from "@mui/icons-material/WestRounded";
@@ -77,7 +83,7 @@ import { deepPurple } from "@mui/material/colors";
 import dayjs from "dayjs";
 import { propertyLayoutQuery } from "helpers/queries/propertyLayoutQuery";
 import { profilePageLayoutQuery } from "helpers/queries/profileLayoutQuery";
-import CallIcon from '@mui/icons-material/Call';
+import CallIcon from "@mui/icons-material/Call";
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -100,7 +106,12 @@ interface ListingsProps {
   profileLayout: ProfileLayoutPageProps;
 }
 
-const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: ListingsProps) => {
+const PropertyPage = ({
+  properties,
+  layout,
+  propertyLayout,
+  profileLayout,
+}: ListingsProps) => {
   const router = useRouter();
   const { id } = router.query;
   const matches = useMediaQuery("(max-width:600px)");
@@ -118,8 +129,13 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
   const { user, loadingUser, setLoadingUser } = useUsers({
     id: property?.owner_id,
   });
-  const { userProfile, profile, updateUser, setLoadingProfile,loadingProfile }: any =
-    useAuth();
+  const {
+    userProfile,
+    profile,
+    updateUser,
+    setLoadingProfile,
+    loadingProfile,
+  }: any = useAuth();
   const { companies, loadingCompanies } = useCompany();
   const [isFavorite, setIsFavorite] = useState(false);
   const [showBookCallForm, setShowBookCallForm] = useState(false);
@@ -283,7 +299,10 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
       },
     },
     {
-      text: property?.listing_status === "listed" ? propertyLayout.property_options[1].label[locale as string] :propertyLayout.property_options[2].label[locale as string],
+      text:
+        property?.listing_status === "listed"
+          ? propertyLayout.property_options[1].label[locale as string]
+          : propertyLayout.property_options[2].label[locale as string],
       onClick: async () => {
         if (property?.listing_status === "delisted") {
           const { data, error } = await supabase
@@ -339,7 +358,10 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
   }, [id, profile]);
 
   useEffect(() => {
-    if (property?.listing_status === "delisted" && (profile?.role !== "realtor" || profile)) {
+    if (
+      property?.listing_status === "delisted" &&
+      (profile?.role !== "realtor" || profile)
+    ) {
       router.push("/"); // Redirect to home if user is not logged in
     }
   }, [id]);
@@ -531,6 +553,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                       color: "#8771D1",
                       border: "1px solid #8771D1",
                     },
+                    borderRadius: "12px",
                   }}
                   onClick={() => router.back()}
                 >
@@ -569,6 +592,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                         color: "white",
                         //border: "1px solid #8771D1",
                       },
+                      borderRadius: "12px",
                     }}
                     onClick={() => {
                       if (profile) {
@@ -605,6 +629,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                         color: "white",
                         //border: "1px solid #8771D1",
                       },
+                      borderRadius: "12px",
                     }}
                   >
                     <Typography
@@ -628,6 +653,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                           "&:hover": {
                             padding: "10px",
                             borderRadius: "25px",
+                            backgroundColor: "#ffffff",
                           },
                         }}
                       >
@@ -636,8 +662,12 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                           sx={{
                             color: "#8771D1",
                             border: "1px solid #8771D1",
-                            borderRadius: "8px",
+                            borderRadius: "12px",
                             px: 1,
+                            "&:hover": {
+                              backgroundColor: "#8771D1",
+                              color: "#ffffff",
+                            },
                           }}
                         />
                       </MenuButton>
@@ -708,7 +738,11 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                           px: 2,
                         }}
                       >
-                        {layout.filters.propertySellingStatus.options.filter(c => c.label['en'] === property.status)[0].label[locale as string]}
+                        {
+                          layout.filters.propertySellingStatus.options.filter(
+                            (c) => c.label["en"] === property.status
+                          )[0].label[locale as string]
+                        }
                       </Typography>
                       <Typography
                         sx={{
@@ -725,8 +759,12 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                         }}
                       >
                         {property.rental_option
-                          ? layout.filters.rentalOptions.options.filter(c => c.label['en'] === property.rental_option)[0].label[locale as string]
-                          : layout.filters.status.options.filter(c => c.label['en'] === property.state)[0].label[locale as string]}
+                          ? layout.filters.rentalOptions.options.filter(
+                              (c) => c.label["en"] === property.rental_option
+                            )[0].label[locale as string]
+                          : layout.filters.status.options.filter(
+                              (c) => c.label["en"] === property.state
+                            )[0].label[locale as string]}
                       </Typography>
                     </Box>
                     {property.images.length > 0 && (
@@ -766,7 +804,8 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                               color: "#ffffff",
                             }}
                           >
-                            {propertyLayout.view_button_text[locale as string]} ({property.images.length})
+                            {propertyLayout.view_button_text[locale as string]}{" "}
+                            ({property.images.length})
                           </Typography>
                         </Button>
                       </Box>
@@ -944,7 +983,11 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                     {layout.filters.propertyType.title[locale as string]}
                   </Typography>
                   {capitalizeFirstLetter(
-                    layout.filters.propertyType.options.filter(c => c.label['en'].toLowerCase().includes(property.type[0].toLowerCase()))[0].label[locale as string]//property.type[0]
+                    layout.filters.propertyType.options.filter((c) =>
+                      c.label["en"]
+                        .toLowerCase()
+                        .includes(property.type[0].toLowerCase())
+                    )[0].label[locale as string] //property.type[0]
                   )}
                 </Box>
                 <Box
@@ -975,7 +1018,9 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                     {layout.filters.status.title[locale as string]}
                   </Typography>
                   {capitalizeFirstLetter(
-                    layout.filters.status.options.filter(c => c.label['en'] === property.state)[0].label[locale as string]
+                    layout.filters.status.options.filter(
+                      (c) => c.label["en"] === property.state
+                    )[0].label[locale as string]
                   )}
                 </Box>
                 <Box
@@ -1119,7 +1164,13 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                           color: "#6C7077",
                         }}
                       >
-                        {layout.filters.amenities.options.filter(c => c.label['en'] === amenity).length > 0 ? layout.filters.amenities.options.filter(c => c.label['en'] === amenity)[0].label[locale as string] : amenity}
+                        {layout.filters.amenities.options.filter(
+                          (c) => c.label["en"] === amenity
+                        ).length > 0
+                          ? layout.filters.amenities.options.filter(
+                              (c) => c.label["en"] === amenity
+                            )[0].label[locale as string]
+                          : amenity}
                       </Typography>
                     </Stack>
                   </Grid>
@@ -1151,51 +1202,75 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
               >
                 <Grid container spacing={2} alignItems="center">
                   {profile && profile?.role === "realtor" && (
-                    <><Grid xs={6}>
-                      <Typography
-                        sx={{
-                          fontFamily: "Poppins",
-                          fontWeight: "regular",
-                          fontSize: "14px",
-                          color: "#6C7077",
-                        }}
-                      >
-                        {propertyLayout.listing_date_title[locale as string]}:
-                      </Typography>
-                    </Grid><Grid xs={6}>
+                    <>
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "regular",
+                            fontSize: "14px",
+                            color: "#6C7077",
+                          }}
+                        >
+                          {propertyLayout.listing_date_title[locale as string]}:
+                        </Typography>
+                      </Grid>
+                      <Grid xs={6} sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        alignContent: "center",
+                        gap: 1,
+                      }}>
                         <Typography
                           sx={{
                             fontFamily: "Poppins",
                             fontWeight: "medium",
+                            lineHeight: "0px",
                             fontSize: "16px",
                             display: "flex",
-                            alignItems: "center",
+                            gap: 1,
                           }}
                         >
                           {dayjs(property.created_at).format("MM/DD/YYYY")}{" "}
+                        </Typography>
+                        <Typography>
                           <Chip>
                             {property.listing_status === "listed"
                               ? daysLeft() > 1
-                                ? `${daysLeft()} ${layout.filters.daysLeft.dayLeftPlural[locale as string]}`
-                                : `${daysLeft()} ${layout.filters.daysLeft.dayLeftSingular[locale as string]}`
-                              : `${layout.filters.listedTitle[locale as string]}`}
+                                ? `${daysLeft()} ${
+                                    layout.filters.daysLeft.dayLeftPlural[
+                                      locale as string
+                                    ]
+                                  }`
+                                : `${daysLeft()} ${
+                                    layout.filters.daysLeft.dayLeftSingular[
+                                      locale as string
+                                    ]
+                                  }`
+                              : `${
+                                  layout.filters.listedTitle[locale as string]
+                                }`}
                           </Chip>
                         </Typography>
-                      </Grid></>
+                      </Grid>
+                    </>
                   )}
                   {property.moving_date !== null && (
-                    <><Grid xs={6}>
-                      <Typography
-                        sx={{
-                          fontFamily: "Poppins",
-                          fontWeight: "regular",
-                          fontSize: "14px",
-                          color: "#6C7077",
-                        }}
-                      >
-                        {propertyLayout.moving_date_title[locale as string]}:
-                      </Typography>
-                    </Grid><Grid xs={6}>
+                    <>
+                      <Grid xs={6}>
+                        <Typography
+                          sx={{
+                            fontFamily: "Poppins",
+                            fontWeight: "regular",
+                            fontSize: "14px",
+                            color: "#6C7077",
+                          }}
+                        >
+                          {propertyLayout.moving_date_title[locale as string]}:
+                        </Typography>
+                      </Grid>
+                      <Grid xs={6}>
                         <Typography
                           sx={{
                             fontFamily: "Poppins",
@@ -1205,7 +1280,8 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                         >
                           {dayjs(property.moving_date).format("MM/DD/YYYY")}
                         </Typography>
-                      </Grid></>
+                      </Grid>
+                    </>
                   )}
                 </Grid>
               </Box>
@@ -1267,7 +1343,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                   my: 2,
                   mb: 4,
                   p: 2,
-                  borderRadius: '12px',
+                  borderRadius: "12px",
                   border: "1.5px solid #8871d178",
                   width: "fit-content",
                   display: "flex",
@@ -1291,7 +1367,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                       width: 90,
                       height: 90,
                       marginRight: 2,
-                      bgcolor: '#8771D1',
+                      bgcolor: "#8771D1",
                     }}
                   />
                   <Box
@@ -1328,7 +1404,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                         push(`/team`);
                       }}
                     >
-                      {layout.signupModal.company_name[locale as string]}{" "}:
+                      {layout.signupModal.company_name[locale as string]} :
                       <span style={{ color: "#000000" }}> {user?.company}</span>
                     </Typography>
                     {/* socials*/}
@@ -1342,11 +1418,13 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                           display: "flex",
                           alignItems: "center",
                           gap: 1,
-                          
                         }}
                       >
-                        <CallIcon/>{" "}:
-                        <span style={{ color: "#000000" }}> {user?.contact_information.phone_number}</span>
+                        <CallIcon /> :
+                        <span style={{ color: "#000000" }}>
+                          {" "}
+                          {user?.contact_information.phone_number}
+                        </span>
                       </Typography>
                     )}
                     {user?.socials && (
@@ -1529,7 +1607,11 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                   >
                     <OutlinedInput
                       //label="First Name"
-                      placeholder= {layout.signupModal.first_name_placeholder[locale as string]}
+                      placeholder={
+                        layout.signupModal.first_name_placeholder[
+                          locale as string
+                        ]
+                      }
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -1540,7 +1622,11 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                     />
                     <OutlinedInput
                       //label="Last Name"
-                      placeholder={layout.signupModal.last_name_placeholder[locale as string]}
+                      placeholder={
+                        layout.signupModal.last_name_placeholder[
+                          locale as string
+                        ]
+                      }
                       type="text"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
@@ -1552,7 +1638,9 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                   </Box>
                   <OutlinedInput
                     //label="Email"
-                    placeholder= {profileLayout.phone_number_title[locale as string]}
+                    placeholder={
+                      profileLayout.phone_number_title[locale as string]
+                    }
                     type="phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -1563,7 +1651,9 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                   />
                   <OutlinedInput
                     //label="Email"
-                    placeholder= {layout.signupModal.email_placeholder[locale as string]}
+                    placeholder={
+                      layout.signupModal.email_placeholder[locale as string]
+                    }
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
