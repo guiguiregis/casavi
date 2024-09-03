@@ -244,6 +244,116 @@ const Filters: FC<FilterProps> = (props) => {
   const matchesFilter = useMediaQuery("(max-width:768px)");
   const matchesFilter2 = useMediaQuery("(max-width:590px)");
 
+  const sellingStatusOptions = [
+    {
+      name: data.propertySellingStatus.options[0].label[locale],
+      value: "For Sale",
+      icon: <HomeRoundedIcon />,
+    },
+    {
+      name: data.propertySellingStatus.options[1].label[locale],
+      value: "For Rent",
+      icon: <ApartmentRoundedIcon />,
+    },
+  ];
+  const rentalOptionsLabels = [
+    {
+      name: data.rentalOptions.options[0].label[locale],
+      value: data.rentalOptions.options[0].label["en"],
+      icon: <HomeRoundedIcon />,
+    },
+    {
+      name: data.rentalOptions.options[1].label[locale],
+      value: data.rentalOptions.options[1].label["en"],
+      icon: <ApartmentRoundedIcon />,
+    },
+    {
+      name: data.rentalOptions.options[2].label[locale],
+      value: data.rentalOptions.options[2].label["en"],
+      icon: <MeetingRoomRoundedIcon />,
+    },
+  ];
+  const propertyStatusOptions = [
+    {
+      name: data.status.options[0].label[locale],
+      value: data.status.options[0].label["en"],
+      icon: <HomeRoundedIcon />,
+    },
+    {
+      name: data.status.options[1].label[locale],
+      value: data.status.options[1].label["en"],
+      icon: <ApartmentRoundedIcon />,
+    },
+    {
+      name: data.status.options[2].label[locale],
+      value: data.status.options[2].label["en"],
+      icon: <MeetingRoomRoundedIcon />,
+    },
+  ];
+  const bedRoomsOptions = [
+    {
+      name: "1",
+      qty: "1",
+      icon: <HomeRoundedIcon />,
+    },
+    {
+      name: "2",
+      qty: "2",
+      icon: <ApartmentRoundedIcon />,
+    },
+    {
+      name: "3",
+      qty: "3",
+      icon: <MeetingRoomRoundedIcon />,
+    },
+    {
+      name: "4",
+      qty: "4",
+      icon: <HotelRoundedIcon />,
+    },
+    {
+      name: "5",
+      qty: "5",
+      icon: <HotelRoundedIcon />,
+    },
+    {
+      name: "6+",
+      qty: "6",
+      icon: <HotelRoundedIcon />,
+    },
+  ];
+  const bathroomsOptions = [
+    {
+      name: "1",
+      qty: "1",
+      icon: <HomeRoundedIcon />,
+    },
+    {
+      name: "2",
+      qty: "2",
+      icon: <ApartmentRoundedIcon />,
+    },
+    {
+      name: "3",
+      qty: "3",
+      icon: <MeetingRoomRoundedIcon />,
+    },
+    {
+      name: "4",
+      qty: "4",
+      icon: <HotelRoundedIcon />,
+    },
+    {
+      name: "5",
+      qty: "5",
+      icon: <HotelRoundedIcon />,
+    },
+    {
+      name: "6+",
+      qty: "6",
+      icon: <HotelRoundedIcon />,
+    },
+  ];
   return (
     <>
       <AppBar
@@ -478,20 +588,10 @@ const Filters: FC<FilterProps> = (props) => {
                     gap: 1.5,
                   }}
                 >
-                  {[
-                    {
-                      name: data.propertySellingStatus.options[0].label[locale],
-                      value: "For Sale",
-                      icon: <HomeRoundedIcon />,
-                    },
-                    {
-                      name: data.propertySellingStatus.options[1].label[locale],
-                      value: "For Rent",
-                      icon: <ApartmentRoundedIcon />,
-                    },
-                  ].map((item, index) => (
+                  {sellingStatusOptions.map((item, index) => (
                     <Card
                       key={index}
+                      onClick={() => set_Status(prevStatus => (prevStatus === item.value ? "" : item.value))}
                       sx={{
                         borderRadius: "12px",
                         ...(_status === item.name && {
@@ -552,11 +652,7 @@ const Filters: FC<FilterProps> = (props) => {
                   <RadioGroup
                     value={_rentalOptions || ""}
                     onChange={(event) => {
-                      set_RentalOptions((prevStatus) =>
-                        prevStatus === event.target.value
-                          ? ""
-                          : event.target.value
-                      );
+                      set_RentalOptions(event.target.value);
                     }}
                   >
                     <Box
@@ -567,25 +663,10 @@ const Filters: FC<FilterProps> = (props) => {
                         gap: 1.5,
                       }}
                     >
-                      {[
-                        {
-                          name: data.rentalOptions.options[0].label[locale],
-                          value: data.rentalOptions.options[0].label["en"],
-                          icon: <HomeRoundedIcon />,
-                        },
-                        {
-                          name: data.rentalOptions.options[1].label[locale],
-                          value: data.rentalOptions.options[1].label["en"],
-                          icon: <ApartmentRoundedIcon />,
-                        },
-                        {
-                          name: data.rentalOptions.options[2].label[locale],
-                          value: data.rentalOptions.options[2].label["en"],
-                          icon: <MeetingRoomRoundedIcon />,
-                        },
-                      ].map((item, index) => (
+                      {rentalOptionsLabels.map((item, index) => (
                         <Card
                           key={index}
+                          onClick={() => set_RentalOptions(prevStatus => (prevStatus === item.value ? "" : item.value))}
                           sx={{
                             ...(_rentalOptions === item.value && {
                               color: "white",
@@ -661,9 +742,7 @@ const Filters: FC<FilterProps> = (props) => {
               <RadioGroup
                 value={_type || ""}
                 onChange={(event) => {
-                  set_Type((prevStatus) =>
-                    prevStatus === event.target.value ? "" : event.target.value
-                  );
+                  set_Type(event.target.value);
                 }}
               >
                 <Box
@@ -677,6 +756,7 @@ const Filters: FC<FilterProps> = (props) => {
                   {filters.map((item, index) => (
                     <Card
                       key={index}
+                      onClick={() => set_Type(prevStatus => (prevStatus === item.id ? "" : item.id))}
                       sx={{
                         ...(_type === item.id && {
                           color: "white",
@@ -741,9 +821,7 @@ const Filters: FC<FilterProps> = (props) => {
               <RadioGroup
                 value={_stat || ""}
                 onChange={(event) => {
-                  set_Stat((prevStatus) =>
-                    prevStatus === event.target.value ? "" : event.target.value
-                  );
+                  set_Stat(event.target.value);
                 }}
               >
                 <Box
@@ -754,25 +832,10 @@ const Filters: FC<FilterProps> = (props) => {
                     gap: 1.5,
                   }}
                 >
-                  {[
-                    {
-                      name: data.status.options[0].label[locale],
-                      value: data.status.options[0].label["en"],
-                      icon: <HomeRoundedIcon />,
-                    },
-                    {
-                      name: data.status.options[1].label[locale],
-                      value: data.status.options[1].label["en"],
-                      icon: <ApartmentRoundedIcon />,
-                    },
-                    {
-                      name: data.status.options[2].label[locale],
-                      value: data.status.options[2].label["en"],
-                      icon: <MeetingRoomRoundedIcon />,
-                    },
-                  ].map((item, index) => (
+                  {propertyStatusOptions.map((item, index) => (
                     <Card
                       key={index}
+                      onClick={() => set_Stat(prevStatus => (prevStatus === item.value ? "" : item.value))}
                       sx={{
                         ...(_stat === item.value && {
                           color: "white",
@@ -783,7 +846,15 @@ const Filters: FC<FilterProps> = (props) => {
                         borderRadius: "12px",
                       }}
                     >
-                      <CardContent>
+                      <CardContent
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center", // Centers the content horizontally
+                          alignItems: "center", // Centers the content vertically
+                          textAlign: "left",
+                          height: "100%", // Ensures the CardContent takes the full height of the Card
+                        }}
+                      >
                         <Typography
                           sx={{
                             fontFamily: "Poppins",
@@ -942,40 +1013,10 @@ const Filters: FC<FilterProps> = (props) => {
                     gap: 1.5,
                   }}
                 >
-                  {[
-                    {
-                      name: "1",
-                      qty: "1",
-                      icon: <HomeRoundedIcon />,
-                    },
-                    {
-                      name: "2",
-                      qty: "2",
-                      icon: <ApartmentRoundedIcon />,
-                    },
-                    {
-                      name: "3",
-                      qty: "3",
-                      icon: <MeetingRoomRoundedIcon />,
-                    },
-                    {
-                      name: "4",
-                      qty: "4",
-                      icon: <HotelRoundedIcon />,
-                    },
-                    {
-                      name: "5",
-                      qty: "5",
-                      icon: <HotelRoundedIcon />,
-                    },
-                    {
-                      name: "6+",
-                      qty: "6",
-                      icon: <HotelRoundedIcon />,
-                    },
-                  ].map((item, index) => (
+                  {bedRoomsOptions.map((item, index) => (
                     <Card
                       key={index}
+                      onClick={() => set_Bedrooms((prevStatus:unknown) => (prevStatus === item.qty ? 0 : parseInt(item.qty)))}
                       sx={{
                         display: "flex",
                         justifyContent: "center",
@@ -1053,40 +1094,10 @@ const Filters: FC<FilterProps> = (props) => {
                     gap: 1.5,
                   }}
                 >
-                  {[
-                    {
-                      name: "1",
-                      qty: "1",
-                      icon: <HomeRoundedIcon />,
-                    },
-                    {
-                      name: "2",
-                      qty: "2",
-                      icon: <ApartmentRoundedIcon />,
-                    },
-                    {
-                      name: "3",
-                      qty: "3",
-                      icon: <MeetingRoomRoundedIcon />,
-                    },
-                    {
-                      name: "4",
-                      qty: "4",
-                      icon: <HotelRoundedIcon />,
-                    },
-                    {
-                      name: "5",
-                      qty: "5",
-                      icon: <HotelRoundedIcon />,
-                    },
-                    {
-                      name: "6+",
-                      qty: "6",
-                      icon: <HotelRoundedIcon />,
-                    },
-                  ].map((item, index) => (
+                  {bathroomsOptions.map((item, index) => (
                     <Card
                       key={index}
+                      onClick={() => set_Bathrooms((prevStatus:unknown) => (prevStatus === item.qty ? 0 : parseInt(item.qty)))}
                       sx={{
                         display: "flex",
                         justifyContent: "center",
