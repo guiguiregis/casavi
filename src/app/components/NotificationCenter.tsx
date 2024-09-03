@@ -98,6 +98,9 @@ export default function NotificationCenter({ userId }: { userId: string }) {
       <MenuButton
         sx={{
           border: "none",
+          '&:hover': {
+            backgroundColor: 'transparent'
+          },
         }}
       >
         <Badge

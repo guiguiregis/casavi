@@ -25,7 +25,10 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { v4 as uuidv4 } from "uuid";
 import { client } from "lib/sanity.client";
 import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
-import { LayoutPageProps, ProfileLayoutPageProps } from "@/app/utils/interfaces";
+import {
+  LayoutPageProps,
+  ProfileLayoutPageProps,
+} from "@/app/utils/interfaces";
 import { profilePageLayoutQuery } from "helpers/queries/profileLayoutQuery";
 
 interface HomePageProps {
@@ -33,7 +36,7 @@ interface HomePageProps {
   profileLayout: ProfileLayoutPageProps;
 }
 
-const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
+const ProfilePage = ({ layout, profileLayout }: HomePageProps) => {
   const router = useRouter();
   const { locale } = router;
   const {
@@ -101,7 +104,24 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
         confirmPassword: "",
       });
     }
-  }, [userProfile, router, loadingProfile, profile?.first_name, profile?.last_name, profile?.contact_information?.phone_number, profile?.avatar, profile?.socials?.twitter, profile?.socials?.facebook, profile?.socials?.linkedin, profile?.socials?.instagram, profile?.contact_information?.address, profile?.contact_information?.city, profile?.contact_information?.state, profile?.contact_information?.zip_code, profile?.email]);
+  }, [
+    userProfile,
+    router,
+    loadingProfile,
+    profile?.first_name,
+    profile?.last_name,
+    profile?.contact_information?.phone_number,
+    profile?.avatar,
+    profile?.socials?.twitter,
+    profile?.socials?.facebook,
+    profile?.socials?.linkedin,
+    profile?.socials?.instagram,
+    profile?.contact_information?.address,
+    profile?.contact_information?.city,
+    profile?.contact_information?.state,
+    profile?.contact_information?.zip_code,
+    profile?.email,
+  ]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -161,14 +181,17 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
 
     if (selectedFile) {
       setUploading(true);
-      const newFileName = generateRandomFileName(selectedFile)
+      const newFileName = generateRandomFileName(selectedFile);
       // const fileExt = selectedFile.name.split(".").pop();
       // const fileName = `${userProfile.id}.${fileExt}`;
       // const filePath = `${fileName}`;
 
       const { data, error: uploadError } = await supabase.storage
         .from(`${tables.avatars}`) // Ensure this is your storage bucket name
-        .upload(newFileName, selectedFile, { upsert: false, cacheControl: "3600" });
+        .upload(newFileName, selectedFile, {
+          upsert: false,
+          cacheControl: "3600",
+        });
 
       if (uploadError) {
         console.error("Error uploading image:", uploadError);
@@ -199,7 +222,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
 
     const { data, error } = await supabase
       .from(`${tables.users}`) // Adjust to your Supabase table name
-      .update({...updatedProfile})
+      .update({ ...updatedProfile })
       .eq("user_id", profile.user_id);
 
     if (error) {
@@ -219,24 +242,24 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
 
     // Update email if it's changed
     //if (authFormData.email !== formData.email) {
-      const { error: emailError } = await supabase.auth.updateUser({
-        email: authFormData.email,
-      });
+    const { error: emailError } = await supabase.auth.updateUser({
+      email: authFormData.email,
+    });
 
-      if (emailError) {
-        console.error("Error updating email:", emailError);
-      } else {
-        setEmailUpdated(true);
-      }
+    if (emailError) {
+      console.error("Error updating email:", emailError);
+    } else {
+      setEmailUpdated(true);
+    }
 
-      const updatedProfile = {
-        email: authFormData.email,
-        updated_at: new Date().toISOString(),
-      };
+    const updatedProfile = {
+      email: authFormData.email,
+      updated_at: new Date().toISOString(),
+    };
 
-      const { data, error } = await supabase
+    const { data, error } = await supabase
       .from(`${tables.users}`) // Adjust to your Supabase table name
-      .update({...updatedProfile})
+      .update({ ...updatedProfile })
       .eq("user_id", profile.user_id);
 
     if (error) {
@@ -249,7 +272,10 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
     //}
 
     // Update password if it's provided and matches confirmation
-    if (authFormData.newPassword && authFormData.newPassword === authFormData.confirmPassword) {
+    if (
+      authFormData.newPassword &&
+      authFormData.newPassword === authFormData.confirmPassword
+    ) {
       const { error: passwordError } = await supabase.auth.updateUser({
         password: authFormData.newPassword,
       });
@@ -275,17 +301,36 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
   }
 
   return (
-    <Container maxWidth="xl">
-      <Box sx={{ 
-        marginTop: "120px",
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        flexWrap: "wrap",
-        fontFamily: "Poppins",
-        gap: "20px",
-         }}>
+    <Container
+      maxWidth="xl"
+      sx={{
+        paddingTop: "120px",
+      }}
+    >
+      <Box>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "24px",
+            color: "#2d2d2d",
+          }}
+        >
+          {profileLayout?.profile_title[locale as string]}
+        </Typography>
+      </Box>
+      <Box
+        sx={{
+          marginTop: "20px",
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          fontFamily: "Poppins",
+          gap: "20px",
+        }}
+      >
         <form onSubmit={handleSubmit}>
           <Box
             sx={{
@@ -302,17 +347,18 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
                 mt: 2,
               }}
             >
-
-              {profile && <Avatar
-                src={formData.avatarUrl}
-                alt={`${profile.first_name} ${profile.last_name}`}
-                sx={{
-                  width: 80,
-                  height: 80,
-                  marginRight: 2,
-                  bgcolor: deepPurple[500],
-                }}
-              />}
+              {profile && (
+                <Avatar
+                  src={formData.avatarUrl}
+                  alt={`${profile.first_name} ${profile.last_name}`}
+                  sx={{
+                    width: 80,
+                    height: 80,
+                    marginRight: 2,
+                    bgcolor: deepPurple[500],
+                  }}
+                />
+              )}
               <Box>
                 <Button
                   component="label"
@@ -350,11 +396,10 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="First Name"
-              placeholder= {profileLayout?.first_name_title[locale as string]}
+              placeholder={profileLayout?.first_name_title[locale as string]}
               name="firstName"
               value={formData.firstName}
               onChange={handleInputChange}
-              
               sx={{
                 marginBottom: 2,
                 "& .MuiOutlinedInput-root": {
@@ -374,11 +419,10 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Last Name"
-              placeholder= {profileLayout?.last_name_title[locale as string]}
+              placeholder={profileLayout?.last_name_title[locale as string]}
               name="lastName"
               value={formData.lastName}
               onChange={handleInputChange}
-              
               sx={{
                 marginBottom: 2,
                 "& .MuiOutlinedInput-root": {
@@ -422,11 +466,10 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Phone Number"
-              placeholder= {profileLayout?.phone_number_title[locale as string]}
+              placeholder={profileLayout?.phone_number_title[locale as string]}
               name="phoneNumber"
               value={formData.phoneNumber}
               onChange={handleInputChange}
-              
               sx={{
                 marginBottom: 2,
                 "& .MuiOutlinedInput-root": {
@@ -446,7 +489,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Address"
-              placeholder= {profileLayout?.adress_title[locale as string]}
+              placeholder={profileLayout?.adress_title[locale as string]}
               name="address"
               value={formData.address}
               onChange={handleInputChange}
@@ -469,7 +512,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="City"
-              placeholder= {profileLayout?.city_title[locale as string]}
+              placeholder={profileLayout?.city_title[locale as string]}
               name="city"
               value={formData.city}
               onChange={handleInputChange}
@@ -492,7 +535,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="State"
-              placeholder= {profileLayout?.state_title[locale as string]}
+              placeholder={profileLayout?.state_title[locale as string]}
               name="state"
               value={formData.state}
               onChange={handleInputChange}
@@ -515,7 +558,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             <TextField
               fullWidth
               //label="Zip Code"
-              placeholder= {profileLayout?.zip_title[locale as string]}
+              placeholder={profileLayout?.zip_title[locale as string]}
               name="zipCode"
               value={formData.zipCode}
               onChange={handleInputChange}
@@ -542,7 +585,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
                 sx={{
                   marginBottom: 2,
                   fontFamily: "Poppins",
-                  fontSize: "24px",
+                  fontSize: "20px",
                   color: "#6C7077",
                 }}
               >
@@ -712,7 +755,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
               sx={{
                 marginBottom: 2,
                 fontFamily: "Poppins",
-                fontSize: "24px",
+                fontSize: "20px",
                 color: "#6C7077",
               }}
             >
@@ -743,7 +786,7 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             />
             <TextField
               fullWidth
-              placeholder= {profileLayout?.new_password_title[locale as string]}
+              placeholder={profileLayout?.new_password_title[locale as string]}
               name="newPassword"
               type="password"
               value={authFormData.newPassword}
@@ -766,7 +809,9 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
             />
             <TextField
               fullWidth
-              placeholder= {profileLayout?.confirm_password_title[locale as string]}
+              placeholder={
+                profileLayout?.confirm_password_title[locale as string]
+              }
               name="confirmPassword"
               type="password"
               value={authFormData.confirmPassword}
@@ -837,11 +882,9 @@ const ProfilePage = ({layout,profileLayout}:HomePageProps) => {
 };
 
 export async function getStaticProps() {
-
   const data = await client.fetch(pageLayoutQuery);
   const profileData = await client.fetch(profilePageLayoutQuery);
   //console.log("look",data);
-
 
   if (!data) {
     return {
@@ -856,7 +899,6 @@ export async function getStaticProps() {
     },
     revalidate: 10, // Optionally, enable ISR with a revalidation time (in seconds)
   };
-};
+}
 
 export default ProfilePage;
-

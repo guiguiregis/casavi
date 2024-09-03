@@ -77,6 +77,7 @@ import { deepPurple } from "@mui/material/colors";
 import dayjs from "dayjs";
 import { propertyLayoutQuery } from "helpers/queries/propertyLayoutQuery";
 import { profilePageLayoutQuery } from "helpers/queries/profileLayoutQuery";
+import CallIcon from '@mui/icons-material/Call';
 
 function srcset(image: string, size: number, rows = 1, cols = 1) {
   return {
@@ -1265,10 +1266,10 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                 sx={{
                   my: 2,
                   mb: 4,
-                  // p: 2,
-                  // borderRadius: 10,
-                  // border: "1px solid #8771D1",
-                  // width: "fit-content",
+                  p: 2,
+                  borderRadius: '12px',
+                  border: "1.5px solid #8871d178",
+                  width: "fit-content",
                   display: "flex",
                   justifyContent: "space-between",
                   gap: 2,
@@ -1287,8 +1288,8 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                     src={user?.avatar}
                     alt={`${user?.first_name} ${user?.last_name}`}
                     sx={{
-                      width: 80,
-                      height: 80,
+                      width: 90,
+                      height: 90,
                       marginRight: 2,
                       bgcolor: '#8771D1',
                     }}
@@ -1331,6 +1332,23 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                       <span style={{ color: "#000000" }}> {user?.company}</span>
                     </Typography>
                     {/* socials*/}
+                    {user?.contact_information.phone_number && (
+                      <Typography
+                        sx={{
+                          fontFamily: "Poppins",
+                          fontWeight: "medium",
+                          fontSize: "14px",
+                          color: "#84878E",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 1,
+                          
+                        }}
+                      >
+                        <CallIcon/>{" "}:
+                        <span style={{ color: "#000000" }}> {user?.contact_information.phone_number}</span>
+                      </Typography>
+                    )}
                     {user?.socials && (
                       <Box
                         sx={{

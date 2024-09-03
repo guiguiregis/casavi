@@ -8,7 +8,7 @@ import { useSearch } from "@/app/contexts/SearchContext";
 import IconComponent from "@/app/components/IconComponent";
 import { Card, CardContent, Grid, Skeleton, Stack } from "@mui/joy";
 import PropertyCard from "@/app/components/PropertyCard";
-import { Checkbox, CheckboxProps, FormControlLabel, FormGroup, Pagination, Typography } from "@mui/material";
+import { Checkbox, CheckboxProps, Container, FormControlLabel, FormGroup, Pagination, Typography } from "@mui/material";
 import { useAuth } from "@/app/contexts/AuthContext";
 import { client } from "lib/sanity.client";
 import { pageLayoutQuery } from "helpers/queries/pageLayoutQuery";
@@ -270,11 +270,27 @@ const DefaultPage = ({layout}:HomePageProps) => {
   const randomIndex = Math.floor(Math.random() * properties.length);
 
   return (
-    <Box sx={{ marginTop: "120px", marginX: "10px" }}>
+    <Container
+      maxWidth="xl"
+      sx={{
+        paddingTop: "120px",
+      }}
+    >
+      <Box>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "24px",
+            color: "#2d2d2d",
+          }}
+        >
+          {layout?.favorites_title[locale as string]}
+        </Typography>
+      </Box>
       <Box
         sx={{
-          marginTop: "80px",
-          marginInline: "15px",
+          marginTop: "20px",
           borderRadius: "12px",
           backgroundColor: "white",
           padding: "10px",
@@ -434,7 +450,7 @@ const DefaultPage = ({layout}:HomePageProps) => {
             width: showMap
               ? { xs: "100%", sm: "100%", md: "49vw", lg: "70%" }
               : "100%",
-            pl: 2,
+            
             pr: { xs: 0, sm: 0, md: showMap ? 0 : 0, lg: 0 },
             pt: 4,
             pb: { xs: 20, sm: 20, md: 5 },
@@ -574,7 +590,8 @@ const DefaultPage = ({layout}:HomePageProps) => {
                 sx={{
                   fontFamily: "Poppins",
                   fontWeight: "medium",
-                  fontSize: "23px",
+                  fontSize: "20px",
+                  color: "#A2A0B0",
                   mt: 4,
                   mb: 1,
                 }}
@@ -632,7 +649,7 @@ const DefaultPage = ({layout}:HomePageProps) => {
         </Card>
       )}
 
-    </Box>
+    </Container>
   );
 };
 

@@ -12,8 +12,8 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import { Filter, LayoutPageProps, Property, UserProfile } from "../utils/interfaces";
 import useUsers from "@/app/contexts/useUsers";
 import { useAuth } from "../contexts/AuthContext";
-import { Box, CardActions, Menu, MenuItem } from "@mui/material";
-import { CardCover } from "@mui/joy";
+import { Box, CardActions } from "@mui/material";
+import { CardCover, Dropdown, Menu, MenuButton, MenuItem } from "@mui/joy";
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import dayjs from "dayjs";
 
@@ -145,28 +145,65 @@ export default function PropertyCard({
           display: 'flex',
           justifyContent: 'flex-end',
         }}>
-          <IconButton
-            onClick={handleMenuOpen}
-          >
-            <MoreHorizIcon />
-          </IconButton>
-          <Menu
-            anchorEl={anchorEl}
-            open={openMenu}
-            onClose={handleMenuClose}
-            PaperProps={{
-              style: {
-                maxHeight: 48 * 4.5,
-                width: '20ch',
+          <Dropdown>
+          <MenuButton
+            sx={{
+              padding: 0,
+              margin: 0,
+              border: "none",
+              '&:hover': {
+                backgroundColor: 'transparent'
               },
             }}
           >
+            <MoreHorizIcon />
+          </MenuButton>
+          <Menu
+            sx={{
+              zIndex: 10000,
+              width: 'fit-content',
+              borderRadius: "12px",
+              boxShadow: "none",
+              px: 1,
+              right: 10,
+            }}
+          >
             <MenuItem
+             sx={{
+              color: "#535861",
+              fontFamily: "Poppins",
+              fontWeight: 500,
+              fontSize: "14px",
+              padding: "8px",
+              "&:hover": {
+                backgroundColor: "#f5f5f5",
+                borderRadius: "8px",
+              },
+              "&.MuiMenuItem-root": {
+                color: "#535861",
+              },
+            }}
              onClick={() => { onDraft !== undefined && onDraft(property); handleMenuClose(); }}>{property.draft ? texts.filter_undraft_title[locale]:texts.filter_draft_title[locale]}</MenuItem>
-            <MenuItem onClick={() => { onDelistEnlist !== undefined && onDelistEnlist(property); handleMenuClose(); }}>
+            <MenuItem 
+            sx={{
+              color: "#535861",
+              fontFamily: "Poppins",
+              fontWeight: 500,
+              fontSize: "14px",
+              padding: "8px",
+              "&:hover": {
+                backgroundColor: "#f5f5f5",
+                borderRadius: "8px",
+              },
+              "&.MuiMenuItem-root": {
+                color: "#535861",
+              },
+            }}
+            onClick={() => { onDelistEnlist !== undefined && onDelistEnlist(property); handleMenuClose(); }}>
               {property.listing_status === 'listed' ? texts.filter_delisted_title[locale] : texts.filter_listed_title[locale]}
             </MenuItem>
           </Menu>
+        </Dropdown>
         </CardActions>
       )}
       <Box
@@ -306,9 +343,9 @@ export default function PropertyCard({
         }}
       >
         {property.listing_status === 'listed' ?
-         daysLeft() > 1 ? `${daysLeft()} ${texts.filters.daysLeft.dayLeftPlural[locale]}` : `${daysLeft()} ${texts.filters.daysLeft.dayLeftSingular[locale]}` 
-         :
-          `${texts.filters.listedTitle[locale]}`}
+         daysLeft() > 1 ? `${daysLeft()} ${texts.filters.daysLeft.dayLeftPlural[locale]}` : daysLeft() === 1 ? `${daysLeft()} ${texts.filters.daysLeft.dayLeftSingular[locale]}` : `${texts.filters.listedTitle[locale]}` :
+          `${texts.filters.listedTitle[locale]}`
+        }
       </Typography>}
       <CardContent>
         <Typography

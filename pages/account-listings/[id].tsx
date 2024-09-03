@@ -212,12 +212,24 @@ const AccountListings = ({ properties,layout }: AccountListingsProps) => {
     <Container
       maxWidth="xl"
       sx={{
-        paddingTop: "40px",
+        paddingTop: "120px",
       }}
     >
+      <Box>
+        <Typography
+          sx={{
+            fontFamily: "Poppins",
+            fontWeight: "medium",
+            fontSize: "24px",
+            color: "#2d2d2d",
+          }}
+        >
+          {layout?.listings_title[locale as string]}
+        </Typography>
+      </Box>
       <Box
         sx={{
-          marginTop: "80px",
+          marginTop: "20px",
           borderRadius: "12px",
           backgroundColor: "white",
           padding: "10px",

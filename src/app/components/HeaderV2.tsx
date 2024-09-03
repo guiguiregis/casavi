@@ -370,10 +370,10 @@ const Header = ({ layout }: HomePageProps) => {
                   border: "none",
                   borderRadius: "8px",
                   padding: { xs: "0px", lg: "10px" },
-                  "&:hover": {
-                    padding: "10px",
-                    borderRadius: "25px",
-                  },
+                  '&:hover': {
+                    backgroundColor: "#ffffff",
+                    borderRadius: "12px",
+                  }
                 }}
               >
                 <Box

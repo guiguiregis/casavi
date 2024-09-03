@@ -345,6 +345,7 @@ export interface Filter {
   status: {
     title: LocaleString;
     options: FilterOption[];
+    tips : FilterOption[];
   };
   priceTitle: LocaleString;
   sizeTitle: LocaleString;
@@ -493,6 +494,8 @@ export interface LayoutPageProps {
   search_placeholder: LocaleString;
   login_button: LocaleString;
   signup_button: LocaleString;
+  listings_title: LocaleString;
+  favorites_title: LocaleString;
   filters: Filter;
   apply_filters_button: LocaleString;
   clear_filters_button: LocaleString;
@@ -537,6 +540,7 @@ export interface PropertyLayoutPageProps {
 
 export interface ProfileLayoutPageProps {
   app_name: string;
+  profile_title: LocaleString;
   change_picture_button_text: LocaleString;
   first_name_title: LocaleString;
   last_name_title: LocaleString;

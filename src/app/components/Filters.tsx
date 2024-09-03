@@ -3,7 +3,7 @@ import Chip from "@mui/joy/Chip";
 import Tabs from "@mui/joy/Tabs";
 import TabList from "@mui/joy/TabList";
 import Tab, { tabClasses } from "@mui/joy/Tab";
-import { FC } from "react";
+import { FC, useState } from "react";
 import {
   AppBar,
   MenuItem,
@@ -33,7 +33,7 @@ import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import ApartmentRoundedIcon from "@mui/icons-material/ApartmentRounded";
 import MeetingRoomRoundedIcon from "@mui/icons-material/MeetingRoomRounded";
 import HotelRoundedIcon from "@mui/icons-material/HotelRounded";
-import { Card, CardContent, Box, Container } from "@mui/joy";
+import { Card, CardContent, Box, Container, Tooltip } from "@mui/joy";
 import Skeleton from "@mui/joy/Skeleton";
 import { useSearch } from "../contexts/SearchContext";
 import Badge from "@mui/joy/Badge";
@@ -98,19 +98,20 @@ const Filters: FC<FilterProps> = (props) => {
   } = useSearch();
   const selectRef = React.useRef<any>(null);
   const [_status, set_Status] = React.useState(status);
-  const [_rentalOptions, set_RentalOptions] = React.useState("");
-  const [_type, set_Type] = React.useState(type);
-  const [price, setPrice] = React.useState([0]);
-  const [_priceRange, set_PriceRange] = React.useState(priceRange);
-  const [size, setSize] = React.useState([0]);
-  const [_sizeRange, set_SizeRange] = React.useState(sizeRange);
-  const [_stat, set_Stat] = React.useState(stat);
-  const [_bedrooms, set_Bedrooms] = React.useState(bedrooms);
-  const [_bathrooms, set_Bathrooms] = React.useState(bathrooms);
+  //const [_status, set_Status] = useState<string[]>([status]);
+  const [_rentalOptions, set_RentalOptions] = useState("");
+  const [_type, set_Type] = useState(type);
+  const [price, setPrice] = useState([0]);
+  const [_priceRange, set_PriceRange] = useState(priceRange);
+  const [size, setSize] = useState([0]);
+  const [_sizeRange, set_SizeRange] = useState(sizeRange);
+  const [_stat, set_Stat] = useState(stat);
+  const [_bedrooms, set_Bedrooms] = useState(bedrooms);
+  const [_bathrooms, set_Bathrooms] = useState(bathrooms);
   const [_selectedAmenities, set_SelectedAmenities] =
     React.useState<string[]>(selectedAmenities);
-  const [_customAmenity, set_CustomAmenity] = React.useState("");
-  const [amenities, setAmenities] = React.useState(
+  const [_customAmenity, set_CustomAmenity] = useState("");
+  const [amenities, setAmenities] = useState(
     data.amenities.options.map((option) => option.label[locale])
   );
 
@@ -153,7 +154,7 @@ const Filters: FC<FilterProps> = (props) => {
   const handlePriceChange = (event: any) => {
     const value = event.target.value;
     console.log("value", value);
-    
+
     setPrice(value);
     set_PriceRange([value]);
   };
@@ -277,16 +278,19 @@ const Filters: FC<FilterProps> = (props) => {
     {
       name: data.status.options[0].label[locale],
       value: data.status.options[0].label["en"],
+      tip: data.status.tips[0].label[locale],
       icon: <HomeRoundedIcon />,
     },
     {
       name: data.status.options[1].label[locale],
       value: data.status.options[1].label["en"],
+      tip: data.status.tips[1].label[locale],
       icon: <ApartmentRoundedIcon />,
     },
     {
       name: data.status.options[2].label[locale],
       value: data.status.options[2].label["en"],
+      tip: data.status.tips[2].label[locale],
       icon: <MeetingRoomRoundedIcon />,
     },
   ];
@@ -561,7 +565,7 @@ const Filters: FC<FilterProps> = (props) => {
             </Typography>
           </DialogTitle>
           <Divider inset="none" />
-          <DialogContent sx={{ gap: 2,pr: 2, }}>
+          <DialogContent sx={{ gap: 2, pr: 2 }}>
             <FormControl>
               <FormLabel
                 sx={{
@@ -591,7 +595,11 @@ const Filters: FC<FilterProps> = (props) => {
                   {sellingStatusOptions.map((item, index) => (
                     <Card
                       key={index}
-                      onClick={() => set_Status(prevStatus => (prevStatus === item.value ? "" : item.value))}
+                      onClick={() =>
+                        set_Status((prevStatus) =>
+                          prevStatus === item.value ? "" : item.value
+                        )
+                      }
                       sx={{
                         borderRadius: "12px",
                         ...(_status === item.name && {
@@ -666,7 +674,11 @@ const Filters: FC<FilterProps> = (props) => {
                       {rentalOptionsLabels.map((item, index) => (
                         <Card
                           key={index}
-                          onClick={() => set_RentalOptions(prevStatus => (prevStatus === item.value ? "" : item.value))}
+                          onClick={() =>
+                            set_RentalOptions((prevStatus) =>
+                              prevStatus === item.value ? "" : item.value
+                            )
+                          }
                           sx={{
                             ...(_rentalOptions === item.value && {
                               color: "white",
@@ -756,7 +768,11 @@ const Filters: FC<FilterProps> = (props) => {
                   {filters.map((item, index) => (
                     <Card
                       key={index}
-                      onClick={() => set_Type(prevStatus => (prevStatus === item.id ? "" : item.id))}
+                      onClick={() =>
+                        set_Type((prevStatus) =>
+                          prevStatus === item.id ? "" : item.id
+                        )
+                      }
                       sx={{
                         ...(_type === item.id && {
                           color: "white",
@@ -833,61 +849,78 @@ const Filters: FC<FilterProps> = (props) => {
                   }}
                 >
                   {propertyStatusOptions.map((item, index) => (
-                    <Card
+                    <Tooltip
                       key={index}
-                      onClick={() => set_Stat(prevStatus => (prevStatus === item.value ? "" : item.value))}
+                      title={item.tip}
+                      arrow
+                      placement="top"
                       sx={{
-                        ...(_stat === item.value && {
-                          color: "white",
-                          backgroundColor: "#7b6cd8",
-                        }),
-                        boxShadow: "none",
-                        "&:hover": { bgcolor: "#7b6cd8", color: "white" },
-                        borderRadius: "12px",
+                        fontFamily: "Poppins",
+                        fontSize: "14px",
+                        fontWeight: "medium",
+                        zIndex: 10000,
                       }}
                     >
-                      <CardContent
+                      <Card
+                        key={index}
+                        onClick={() =>
+                          set_Stat((prevStatus) =>
+                            prevStatus === item.value ? "" : item.value
+                          )
+                        }
                         sx={{
-                          display: "flex",
-                          justifyContent: "center", // Centers the content horizontally
-                          alignItems: "center", // Centers the content vertically
-                          textAlign: "left",
-                          height: "100%", // Ensures the CardContent takes the full height of the Card
+                          ...(_stat === item.value && {
+                            color: "white",
+                            backgroundColor: "#7b6cd8",
+                          }),
+                          boxShadow: "none",
+                          "&:hover": { bgcolor: "#7b6cd8", color: "white" },
+                          borderRadius: "12px",
                         }}
                       >
-                        <Typography
+                        <CardContent
                           sx={{
-                            fontFamily: "Poppins",
-                            fontSize: "14px",
-                            fontWeight: "medium",
+                            display: "flex",
+                            justifyContent: "center", // Centers the content horizontally
+                            alignItems: "center", // Centers the content vertically
+                            textAlign: "left",
+                            height: "100%", // Ensures the CardContent takes the full height of the Card
                           }}
                         >
-                          {item.name}
-                        </Typography>
-                      </CardContent>
-                      <Radio
-                        disableIcon
-                        overlay
-                        checked={_stat === item.value}
-                        variant="outlined"
-                        //color="neutral"
-                        value={item.value}
-                        sx={{ mt: -2 }}
-                        slotProps={{
-                          action: {
-                            sx: {
-                              ...(_stat === item.value && {
-                                borderWidth: 2,
-                                borderColor: "#7b6cd8",
-                              }),
-                              "&:hover": {
-                                bgcolor: "transparent",
+                          <Typography
+                            sx={{
+                              fontFamily: "Poppins",
+                              fontSize: "14px",
+                              fontWeight: "medium",
+                            }}
+                          >
+                            {item.name}
+                          </Typography>
+                        </CardContent>
+                        <Radio
+                          disableIcon
+                          overlay
+                          checked={_stat === item.value}
+                          variant="outlined"
+                          //color="neutral"
+                          value={item.value}
+                          sx={{ mt: -2 }}
+                          slotProps={{
+                            action: {
+                              sx: {
+                                ...(_stat === item.value && {
+                                  borderWidth: 2,
+                                  borderColor: "#7b6cd8",
+                                }),
+                                "&:hover": {
+                                  bgcolor: "transparent",
+                                },
                               },
                             },
-                          },
-                        }}
-                      />
-                    </Card>
+                          }}
+                        />
+                      </Card>
+                    </Tooltip>
                   ))}
                 </Box>
               </RadioGroup>
@@ -1016,7 +1049,11 @@ const Filters: FC<FilterProps> = (props) => {
                   {bedRoomsOptions.map((item, index) => (
                     <Card
                       key={index}
-                      onClick={() => set_Bedrooms((prevStatus:unknown) => (prevStatus === item.qty ? 0 : parseInt(item.qty)))}
+                      onClick={() =>
+                        set_Bedrooms((prevStatus: unknown) =>
+                          prevStatus === item.qty ? 0 : parseInt(item.qty)
+                        )
+                      }
                       sx={{
                         display: "flex",
                         justifyContent: "center",
@@ -1097,7 +1134,11 @@ const Filters: FC<FilterProps> = (props) => {
                   {bathroomsOptions.map((item, index) => (
                     <Card
                       key={index}
-                      onClick={() => set_Bathrooms((prevStatus:unknown) => (prevStatus === item.qty ? 0 : parseInt(item.qty)))}
+                      onClick={() =>
+                        set_Bathrooms((prevStatus: unknown) =>
+                          prevStatus === item.qty ? 0 : parseInt(item.qty)
+                        )
+                      }
                       sx={{
                         display: "flex",
                         justifyContent: "center",
