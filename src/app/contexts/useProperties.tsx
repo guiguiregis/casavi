@@ -99,16 +99,16 @@ const useProperties = ({
           else queryProperty = queryProperty.eq("bathrooms", bathrooms);
         }
 
-        // if ((priceRange ?? []).length > 0) {
-        //   //console.log("priceRange", priceRange);
-        //   queryProperty = queryProperty.or(`price->>0.lte.${priceRange![0]}`);
-        // }
+        if ((priceRange ?? []).length > 0 && priceRange![0] > 0) {
+          //console.log("priceRange", priceRange);
+          queryProperty = queryProperty.or(`price->>0.lte.${priceRange![0]}`);
+        }
 
-        // if ((sizeRange ?? []).length > 0) {
-        //   //console.log("sizeRange", sizeRange);
-        //   queryProperty = queryProperty
-        //     .lte("size", sizeRange![0]);
-        // }
+        if ((sizeRange ?? []).length > 0 && sizeRange![0] > 0) {
+          //console.log("sizeRange", sizeRange);
+          queryProperty = queryProperty.lte("size", sizeRange![0]);
+          
+        }
 
         if (selectedAmenities && selectedAmenities.length > 0) {
           //console.log("selectedAmenities", selectedAmenities);

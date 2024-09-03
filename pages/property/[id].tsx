@@ -149,7 +149,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
       ),
     },
     {
-      id: "apartement",
+      id: "apartment",
       text: layout.filters.propertyType.options[1].label,
       icon: (
         <IconComponent
@@ -1118,7 +1118,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                           color: "#6C7077",
                         }}
                       >
-                        {layout.filters.amenities.options.filter(c => c.label['en'] === amenity)[0].label[locale as string]}
+                        {layout.filters.amenities.options.filter(c => c.label['en'] === amenity).length > 0 ? layout.filters.amenities.options.filter(c => c.label['en'] === amenity)[0].label[locale as string] : amenity}
                       </Typography>
                     </Stack>
                   </Grid>
@@ -1290,7 +1290,7 @@ const PropertyPage = ({ properties, layout,propertyLayout,profileLayout }: Listi
                       width: 80,
                       height: 80,
                       marginRight: 2,
-                      bgcolor: deepPurple[500],
+                      bgcolor: '#8771D1',
                     }}
                   />
                   <Box

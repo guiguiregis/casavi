@@ -103,7 +103,7 @@ const HomePage = ({layout}:HomePageProps) => {
       ),
     },
     {
-      id: "apartement",
+      id: "apartment",
       text: layout.filters.propertyType.options[1].label,
       icon: (
         <IconComponent
@@ -210,13 +210,6 @@ const HomePage = ({layout}:HomePageProps) => {
   });
 
   useEffect(() => {
-    if (token) {
-      // Verify the token and get the user's email
-      console.log("Token: ", token);
-    }
-  }, [token]);
-
-  useEffect(() => {
     // Set a timeout to switch loading to false after 3 seconds
     const timer = setTimeout(() => {
       setSearchLoading(false);
@@ -226,11 +219,11 @@ const HomePage = ({layout}:HomePageProps) => {
     return () => clearTimeout(timer);
   }, [searchLoading]);
 
-  // useEffect(() => {
-  //   if (type) {
-  //     setIndex(filters.findIndex((filter) => filter.id === type));
-  //   }
-  // }, [filters, type]);
+  useEffect(() => {
+    if (type) {
+      setIndex(filters.findIndex((filter) => filter.id === type));
+    }
+  }, [filters, type]);
 
   useEffect(() => {
     if (properties && !loading) {
@@ -262,7 +255,8 @@ const HomePage = ({layout}:HomePageProps) => {
 
     const searchString = new URLSearchParams(newQuery).toString();
     router.push(`/?${searchString}`, undefined, { shallow: true });
-
+    console.log("searchString", searchString);
+    
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     amenities,

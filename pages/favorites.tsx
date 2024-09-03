@@ -60,7 +60,7 @@ const DefaultPage = ({layout}:HomePageProps) => {
       ),
     },
     {
-      id: "apartement",
+      id: "apartment",
       text: { es: "Apartamentos", en: "Apartments" },
       icon: (
         <IconComponent

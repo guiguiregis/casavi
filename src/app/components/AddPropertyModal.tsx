@@ -76,7 +76,7 @@ interface AddPropertyModalProps {
 
 const propertyTypes = [
   { label: "Home", value: "home" },
-  { label: "Apartment", value: "Apartement" },
+  { label: "Apartment", value: "apartment" },
   { label: "Commercial", value: "commercial" },
   { label: "Land", value: "land" },
 ];
@@ -1674,15 +1674,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             sx={{
                               "& .MuiOutlinedInput-root": {
                                 borderRadius: "12px",
-                                fontFamily: "Poppins",
-                                fontSize: "16px",
-                                color: "#6C7077",
-                                "&:hover fieldset": {
-                                  borderColor: "#8771D1",
-                                },
-                                "&.Mui-focused fieldset": {
-                                  borderColor: "#8771D1",
-                                },
+                                
                               },
                             }}
                           />
@@ -1693,7 +1685,6 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             required
                             sx={{
                               borderRadius: "12px",
-                              
                             }}
                             MenuProps={{
                               sx: {
@@ -1948,7 +1939,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                             setCustomAmenity("");
                           }}
                           sx={{ color: "gray" }}
-                          aria-label="clear-realtor"
+                          
                           size="small"
                         >
                           <ClearIcon />
@@ -1960,7 +1951,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                         required
                         value={selectedAmenities}
                         onChange={handleAmenityChange}
-                        input={<OutlinedInput id="select-multiple-chip" />}
+                        input={<OutlinedInput />}
                         sx={{
                           borderRadius: "12px",
                         }}
@@ -2003,25 +1994,34 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                               {amenity}
                             </MenuItem>
                           ))}
-                        <MenuItem value={"Custom"}>
+                        <MenuItem value={amenities[amenities.length - 1]}>
                           {amenities[amenities.length - 1]}
                         </MenuItem>
                       </Select>
-                      {selectedAmenities.includes("Custom") && (
-                        <TextField
-                          label="Custom Amenity"
-                          value={customAmenity}
-                          onChange={handleCustomAmenityChange}
-                          sx={{ mt: 2 }}
-                          InputProps={{
-                            endAdornment: customAmenity && (
-                              <InputAdornment position="end">
-                                <Button onClick={addCustomAmenity}>Add</Button>
-                              </InputAdornment>
-                            ),
-                          }}
-                        />
-                      )}
+                      {/* {selectedAmenities.includes("Custom") && ( */}
+                      <TextField
+                        //label="Custom Amenity"
+                        placeholder={layout.filters.custom_text[locale]}
+                        value={customAmenity}
+                        onChange={handleCustomAmenityChange}
+                        sx={{
+                          mt: 2,
+                          "& .MuiOutlinedInput-root": {
+                            borderRadius: "12px",
+                            fontFamily: "Poppins",
+                            fontSize: "14px",
+                            fontWeight: "medium",
+                          },
+                        }}
+                        InputProps={{
+                          endAdornment: customAmenity && (
+                            <InputAdornment position="end">
+                              <Button onClick={addCustomAmenity}>Add</Button>
+                            </InputAdornment>
+                          ),
+                        }}
+                      />
+                      {/* )} */}
                     </Box>
                     <Box
                       sx={{
@@ -2333,6 +2333,7 @@ const AddPropertyModal: React.FC<AddPropertyModalProps> = ({
                       <Select
                         fullWidth
                         //label="Realtor"
+                        id="realtor"
                         value={realtor}
                         onChange={handleRealtorChange}
                         required

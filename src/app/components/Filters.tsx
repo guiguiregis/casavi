@@ -152,14 +152,16 @@ const Filters: FC<FilterProps> = (props) => {
 
   const handlePriceChange = (event: any) => {
     const value = event.target.value;
+    console.log("value", value);
+    
     setPrice(value);
-    set_PriceRange([0, value]);
+    set_PriceRange([value]);
   };
 
   const handleSizeChange = (event: any) => {
     const value = event.target.value;
     setSize(value);
-    set_SizeRange([0, value]);
+    set_SizeRange([value]);
   };
 
   const valueText = (value: any) => {
@@ -191,6 +193,7 @@ const Filters: FC<FilterProps> = (props) => {
     scrollBack();
   };
 
+  //http://localhost:3000/?type=home
   const applyFilters = () => {
     let updatedFilterCount = 0;
     if (_status !== "") {
